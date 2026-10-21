@@ -1,0 +1,32 @@
+# What RecBole 1.2.1 actually imports at runtime, installed separately because
+# its own pins cannot be resolved (see requirements.txt).
+#
+#   pip install -r requirements-runtime.txt
+
+# Deliberately NOT pinned below 2. RecBole 1.2.1 predates NumPy 2, but the rest
+# of a modern environment (torch, scipy, sklearn, and on Colab jax) is built for
+# NumPy 2, and pinning below it breaks those instead. src/_numpy_compat.py
+# restores the aliases RecBole still expects.
+numpy>=2.0
+pandas<3.0
+scipy>=1.10
+scikit-learn>=1.2
+tqdm>=4.65
+pyyaml>=6.0
+
+colorlog
+colorama
+tabulate
+texttable
+plotly
+tensorboard>=2.13
+thop>=0.1.1
+kmeans-pytorch
+
+# Imported by recbole.trainer at module load even though this project never runs
+# a hyperparameter search. The version does not matter for that; what matters is
+# only that the import succeeds.
+hyperopt
+ray
+
+pytest>=7.4
