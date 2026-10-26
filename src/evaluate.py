@@ -59,7 +59,10 @@ MANIFEST_COLUMNS = (
     "n_train_before",
     "n_train_after",
     "epochs_configured",
+    "best_epoch",
     "best_valid_score",
+    # sequential backbones only; blank for BPR and LightGCN
+    "max_item_list_length",
 )
 
 

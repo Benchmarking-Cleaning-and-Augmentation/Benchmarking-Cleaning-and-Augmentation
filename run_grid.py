@@ -38,6 +38,29 @@ SRC = ROOT / "src"
 BUILTIN_METHODS = ("baseline", "random_drop", "random_add", "repeat_add")
 
 
+def supported_backbones() -> dict:
+    """Ask run_backbone.py which backbones exist, rather than repeating the list.
+
+    A second copy of the list here would drift: adding SASRec in one place and
+    not the other would either hide it from the grid or let the grid launch a
+    backbone that run_backbone.py rejects after the intervention already ran.
+    """
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "_run_backbone_names", SRC / "run_backbone.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    import sys as _sys
+
+    _sys.path.insert(0, str(SRC))
+    try:
+        spec.loader.exec_module(module)
+    finally:
+        _sys.path.remove(str(SRC))
+    return dict(module.SUPPORTED)
+
+
 # --------------------------------------------------------------------------- #
 
 def budget_tag(method: str, budget: int | None, budget_frac: float | None) -> str:
@@ -100,6 +123,15 @@ def main() -> None:
     parser.add_argument("--budget", type=int, default=None)
     parser.add_argument("--budget_frac", type=float, default=None)
     parser.add_argument("--runs", default="runs", help="where run directories go")
+    parser.add_argument(
+        "--work_dir",
+        default=None,
+        help="where to stage RecBole's atomic files, instead of inside each run "
+        "directory. Point this at fast local disk when --runs is on a network "
+        "or Drive mount: the atomic files are the largest and most "
+        "write-heavy thing in a run (a SASRec sequence file on MovieLens-1M is "
+        "about 160MB) and nothing reads them back afterwards.",
+    )
     parser.add_argument("--results", default="results/results.csv")
     parser.add_argument("--configs", default="config", help="directory of backbone yaml files")
     parser.add_argument("--topk", type=int, default=50)
@@ -128,11 +160,19 @@ def main() -> None:
             f"method would edit nothing and silently reproduce the baseline."
         )
 
-    # Every method is resolved before anything runs. A name that does not exist
-    # would otherwise stop the grid partway through, after hours of work on the
-    # runs that came before it.
+    # Every method and backbone is resolved before anything runs. A name that
+    # does not exist would otherwise stop the grid partway through, after hours
+    # of work on the runs that came before it.
     for method in args.methods:
         resolve_method_script(method)
+
+    backbones = supported_backbones()
+    unknown = [b for b in args.backbones if b not in backbones]
+    if unknown:
+        raise SystemExit(
+            f"unknown backbone(s) {', '.join(unknown)}. "
+            f"run_backbone.py offers {', '.join(sorted(backbones))}."
+        )
 
     # Paths are made absolute because each stage is launched with cwd set to the
     # repository root. A relative --data or --results given from some other
@@ -141,6 +181,27 @@ def main() -> None:
     args.results = str(Path(args.results).resolve())
     runs_root = Path(args.runs).resolve()
     logs_root = ROOT / "logs"
+
+    # The config directory is resolved against the repository, not the caller's
+    # working directory. Checked relative to the caller, `config/bpr.yaml` would
+    # simply not be found when the grid is launched from anywhere else, --config
+    # would be left off, and every run would train on RecBole's defaults while
+    # the yaml sat there looking authoritative. Nothing would raise; the paper
+    # would just report hyperparameters the runs never used.
+    configs_root = Path(args.configs)
+    if not configs_root.is_absolute():
+        configs_root = ROOT / configs_root
+
+    missing = [
+        b for b in args.backbones if not (configs_root / f"{b.lower()}.yaml").exists()
+    ]
+    if missing:
+        raise SystemExit(
+            f"no frozen configuration for {', '.join(missing)} in {configs_root}. "
+            f"Every backbone needs its yaml, or 'only the data edit changed' "
+            f"stops being true: that run would use RecBole's defaults while the "
+            f"others use pinned ones."
+        )
 
     plan = [
         (method, backbone, seed)
@@ -211,7 +272,6 @@ def main() -> None:
             shell(cmd, log)
 
             # 2. training and top-K export
-            config = Path(args.configs) / f"{backbone.lower()}.yaml"
             cmd = [
                 sys.executable, str(SRC / "run_backbone.py"),
                 "--data", args.data,
@@ -220,9 +280,13 @@ def main() -> None:
                 "--seed", str(seed),
                 "--topk", str(args.topk),
                 "--device", args.device,
+                "--config", str(configs_root / f"{backbone.lower()}.yaml"),
             ]
-            if config.exists():
-                cmd += ["--config", str(config)]
+            # One staging directory per run, not one shared: two runs would
+            # otherwise write the same bench.train.inter and whichever started
+            # second would train on the other's data.
+            if args.work_dir:
+                cmd += ["--work_dir", str(Path(args.work_dir).resolve() / name)]
             shell(cmd, log)
 
             # 3. scoring

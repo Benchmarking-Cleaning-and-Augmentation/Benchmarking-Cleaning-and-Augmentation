@@ -61,6 +61,7 @@ from contract import (  # noqa: E402
     TIME,
     USER,
     add_standard_args,
+    heldout_pairs,
     load_inputs,
     write_outputs,
 )
@@ -96,26 +97,48 @@ def random_add(
     k: int,
     universe: np.ndarray,
     rng: np.random.Generator,
+    heldout: set | None = None,
     max_tries: int = 20,
 ) -> pd.DataFrame:
-    """Add k unobserved (user, item) pairs sampled uniformly.
+    """Add k genuinely unobserved (user, item) pairs sampled uniformly.
 
-    Sampling is rejective: candidates that already exist in train are discarded
-    and resampled. The loop gives up after max_tries rounds, which only matters
-    for very dense data; the number actually added is recorded in the manifest.
+    Sampling is rejective: a candidate already present is discarded and
+    resampled. The loop gives up after max_tries rounds, which only matters for
+    very dense data; the number actually added is recorded in the manifest.
+
+    ``heldout`` is the set of pairs held out in validation and test, and leaving
+    it out is a mistake. "Unobserved" measured against the training split alone
+    includes every held out interaction, so a fabricated pair can be exactly
+    the answer the evaluation is waiting for. A sequential model would then read
+    it in its input history, and BPR and LightGCN would mask it out of the
+    user's recommendations and so be unable to score a hit on it. Either way the
+    control measures something other than random addition.
     """
     if k <= 0:
         return train.copy()
 
     users = train[USER].unique()
     observed = set(map(tuple, train[[USER, ITEM]].to_numpy()))
+    if heldout:
+        observed |= heldout
 
-    # Every fabricated interaction is stamped just after the last real training
-    # one. The timestamp is inert for BPR and LightGCN, which ignore order, and
-    # the splits are already fixed by this point so it cannot move anything
-    # between train and test. It would matter to a sequential model, which would
-    # see all of them appended to the end of each user's history.
-    synthetic_time = int(train[TIME].max()) + 1 if len(train) else 0
+    # Each fabricated interaction is stamped at a random point inside that
+    # user's own training period, not at the end of time.
+    #
+    # The timestamp is inert for BPR and LightGCN, which ignore order entirely,
+    # so this changes nothing for them. It matters a great deal to a sequential
+    # model. Stamping every fake interaction after the last real one would pile
+    # them all at the end of each affected user's history, which is both the
+    # position a sequential model weights most heavily and the part that
+    # survives truncation to the most recent max_len items. The control would
+    # then measure "noise placed in the highest leverage slot" rather than
+    # "random addition", and the two are not the same claim.
+    #
+    # Staying inside the user's training period also keeps the fabricated rows
+    # unambiguously in the training split, which is what the fixed splits
+    # require.
+    spans = train.groupby(USER)[TIME].agg(["min", "max"])
+    fallback = int(train[TIME].max()) if len(train) else 0
 
     collected: list[tuple] = []
     for _ in range(max_tries):
@@ -138,7 +161,11 @@ def random_add(
 
     extra = pd.DataFrame(collected, columns=[USER, ITEM])
     extra[RATING] = float(train[RATING].median()) if len(train) else 1.0
-    extra[TIME] = synthetic_time
+
+    lows = spans["min"].reindex(extra[USER]).fillna(fallback).to_numpy(dtype="int64")
+    highs = spans["max"].reindex(extra[USER]).fillna(fallback).to_numpy(dtype="int64")
+    extra[TIME] = rng.integers(lows, highs + 1)
+
     return pd.concat([train, extra[[USER, ITEM, RATING, TIME]]], ignore_index=True)
 
 
@@ -165,7 +192,9 @@ def main() -> None:
         edited = repeat_add(train, k, rng)
         direction = "add"
     elif args.method == "random_add":
-        edited = random_add(train, k, universe, rng)
+        # Pairs held out in valid and test are off limits as candidates: see
+        # random_add's docstring for what fabricating one does.
+        edited = random_add(train, k, universe, rng, heldout=heldout_pairs(args.data))
         direction = "add"
     else:  # pragma: no cover - argparse restricts the choices
         raise SystemExit(f"unknown method {args.method}")

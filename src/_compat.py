@@ -111,6 +111,105 @@ else:
 
 
 # --------------------------------------------------------------------------- #
+# pandas changed what Series.agg(len) means
+# --------------------------------------------------------------------------- #
+#
+# RecBole uses ``series.agg(len)`` in two places to get the length of each item
+# in a column of arrays. On a current pandas that expression returns the length
+# of the *series* -- one number -- because ``len`` is treated as a reduction.
+# It has to be ``series.map(len)``.
+#
+# Both places are on the sequential benchmark path, which is how SASRec reads
+# our fixed splits, and only one of them fails loudly:
+#
+# * ``Dataset._remap`` raises "Length of values (1) does not match length of
+#   index (N)" while remapping the history column.
+# * ``SequentialDataset._benchmark_presets`` does not raise. It writes the row
+#   count into ``item_length`` for every row, so every user would be recorded as
+#   having a history as long as the whole file. SASRec reads the last position
+#   of each sequence from that field.
+#
+# Unlike the shims above, these are patched unconditionally rather than only
+# when something is missing. ``map`` is the correct expression on every pandas
+# version, so applying it always is both safe and the only way to be sure the
+# silent one is not in effect.
+
+def patch_recbole() -> str:
+    """Correct RecBole's two ``Series.agg(len)`` calls. Call after importing RecBole.
+
+    Returns a one line description for the run log. Importing RecBole is what
+    makes these classes available, so this cannot run at module import time the
+    way the NumPy and SciPy shims do.
+    """
+    from recbole.data.dataset.dataset import Dataset
+    from recbole.data.dataset.sequential_dataset import SequentialDataset
+    from recbole.utils.enum_type import FeatureSource, FeatureType
+    import pandas as pd
+
+    def _concat_remaped_tokens(self, remap_list):
+        """RecBole's version with the other ``agg`` call removed.
+
+        The original flattens a sequence column with
+        ``feat[field].agg(np.concatenate)``. Whether pandas treats that as a
+        reduction over the series or as an elementwise call has changed between
+        versions, and this is the only place in the sequential path where the
+        answer is not obviously one or the other. An explicit concatenation of
+        the column's values does the same thing on every version, so the
+        ambiguity is removed rather than tested for.
+        """
+        tokens = []
+        for feat, field, ftype in remap_list:
+            if ftype == FeatureType.TOKEN:
+                tokens.append(feat[field].values)
+            elif ftype == FeatureType.TOKEN_SEQ:
+                tokens.append(np.concatenate(list(feat[field].values)))
+        split_point = np.cumsum(list(map(len, tokens)))[:-1]
+        return np.concatenate(tokens), split_point
+
+    def _remap(self, remap_list):
+        """RecBole's Dataset._remap with agg(len) corrected to map(len)."""
+        if len(remap_list) == 0:
+            return
+        tokens, split_point = self._concat_remaped_tokens(remap_list)
+        new_ids_list, mp = pd.factorize(tokens)
+        new_ids_list = np.split(new_ids_list + 1, split_point)
+        mp = np.array(["[PAD]"] + list(mp))
+        token_id = {token: index for index, token in enumerate(mp)}
+
+        for (feat, field, ftype), new_ids in zip(remap_list, new_ids_list):
+            if field not in self.field2id_token:
+                self.field2id_token[field] = mp
+                self.field2token_id[field] = token_id
+            if ftype == FeatureType.TOKEN:
+                feat[field] = new_ids
+            elif ftype == FeatureType.TOKEN_SEQ:
+                inner_split = np.cumsum(feat[field].map(len))[:-1]
+                feat[field] = np.split(new_ids, inner_split)
+
+    def _benchmark_presets(self):
+        """RecBole's SequentialDataset._benchmark_presets, same correction."""
+        list_suffix = self.config["LIST_SUFFIX"]
+        for field in self.inter_feat:
+            if field + list_suffix in self.inter_feat:
+                setattr(self, f"{field}_list_field", field + list_suffix)
+        self.set_field_property(
+            self.item_list_length_field, FeatureType.TOKEN, FeatureSource.INTERACTION, 1
+        )
+        self.inter_feat[self.item_list_length_field] = self.inter_feat[
+            self.item_id_list_field
+        ].map(len)
+
+    Dataset._concat_remaped_tokens = _concat_remaped_tokens
+    Dataset._remap = _remap
+    SequentialDataset._benchmark_presets = _benchmark_presets
+    return (
+        f"pandas {pd.__version__}: replaced Dataset._remap, "
+        f"Dataset._concat_remaped_tokens and "
+        f"SequentialDataset._benchmark_presets (Series.agg is version dependent)"
+    )
+
+
+# --------------------------------------------------------------------------- #
 
 def report() -> str:
     """One line describing what had to be patched, for the run log."""

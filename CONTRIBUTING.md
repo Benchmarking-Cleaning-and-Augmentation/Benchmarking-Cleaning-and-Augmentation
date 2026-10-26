@@ -100,6 +100,27 @@ user_id,item_id,rating,timestamp
 
 모든 조건이 같은 정답지로 채점되어야 비교가 성립합니다. 스모크 테스트가 개입 전후로 두 파일이 바이트 단위로 같은지 검사합니다.
 
+**1-2. 증강으로 만든 상호작용이 valid/test에 있는 쌍이면 안 됩니다. (증강 담당자 필독)**
+
+새 `(user, item)` 쌍을 만들 때 "아직 관측되지 않은 쌍"을 **학습 데이터만 기준으로** 고르면, 그 유저의 **valid나 test 아이템을 뽑게 됩니다.** 정답을 학습에 넣는 것입니다.
+
+양쪽 모두 망가지는데 방향이 반대입니다.
+
+- 시퀀셜 모델(SASRec): 그 아이템이 유저의 **입력 이력에 들어갑니다.** 정답을 보여주는 것
+- BPR·LightGCN: RecBole이 유저의 학습 이력을 추천 후보에서 **마스킹**합니다. 그래서 그 아이템은 추천될 수 없고 유저는 정답을 맞힐 방법이 없어집니다. 하지도 않은 일로 방법이 불이익을 받습니다
+
+후보를 고를 때 `heldout_pairs`를 같이 쓰세요.
+
+```python
+from contract import heldout_pairs, load_inputs
+
+train, stats, budget = load_inputs(args)
+forbidden = set(map(tuple, train[[USER, ITEM]].to_numpy())) | heldout_pairs(args.data)
+# forbidden에 없는 쌍만 생성
+```
+
+깜빡해도 `write_outputs`가 중앙에서 거부하므로 조용히 통과하지는 않습니다. 다만 거부되면 run이 거기서 끝나니, 처음부터 걸러 두는 편이 낫습니다. (이 함정은 우리 `random_add` 통제군에도 실제로 있었습니다.)
+
 **2. 편집 예산을 지킵니다.**
 
 `--budget` 또는 `--budget_frac`으로 들어옵니다. 정제와 증강을 같은 예산에서 비교하는 것이 이 연구의 핵심 설계라, 예산을 무시하면 비교가 무의미해집니다.
@@ -145,11 +166,13 @@ python src/evaluate.py --data data/ml1m --run runs/t --results results/results.c
 ```bash
 python run_grid.py --data data/ml1m \
     --methods baseline random_drop repeat_add random_add coserec llard llmrec uniform_prune \
-    --backbones BPR LightGCN \
+    --backbones BPR LightGCN SASRec \
     --seeds 1 2 3 \
     --budget_frac 0.05 \
     --device cuda --quiet
 ```
+
+백본 쪽은 신경 쓰지 않으셔도 됩니다. SASRec은 시퀀셜 모델이라 데이터를 유저별 이력으로 읽지만, 그 변환은 `src/sequences.py`가 알아서 하고 읽는 파일은 똑같은 `train_edited.csv`입니다. 즉 **방법을 추가하는 쪽에서 바꿀 건 아무것도 없습니다.**
 
 `--dry_run`을 붙이면 무엇이 돌고 무엇이 건너뛰어지는지만 보여 주고 끝납니다. 처음에는 이걸로 확인하시는 편이 좋습니다.
 
@@ -173,7 +196,9 @@ python check_reference.py --data data/ml1m --results results/results.csv
 
 기준값은 `reference/ml1m_seed1.json`에 들어 있습니다. Colab T4에서 기록한 값이고, 같은 환경이면 소수점 넷째 자리까지 맞습니다. GPU나 라이브러리 빌드가 다르면 끝자리가 흔들릴 수 있어서 2%까지는 통과시키고, 실제 차이는 항상 출력합니다.
 
-참고로 기준이 되는 베이스라인 수치는 이렇습니다.
+**다만 지금은 지표 단계가 FAIL이어도 환경 문제가 아닐 수 있습니다.** 기록된 `runs` 지표는 `run_backbone.py`가 학습 후 best checkpoint를 복원하기 전 코드로 나온 값입니다 (당시에는 마지막 에포크 가중치로 추천 목록을 내보냈습니다). `check_reference.py`가 이 사실을 먼저 크게 출력하니 그 메시지를 보시면 됩니다. `--data_only`는 영향 없습니다.
+
+참고로 기준이 되는 베이스라인 수치는 이렇습니다 (위 단락의 코드 기준).
 
 | 백본 | Recall@20 | NDCG@20 |
 | --- | --- | --- |

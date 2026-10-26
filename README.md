@@ -178,17 +178,82 @@ user_id,item_id,rating,timestamp
 
 ## 데이터셋
 
-`prepare_data.py`가 세 가지 형식을 데이터셋별 분기 없이 읽습니다. MovieLens `.dat`, camelCase 헤더가 있는 MovieLens `.csv`, 헤더 없는 Amazon ratings-only 파일입니다.
+준비 스크립트가 두 개입니다. 분할을 **우리가 만드는** 경우와 데이터셋이 **이미 분할해서 주는** 경우입니다.
+
+| 상황 | 스크립트 |
+| --- | --- |
+| 원본 상호작용 파일 하나 (MovieLens, Amazon 2014/2018) | `src/prepare_data.py` |
+| train / valid / test가 이미 나뉘어 배포됨 (Amazon Reviews 2023 벤치마크) | `src/prepare_presplit.py` |
+
+둘 다 똑같은 다섯 개 파일(`train.csv`, `valid.csv`, `test.csv`, `item_stats.csv`, `meta.json`)을 만들므로 그 뒤 단계는 완전히 동일합니다.
+
+**데이터셋당 한 번만 실행하고 결과를 보관하세요.** 다시 만들면 분할과 인기도 기준이 바뀌어 이전 결과와 비교할 수 없게 됩니다.
+
+### 원본 파일 하나를 직접 분할
 
 ```bash
-python src/prepare_data.py --raw data/raw/ratings_Beauty.csv --out data/beauty
+python src/prepare_data.py --raw data/raw/ml-1m/ratings.dat --out data/ml1m
 ```
 
-컬럼 순서나 헤더가 다르면 `--columns user_id,item_id,rating,timestamp`로 지정하면 됩니다.
+`.dat`(`::` 구분), camelCase 헤더가 있는 `.csv`, 헤더 없는 `.csv`, `.csv.gz`를 데이터셋별 분기 없이 읽습니다. 컬럼 순서가 다르면 `--columns`로 지정합니다.
 
 ID는 전 구간에서 문자열로 읽습니다. Amazon ASIN `0205616461`을 숫자로 읽으면 앞자리 0이 날아가 다른 상품과 합쳐지기 때문입니다.
 
-**데이터셋당 한 번만 실행하고 결과를 보관하세요.** 다시 만들면 분할과 인기도 기준이 바뀌어 이전 결과와 비교할 수 없게 됩니다.
+### ⚠️ Amazon ratings-only 파일의 컬럼 순서는 세대마다 다릅니다
+
+| 세대 | 순서 | 헤더 |
+| --- | --- | --- |
+| 2014 (SNAP `ratings_*.csv`) | **user, item**, rating, timestamp | 없음 |
+| 2018 (`amazon_v2`) | **item, user**, rating, timestamp | 없음 |
+| 2023 (`rating_only/*.csv.gz`) | user_id, `parent_asin`, rating, timestamp | 있음 |
+
+2018 세대는 **뒤집혀 있고**, 우리 기본값(헤더 없으면 user, item, rating, timestamp)과 반대입니다. 두 컬럼 모두 불투명한 영숫자 문자열이라 **값만 보고는 바뀐 걸 알 수 없습니다.** 유저와 아이템이 뒤바뀐 채로 k-core도 돌고 학습도 되고 결과표도 평범하게 나옵니다. 유저 수와 아이템 수의 보편적인 관계도 없어서(ML-1M은 유저가 더 많고 Amazon Beauty는 아이템이 훨씬 적음) 자동 판별도 불가능합니다.
+
+그래서 `load_raw`가 **판단한 내용과 실제 파싱된 첫 줄들을 출력합니다.** `user_id` 칸에 `A3SGXH7AUHU8GW`가 아니라 `0205616461`이 있으면 뒤집힌 것이고, 이렇게 고칩니다.
+
+```bash
+--columns item_id,user_id,rating,timestamp
+```
+
+### Amazon Reviews 2023, 5-core leave-last-out
+
+이 벤치마크는 분할을 직접 배포합니다. 공개된 수치가 바로 그 파일들 위에서 측정된 것이므로 **다시 분할하면 안 됩니다.** `prepare_presplit.py`가 주어진 분할을 그대로 쓰고 인기도, head/tail, 아이템 전체 목록만 얹습니다.
+
+```bash
+CAT=Video_Games
+BASE=https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/benchmark/5core/last_out_w_his
+mkdir -p data/raw/amazon
+for SPLIT in train valid test; do
+    wget -q --show-progress -P data/raw/amazon $BASE/$CAT.$SPLIT.csv.gz
+done
+
+python src/prepare_presplit.py \
+    --train data/raw/amazon/$CAT.train.csv.gz \
+    --valid data/raw/amazon/$CAT.valid.csv.gz \
+    --test  data/raw/amazon/$CAT.test.csv.gz \
+    --out   data/amazon_${CAT,,}
+```
+
+분할 규칙은 유저별 시간순 N개 중 train이 앞 N-2개, valid이 N-1번째, test가 N번째입니다. 즉 **유저마다 test 아이템이 정확히 하나**입니다. 그래서 이 데이터셋에서는 Recall@K가 사실상 Hit Rate@K이고 NDCG의 IDCG가 1입니다. 지표 코드는 그대로 맞게 동작하지만, **ML-1M의 Recall(유저당 test 약 10개)과 절대값을 나란히 놓고 비교하면 안 됩니다.** 이 연구가 하는 비교는 전부 데이터셋 안에서의 조건 간 비교이므로 영향은 없습니다.
+
+파일에 들어 있는 `history` 컬럼은 버리지만, 버리기 전에 한 번 씁니다. `sequences.py`가 train + valid로 재구성한 이력과 대조해서 어긋나면 멈춥니다 (`--no-check_history`로 끌 수 있음). 같은 것을 서로 독립적으로 두 번 만들어 맞춰보는 것이라, 합성 데이터가 아닌 실제 데이터 위에서 시퀀스 빌더를 검증하는 가장 강한 수단입니다.
+
+#### 카테고리 크기 주의
+
+**`All_Beauty`는 쓸 수 없습니다.** 이름과 달리 5-core 통과 유저가 253명, 아이템 356개, train 2.0K입니다. 편집 예산 5퍼센트면 100개이고, 아이템 356개 위의 Gini와 Coverage는 거의 전부 잡음입니다.
+
+| 카테고리 | 유저 | 아이템 | train / valid / test |
+| --- | --- | --- | --- |
+| All_Beauty | 253 | 356 | 2.0K / 253 / 253 ← 너무 작음 |
+| Industrial_and_Scientific | 51.0K | 25.8K | (전체 412.9K) |
+| Musical_Instruments | 57.4K | 24.6K | (전체 511.8K) |
+| **Video_Games** | **94.8K** | **25.6K** | **625.1K / 94.8K / 94.8K** |
+| Software | 146.4K | 17.6K | (전체 1.3M) |
+| Beauty_and_Personal_Care | 729.6K | 207.6K | 5.2M / 729.6K / 729.6K ← 너무 큼 |
+
+전체 카탈로그 대상으로 순위를 매기는 설계라 아이템이 20만 개가 되면 Colab에서 top-K 추출이 현실적이지 않습니다. 유저 5만~15만, 아이템 1만~4만 범위가 적당합니다.
+
+`prepare_presplit.py`가 작은 데이터셋이면 경고를 출력합니다.
 
 ## 그리드 실행
 
@@ -209,11 +274,78 @@ python run_grid.py --data data/ml1m \
 
 위 명령은 통제군 네 개라 `4 × 2 × 3 = 24 run`입니다. 팀원 방법 네 개가 들어오면 계획된 그리드는 `8 × 2 × 3 = 48 run`입니다.
 
+## 시퀀셜 백본 (SASRec)
+
+`--backbones`에 `SASRec`을 추가하면 그대로 돕니다. 데이터 쪽은 아무것도 바뀌지 않고, 같은 `train_edited.csv` / `valid.csv` / `test.csv`를 읽습니다. `src/sequences.py`가 그 세 파일을 **행 모양만** 바꿔 RecBole에 넘깁니다.
+
+- BPR, LightGCN: 한 행이 독립된 `(유저, 아이템)` 쌍
+- SASRec: 한 행이 `(유저, 순서대로의 과거 이력, 다음 아이템)`
+
+### 왜 test만 유저당 한 줄인가
+
+train과 valid는 보통처럼 타깃 위치마다 한 행으로 펼칩니다. 시퀀셜 모델이 학습하는 단위가 그것이기 때문입니다. **test는 펼치지 않고 유저당 정확히 한 행**이고, 입력 이력은 test 기간 이전 전부(train + valid)입니다.
+
+펼치면 test 상호작용이 16개인 유저가 추천 목록을 16개 만듭니다. Coverage와 Gini는 목록 단위로 세므로 SASRec은 10만 개 목록, BPR은 6천 개 목록으로 계산되고, 두 숫자는 같은 뜻이 아니게 됩니다. 한 줄로 두면 SASRec이 다른 백본과 **똑같은 질문**에 답합니다. "test 기간 이전을 다 봤을 때 K개를 추천하라." `evaluate.py`는 세 백본을 분기 없이 같은 코드로 채점합니다.
+
+`tests/test_sequences.py`가 이 조건들을 지킵니다. 유저당 한 줄, test 아이템이 입력 이력에 섞이지 않음, 각 split 경계 준수, `max_len` 절단, 유저 누락 없음. 어기면 학습 전에 `SystemExit`으로 멈춥니다. 40분 학습한 뒤 이상한 결과표로 알게 되는 것보다 1초가 낫습니다.
+
+### 비용
+
+MovieLens-1M 규모(상호작용 100만, 유저 6,040명, `max_len=50`)에서 측정한 변환 비용입니다.
+
+| 단계 | 시간 | 결과 |
+| --- | --- | --- |
+| `build_sequences` | 약 4초 | train 79만 행, valid 10만 행, **test 6,040행** |
+| `validate` | 약 7초 | 불변 조건 5개 |
+| atomic 파일 쓰기 | 약 2초 | 약 160MB |
+| 피크 메모리 | 약 1GB | Colab 무료 티어에서도 여유 |
+
+test가 10만 행이 아니라 6,040행인 것이 위에서 설명한 설계 그대로입니다.
+
+학습 시간은 GPU에서 직접 재세요. BPR(약 10분)이나 LightGCN(약 43분)보다 느릴 것으로 보지만 아직 T4에서 측정하지 않았으므로 숫자를 적지 않았습니다. **첫 run의 벽시계 시간을 보고 그리드 규모를 정하세요.** 느리면 `config/sasrec.yaml`의 `MAX_ITEM_LIST_LENGTH`를 줄이는 쪽이 가장 효과가 큽니다 (단, 줄이면 기록된 설정이 바뀌므로 모든 조건을 같은 값으로 다시 돌려야 합니다).
+
+### 주의할 설정 두 개
+
+- **`MAX_ITEM_LIST_LENGTH`는 `config/sasrec.yaml`에서만 바꾸세요.** atomic 파일 절단 길이와 positional embedding 크기가 둘 다 이 값을 쓰므로 어긋나면 조용히 패딩되거나 잘립니다. `run_backbone.py`가 yaml에서 한 번 읽어 양쪽에 같은 값을 넘깁니다 (`--max_len`으로 덮을 수는 있음)
+- **`alias_of_item_id`는 생략할 수 없습니다.** RecBole은 서로 다른 토큰 컬럼에 각각 다른 내부 id 공간을 줍니다. 이력 컬럼을 파일에서 읽어오는 이 구조에서는 `item_id`의 "i5"와 `item_id_list`의 "i5"가 다른 id가 되고, 모델은 엉뚱한 아이템을 가리키는 이력으로 학습합니다. **에러는 나지 않습니다.** `run_backbone.py`가 이 설정을 넣어두었습니다
+
+### 거부되는 조합
+
+`prepare_data.py --split random`으로 만든 데이터에 SASRec을 돌리면 학습 전에 멈춥니다. 무작위 분할은 유저 타임라인의 아무 지점에서나 test 아이템을 뽑으므로, 입력 이력에 **예측 대상보다 나중에 일어난** 상호작용이 들어갈 수 있고 "다음에 뭐가 오는가"라는 질문 자체가 성립하지 않습니다. 그래도 모델은 학습되고 결과표 한 줄은 평범하게 나오므로 막아두었습니다. BPR과 LightGCN은 순서를 보지 않으니 영향 없습니다.
+
+### 쓸 가치가 있는지 먼저 확인
+
+```bash
+python check_temporal_signal.py --data data/ml1m
+```
+
+동점 비율, 유저당 서로 다른 타임스탬프 수, 한 타임스탬프에 몰린 비율을 재고 한국어로 판정을 출력합니다. MovieLens 타임스탬프는 시청 시각이 아니라 평가 입력 시각이고 Amazon ratings-only는 하루 단위라, 순서 신호가 약하면 SASRec이 배우는 "다음 아이템"의 상당 부분이 파일 순서에서 온 인위적인 것입니다. 수치는 `data/<dataset>/temporal_signal.json`에 저장되므로 논문의 한계에 그대로 인용할 수 있습니다.
+
 Colab T4 + MovieLens-1M 실측으로 BPR은 약 10분, LightGCN은 약 43분이므로 전체는 대략 21 GPU시간입니다. 중급 GPU 한 대로 이틀, 또는 Colab 여러 세션이면 되므로 분산 설정은 필요 없습니다.
 
 `evaluate.py`는 여러 run 폴더를 한 번에 받고 `run_dir`로 중복을 거릅니다. 고치고 다시 채점하면 줄이 추가되지 않고 교체됩니다.
 
-## 지금까지의 결과
+## MovieLens 재실행 (해야 함)
+
+아래 표의 8개 수치는 두 가지 수정 전에 기록된 것이라 지금 코드로는 재현되지 않습니다.
+
+1. **best checkpoint 복원.** `trainer.fit`은 검증 성능이 오를 때마다 체크포인트를 저장하지만 끝나고 다시 불러오지 않습니다. 당시에는 마지막 에포크 가중치로 top-K를 내보냈고, `stopping_step: 10`이므로 최선보다 최대 10에포크 뒤의 모델이었습니다. 합성 데이터 실측으로 두 모델의 추천 슬롯 67퍼센트가 달랐습니다
+2. **`random_add`의 정답 누출.** 위 "알려진 한계" 참고. 이 조건의 수치는 특히 믿을 수 없습니다
+
+`data/ml1m`은 **다시 만들지 마세요.** `prepare_data.py`의 변경은 출력에 영향이 없습니다(출력 메시지 추가, `.gz` 지원, `parent_asin` 별칭). 다시 돌리면 분할과 인기도 기준이 새로 만들어져 오히려 비교가 깨집니다. 확인만 하면 됩니다.
+
+```bash
+python check_reference.py --data data/ml1m --data_only     # 통과해야 함
+
+python run_grid.py --data data/ml1m \
+    --methods baseline random_drop repeat_add random_add \
+    --backbones BPR LightGCN --seeds 1 \
+    --budget_frac 0.05 --device cuda --force --quiet
+```
+
+`--force`가 필요합니다. `topk.csv`가 있으면 건너뛰기 때문입니다. T4 실측 기준 약 3시간 반입니다. 끝나면 `reference/ml1m_seed1.json`의 `runs`를 갱신하고 `metrics_note` 블록을 지우세요.
+
+## 지금까지의 결과 (수정 전 기록)
 
 MovieLens-1M, 시드 1, 편집 예산 5퍼센트(39,986개), K = 20. `reference/ml1m_seed1.json`에 기록돼 있습니다.
 
@@ -272,9 +404,19 @@ python check_reference.py --data data/ml1m --results results/results.csv
 
 **중복 쌍.** `repeat_add`는 같은 `(user, item)` 쌍을 일부러 여러 번 씁니다. RecBole은 중복 행을 별개의 학습 샘플로 다루므로 새 엣지가 생기는 게 아니라 기존 상호작용의 가중치가 올라갑니다. 통제군의 의도가 그것이므로 논문에도 "데이터를 추가했다"가 아니라 그렇게 서술해야 합니다. `n_duplicate_pairs_in_train`이 run마다 기록됩니다.
 
+**증강이 정답을 만들어낼 수 있었습니다 (수정됨).** `random_add`는 "관측되지 않은 쌍"을 학습 데이터만 기준으로 골랐기 때문에, 어떤 유저의 valid/test 아이템을 조작해 학습에 넣을 수 있었습니다. 시퀀셜 모델에는 정답이 입력 이력으로 들어가고, BPR·LightGCN에서는 RecBole이 학습 이력을 추천 후보에서 마스킹하므로 그 아이템이 추천 불가가 되어 유저가 정답을 맞힐 수 없게 됩니다. ML-1M 규모에서 조작 쌍 39,986개 중 약 195개(유저의 약 3퍼센트)가 해당됩니다. 이제 `contract.heldout_pairs`로 후보에서 제외하고, `write_outputs`가 어떤 방법이든 중앙에서 거부합니다. **기록된 `random_add` 수치는 이 수정 전 값입니다.**
+
+**`repeat_add`는 시퀀셜 백본에서 뜻이 달라집니다.** 중복 행은 원래 타임스탬프를 그대로 쓰므로 이력 안에서 원본 바로 옆에 붙습니다. 그러면 `[..., i3] → i3`, 즉 **방금 본 아이템을 맞히라는** 학습 샘플이 생깁니다. SASRec에는 거의 공짜 정답이라 정확도가 좋아 보일 수 있는데, 그건 증강의 효과가 아니라 중복이 시퀀스에서 만들어내는 인공적인 효과입니다. BPR과 LightGCN은 순서를 보지 않으므로 이 문제가 없습니다. SASRec의 `repeat_add` 숫자를 인용할 때는 반드시 이 점을 같이 쓰세요.
+
 **편집된 학습 데이터에서 사라진 유저.** 공격적인 정제는 어떤 유저의 상호작용을 전부 지울 수 있습니다. 그 유저는 `test.csv`에 남아 있으므로 모델이 학습되지 않은 임베딩으로 순위를 매깁니다. 현실적인 상황이라 조용히 손보지 않지만 수는 보고할 만합니다. baseline과 `n_users_ranked`를 비교하세요.
 
-**백본은 BPR과 LightGCN만 지원합니다.** 둘 다 끝까지 검증했고 `config/`에 설정이 고정돼 있습니다. 다른 general recommender를 추가하려면 yaml을 같이 만들고 베이스라인을 기록해야 합니다. SASRec 같은 시퀀셜 모델은 명령줄에 이름을 추가하는 것으로는 안 됩니다. 데이터를 독립된 쌍이 아니라 유저별 시퀀스로 다뤄야 해서 atomic 파일, 분할 관례, top-K 목록의 의미가 전부 달라집니다.
+단, **SASRec에서는 이 상황이 run을 멈춥니다.** 시퀀셜 모델은 읽을 이력이 없는 유저에게 추천을 만들 수 없어서 `sequences.py`가 학습 전에 `SystemExit`으로 끝냅니다. 그대로 진행하면 BPR은 그 유저에게 추천을 주고 SASRec은 안 주므로 두 백본이 서로 다른 유저 집합으로 비교됩니다. 그게 조용히 넘어가는 것보다 멈추는 쪽이 낫다고 판단했습니다. 어떤 방법이 이 한계에 걸리면, 그 방법 쪽에서 유저를 최소 한 개 상호작용은 남기도록 제한하는 것이 맞습니다.
+
+**백본은 BPR, LightGCN, SASRec만 지원합니다.** 셋 다 `config/`에 설정이 고정돼 있습니다. 다른 모델을 추가하려면 yaml을 같이 만들고 베이스라인을 기록해야 합니다. BPR과 LightGCN은 MovieLens-1M에서 끝까지 돌려 수치를 기록했고, SASRec은 경로와 불변 조건까지 검증했지만 전체 그리드 수치는 아직 기록하지 않았습니다.
+
+**기록된 기준 지표는 한 번 무효화됐습니다.** `reference/ml1m_seed1.json`의 `runs` 지표는 `run_backbone.py`가 학습 후 best checkpoint를 복원하기 전 코드로 기록된 값입니다. 당시에는 마지막 에포크 가중치로 top-K를 내보냈고, early stopping(`stopping_step: 10`) 때문에 최선 에포크보다 최대 10에포크 뒤의 모델이었습니다. `check_reference.py`가 이 사실을 눈에 띄게 출력하므로 metrics 단계의 FAIL은 환경 문제가 아닐 수 있습니다. 데이터 단계(`--data_only`)는 영향이 없습니다. 그리드를 다시 돌린 뒤 그 블록을 지우고 `runs`를 갱신하세요. 이제 어느 에포크의 모델인지가 `best_epoch`로 run마다 기록됩니다.
+
+**MovieLens 타임스탬프는 평가 입력 시각입니다.** 시청 시각이 아니고, Amazon ratings-only 파일은 하루 단위라 같은 날 본 것이 전부 동점입니다. 시퀀셜 백본은 순서를 신호로 보므로, SASRec을 쓰기 전에 `check_temporal_signal.py`로 순서가 실제로 있는지 확인하고 그 수치를 논문의 한계에 적으세요.
 
 **RecBole 버전.** 1.2.1을 기준으로 합니다. `benchmark_filename` 동작과 `full_sort_topk` 시그니처가 릴리스 간에 바뀔 가능성이 가장 높아서 `requirements.txt`에 고정했습니다.
 
@@ -283,6 +425,7 @@ python check_reference.py --data data/ml1m --results results/results.csv
 ```
 run_grid.py            그리드 전체 실행, 재시작 가능, 서버용
 check_reference.py     새 환경을 기록된 기준과 대조
+check_temporal_signal.py   타임스탬프에 실제 순서가 있는지 진단 (SASRec 판단용)
 CONTRIBUTING.md        브랜치 규칙과 방법 추가하는 법
 requirements.txt       RecBole, --no-deps로 설치
 requirements-runtime.txt   RecBole이 실제로 import하는 것들
@@ -291,10 +434,13 @@ reference/
 config/
     bpr.yaml           백본별 RecBole 설정, 조건 간 고정
     lightgcn.yaml
+    sasrec.yaml
 src/
-    prepare_data.py    분할, 인기도, head/tail, 전체 아이템 목록
+    prepare_data.py    원본 파일 하나를 직접 분할, 인기도, head/tail, 아이템 목록
+    prepare_presplit.py  이미 분할된 벤치마크를 그대로 수용 (Amazon 2023)
     intervene.py       baseline과 통제군
     run_backbone.py    RecBole 학습과 원본 ID로 top-K 내보내기
+    sequences.py       고정 분할을 시퀀셜 백본용 시퀀스 표로 변환
     evaluate.py        채점하고 결과 한 줄 추가
     metrics.py         모든 지표, 라이브러리 독립, 단위 테스트 있음
     _compat.py         RecBole 1.2.1용 NumPy 2 / SciPy 1.13 shim
@@ -307,8 +453,11 @@ tests/
     test_contract.py   단계 사이 연결부, 오타가 조용히 묻히는 곳
     test_compat.py     shim을 수치까지 검증
     test_loaders.py    원본 데이터 형식별 테스트
+    test_sequences.py  시퀀스 변환의 누출 금지와 비교 가능성
+    test_presplit.py   사전 분할 수용, history 교차 검증
     smoke_pipeline.py  합성 데이터로 전 구간, GPU 불필요
 notebooks/
+    verify_colab.ipynb Colab에서 코드가 도는지 30분 안에 확인 (본 실행 전)
     pipeline.ipynb     Colab 설명서, 셀별 해설과 실행 결과 포함
 ```
 

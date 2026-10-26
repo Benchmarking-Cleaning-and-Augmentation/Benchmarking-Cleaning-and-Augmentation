@@ -37,6 +37,7 @@ Options worth knowing about
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 from pathlib import Path
 
@@ -64,7 +65,11 @@ _ALIASES = {
     "itemid": ITEM,
     "item": ITEM,
     "productid": ITEM,
+    "product_id": ITEM,
     "asin": ITEM,
+    # The Amazon Reviews 2023 rating-only files head their item column
+    # parent_asin, which groups variants (size, colour) of one product.
+    "parent_asin": ITEM,
     "rating": RATING,
     "overall": RATING,
     "score": RATING,
@@ -72,6 +77,20 @@ _ALIASES = {
     "unixreviewtime": TIME,
     "time": TIME,
 }
+
+
+def _open_text(path: Path):
+    """Open a text file, transparently decompressing a .gz.
+
+    The Amazon Reviews 2023 rating-only files ship as .csv.gz. pandas handles
+    that by extension, but the header sniffing below reads the file itself, and
+    reading gzip bytes as latin-1 text produces two lines of binary noise whose
+    numeric shapes happen to differ, so the first real interaction would be
+    discarded as a header.
+    """
+    if path.suffix == ".gz":
+        return gzip.open(path, "rt", encoding="latin-1")
+    return path.open("r", encoding="latin-1")
 
 
 def _numeric_shape(line: str, sep: str) -> list[bool]:
@@ -97,17 +116,68 @@ def _looks_like_header(path: Path, sep: str) -> bool:
     a header differs from the row beneath it, which separates the cases
     reliably for every layout this project reads.
     """
-    with path.open("r", encoding="latin-1") as handle:
-        rows = []
+    rows = _first_lines(path, 2)
+    if len(rows) < 2:
+        return False
+    return _numeric_shape(rows[0], sep) != _numeric_shape(rows[1], sep)
+
+
+def _first_lines(path: Path, count: int) -> list[str]:
+    """The first ``count`` non-blank lines, stripped."""
+    rows: list[str] = []
+    with _open_text(path) as handle:
         for line in handle:
             line = line.strip()
             if line:
                 rows.append(line)
-            if len(rows) == 2:
+            if len(rows) == count:
                 break
-    if len(rows) < 2:
-        return False
-    return _numeric_shape(rows[0], sep) != _numeric_shape(rows[1], sep)
+    return rows
+
+
+def report_parse(
+    path: Path, sep: str, has_header: bool, names_from: str, frame: pd.DataFrame
+) -> None:
+    """Print what the parser decided, and the first rows it produced.
+
+    This exists because of one failure that nothing can detect automatically.
+    The Amazon ratings-only files come in three generations with two different
+    column orders:
+
+        2014 (SNAP ratings_*.csv)   user, item, rating, timestamp
+        2018 (amazon_v2)            item, user, rating, timestamp
+        2023 (0core/rating_only)    header: user_id, parent_asin, rating, ...
+
+    The 2018 order is reversed relative to the positional default below. Both
+    columns are opaque alphanumeric strings, so a swap is not detectable from
+    the values: every stage downstream runs happily with users and items
+    exchanged and produces a results table that looks completely normal.
+
+    No heuristic can settle it either, because there is no universal relation
+    between the number of users and the number of items (MovieLens-1M has more
+    users than items, Amazon Beauty has five times more users than items).
+
+    So the decision is printed instead, next to real rows, at the moment it is
+    made. One glance at whether the user_id column holds ``A3SGXH7AUHU8GW`` or
+    ``0205616461`` settles it in a second, and ``--columns`` overrides it.
+    """
+    print(f"parsing {path.name}")
+    print(f"  separator            {sep!r}")
+    print(f"  header row           {'yes' if has_header else 'no'}")
+    print(f"  column names from    {names_from}")
+    print(f"  columns found        {list(frame.columns)}")
+    print("\n  first rows as parsed:")
+    with pd.option_context("display.width", 200, "display.max_columns", 20):
+        for line in frame.head(3).to_string(index=False).splitlines():
+            print(f"    {line}")
+    print(
+        "\n  CHECK THIS: does user_id hold user ids and item_id hold item ids?\n"
+        "  The Amazon 2018 ratings files are item,user,rating,timestamp, the\n"
+        "  reverse of the default assumed for a headerless file. A swap cannot\n"
+        "  be detected from the values and nothing downstream will fail.\n"
+        "  If they are swapped, pass:\n"
+        "    --columns item_id,user_id,rating,timestamp\n"
+    )
 
 
 def load_raw(
@@ -138,9 +208,11 @@ def load_raw(
         a positive with rating 1.
     header
         ``auto`` infers from the file, ``yes`` forces a header row, ``no``
-        forces headerless. ``auto`` treats the first row as a header only when
-        its first field does not parse as a number, which is what distinguishes
-        ``userId,movieId,...`` from ``1,1193,5,978300760``.
+        forces headerless. ``auto`` compares the first two rows: two rows of
+        data share the same pattern of numeric and non numeric fields, while a
+        header differs from the row beneath it. See ``_looks_like_header`` for
+        why the simpler "is the first field a number" rule is wrong on the
+        Amazon files.
     """
     path = Path(path)
     if sep is None:
@@ -157,6 +229,7 @@ def load_raw(
     # 0205616461 into the integer 205616461, which silently merges it with a
     # different item whose id has no leading zero.
     if columns:
+        names_from = "--columns"
         frame = pd.read_csv(
             path,
             sep=sep,
@@ -167,10 +240,12 @@ def load_raw(
             dtype=str,
         )
     elif has_header:
+        names_from = "the file's own header"
         frame = pd.read_csv(path, sep=sep, engine=engine, encoding="latin-1", dtype=str)
         frame = frame.rename(columns={c: _ALIASES.get(str(c).lower(), c) for c in frame.columns})
     else:
         # Headerless and no column names given: assume the near universal order.
+        names_from = "the positional default (user, item, rating, timestamp)"
         frame = pd.read_csv(
             path,
             sep=sep,
@@ -181,6 +256,8 @@ def load_raw(
             usecols=[0, 1, 2, 3],
             dtype=str,
         )
+
+    report_parse(path, sep, has_header, names_from, frame)
 
     if RATING not in frame.columns:
         frame[RATING] = "1.0"

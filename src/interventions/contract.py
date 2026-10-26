@@ -112,6 +112,40 @@ def load_inputs(args) -> tuple[pd.DataFrame, pd.DataFrame, int]:
     return train, stats, budget
 
 
+def heldout_pairs(data_dir: str | Path) -> set:
+    """Every ``(user, item)`` pair held out in validation or test.
+
+    An augmentation method must not fabricate one of these. Use this to filter
+    candidates before generating them; ``write_outputs`` also refuses an edited
+    training split that contains any of them, so a method that forgets will be
+    stopped rather than silently producing a leak.
+    """
+    pairs: set = set()
+    for name in ("valid", "test"):
+        path = Path(data_dir) / f"{name}.csv"
+        if path.exists():
+            frame = pd.read_csv(path, dtype=ID_DTYPE, usecols=[USER, ITEM])
+            pairs |= set(map(tuple, frame[[USER, ITEM]].to_numpy()))
+    return pairs
+
+
+def count_edits(train: pd.DataFrame, edited: pd.DataFrame) -> tuple[int, int]:
+    """How many interactions were removed and how many added.
+
+    An interaction is a ``(user, item)`` pair, counted as a multiset: writing
+    the same pair twice is two interactions, which is exactly what repeat_add
+    does on purpose. Rating and timestamp are ignored, so rewriting a rating in
+    place is not an edit as far as the budget is concerned.
+
+    Returns ``(removed, added)``.
+    """
+    from collections import Counter
+
+    before = Counter(map(tuple, train[[USER, ITEM]].to_numpy()))
+    after = Counter(map(tuple, edited[[USER, ITEM]].to_numpy()))
+    return sum((before - after).values()), sum((after - before).values())
+
+
 def write_outputs(
     args,
     train: pd.DataFrame,
@@ -156,17 +190,64 @@ def write_outputs(
     # Catch an inverted implementation: a method that says it removes but whose
     # output grew, or a baseline that changed anything at all. These would
     # otherwise be read as real findings.
-    grew = len(edited) - len(train)
-    if direction == "remove" and grew > 0:
+    #
+    # The comparison is a multiset of (user, item) pairs, not a row count,
+    # because a row count cannot tell a swap from a no-op. A method that removed
+    # 40,000 interactions and added 40,000 others has the same length as the
+    # input, so a length check would call it unchanged and the manifest would
+    # record zero edits for the most aggressive condition in the grid. Pairs
+    # rather than whole rows, and a multiset rather than a set, because an
+    # interaction is identified by (user, item) and repeat_add deliberately
+    # writes the same pair more than once.
+    removed, added = count_edits(train, edited)
+    if direction == "remove" and added:
         raise SystemExit(
-            f"{method}: direction is 'remove' but the training split grew by "
-            f"{grew} rows."
+            f"{method}: direction is 'remove' but {added} interaction(s) were "
+            f"added. Use direction 'both' for a method that does both, so that "
+            f"the edit budget counts them."
         )
-    if direction == "add" and grew < 0:
+    if direction == "add" and removed:
         raise SystemExit(
-            f"{method}: direction is 'add' but the training split shrank by "
-            f"{-grew} rows."
+            f"{method}: direction is 'add' but {removed} interaction(s) were "
+            f"removed. Use direction 'both' for a method that does both, so "
+            f"that the edit budget counts them."
         )
+    # An augmentation method must not fabricate an interaction that is being
+    # held out. This is the most expensive mistake available in this pipeline
+    # and it is invisible from either side:
+    #
+    #   For a sequential backbone the held out item lands in the user's input
+    #   history, so the model is shown the answer.
+    #
+    #   For BPR and LightGCN it is worse in the opposite direction. RecBole
+    #   masks each user's training history out of their recommendations, so the
+    #   held out item becomes unrecommendable and that user can no longer score
+    #   a hit on it at all. The method is then penalised for something it did
+    #   not do.
+    #
+    # Checked here rather than in each method because every augmentation method
+    # in the study has the same hazard: a candidate sampled as "not observed in
+    # train" may well be observed in valid or test.
+    if added:
+        introduced = set(map(tuple, edited[[USER, ITEM]].to_numpy())) - set(
+            map(tuple, train[[USER, ITEM]].to_numpy())
+        )
+        leaked = introduced & heldout_pairs(args.data)
+        if leaked:
+            example = sorted(leaked)[:3]
+            raise SystemExit(
+                f"{method}: {len(leaked)} fabricated interaction(s) are pairs "
+                f"that are held out in valid or test, for example {example}.\n"
+                f"\n"
+                f"Those are the answers. A sequential model would be shown "
+                f"them in its input history; BPR and LightGCN would mask them "
+                f"out of the user's recommendations, making the held out item "
+                f"impossible to hit and penalising this method for it.\n"
+                f"\n"
+                f"Sample candidates against contract.heldout_pairs(args.data) "
+                f"as well as against the training split."
+            )
+
     if direction == "none" and not train.reset_index(drop=True).equals(
         edited[COLUMNS].reset_index(drop=True)
     ):
@@ -181,12 +262,10 @@ def write_outputs(
     edited = edited[COLUMNS]
     edited.to_csv(out_dir / "train_edited.csv", index=False)
 
-    if direction == "both":
-        before = set(map(tuple, train[[USER, ITEM]].to_numpy()))
-        after = set(map(tuple, edited[[USER, ITEM]].to_numpy()))
-        n_edits = len(before - after) + len(after - before)
-    else:
-        n_edits = abs(len(edited) - len(train))
+    # One number for every direction: how many interactions changed. This is
+    # what the matched budget comparison rests on, so it is counted the same way
+    # whether a method only removes, only adds, or does both.
+    n_edits = removed + added
 
     manifest = {
         "method": method,

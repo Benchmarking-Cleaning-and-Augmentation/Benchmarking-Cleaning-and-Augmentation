@@ -16,6 +16,13 @@ results/*
 # run_grid.py --quiet writes per-run logs here
 logs/
 
+# RecBole writes these two itself, relative to wherever it was launched, so
+# they appear in the repository root as soon as anything is trained from here.
+# Neither is configurable without touching RecBole's own defaults, and nothing
+# reads them back, so they are simply ignored.
+log/
+log_tensorboard/
+
 __pycache__/
 *.pyc
 .venv/

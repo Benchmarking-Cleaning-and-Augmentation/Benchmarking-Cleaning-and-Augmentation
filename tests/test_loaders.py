@@ -45,8 +45,12 @@ def test_movielens_20m_csv_with_camelcase_header(tmp_path):
     assert frame.iloc[1][RATING] == pytest.approx(3.5)
 
 
-def test_amazon_ratings_only_csv_is_headerless(tmp_path):
-    """Amazon Beauty / Video Games: headerless csv, user,item,rating,time."""
+def test_amazon_2014_ratings_only_csv_is_headerless(tmp_path):
+    """Amazon 2014 (SNAP ratings_*.csv): headerless, user,item,rating,time.
+
+    This generation's order matches the positional default, which is why it is
+    read correctly with no flags. The 2018 generation below does not.
+    """
     path = tmp_path / "ratings_Beauty.csv"
     path.write_text(
         "A39HTATAQ9V7YF,0205616461,5.0,1369699200\n"
@@ -60,6 +64,85 @@ def test_amazon_ratings_only_csv_is_headerless(tmp_path):
     assert frame.iloc[0][USER] == "A39HTATAQ9V7YF"
     assert frame.iloc[0][ITEM] == "0205616461"
     assert frame.iloc[0][RATING] == pytest.approx(5.0)
+
+
+def test_amazon_2018_ratings_only_csv_is_reversed(tmp_path):
+    """Amazon 2018 (amazon_v2) ships item,user,rating,timestamp.
+
+    The documentation for that release says "only (item,user,rating,timestamp)
+    tuples", the reverse of the 2014 files. Both columns are opaque
+    alphanumeric strings, so nothing in the pipeline can notice the swap: it
+    runs to completion with users and items exchanged and produces a results
+    table that looks entirely normal. --columns is the only fix, which is why
+    load_raw prints what it decided.
+    """
+    path = tmp_path / "Beauty.csv"
+    path.write_text(
+        "0205616461,A39HTATAQ9V7YF,5.0,1369699200\n"
+        "0558925278,A3JM6GV9MNOF9X,3.0,1355443200\n",
+        encoding="utf-8",
+    )
+
+    frame = load_raw(path, columns=["item_id", "user_id", "rating", "timestamp"])
+
+    assert frame.iloc[0][USER] == "A39HTATAQ9V7YF"
+    assert frame.iloc[0][ITEM] == "0205616461"
+
+
+def test_the_positional_default_would_swap_a_2018_file(tmp_path):
+    """Pins down what goes wrong, so the guard above is not deleted as noise."""
+    path = tmp_path / "Beauty.csv"
+    path.write_text(
+        "0205616461,A39HTATAQ9V7YF,5.0,1369699200\n"
+        "0558925278,A3JM6GV9MNOF9X,3.0,1355443200\n",
+        encoding="utf-8",
+    )
+
+    frame = load_raw(path)
+
+    # No error, no warning, just the wrong columns. This is the failure mode.
+    assert frame.iloc[0][USER] == "0205616461"
+    assert frame.iloc[0][ITEM] == "A39HTATAQ9V7YF"
+
+
+def test_amazon_2023_rating_only_gzip_with_parent_asin_header(tmp_path):
+    """Amazon Reviews 2023: gzipped, headed user_id,parent_asin,rating,timestamp.
+
+    Two things had to be added for this one. parent_asin was not in the alias
+    table, so the file failed with a missing item_id column; and the header
+    sniffing read the file itself, so gzip bytes came back as two lines of
+    binary noise whose numeric shapes happened to differ and the first real
+    interaction was discarded as a header.
+    """
+    import gzip
+
+    path = tmp_path / "All_Beauty.csv.gz"
+    with gzip.open(path, "wt", encoding="utf-8") as handle:
+        handle.write("user_id,parent_asin,rating,timestamp\n")
+        handle.write("AGKHLEW2SOWHNMFQIJGBECAF7INQ,0205616461,5.0,1588687728923\n")
+        handle.write("AGKHLEW2SOWHNMFQIJGBECAF7INQ,B07JW9H4J1,4.0,1588687728999\n")
+
+    frame = load_raw(path)
+
+    assert len(frame) == 2, "the gzip header row must be handled, not guessed at"
+    assert frame.iloc[0][USER] == "AGKHLEW2SOWHNMFQIJGBECAF7INQ"
+    assert frame.iloc[0][ITEM] == "0205616461", "the leading zero must survive"
+    assert frame.iloc[1][ITEM] == "B07JW9H4J1"
+
+
+def test_a_headerless_gzip_is_detected_as_headerless(tmp_path):
+    """The gzip fix must not flip the other way and invent a header."""
+    import gzip
+
+    path = tmp_path / "ratings.csv.gz"
+    with gzip.open(path, "wt", encoding="utf-8") as handle:
+        handle.write("A39HTATAQ9V7YF,0205616461,5.0,1369699200\n")
+        handle.write("A3JM6GV9MNOF9X,0558925278,3.0,1355443200\n")
+
+    frame = load_raw(path)
+
+    assert len(frame) == 2
+    assert frame.iloc[0][USER] == "A39HTATAQ9V7YF"
 
 
 def test_explicit_columns_override_everything(tmp_path):

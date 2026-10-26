@@ -95,6 +95,17 @@ def check_results(reference: dict, results_path: Path, tolerance: float) -> list
     seed = reference["seed"]
     rows = table[table["seed"] == seed]
 
+    # A note set when the recorded metrics are known not to be reproducible by
+    # the current code, which happens whenever a bug in the training or export
+    # path is fixed. Printing it here is what stops someone spending a day
+    # hunting an environment difference that is actually a code change.
+    note = reference.get("metrics_note")
+    if note:
+        print("\n" + "!" * 70)
+        for line in note if isinstance(note, list) else [note]:
+            print(line)
+        print("!" * 70)
+
     print(f"\nmetrics (seed {seed}, tolerance {tolerance:.0%})")
     matched = 0
     for key, expected_metrics in reference["runs"].items():
