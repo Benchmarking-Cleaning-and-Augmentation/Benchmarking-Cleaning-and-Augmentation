@@ -457,6 +457,15 @@ def main() -> None:
     parser.add_argument("--topk", type=int, default=50, help="how many items to export per user")
     parser.add_argument("--config", default=None, help="optional extra RecBole yaml")
     parser.add_argument(
+        "--export_only", default=None, metavar="CKPT",
+        help="skip training: load this checkpoint (.pth) and only export top-K. "
+        "Use with --topk_out so the run's own topk.csv and manifest stay untouched.",
+    )
+    parser.add_argument(
+        "--topk_out", default=None,
+        help="where to write the top-K lists (default: <run>/topk.csv)",
+    )
+    parser.add_argument(
         "--epochs", type=int, default=None,
         help="overrides the backbone yaml; omit to let the yaml decide",
     )
@@ -563,10 +572,18 @@ def main() -> None:
     model = get_model(config["model"])(config, train_data.dataset).to(config["device"])
     trainer = get_trainer(config["MODEL_TYPE"], config["model"])(config, model)
 
-    best_valid_score, _ = trainer.fit(
-        train_data, valid_data, saved=True, show_progress=False
-    )
-    best_epoch = load_best_checkpoint(trainer, model, config["device"])
+    if args.export_only:
+        # Same dataset construction as training, so RecBole's token -> id
+        # mapping matches the one the checkpoint was trained with.
+        trainer.saved_model_file = args.export_only
+        best_epoch = load_best_checkpoint(trainer, model, config["device"])
+        if best_epoch is None:
+            raise SystemExit(f"checkpoint {args.export_only} could not be loaded")
+    else:
+        best_valid_score, _ = trainer.fit(
+            train_data, valid_data, saved=True, show_progress=False
+        )
+        best_epoch = load_best_checkpoint(trainer, model, config["device"])
     model.eval()
 
     user_tokens = sorted(test[USER].astype(str).unique().tolist())
@@ -600,6 +617,11 @@ def main() -> None:
             device=config["device"],
             batch=args.export_batch,
         )
+    if args.export_only:
+        out = Path(args.topk_out) if args.topk_out else run_dir / "topk.csv"
+        topk.to_csv(out, index=False)
+        print(f"top-{args.topk} lists from epoch {best_epoch} -> {out}")
+        return
     topk.to_csv(run_dir / "topk.csv", index=False)
 
     manifest_path = run_dir / "manifest.json"

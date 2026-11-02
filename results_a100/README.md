@@ -17,7 +17,7 @@ ML-1M / Amazon Video Games × BPR / LightGCN / SASRec 으로 돌린 결과.
 | `runs/<dataset>/<run>/topk.csv.xz` | top-50 추천 목록. `pd.read_csv("…/topk.csv.xz")` 로 바로 읽힘 → 재학습 없이 재채점 가능 |
 | `logs/<dataset>/` | run 별 학습 로그 + 드라이버 로그 |
 
-체크포인트(`recbole_ckpt`)와 `train_edited.csv`는 올리지 않았다.
+체크포인트와 top-200 목록은 `artifacts/coserec-a100-ckpt` 브랜치에 있다. `train_edited.csv`는 올리지 않았다.
 `train_edited.csv`는 `--seed 1`로 결정적으로 재생성된다.
 
 재채점 예:
