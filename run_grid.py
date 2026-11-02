@@ -123,6 +123,9 @@ def main() -> None:
     parser.add_argument("--budget", type=int, default=None)
     parser.add_argument("--budget_frac", type=float, default=None)
     parser.add_argument("--runs", default="runs", help="where run directories go")
+    parser.add_argument("--logs", default="logs", help="where per-run logs go (--quiet)")
+    parser.add_argument("--eval_step", type=int, default=None, help="passed to run_backbone.py")
+    parser.add_argument("--stopping_step", type=int, default=None, help="passed to run_backbone.py")
     parser.add_argument(
         "--work_dir",
         default=None,
@@ -180,7 +183,7 @@ def main() -> None:
     args.data = str(Path(args.data).resolve())
     args.results = str(Path(args.results).resolve())
     runs_root = Path(args.runs).resolve()
-    logs_root = ROOT / "logs"
+    logs_root = ROOT / args.logs
 
     # The config directory is resolved against the repository, not the caller's
     # working directory. Checked relative to the caller, `config/bpr.yaml` would
@@ -285,6 +288,9 @@ def main() -> None:
             # One staging directory per run, not one shared: two runs would
             # otherwise write the same bench.train.inter and whichever started
             # second would train on the other's data.
+            for flag in ("eval_step", "stopping_step"):
+                if getattr(args, flag) is not None:
+                    cmd += [f"--{flag}", str(getattr(args, flag))]
             if args.work_dir:
                 cmd += ["--work_dir", str(Path(args.work_dir).resolve() / name)]
             shell(cmd, log)

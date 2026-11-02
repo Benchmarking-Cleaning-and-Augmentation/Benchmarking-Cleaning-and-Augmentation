@@ -1,0 +1,597 @@
+
+$ /usr/bin/python3 /home/elicer/Benchmarking-Cleaning-and-Augmentation/src/interventions/coserec.py --data /home/elicer/Benchmarking-Cleaning-and-Augmentation/data/ml1m --out /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1 --seed 1 --budget_frac 0.05
+{
+  "method": "coserec",
+  "direction": "both",
+  "budget_requested": 39986,
+  "n_edits_actual": 39986,
+  "n_train_before": 799721,
+  "n_train_after": 819715,
+  "seed": 1,
+  "data_dir": "/home/elicer/Benchmarking-Cleaning-and-Augmentation/data/ml1m",
+  "operator": "insert+substitute",
+  "similarity": "cooccurrence_cosine",
+  "top_n": 20,
+  "sub_frac": 0.5,
+  "user_weighting": "history_length"
+}
+
+$ /usr/bin/python3 /home/elicer/Benchmarking-Cleaning-and-Augmentation/src/run_backbone.py --data /home/elicer/Benchmarking-Cleaning-and-Augmentation/data/ml1m --run /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1 --backbone SASRec --seed 1 --topk 50 --device cuda --config /home/elicer/Benchmarking-Cleaning-and-Augmentation/config/sasrec.yaml
+command line args [--data /home/elicer/Benchmarking-Cleaning-and-Augmentation/data/ml1m --run /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1 --backbone SASRec --seed 1 --topk 50 --device cuda --config /home/elicer/Benchmarking-Cleaning-and-Augmentation/config/sasrec.yaml] will not be used in RecBole
+/home/elicer/.local/lib/python3.10/site-packages/recbole/data/dataset/dataset.py:501: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  df[field].fillna(value="", inplace=True)
+/home/elicer/.local/lib/python3.10/site-packages/recbole/data/dataset/dataset.py:501: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  df[field].fillna(value="", inplace=True)
+/home/elicer/.local/lib/python3.10/site-packages/recbole/data/dataset/dataset.py:501: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  df[field].fillna(value="", inplace=True)
+/home/elicer/.local/lib/python3.10/site-packages/recbole/data/dataset/dataset.py:648: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=0, inplace=True)
+02 Nov 06:00    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'none', 'sample_num': 'none', 'alpha': 'none', 'dynamic': False, 'candidate_num': 0}]
+02 Nov 06:00    INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+/home/elicer/.local/lib/python3.10/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler(enabled=self.enable_scaler)
+02 Nov 06:01    INFO  epoch 0 training [time: 47.25s, train loss: 2815.1694]
+02 Nov 06:01    INFO  epoch 0 evaluating [time: 0.90s, valid_score: 0.066600]
+02 Nov 06:01    INFO  valid result: 
+ndcg@20 : 0.0666
+02 Nov 06:01    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:02    INFO  epoch 1 training [time: 46.13s, train loss: 2498.2429]
+02 Nov 06:02    INFO  epoch 1 evaluating [time: 0.86s, valid_score: 0.089200]
+02 Nov 06:02    INFO  valid result: 
+ndcg@20 : 0.0892
+02 Nov 06:02    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:03    INFO  epoch 2 training [time: 42.25s, train loss: 2421.2603]
+02 Nov 06:03    INFO  epoch 2 evaluating [time: 0.83s, valid_score: 0.097100]
+02 Nov 06:03    INFO  valid result: 
+ndcg@20 : 0.0971
+02 Nov 06:03    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:04    INFO  epoch 3 training [time: 46.16s, train loss: 2385.0377]
+02 Nov 06:04    INFO  epoch 3 evaluating [time: 0.83s, valid_score: 0.100600]
+02 Nov 06:04    INFO  valid result: 
+ndcg@20 : 0.1006
+02 Nov 06:04    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:04    INFO  epoch 4 training [time: 46.26s, train loss: 2363.5964]
+02 Nov 06:04    INFO  epoch 4 evaluating [time: 0.82s, valid_score: 0.103700]
+02 Nov 06:04    INFO  valid result: 
+ndcg@20 : 0.1037
+02 Nov 06:04    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:05    INFO  epoch 5 training [time: 46.24s, train loss: 2349.3766]
+02 Nov 06:05    INFO  epoch 5 evaluating [time: 0.81s, valid_score: 0.105900]
+02 Nov 06:05    INFO  valid result: 
+ndcg@20 : 0.1059
+02 Nov 06:05    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:06    INFO  epoch 6 training [time: 46.32s, train loss: 2339.2043]
+02 Nov 06:06    INFO  epoch 6 evaluating [time: 0.82s, valid_score: 0.108600]
+02 Nov 06:06    INFO  valid result: 
+ndcg@20 : 0.1086
+02 Nov 06:06    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:07    INFO  epoch 7 training [time: 41.96s, train loss: 2330.8457]
+02 Nov 06:07    INFO  epoch 7 evaluating [time: 0.83s, valid_score: 0.108700]
+02 Nov 06:07    INFO  valid result: 
+ndcg@20 : 0.1087
+02 Nov 06:07    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:07    INFO  epoch 8 training [time: 46.32s, train loss: 2323.6682]
+02 Nov 06:07    INFO  epoch 8 evaluating [time: 0.83s, valid_score: 0.111300]
+02 Nov 06:07    INFO  valid result: 
+ndcg@20 : 0.1113
+02 Nov 06:07    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:08    INFO  epoch 9 training [time: 46.41s, train loss: 2318.4539]
+02 Nov 06:08    INFO  epoch 9 evaluating [time: 0.84s, valid_score: 0.111500]
+02 Nov 06:08    INFO  valid result: 
+ndcg@20 : 0.1115
+02 Nov 06:08    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:09    INFO  epoch 10 training [time: 46.49s, train loss: 2313.3375]
+02 Nov 06:09    INFO  epoch 10 evaluating [time: 0.84s, valid_score: 0.113500]
+02 Nov 06:09    INFO  valid result: 
+ndcg@20 : 0.1135
+02 Nov 06:09    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:10    INFO  epoch 11 training [time: 46.52s, train loss: 2309.4382]
+02 Nov 06:10    INFO  epoch 11 evaluating [time: 0.83s, valid_score: 0.114300]
+02 Nov 06:10    INFO  valid result: 
+ndcg@20 : 0.1143
+02 Nov 06:10    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:10    INFO  epoch 12 training [time: 41.89s, train loss: 2305.5700]
+02 Nov 06:10    INFO  epoch 12 evaluating [time: 0.83s, valid_score: 0.115500]
+02 Nov 06:10    INFO  valid result: 
+ndcg@20 : 0.1155
+02 Nov 06:10    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:11    INFO  epoch 13 training [time: 46.29s, train loss: 2302.6734]
+02 Nov 06:11    INFO  epoch 13 evaluating [time: 0.83s, valid_score: 0.116400]
+02 Nov 06:11    INFO  valid result: 
+ndcg@20 : 0.1164
+02 Nov 06:11    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:12    INFO  epoch 14 training [time: 46.32s, train loss: 2299.1957]
+02 Nov 06:12    INFO  epoch 14 evaluating [time: 0.82s, valid_score: 0.117100]
+02 Nov 06:12    INFO  valid result: 
+ndcg@20 : 0.1171
+02 Nov 06:12    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:13    INFO  epoch 15 training [time: 46.42s, train loss: 2296.7456]
+02 Nov 06:13    INFO  epoch 15 evaluating [time: 0.82s, valid_score: 0.118400]
+02 Nov 06:13    INFO  valid result: 
+ndcg@20 : 0.1184
+02 Nov 06:13    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:14    INFO  epoch 16 training [time: 46.46s, train loss: 2294.5486]
+02 Nov 06:14    INFO  epoch 16 evaluating [time: 0.83s, valid_score: 0.118400]
+02 Nov 06:14    INFO  valid result: 
+ndcg@20 : 0.1184
+02 Nov 06:14    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:14    INFO  epoch 17 training [time: 42.03s, train loss: 2293.1083]
+02 Nov 06:14    INFO  epoch 17 evaluating [time: 0.85s, valid_score: 0.120500]
+02 Nov 06:14    INFO  valid result: 
+ndcg@20 : 0.1205
+02 Nov 06:14    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:15    INFO  epoch 18 training [time: 46.31s, train loss: 2291.2109]
+02 Nov 06:15    INFO  epoch 18 evaluating [time: 0.84s, valid_score: 0.120200]
+02 Nov 06:15    INFO  valid result: 
+ndcg@20 : 0.1202
+02 Nov 06:16    INFO  epoch 19 training [time: 46.31s, train loss: 2288.9745]
+02 Nov 06:16    INFO  epoch 19 evaluating [time: 0.83s, valid_score: 0.121100]
+02 Nov 06:16    INFO  valid result: 
+ndcg@20 : 0.1211
+02 Nov 06:16    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:17    INFO  epoch 20 training [time: 46.46s, train loss: 2287.2463]
+02 Nov 06:17    INFO  epoch 20 evaluating [time: 0.82s, valid_score: 0.121900]
+02 Nov 06:17    INFO  valid result: 
+ndcg@20 : 0.1219
+02 Nov 06:17    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:17    INFO  epoch 21 training [time: 46.41s, train loss: 2286.0136]
+02 Nov 06:17    INFO  epoch 21 evaluating [time: 0.82s, valid_score: 0.121800]
+02 Nov 06:17    INFO  valid result: 
+ndcg@20 : 0.1218
+02 Nov 06:18    INFO  epoch 22 training [time: 42.07s, train loss: 2284.1133]
+02 Nov 06:18    INFO  epoch 22 evaluating [time: 0.85s, valid_score: 0.123500]
+02 Nov 06:18    INFO  valid result: 
+ndcg@20 : 0.1235
+02 Nov 06:18    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:19    INFO  epoch 23 training [time: 46.38s, train loss: 2283.1283]
+02 Nov 06:19    INFO  epoch 23 evaluating [time: 0.83s, valid_score: 0.123600]
+02 Nov 06:19    INFO  valid result: 
+ndcg@20 : 0.1236
+02 Nov 06:19    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:20    INFO  epoch 24 training [time: 46.39s, train loss: 2282.3707]
+02 Nov 06:20    INFO  epoch 24 evaluating [time: 0.83s, valid_score: 0.124600]
+02 Nov 06:20    INFO  valid result: 
+ndcg@20 : 0.1246
+02 Nov 06:20    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:21    INFO  epoch 25 training [time: 46.44s, train loss: 2280.9262]
+02 Nov 06:21    INFO  epoch 25 evaluating [time: 0.81s, valid_score: 0.123800]
+02 Nov 06:21    INFO  valid result: 
+ndcg@20 : 0.1238
+02 Nov 06:21    INFO  epoch 26 training [time: 43.42s, train loss: 2280.1538]
+02 Nov 06:21    INFO  epoch 26 evaluating [time: 0.82s, valid_score: 0.123500]
+02 Nov 06:21    INFO  valid result: 
+ndcg@20 : 0.1235
+02 Nov 06:22    INFO  epoch 27 training [time: 39.48s, train loss: 2278.5968]
+02 Nov 06:22    INFO  epoch 27 evaluating [time: 0.81s, valid_score: 0.125200]
+02 Nov 06:22    INFO  valid result: 
+ndcg@20 : 0.1252
+02 Nov 06:22    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:23    INFO  epoch 28 training [time: 44.83s, train loss: 2278.2290]
+02 Nov 06:23    INFO  epoch 28 evaluating [time: 0.82s, valid_score: 0.125000]
+02 Nov 06:23    INFO  valid result: 
+ndcg@20 : 0.125
+02 Nov 06:23    INFO  epoch 29 training [time: 44.71s, train loss: 2276.6498]
+02 Nov 06:24    INFO  epoch 29 evaluating [time: 0.82s, valid_score: 0.125400]
+02 Nov 06:24    INFO  valid result: 
+ndcg@20 : 0.1254
+02 Nov 06:24    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:24    INFO  epoch 30 training [time: 45.79s, train loss: 2276.5764]
+02 Nov 06:24    INFO  epoch 30 evaluating [time: 0.81s, valid_score: 0.125700]
+02 Nov 06:24    INFO  valid result: 
+ndcg@20 : 0.1257
+02 Nov 06:24    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:25    INFO  epoch 31 training [time: 44.78s, train loss: 2275.2150]
+02 Nov 06:25    INFO  epoch 31 evaluating [time: 0.82s, valid_score: 0.126100]
+02 Nov 06:25    INFO  valid result: 
+ndcg@20 : 0.1261
+02 Nov 06:25    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:26    INFO  epoch 32 training [time: 43.80s, train loss: 2274.2947]
+02 Nov 06:26    INFO  epoch 32 evaluating [time: 0.79s, valid_score: 0.126300]
+02 Nov 06:26    INFO  valid result: 
+ndcg@20 : 0.1263
+02 Nov 06:26    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:26    INFO  epoch 33 training [time: 42.19s, train loss: 2274.2391]
+02 Nov 06:26    INFO  epoch 33 evaluating [time: 0.84s, valid_score: 0.125900]
+02 Nov 06:26    INFO  valid result: 
+ndcg@20 : 0.1259
+02 Nov 06:27    INFO  epoch 34 training [time: 43.32s, train loss: 2273.0169]
+02 Nov 06:27    INFO  epoch 34 evaluating [time: 0.82s, valid_score: 0.126300]
+02 Nov 06:27    INFO  valid result: 
+ndcg@20 : 0.1263
+02 Nov 06:27    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:28    INFO  epoch 35 training [time: 42.37s, train loss: 2272.0302]
+02 Nov 06:28    INFO  epoch 35 evaluating [time: 0.82s, valid_score: 0.126700]
+02 Nov 06:28    INFO  valid result: 
+ndcg@20 : 0.1267
+02 Nov 06:28    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:29    INFO  epoch 36 training [time: 44.46s, train loss: 2271.6234]
+02 Nov 06:29    INFO  epoch 36 evaluating [time: 0.82s, valid_score: 0.127600]
+02 Nov 06:29    INFO  valid result: 
+ndcg@20 : 0.1276
+02 Nov 06:29    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:29    INFO  epoch 37 training [time: 46.36s, train loss: 2270.9143]
+02 Nov 06:29    INFO  epoch 37 evaluating [time: 0.82s, valid_score: 0.127300]
+02 Nov 06:29    INFO  valid result: 
+ndcg@20 : 0.1273
+02 Nov 06:30    INFO  epoch 38 training [time: 41.40s, train loss: 2270.7262]
+02 Nov 06:30    INFO  epoch 38 evaluating [time: 0.82s, valid_score: 0.127700]
+02 Nov 06:30    INFO  valid result: 
+ndcg@20 : 0.1277
+02 Nov 06:30    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:31    INFO  epoch 39 training [time: 46.24s, train loss: 2269.8465]
+02 Nov 06:31    INFO  epoch 39 evaluating [time: 0.86s, valid_score: 0.126800]
+02 Nov 06:31    INFO  valid result: 
+ndcg@20 : 0.1268
+02 Nov 06:32    INFO  epoch 40 training [time: 46.04s, train loss: 2269.2733]
+02 Nov 06:32    INFO  epoch 40 evaluating [time: 0.83s, valid_score: 0.127800]
+02 Nov 06:32    INFO  valid result: 
+ndcg@20 : 0.1278
+02 Nov 06:32    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:33    INFO  epoch 41 training [time: 46.20s, train loss: 2268.4635]
+02 Nov 06:33    INFO  epoch 41 evaluating [time: 0.82s, valid_score: 0.128100]
+02 Nov 06:33    INFO  valid result: 
+ndcg@20 : 0.1281
+02 Nov 06:33    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:33    INFO  epoch 42 training [time: 46.20s, train loss: 2267.8851]
+02 Nov 06:33    INFO  epoch 42 evaluating [time: 0.81s, valid_score: 0.128300]
+02 Nov 06:33    INFO  valid result: 
+ndcg@20 : 0.1283
+02 Nov 06:33    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:34    INFO  epoch 43 training [time: 44.25s, train loss: 2267.7925]
+02 Nov 06:34    INFO  epoch 43 evaluating [time: 0.84s, valid_score: 0.129200]
+02 Nov 06:34    INFO  valid result: 
+ndcg@20 : 0.1292
+02 Nov 06:34    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:35    INFO  epoch 44 training [time: 39.62s, train loss: 2266.8125]
+02 Nov 06:35    INFO  epoch 44 evaluating [time: 0.84s, valid_score: 0.128000]
+02 Nov 06:35    INFO  valid result: 
+ndcg@20 : 0.128
+02 Nov 06:35    INFO  epoch 45 training [time: 42.38s, train loss: 2266.6301]
+02 Nov 06:35    INFO  epoch 45 evaluating [time: 0.82s, valid_score: 0.129500]
+02 Nov 06:35    INFO  valid result: 
+ndcg@20 : 0.1295
+02 Nov 06:35    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:36    INFO  epoch 46 training [time: 46.24s, train loss: 2266.2489]
+02 Nov 06:36    INFO  epoch 46 evaluating [time: 0.84s, valid_score: 0.128700]
+02 Nov 06:36    INFO  valid result: 
+ndcg@20 : 0.1287
+02 Nov 06:37    INFO  epoch 47 training [time: 45.04s, train loss: 2265.5285]
+02 Nov 06:37    INFO  epoch 47 evaluating [time: 0.84s, valid_score: 0.128900]
+02 Nov 06:37    INFO  valid result: 
+ndcg@20 : 0.1289
+02 Nov 06:38    INFO  epoch 48 training [time: 41.31s, train loss: 2265.1908]
+02 Nov 06:38    INFO  epoch 48 evaluating [time: 0.83s, valid_score: 0.129800]
+02 Nov 06:38    INFO  valid result: 
+ndcg@20 : 0.1298
+02 Nov 06:38    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:38    INFO  epoch 49 training [time: 41.36s, train loss: 2264.0537]
+02 Nov 06:38    INFO  epoch 49 evaluating [time: 0.84s, valid_score: 0.129200]
+02 Nov 06:38    INFO  valid result: 
+ndcg@20 : 0.1292
+02 Nov 06:39    INFO  epoch 50 training [time: 40.03s, train loss: 2264.1686]
+02 Nov 06:39    INFO  epoch 50 evaluating [time: 0.82s, valid_score: 0.129200]
+02 Nov 06:39    INFO  valid result: 
+ndcg@20 : 0.1292
+02 Nov 06:40    INFO  epoch 51 training [time: 46.25s, train loss: 2263.7050]
+02 Nov 06:40    INFO  epoch 51 evaluating [time: 0.82s, valid_score: 0.128900]
+02 Nov 06:40    INFO  valid result: 
+ndcg@20 : 0.1289
+02 Nov 06:41    INFO  epoch 52 training [time: 46.19s, train loss: 2263.4417]
+02 Nov 06:41    INFO  epoch 52 evaluating [time: 0.83s, valid_score: 0.129500]
+02 Nov 06:41    INFO  valid result: 
+ndcg@20 : 0.1295
+02 Nov 06:41    INFO  epoch 53 training [time: 46.24s, train loss: 2262.3756]
+02 Nov 06:41    INFO  epoch 53 evaluating [time: 0.81s, valid_score: 0.130300]
+02 Nov 06:41    INFO  valid result: 
+ndcg@20 : 0.1303
+02 Nov 06:41    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:42    INFO  epoch 54 training [time: 46.10s, train loss: 2262.2934]
+02 Nov 06:42    INFO  epoch 54 evaluating [time: 0.82s, valid_score: 0.130300]
+02 Nov 06:42    INFO  valid result: 
+ndcg@20 : 0.1303
+02 Nov 06:42    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:43    INFO  epoch 55 training [time: 42.01s, train loss: 2261.8361]
+02 Nov 06:43    INFO  epoch 55 evaluating [time: 0.82s, valid_score: 0.129400]
+02 Nov 06:43    INFO  valid result: 
+ndcg@20 : 0.1294
+02 Nov 06:44    INFO  epoch 56 training [time: 45.41s, train loss: 2262.1879]
+02 Nov 06:44    INFO  epoch 56 evaluating [time: 0.83s, valid_score: 0.129900]
+02 Nov 06:44    INFO  valid result: 
+ndcg@20 : 0.1299
+02 Nov 06:45    INFO  epoch 57 training [time: 46.15s, train loss: 2260.9507]
+02 Nov 06:45    INFO  epoch 57 evaluating [time: 0.82s, valid_score: 0.129400]
+02 Nov 06:45    INFO  valid result: 
+ndcg@20 : 0.1294
+02 Nov 06:45    INFO  epoch 58 training [time: 46.17s, train loss: 2261.1807]
+02 Nov 06:45    INFO  epoch 58 evaluating [time: 0.82s, valid_score: 0.130200]
+02 Nov 06:45    INFO  valid result: 
+ndcg@20 : 0.1302
+02 Nov 06:46    INFO  epoch 59 training [time: 45.69s, train loss: 2260.7020]
+02 Nov 06:46    INFO  epoch 59 evaluating [time: 0.83s, valid_score: 0.130300]
+02 Nov 06:46    INFO  valid result: 
+ndcg@20 : 0.1303
+02 Nov 06:46    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:47    INFO  epoch 60 training [time: 41.97s, train loss: 2260.0146]
+02 Nov 06:47    INFO  epoch 60 evaluating [time: 0.84s, valid_score: 0.130500]
+02 Nov 06:47    INFO  valid result: 
+ndcg@20 : 0.1305
+02 Nov 06:47    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:48    INFO  epoch 61 training [time: 46.32s, train loss: 2259.7932]
+02 Nov 06:48    INFO  epoch 61 evaluating [time: 0.84s, valid_score: 0.131200]
+02 Nov 06:48    INFO  valid result: 
+ndcg@20 : 0.1312
+02 Nov 06:48    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:48    INFO  epoch 62 training [time: 46.13s, train loss: 2260.0236]
+02 Nov 06:48    INFO  epoch 62 evaluating [time: 0.83s, valid_score: 0.129900]
+02 Nov 06:48    INFO  valid result: 
+ndcg@20 : 0.1299
+02 Nov 06:49    INFO  epoch 63 training [time: 42.53s, train loss: 2259.3318]
+02 Nov 06:49    INFO  epoch 63 evaluating [time: 0.82s, valid_score: 0.130700]
+02 Nov 06:49    INFO  valid result: 
+ndcg@20 : 0.1307
+02 Nov 06:50    INFO  epoch 64 training [time: 46.14s, train loss: 2259.1863]
+02 Nov 06:50    INFO  epoch 64 evaluating [time: 0.81s, valid_score: 0.129500]
+02 Nov 06:50    INFO  valid result: 
+ndcg@20 : 0.1295
+02 Nov 06:51    INFO  epoch 65 training [time: 42.27s, train loss: 2258.4549]
+02 Nov 06:51    INFO  epoch 65 evaluating [time: 0.84s, valid_score: 0.130500]
+02 Nov 06:51    INFO  valid result: 
+ndcg@20 : 0.1305
+02 Nov 06:51    INFO  epoch 66 training [time: 46.02s, train loss: 2258.4295]
+02 Nov 06:51    INFO  epoch 66 evaluating [time: 0.85s, valid_score: 0.131900]
+02 Nov 06:51    INFO  valid result: 
+ndcg@20 : 0.1319
+02 Nov 06:51    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:52    INFO  epoch 67 training [time: 46.45s, train loss: 2257.5641]
+02 Nov 06:52    INFO  epoch 67 evaluating [time: 0.82s, valid_score: 0.131300]
+02 Nov 06:52    INFO  valid result: 
+ndcg@20 : 0.1313
+02 Nov 06:53    INFO  epoch 68 training [time: 45.77s, train loss: 2257.6618]
+02 Nov 06:53    INFO  epoch 68 evaluating [time: 0.83s, valid_score: 0.131700]
+02 Nov 06:53    INFO  valid result: 
+ndcg@20 : 0.1317
+02 Nov 06:54    INFO  epoch 69 training [time: 45.92s, train loss: 2257.4614]
+02 Nov 06:54    INFO  epoch 69 evaluating [time: 0.81s, valid_score: 0.131000]
+02 Nov 06:54    INFO  valid result: 
+ndcg@20 : 0.131
+02 Nov 06:54    INFO  epoch 70 training [time: 44.14s, train loss: 2257.6077]
+02 Nov 06:54    INFO  epoch 70 evaluating [time: 0.84s, valid_score: 0.131800]
+02 Nov 06:54    INFO  valid result: 
+ndcg@20 : 0.1318
+02 Nov 06:55    INFO  epoch 71 training [time: 43.30s, train loss: 2256.6482]
+02 Nov 06:55    INFO  epoch 71 evaluating [time: 0.81s, valid_score: 0.130900]
+02 Nov 06:55    INFO  valid result: 
+ndcg@20 : 0.1309
+02 Nov 06:56    INFO  epoch 72 training [time: 46.28s, train loss: 2256.7627]
+02 Nov 06:56    INFO  epoch 72 evaluating [time: 0.82s, valid_score: 0.131400]
+02 Nov 06:56    INFO  valid result: 
+ndcg@20 : 0.1314
+02 Nov 06:57    INFO  epoch 73 training [time: 46.27s, train loss: 2256.3797]
+02 Nov 06:57    INFO  epoch 73 evaluating [time: 0.82s, valid_score: 0.131900]
+02 Nov 06:57    INFO  valid result: 
+ndcg@20 : 0.1319
+02 Nov 06:57    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:58    INFO  epoch 74 training [time: 46.21s, train loss: 2256.5626]
+02 Nov 06:58    INFO  epoch 74 evaluating [time: 0.83s, valid_score: 0.131900]
+02 Nov 06:58    INFO  valid result: 
+ndcg@20 : 0.1319
+02 Nov 06:58    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:58    INFO  epoch 75 training [time: 45.91s, train loss: 2255.5566]
+02 Nov 06:58    INFO  epoch 75 evaluating [time: 0.81s, valid_score: 0.131900]
+02 Nov 06:58    INFO  valid result: 
+ndcg@20 : 0.1319
+02 Nov 06:58    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 06:59    INFO  epoch 76 training [time: 41.74s, train loss: 2255.9763]
+02 Nov 06:59    INFO  epoch 76 evaluating [time: 0.83s, valid_score: 0.131500]
+02 Nov 06:59    INFO  valid result: 
+ndcg@20 : 0.1315
+02 Nov 07:00    INFO  epoch 77 training [time: 46.27s, train loss: 2255.9827]
+02 Nov 07:00    INFO  epoch 77 evaluating [time: 0.85s, valid_score: 0.132200]
+02 Nov 07:00    INFO  valid result: 
+ndcg@20 : 0.1322
+02 Nov 07:00    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 07:01    INFO  epoch 78 training [time: 46.36s, train loss: 2255.3409]
+02 Nov 07:01    INFO  epoch 78 evaluating [time: 0.82s, valid_score: 0.132100]
+02 Nov 07:01    INFO  valid result: 
+ndcg@20 : 0.1321
+02 Nov 07:01    INFO  epoch 79 training [time: 46.34s, train loss: 2255.0101]
+02 Nov 07:01    INFO  epoch 79 evaluating [time: 0.82s, valid_score: 0.132000]
+02 Nov 07:01    INFO  valid result: 
+ndcg@20 : 0.132
+02 Nov 07:02    INFO  epoch 80 training [time: 46.33s, train loss: 2254.4702]
+02 Nov 07:02    INFO  epoch 80 evaluating [time: 0.84s, valid_score: 0.132100]
+02 Nov 07:02    INFO  valid result: 
+ndcg@20 : 0.1321
+02 Nov 07:03    INFO  epoch 81 training [time: 42.17s, train loss: 2255.2765]
+02 Nov 07:03    INFO  epoch 81 evaluating [time: 0.81s, valid_score: 0.131700]
+02 Nov 07:03    INFO  valid result: 
+ndcg@20 : 0.1317
+02 Nov 07:04    INFO  epoch 82 training [time: 46.20s, train loss: 2254.2189]
+02 Nov 07:04    INFO  epoch 82 evaluating [time: 0.82s, valid_score: 0.131300]
+02 Nov 07:04    INFO  valid result: 
+ndcg@20 : 0.1313
+02 Nov 07:04    INFO  epoch 83 training [time: 46.23s, train loss: 2254.4806]
+02 Nov 07:04    INFO  epoch 83 evaluating [time: 0.82s, valid_score: 0.131200]
+02 Nov 07:04    INFO  valid result: 
+ndcg@20 : 0.1312
+02 Nov 07:05    INFO  epoch 84 training [time: 45.34s, train loss: 2253.3128]
+02 Nov 07:05    INFO  epoch 84 evaluating [time: 0.83s, valid_score: 0.132400]
+02 Nov 07:05    INFO  valid result: 
+ndcg@20 : 0.1324
+02 Nov 07:05    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 07:06    INFO  epoch 85 training [time: 63.78s, train loss: 2253.8969]
+02 Nov 07:06    INFO  epoch 85 evaluating [time: 1.00s, valid_score: 0.132400]
+02 Nov 07:06    INFO  valid result: 
+ndcg@20 : 0.1324
+02 Nov 07:06    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 07:08    INFO  epoch 86 training [time: 81.79s, train loss: 2253.2157]
+02 Nov 07:08    INFO  epoch 86 evaluating [time: 1.02s, valid_score: 0.132300]
+02 Nov 07:08    INFO  valid result: 
+ndcg@20 : 0.1323
+02 Nov 07:09    INFO  epoch 87 training [time: 82.39s, train loss: 2253.1234]
+02 Nov 07:09    INFO  epoch 87 evaluating [time: 1.02s, valid_score: 0.131800]
+02 Nov 07:09    INFO  valid result: 
+ndcg@20 : 0.1318
+02 Nov 07:10    INFO  epoch 88 training [time: 82.03s, train loss: 2252.8856]
+02 Nov 07:10    INFO  epoch 88 evaluating [time: 1.03s, valid_score: 0.133100]
+02 Nov 07:10    INFO  valid result: 
+ndcg@20 : 0.1331
+02 Nov 07:10    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 07:12    INFO  epoch 89 training [time: 81.45s, train loss: 2253.1847]
+02 Nov 07:12    INFO  epoch 89 evaluating [time: 1.02s, valid_score: 0.133100]
+02 Nov 07:12    INFO  valid result: 
+ndcg@20 : 0.1331
+02 Nov 07:12    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 07:13    INFO  epoch 90 training [time: 82.28s, train loss: 2253.0722]
+02 Nov 07:13    INFO  epoch 90 evaluating [time: 1.04s, valid_score: 0.132300]
+02 Nov 07:13    INFO  valid result: 
+ndcg@20 : 0.1323
+02 Nov 07:15    INFO  epoch 91 training [time: 82.29s, train loss: 2252.1981]
+02 Nov 07:15    INFO  epoch 91 evaluating [time: 1.00s, valid_score: 0.132600]
+02 Nov 07:15    INFO  valid result: 
+ndcg@20 : 0.1326
+02 Nov 07:16    INFO  epoch 92 training [time: 82.04s, train loss: 2252.2101]
+02 Nov 07:16    INFO  epoch 92 evaluating [time: 1.02s, valid_score: 0.131900]
+02 Nov 07:16    INFO  valid result: 
+ndcg@20 : 0.1319
+02 Nov 07:18    INFO  epoch 93 training [time: 94.37s, train loss: 2251.7425]
+02 Nov 07:18    INFO  epoch 93 evaluating [time: 1.16s, valid_score: 0.133000]
+02 Nov 07:18    INFO  valid result: 
+ndcg@20 : 0.133
+02 Nov 07:19    INFO  epoch 94 training [time: 82.10s, train loss: 2251.4283]
+02 Nov 07:19    INFO  epoch 94 evaluating [time: 1.01s, valid_score: 0.132800]
+02 Nov 07:19    INFO  valid result: 
+ndcg@20 : 0.1328
+02 Nov 07:20    INFO  epoch 95 training [time: 81.97s, train loss: 2252.1707]
+02 Nov 07:20    INFO  epoch 95 evaluating [time: 1.02s, valid_score: 0.132800]
+02 Nov 07:20    INFO  valid result: 
+ndcg@20 : 0.1328
+02 Nov 07:22    INFO  epoch 96 training [time: 83.43s, train loss: 2250.9125]
+02 Nov 07:22    INFO  epoch 96 evaluating [time: 1.00s, valid_score: 0.133400]
+02 Nov 07:22    INFO  valid result: 
+ndcg@20 : 0.1334
+02 Nov 07:22    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 07:23    INFO  epoch 97 training [time: 81.78s, train loss: 2251.3470]
+02 Nov 07:23    INFO  epoch 97 evaluating [time: 1.01s, valid_score: 0.132600]
+02 Nov 07:23    INFO  valid result: 
+ndcg@20 : 0.1326
+02 Nov 07:25    INFO  epoch 98 training [time: 81.92s, train loss: 2250.6632]
+02 Nov 07:25    INFO  epoch 98 evaluating [time: 1.08s, valid_score: 0.132500]
+02 Nov 07:25    INFO  valid result: 
+ndcg@20 : 0.1325
+02 Nov 07:26    INFO  epoch 99 training [time: 82.93s, train loss: 2251.4466]
+02 Nov 07:26    INFO  epoch 99 evaluating [time: 1.00s, valid_score: 0.132900]
+02 Nov 07:26    INFO  valid result: 
+ndcg@20 : 0.1329
+02 Nov 07:27    INFO  epoch 100 training [time: 82.47s, train loss: 2250.6027]
+02 Nov 07:27    INFO  epoch 100 evaluating [time: 1.02s, valid_score: 0.133100]
+02 Nov 07:27    INFO  valid result: 
+ndcg@20 : 0.1331
+02 Nov 07:29    INFO  epoch 101 training [time: 93.66s, train loss: 2250.4411]
+02 Nov 07:29    INFO  epoch 101 evaluating [time: 1.15s, valid_score: 0.133200]
+02 Nov 07:29    INFO  valid result: 
+ndcg@20 : 0.1332
+02 Nov 07:30    INFO  epoch 102 training [time: 84.09s, train loss: 2250.7509]
+02 Nov 07:30    INFO  epoch 102 evaluating [time: 1.02s, valid_score: 0.132400]
+02 Nov 07:30    INFO  valid result: 
+ndcg@20 : 0.1324
+02 Nov 07:32    INFO  epoch 103 training [time: 80.49s, train loss: 2249.7790]
+02 Nov 07:32    INFO  epoch 103 evaluating [time: 1.06s, valid_score: 0.133300]
+02 Nov 07:32    INFO  valid result: 
+ndcg@20 : 0.1333
+02 Nov 07:33    INFO  epoch 104 training [time: 82.01s, train loss: 2249.9366]
+02 Nov 07:33    INFO  epoch 104 evaluating [time: 1.03s, valid_score: 0.132700]
+02 Nov 07:33    INFO  valid result: 
+ndcg@20 : 0.1327
+02 Nov 07:34    INFO  epoch 105 training [time: 82.69s, train loss: 2249.3887]
+02 Nov 07:34    INFO  epoch 105 evaluating [time: 1.02s, valid_score: 0.133400]
+02 Nov 07:34    INFO  valid result: 
+ndcg@20 : 0.1334
+02 Nov 07:34    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 07:36    INFO  epoch 106 training [time: 82.62s, train loss: 2249.5034]
+02 Nov 07:36    INFO  epoch 106 evaluating [time: 1.02s, valid_score: 0.133700]
+02 Nov 07:36    INFO  valid result: 
+ndcg@20 : 0.1337
+02 Nov 07:36    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 07:37    INFO  epoch 107 training [time: 82.86s, train loss: 2249.5455]
+02 Nov 07:37    INFO  epoch 107 evaluating [time: 1.04s, valid_score: 0.134500]
+02 Nov 07:37    INFO  valid result: 
+ndcg@20 : 0.1345
+02 Nov 07:37    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-02-2026_06-00-56.pth
+02 Nov 07:39    INFO  epoch 108 training [time: 81.12s, train loss: 2249.0917]
+02 Nov 07:39    INFO  epoch 108 evaluating [time: 1.03s, valid_score: 0.133100]
+02 Nov 07:39    INFO  valid result: 
+ndcg@20 : 0.1331
+02 Nov 07:40    INFO  epoch 109 training [time: 92.76s, train loss: 2249.4693]
+02 Nov 07:40    INFO  epoch 109 evaluating [time: 1.12s, valid_score: 0.133400]
+02 Nov 07:40    INFO  valid result: 
+ndcg@20 : 0.1334
+02 Nov 07:41    INFO  epoch 110 training [time: 75.36s, train loss: 2249.1785]
+02 Nov 07:41    INFO  epoch 110 evaluating [time: 0.94s, valid_score: 0.133300]
+02 Nov 07:41    INFO  valid result: 
+ndcg@20 : 0.1333
+02 Nov 07:43    INFO  epoch 111 training [time: 67.62s, train loss: 2248.9481]
+02 Nov 07:43    INFO  epoch 111 evaluating [time: 0.98s, valid_score: 0.134300]
+02 Nov 07:43    INFO  valid result: 
+ndcg@20 : 0.1343
+02 Nov 07:44    INFO  epoch 112 training [time: 68.69s, train loss: 2249.0613]
+02 Nov 07:44    INFO  epoch 112 evaluating [time: 0.97s, valid_score: 0.132600]
+02 Nov 07:44    INFO  valid result: 
+ndcg@20 : 0.1326
+02 Nov 07:45    INFO  epoch 113 training [time: 69.28s, train loss: 2248.6239]
+02 Nov 07:45    INFO  epoch 113 evaluating [time: 0.95s, valid_score: 0.133700]
+02 Nov 07:45    INFO  valid result: 
+ndcg@20 : 0.1337
+02 Nov 07:46    INFO  epoch 114 training [time: 69.19s, train loss: 2248.3813]
+02 Nov 07:46    INFO  epoch 114 evaluating [time: 1.00s, valid_score: 0.134200]
+02 Nov 07:46    INFO  valid result: 
+ndcg@20 : 0.1342
+02 Nov 07:47    INFO  epoch 115 training [time: 68.88s, train loss: 2248.8181]
+02 Nov 07:47    INFO  epoch 115 evaluating [time: 0.97s, valid_score: 0.134200]
+02 Nov 07:47    INFO  valid result: 
+ndcg@20 : 0.1342
+02 Nov 07:49    INFO  epoch 116 training [time: 77.37s, train loss: 2248.4329]
+02 Nov 07:49    INFO  epoch 116 evaluating [time: 1.10s, valid_score: 0.133600]
+02 Nov 07:49    INFO  valid result: 
+ndcg@20 : 0.1336
+02 Nov 07:50    INFO  epoch 117 training [time: 72.37s, train loss: 2248.7813]
+02 Nov 07:50    INFO  epoch 117 evaluating [time: 0.97s, valid_score: 0.133800]
+02 Nov 07:50    INFO  valid result: 
+ndcg@20 : 0.1338
+02 Nov 07:51    INFO  epoch 118 training [time: 69.12s, train loss: 2247.2835]
+02 Nov 07:51    INFO  epoch 118 evaluating [time: 0.98s, valid_score: 0.133400]
+02 Nov 07:51    INFO  valid result: 
+ndcg@20 : 0.1334
+02 Nov 07:51    INFO  Finished training, best eval result in epoch 107
+RecBole 1.2.1 shims applied -> numpy 2.2.6: restored 21 removed alias(es) | scipy 1.15.3: restored dok_matrix._update
+pandas 2.3.3: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+sequence tables: train 813,675행  valid 99,895행  test 6,040행  (max_len=50)
+restored the best validation epoch (107) from SASRec-Nov-02-2026_06-00-56.pth
+top-50 lists for 6040 users -> /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1/topk.csv
+best validation NDCG@20: 0.1345
+
+$ /usr/bin/python3 /home/elicer/Benchmarking-Cleaning-and-Augmentation/src/evaluate.py --data /home/elicer/Benchmarking-Cleaning-and-Augmentation/data/ml1m --run /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs/coserec-5pct-SASRec-s1 --results /home/elicer/Benchmarking-Cleaning-and-Augmentation/results/results.csv --ks 10 20 50
+              run_name backbone  method  seed  recall@10  ndcg@10   arp@10  gini@10  coverage@10  tail_recall@10  recall@20  ndcg@20   arp@20  gini@20  coverage@20  tail_recall@20  recall@50  ndcg@50   arp@50  gini@50  coverage@50  tail_recall@50
+coserec-5pct-SASRec-s1   SASRec coserec     1     0.1816   0.2179 674.1416   0.7170       0.6891          0.0952     0.2774   0.2426 636.1782   0.6694       0.7924          0.1668     0.4316   0.2928 593.1617   0.6026       0.9110          0.3038
+
+appended to /home/elicer/Benchmarking-Cleaning-and-Augmentation/results/results.csv (3 rows total)

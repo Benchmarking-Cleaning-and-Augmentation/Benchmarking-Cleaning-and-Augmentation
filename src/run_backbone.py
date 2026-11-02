@@ -129,6 +129,8 @@ TUNABLE_DEFAULTS = {
     "train_batch_size": 2048,
     "eval_batch_size": 4096,
     "stopping_step": 10,
+    # RecBole default: validate after every epoch
+    "eval_step": 1,
 }
 
 # command line flag -> RecBole config key
@@ -139,6 +141,7 @@ _FLAG_TO_KEY = {
     "train_batch_size": "train_batch_size",
     "eval_batch_size": "eval_batch_size",
     "stopping_step": "stopping_step",
+    "eval_step": "eval_step",
 }
 
 
@@ -462,6 +465,11 @@ def main() -> None:
     parser.add_argument("--train_batch_size", type=int, default=None, help="overrides the yaml")
     parser.add_argument("--eval_batch_size", type=int, default=None, help="overrides the yaml")
     parser.add_argument("--stopping_step", type=int, default=None, help="overrides the yaml")
+    parser.add_argument(
+        "--eval_step", type=int, default=None,
+        help="validate every N epochs (overrides the yaml). Large datasets such as "
+        "Amazon Video Games use 5, since one full-ranking validation costs minutes",
+    )
     parser.add_argument("--export_batch", type=int, default=512)
     parser.add_argument(
         "--max_len", type=int, default=None,
@@ -607,6 +615,8 @@ def main() -> None:
             "backbone_seed": args.seed,
             "topk_exported": args.topk,
             "epochs_configured": config["epochs"],
+            "eval_step": config["eval_step"],
+            "stopping_step": config["stopping_step"],
             # which epoch the exported lists actually come from; -1 means the
             # run was configured with no training at all
             "best_epoch": best_epoch,

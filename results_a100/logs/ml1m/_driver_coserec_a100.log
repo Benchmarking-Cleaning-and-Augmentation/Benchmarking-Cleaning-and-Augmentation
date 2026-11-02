@@ -1,0 +1,171 @@
+========================================
+ DATASETS  = ml1m
+ BACKBONES = BPR LightGCN SASRec
+ METHODS   = coserec
+ budget    = 0.05   seed = 1
+========================================
+== 1) 의존성 설치 ==
+Defaulting to user installation because normal site-packages is not writeable
+Looking in indexes: https://download.pytorch.org/whl/cu121
+Requirement already satisfied: torch in /home/elicer/.local/lib/python3.10/site-packages (2.5.1+cu121)
+Requirement already satisfied: filelock in /home/elicer/.local/lib/python3.10/site-packages (from torch) (4.1.0)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.1.105 in /home/elicer/.local/lib/python3.10/site-packages (from torch) (12.1.105)
+Requirement already satisfied: nvidia-cusparse-cu12==12.1.0.106 in /home/elicer/.local/lib/python3.10/site-packages (from torch) (12.1.0.106)
+Requirement already satisfied: typing-extensions>=4.8.0 in /home/elicer/.local/lib/python3.10/site-packages (from torch) (4.16.0)
+Requirement already satisfied: nvidia-cufft-cu12==11.0.2.54 in /home/elicer/.local/lib/python3.10/site-packages (from torch) (11.0.2.54)
+Requirement already satisfied: fsspec in /home/elicer/.local/lib/python3.10/site-packages (from torch) (2026.9.0)
+Requirement already satisfied: nvidia-nvtx-cu12==12.1.105 in /home/elicer/.local/lib/python3.10/site-packages (from torch) (12.1.105)
+Requirement already satisfied: networkx in /home/elicer/.local/lib/python3.10/site-packages (from torch) (3.4.2)
+Requirement already satisfied: nvidia-nccl-cu12==2.21.5 in /home/elicer/.local/lib/python3.10/site-packages (from torch) (2.21.5)
+Requirement already satisfied: nvidia-cusolver-cu12==11.4.5.107 in /home/elicer/.local/lib/python3.10/site-packages (from torch) (11.4.5.107)
+Requirement already satisfied: triton==3.1.0 in /home/elicer/.local/lib/python3.10/site-packages (from torch) (3.1.0)
+Requirement already satisfied: jinja2 in /home/elicer/.local/lib/python3.10/site-packages (from torch) (3.1.6)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.1.105 in /home/elicer/.local/lib/python3.10/site-packages (from torch) (12.1.105)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.1.105 in /home/elicer/.local/lib/python3.10/site-packages (from torch) (12.1.105)
+Requirement already satisfied: nvidia-curand-cu12==10.3.2.106 in /home/elicer/.local/lib/python3.10/site-packages (from torch) (10.3.2.106)
+Requirement already satisfied: sympy==1.13.1 in /home/elicer/.local/lib/python3.10/site-packages (from torch) (1.13.1)
+Requirement already satisfied: nvidia-cudnn-cu12==9.1.0.70 in /home/elicer/.local/lib/python3.10/site-packages (from torch) (9.1.0.70)
+Requirement already satisfied: nvidia-cublas-cu12==12.1.3.1 in /home/elicer/.local/lib/python3.10/site-packages (from torch) (12.1.3.1)
+Requirement already satisfied: nvidia-nvjitlink-cu12 in /home/elicer/.local/lib/python3.10/site-packages (from nvidia-cusolver-cu12==11.4.5.107->torch) (12.9.86)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /home/elicer/.local/lib/python3.10/site-packages (from sympy==1.13.1->torch) (1.3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in /home/elicer/.local/lib/python3.10/site-packages (from jinja2->torch) (3.0.3)
+Defaulting to user installation because normal site-packages is not writeable
+Requirement already satisfied: recbole==1.2.1 in /home/elicer/.local/lib/python3.10/site-packages (from -r requirements.txt (line 15)) (1.2.1)
+Defaulting to user installation because normal site-packages is not writeable
+Requirement already satisfied: numpy>=2.0 in /home/elicer/.local/lib/python3.10/site-packages (from -r requirements-runtime.txt (line 27)) (2.2.6)
+Requirement already satisfied: pandas>=2.0 in /home/elicer/.local/lib/python3.10/site-packages (from -r requirements-runtime.txt (line 32)) (2.3.3)
+Requirement already satisfied: scipy>=1.10 in /home/elicer/.local/lib/python3.10/site-packages (from -r requirements-runtime.txt (line 34)) (1.15.3)
+Requirement already satisfied: scikit-learn>=1.2 in /home/elicer/.local/lib/python3.10/site-packages (from -r requirements-runtime.txt (line 35)) (1.7.2)
+Requirement already satisfied: torch in /home/elicer/.local/lib/python3.10/site-packages (from -r requirements-runtime.txt (line 36)) (2.5.1+cu121)
+Requirement already satisfied: tqdm>=4.65 in /home/elicer/.local/lib/python3.10/site-packages (from -r requirements-runtime.txt (line 37)) (4.70.1)
+Requirement already satisfied: pyyaml>=6.0 in /home/elicer/.local/lib/python3.10/site-packages (from -r requirements-runtime.txt (line 38)) (6.0.3)
+Requirement already satisfied: colorlog in /home/elicer/.local/lib/python3.10/site-packages (from -r requirements-runtime.txt (line 42)) (6.12.0)
+Requirement already satisfied: colorama in /home/elicer/.local/lib/python3.10/site-packages (from -r requirements-runtime.txt (line 43)) (0.4.6)
+Requirement already satisfied: tensorboard>=2.13 in /home/elicer/.local/lib/python3.10/site-packages (from -r requirements-runtime.txt (line 44)) (2.21.0)
+Requirement already satisfied: texttable in /home/elicer/.local/lib/python3.10/site-packages (from -r requirements-runtime.txt (line 45)) (1.7.2)
+Requirement already satisfied: pytest>=7.4 in /home/elicer/.local/lib/python3.10/site-packages (from -r requirements-runtime.txt (line 47)) (9.2.0)
+Requirement already satisfied: tzdata>=2022.7 in /home/elicer/.local/lib/python3.10/site-packages (from pandas>=2.0->-r requirements-runtime.txt (line 32)) (2026.6)
+Requirement already satisfied: pytz>=2020.1 in /home/elicer/.local/lib/python3.10/site-packages (from pandas>=2.0->-r requirements-runtime.txt (line 32)) (2026.6)
+Requirement already satisfied: python-dateutil>=2.8.2 in /home/elicer/.local/lib/python3.10/site-packages (from pandas>=2.0->-r requirements-runtime.txt (line 32)) (3.0.0)
+Requirement already satisfied: joblib>=1.2.0 in /home/elicer/.local/lib/python3.10/site-packages (from scikit-learn>=1.2->-r requirements-runtime.txt (line 35)) (1.6.0)
+Requirement already satisfied: threadpoolctl>=3.1.0 in /home/elicer/.local/lib/python3.10/site-packages (from scikit-learn>=1.2->-r requirements-runtime.txt (line 35)) (3.7.0)
+Requirement already satisfied: jinja2 in /home/elicer/.local/lib/python3.10/site-packages (from torch->-r requirements-runtime.txt (line 36)) (3.1.6)
+Requirement already satisfied: sympy==1.13.1 in /home/elicer/.local/lib/python3.10/site-packages (from torch->-r requirements-runtime.txt (line 36)) (1.13.1)
+Requirement already satisfied: fsspec in /home/elicer/.local/lib/python3.10/site-packages (from torch->-r requirements-runtime.txt (line 36)) (2026.9.0)
+Requirement already satisfied: filelock in /home/elicer/.local/lib/python3.10/site-packages (from torch->-r requirements-runtime.txt (line 36)) (4.1.0)
+Requirement already satisfied: nvidia-cublas-cu12==12.1.3.1 in /home/elicer/.local/lib/python3.10/site-packages (from torch->-r requirements-runtime.txt (line 36)) (12.1.3.1)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.1.105 in /home/elicer/.local/lib/python3.10/site-packages (from torch->-r requirements-runtime.txt (line 36)) (12.1.105)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.1.105 in /home/elicer/.local/lib/python3.10/site-packages (from torch->-r requirements-runtime.txt (line 36)) (12.1.105)
+Requirement already satisfied: nvidia-nvtx-cu12==12.1.105 in /home/elicer/.local/lib/python3.10/site-packages (from torch->-r requirements-runtime.txt (line 36)) (12.1.105)
+Requirement already satisfied: nvidia-cusparse-cu12==12.1.0.106 in /home/elicer/.local/lib/python3.10/site-packages (from torch->-r requirements-runtime.txt (line 36)) (12.1.0.106)
+Requirement already satisfied: nvidia-nccl-cu12==2.21.5 in /home/elicer/.local/lib/python3.10/site-packages (from torch->-r requirements-runtime.txt (line 36)) (2.21.5)
+Requirement already satisfied: triton==3.1.0 in /home/elicer/.local/lib/python3.10/site-packages (from torch->-r requirements-runtime.txt (line 36)) (3.1.0)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.1.105 in /home/elicer/.local/lib/python3.10/site-packages (from torch->-r requirements-runtime.txt (line 36)) (12.1.105)
+Requirement already satisfied: typing-extensions>=4.8.0 in /home/elicer/.local/lib/python3.10/site-packages (from torch->-r requirements-runtime.txt (line 36)) (4.16.0)
+Requirement already satisfied: nvidia-cufft-cu12==11.0.2.54 in /home/elicer/.local/lib/python3.10/site-packages (from torch->-r requirements-runtime.txt (line 36)) (11.0.2.54)
+Requirement already satisfied: nvidia-cudnn-cu12==9.1.0.70 in /home/elicer/.local/lib/python3.10/site-packages (from torch->-r requirements-runtime.txt (line 36)) (9.1.0.70)
+Requirement already satisfied: networkx in /home/elicer/.local/lib/python3.10/site-packages (from torch->-r requirements-runtime.txt (line 36)) (3.4.2)
+Requirement already satisfied: nvidia-cusolver-cu12==11.4.5.107 in /home/elicer/.local/lib/python3.10/site-packages (from torch->-r requirements-runtime.txt (line 36)) (11.4.5.107)
+Requirement already satisfied: nvidia-curand-cu12==10.3.2.106 in /home/elicer/.local/lib/python3.10/site-packages (from torch->-r requirements-runtime.txt (line 36)) (10.3.2.106)
+Requirement already satisfied: nvidia-nvjitlink-cu12 in /home/elicer/.local/lib/python3.10/site-packages (from nvidia-cusolver-cu12==11.4.5.107->torch->-r requirements-runtime.txt (line 36)) (12.9.86)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /home/elicer/.local/lib/python3.10/site-packages (from sympy==1.13.1->torch->-r requirements-runtime.txt (line 36)) (1.3.0)
+Requirement already satisfied: tensorboard-data-server<0.8.0,>=0.7.0 in /home/elicer/.local/lib/python3.10/site-packages (from tensorboard>=2.13->-r requirements-runtime.txt (line 44)) (0.7.2)
+Requirement already satisfied: packaging in /home/elicer/.local/lib/python3.10/site-packages (from tensorboard>=2.13->-r requirements-runtime.txt (line 44)) (26.3)
+Requirement already satisfied: grpcio<2.0,>=1.74.0 in /home/elicer/.local/lib/python3.10/site-packages (from tensorboard>=2.13->-r requirements-runtime.txt (line 44)) (1.85.1)
+Requirement already satisfied: absl-py>=0.4 in /home/elicer/.local/lib/python3.10/site-packages (from tensorboard>=2.13->-r requirements-runtime.txt (line 44)) (2.5.1)
+Requirement already satisfied: setuptools>=41.0.0 in /usr/lib/python3/dist-packages (from tensorboard>=2.13->-r requirements-runtime.txt (line 44)) (59.6.0)
+Requirement already satisfied: markdown>=2.6.8 in /home/elicer/.local/lib/python3.10/site-packages (from tensorboard>=2.13->-r requirements-runtime.txt (line 44)) (3.10.3)
+Requirement already satisfied: pillow in /home/elicer/.local/lib/python3.10/site-packages (from tensorboard>=2.13->-r requirements-runtime.txt (line 44)) (12.3.0)
+Requirement already satisfied: protobuf<8.0.0,>=6.31.1 in /home/elicer/.local/lib/python3.10/site-packages (from tensorboard>=2.13->-r requirements-runtime.txt (line 44)) (7.36.2)
+Requirement already satisfied: werkzeug>=1.0.1 in /home/elicer/.local/lib/python3.10/site-packages (from tensorboard>=2.13->-r requirements-runtime.txt (line 44)) (3.1.9)
+Requirement already satisfied: iniconfig>=2 in /home/elicer/.local/lib/python3.10/site-packages (from pytest>=7.4->-r requirements-runtime.txt (line 47)) (2.3.1)
+Requirement already satisfied: pluggy<2,>=1.6 in /home/elicer/.local/lib/python3.10/site-packages (from pytest>=7.4->-r requirements-runtime.txt (line 47)) (1.7.0)
+Requirement already satisfied: tomli>=2 in /home/elicer/.local/lib/python3.10/site-packages (from pytest>=7.4->-r requirements-runtime.txt (line 47)) (2.5.0)
+Requirement already satisfied: exceptiongroup>=1 in /home/elicer/.local/lib/python3.10/site-packages (from pytest>=7.4->-r requirements-runtime.txt (line 47)) (1.3.1)
+Requirement already satisfied: pygments>=2.15 in /home/elicer/.local/lib/python3.10/site-packages (from pytest>=7.4->-r requirements-runtime.txt (line 47)) (2.21.0)
+Requirement already satisfied: cloudpickle>=3.0 in /home/elicer/.local/lib/python3.10/site-packages (from joblib>=1.2.0->scikit-learn>=1.2->-r requirements-runtime.txt (line 35)) (3.1.2)
+Requirement already satisfied: six>=1.6 in /home/elicer/.local/lib/python3.10/site-packages (from python-dateutil>=2.8.2->pandas>=2.0->-r requirements-runtime.txt (line 32)) (1.17.0)
+Requirement already satisfied: markupsafe>=2.1.1 in /home/elicer/.local/lib/python3.10/site-packages (from werkzeug>=1.0.1->tensorboard>=2.13->-r requirements-runtime.txt (line 44)) (3.0.3)
+Defaulting to user installation because normal site-packages is not writeable
+Requirement already satisfied: psutil in /home/elicer/.local/lib/python3.10/site-packages (7.2.2)
+Requirement already satisfied: tabulate in /home/elicer/.local/lib/python3.10/site-packages (0.10.0)
+Requirement already satisfied: thop in /home/elicer/.local/lib/python3.10/site-packages (0.1.1.post2209072238)
+Requirement already satisfied: plotly in /home/elicer/.local/lib/python3.10/site-packages (7.1.0)
+Requirement already satisfied: torch in /home/elicer/.local/lib/python3.10/site-packages (from thop) (2.5.1+cu121)
+Requirement already satisfied: narwhals>=1.15.1 in /home/elicer/.local/lib/python3.10/site-packages (from plotly) (2.28.0)
+Requirement already satisfied: packaging in /home/elicer/.local/lib/python3.10/site-packages (from plotly) (26.3)
+Requirement already satisfied: networkx in /home/elicer/.local/lib/python3.10/site-packages (from torch->thop) (3.4.2)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.1.105 in /home/elicer/.local/lib/python3.10/site-packages (from torch->thop) (12.1.105)
+Requirement already satisfied: filelock in /home/elicer/.local/lib/python3.10/site-packages (from torch->thop) (4.1.0)
+Requirement already satisfied: nvidia-cudnn-cu12==9.1.0.70 in /home/elicer/.local/lib/python3.10/site-packages (from torch->thop) (9.1.0.70)
+Requirement already satisfied: nvidia-cusolver-cu12==11.4.5.107 in /home/elicer/.local/lib/python3.10/site-packages (from torch->thop) (11.4.5.107)
+Requirement already satisfied: nvidia-cusparse-cu12==12.1.0.106 in /home/elicer/.local/lib/python3.10/site-packages (from torch->thop) (12.1.0.106)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.1.105 in /home/elicer/.local/lib/python3.10/site-packages (from torch->thop) (12.1.105)
+Requirement already satisfied: fsspec in /home/elicer/.local/lib/python3.10/site-packages (from torch->thop) (2026.9.0)
+Requirement already satisfied: nvidia-nccl-cu12==2.21.5 in /home/elicer/.local/lib/python3.10/site-packages (from torch->thop) (2.21.5)
+Requirement already satisfied: nvidia-cufft-cu12==11.0.2.54 in /home/elicer/.local/lib/python3.10/site-packages (from torch->thop) (11.0.2.54)
+Requirement already satisfied: nvidia-nvtx-cu12==12.1.105 in /home/elicer/.local/lib/python3.10/site-packages (from torch->thop) (12.1.105)
+Requirement already satisfied: nvidia-curand-cu12==10.3.2.106 in /home/elicer/.local/lib/python3.10/site-packages (from torch->thop) (10.3.2.106)
+Requirement already satisfied: typing-extensions>=4.8.0 in /home/elicer/.local/lib/python3.10/site-packages (from torch->thop) (4.16.0)
+Requirement already satisfied: triton==3.1.0 in /home/elicer/.local/lib/python3.10/site-packages (from torch->thop) (3.1.0)
+Requirement already satisfied: sympy==1.13.1 in /home/elicer/.local/lib/python3.10/site-packages (from torch->thop) (1.13.1)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.1.105 in /home/elicer/.local/lib/python3.10/site-packages (from torch->thop) (12.1.105)
+Requirement already satisfied: nvidia-cublas-cu12==12.1.3.1 in /home/elicer/.local/lib/python3.10/site-packages (from torch->thop) (12.1.3.1)
+Requirement already satisfied: jinja2 in /home/elicer/.local/lib/python3.10/site-packages (from torch->thop) (3.1.6)
+Requirement already satisfied: nvidia-nvjitlink-cu12 in /home/elicer/.local/lib/python3.10/site-packages (from nvidia-cusolver-cu12==11.4.5.107->torch->thop) (12.9.86)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /home/elicer/.local/lib/python3.10/site-packages (from sympy==1.13.1->torch->thop) (1.3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in /home/elicer/.local/lib/python3.10/site-packages (from jinja2->torch->thop) (3.0.3)
+== 2) 데이터 준비: ml1m ==
+reference: ml1m, seed 1, recorded 2026-10-21
+
+dataset
+  [ok  ] n_interactions_kept            expected     999611   got     999611
+  [ok  ] n_users                        expected       6040   got       6040
+  [ok  ] n_items                        expected       3416   got       3416
+  [ok  ] n_train                        expected     799721   got     799721
+  [ok  ] n_valid                        expected      99895   got      99895
+  [ok  ] n_test                         expected      99995   got      99995
+  [ok  ] n_items_head                   expected        683   got        683
+  [ok  ] n_items_tail                   expected       2733   got       2733
+  [ok  ] n_users_with_tail_test_item    expected       5079   got       5079
+
+prepare_data arguments
+  [ok  ] min_rating                     expected        0.0   got        0.0
+  [ok  ] k_core                         expected          5   got          5
+  [ok  ] split                          expected   temporal   got   temporal
+  [ok  ] partition                      expected        two   got        two
+  [ok  ] seed                           expected          0   got          0
+
+======================================================================
+everything matches the reference
+== 3) 학습: ml1m (resumable: 끝난 run 은 건너뜀) ==
+3 run(s) planned
+
+  [skip] coserec-5pct-BPR-s1
+  [skip] coserec-5pct-LightGCN-s1
+  [run ] coserec-5pct-SASRec-s1
+
+[1/3] coserec-5pct-BPR-s1: already done, skipping
+[2/3] coserec-5pct-LightGCN-s1: already done, skipping
+[3/3] coserec-5pct-SASRec-s1
+    done in 1h51m
+
+======================================================================
+1 completed, 2 skipped, 0 failed in 1h51m
+
+results table: /home/elicer/Benchmarking-Cleaning-and-Augmentation/results/results.csv
+== 4) 채점: ml1m ==
+                run_name backbone  method  seed  recall@10  ndcg@10    arp@10  gini@10  coverage@10  tail_recall@10  recall@20  ndcg@20    arp@20  gini@20  coverage@20  tail_recall@20  recall@50  ndcg@50    arp@50  gini@50  coverage@50  tail_recall@50
+     coserec-5pct-BPR-s1      BPR coserec     1     0.0589   0.0797 1268.9066   0.8852       0.4991          0.0081     0.1042   0.0912 1159.9478   0.8579       0.6104          0.0190     0.2096   0.1241 1002.4101   0.8104       0.7547          0.0584
+coserec-5pct-LightGCN-s1 LightGCN coserec     1     0.0619   0.0807 1158.7754   0.8637       0.5287          0.0118     0.1087   0.0925 1064.6483   0.8338       0.6470          0.0258     0.2167   0.1261  932.1294   0.7837       0.8006          0.0738
+  coserec-5pct-SASRec-s1   SASRec coserec     1     0.1816   0.2179  674.1416   0.7170       0.6891          0.0952     0.2774   0.2426  636.1782   0.6694       0.7924          0.1668     0.4316   0.2928  593.1617   0.6026       0.9110          0.3038
+
+appended to /home/elicer/Benchmarking-Cleaning-and-Augmentation/results/results.csv (3 rows total)
+========================================
+ 완료. results/results.csv
+========================================
+dataset backbone  method  recall@20  ndcg@20      arp@20  gini@20  coverage@20  tail_recall@20
+   ml1m      BPR coserec   0.104211 0.091230 1159.947773 0.857940     0.610363        0.019024
+   ml1m LightGCN coserec   0.108668 0.092504 1064.648253 0.833846     0.646956        0.025807
+   ml1m   SASRec coserec   0.277383 0.242558  636.178237 0.669441     0.792447        0.166834
+EXIT=0

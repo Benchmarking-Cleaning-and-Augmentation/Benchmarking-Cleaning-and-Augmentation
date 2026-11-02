@@ -1,0 +1,14 @@
+start 07:05:32
+LightGCN grid exit=0 08:45:04
+SASRec grid exit=0 08:45:04
+BPR process gone 08:45:04
+runs_amazon/coserec-5pct-BPR-s1/topk.csv
+runs_amazon/coserec-5pct-LightGCN-s1/topk.csv
+runs_amazon/coserec-5pct-SASRec-s1/topk.csv
+                run_name backbone  method  seed  recall@10  ndcg@10   arp@10  gini@10  coverage@10  tail_recall@10  recall@20  ndcg@20   arp@20  gini@20  coverage@20  tail_recall@20  recall@50  ndcg@50   arp@50  gini@50  coverage@50  tail_recall@50
+     coserec-5pct-BPR-s1      BPR coserec     1     0.0459   0.0244 421.8616   0.9282       0.6427          0.0056     0.0699   0.0304 360.2421   0.9089       0.7952          0.0110     0.1153   0.0394 285.5526   0.8760       0.9381          0.0210
+coserec-5pct-LightGCN-s1 LightGCN coserec     1     0.0544   0.0293 378.5685   0.9420       0.4683          0.0062     0.0817   0.0361 318.3329   0.9194       0.6333          0.0124     0.1315   0.0459 247.9887   0.8768       0.8501          0.0275
+  coserec-5pct-SASRec-s1   SASRec coserec     1     0.1007   0.0568 318.2940   0.8724       0.8000          0.0292     0.1432   0.0675 287.8895   0.8604       0.8804          0.0434     0.2187   0.0824 246.3769   0.8348       0.9524          0.0726
+
+appended to /home/elicer/Benchmarking-Cleaning-and-Augmentation/results/results_amazon.csv (3 rows total)
+FINAL EXIT=0 08:45:54

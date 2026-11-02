@@ -14,6 +14,10 @@
 # baseline 같이   : METHODS="baseline coserec" bash ...   (보통은 coserec 만 — 네 담당)
 set -euo pipefail
 
+# python 이 없고 python3 만 있는 서버 대응
+PY="${PY:-$(command -v python || command -v python3)}"
+PIP="$PY -m pip"
+
 DATASETS="${DATASETS:-ml1m}"   # Amazon 은 coserec_amazon.sh 로 병렬 실행 (A100 놀지 않게)
 BACKBONES="${BACKBONES:-BPR LightGCN SASRec}"
 METHODS="${METHODS:-coserec}"   # 네 담당은 coserec 뿐. baseline 은 윤지 몫(이미 돌려둠).
@@ -29,20 +33,20 @@ echo "========================================"
 
 echo "== 1) 의존성 설치 =="
 # A100 은 CUDA 12.x. 서버 CUDA 가 다르면 https://pytorch.org/get-started/locally/ 참고.
-pip install torch --index-url https://download.pytorch.org/whl/cu121
-pip install -r requirements.txt --no-deps
-pip install -r requirements-runtime.txt
+$PIP install torch --index-url https://download.pytorch.org/whl/cu121
+$PIP install -r requirements.txt --no-deps
+$PIP install -r requirements-runtime.txt
 # RecBole 가 바닥 서버에서 import 하는 선택적 의존성 (Colab 엔 기본 설치됨)
-pip install psutil tabulate thop plotly
+$PIP install psutil tabulate thop plotly
 
 prepare_ml1m() {
   if [ ! -f data/ml1m/train.csv ]; then
     mkdir -p data/raw/ml
     (cd data/raw/ml && wget -q https://files.grouplens.org/datasets/movielens/ml-1m.zip \
        && unzip -q -o ml-1m.zip)
-    python src/prepare_data.py --raw data/raw/ml/ml-1m/ratings.dat --out data/ml1m
+    "$PY" src/prepare_data.py --raw data/raw/ml/ml-1m/ratings.dat --out data/ml1m
   fi
-  python check_reference.py --data data/ml1m --data_only
+  "$PY" check_reference.py --data data/ml1m --data_only
 }
 
 prepare_amazon() {
@@ -53,7 +57,7 @@ prepare_amazon() {
     for S in train valid test; do
       wget -q -O "data/raw/amazon/$CAT.$S.csv.gz" "$BASE/$CAT.$S.csv.gz"
     done
-    python src/prepare_presplit.py \
+    "$PY" src/prepare_presplit.py \
       --train data/raw/amazon/$CAT.train.csv.gz \
       --valid data/raw/amazon/$CAT.valid.csv.gz \
       --test  data/raw/amazon/$CAT.test.csv.gz \
@@ -70,17 +74,17 @@ for DS in $DATASETS; do
   esac
 
   echo "== 3) 학습: $DS (resumable: 끝난 run 은 건너뜀) =="
-  python run_grid.py --data "data/$DS" --methods $METHODS --backbones $BACKBONES \
+  "$PY" run_grid.py --data "data/$DS" --methods $METHODS --backbones $BACKBONES \
       --seeds "$SEED" --budget_frac "$BUDGET_FRAC" --device cuda --quiet
 
   echo "== 4) 채점: $DS =="
-  python src/evaluate.py --data "data/$DS" --run runs/* --results results/results.csv
+  "$PY" src/evaluate.py --data "data/$DS" --run runs/* --results results/results.csv
 done
 
 echo "========================================"
 echo " 완료. results/results.csv"
 echo "========================================"
-python - <<'PY'
+"$PY" - <<'PY'
 import pandas as pd
 df = pd.read_csv("results/results.csv")
 def ds(p):  # data_dir 에서 데이터셋 이름만

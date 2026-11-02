@@ -29,3 +29,11 @@ __pycache__/
 .pytest_cache/
 saved/
 .ipynb_checkpoints/
+
+# coserec_amazon.sh / amazon_parallel.sh 가 ML 쪽과 분리해서 쓰는 run/log 디렉터리
+runs_amazon/
+logs_amazon/
+# 실행 드라이버 로그
+*_run.log
+amazon_parallel.log
+amazon_grid_*.log

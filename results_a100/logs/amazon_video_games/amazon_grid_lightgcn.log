@@ -1,0 +1,11 @@
+1 run(s) planned
+
+  [run ] coserec-5pct-LightGCN-s1
+
+[1/1] coserec-5pct-LightGCN-s1
+    done in 1h39m
+
+======================================================================
+1 completed, 0 skipped, 0 failed in 1h39m
+
+results table: /home/elicer/Benchmarking-Cleaning-and-Augmentation/results/results_amazon.csv

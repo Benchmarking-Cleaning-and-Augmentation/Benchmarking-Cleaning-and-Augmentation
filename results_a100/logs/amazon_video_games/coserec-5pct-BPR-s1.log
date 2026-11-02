@@ -1,0 +1,219 @@
+
+$ /usr/bin/python3 /home/elicer/Benchmarking-Cleaning-and-Augmentation/src/interventions/coserec.py --data /home/elicer/Benchmarking-Cleaning-and-Augmentation/data/amazon_video_games --out /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs_amazon/coserec-5pct-BPR-s1 --seed 1 --budget_frac 0.05
+{
+  "method": "coserec",
+  "direction": "both",
+  "budget_requested": 31253,
+  "n_edits_actual": 31253,
+  "n_train_before": 625062,
+  "n_train_after": 640689,
+  "seed": 1,
+  "data_dir": "/home/elicer/Benchmarking-Cleaning-and-Augmentation/data/amazon_video_games",
+  "operator": "insert+substitute",
+  "similarity": "cooccurrence_cosine",
+  "top_n": 20,
+  "sub_frac": 0.5,
+  "user_weighting": "history_length"
+}
+
+$ /usr/bin/python3 /home/elicer/Benchmarking-Cleaning-and-Augmentation/src/run_backbone.py --data /home/elicer/Benchmarking-Cleaning-and-Augmentation/data/amazon_video_games --run /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs_amazon/coserec-5pct-BPR-s1 --backbone BPR --seed 1 --topk 50 --device cuda --config /home/elicer/Benchmarking-Cleaning-and-Augmentation/config/bpr.yaml --eval_step 5 --stopping_step 4
+command line args [--data /home/elicer/Benchmarking-Cleaning-and-Augmentation/data/amazon_video_games --run /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs_amazon/coserec-5pct-BPR-s1 --backbone BPR --seed 1 --topk 50 --device cuda --config /home/elicer/Benchmarking-Cleaning-and-Augmentation/config/bpr.yaml --eval_step 5 --stopping_step 4] will not be used in RecBole
+/home/elicer/.local/lib/python3.10/site-packages/recbole/data/dataset/dataset.py:648: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=0, inplace=True)
+/home/elicer/.local/lib/python3.10/site-packages/recbole/data/dataset/dataset.py:650: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=feat[field].mean(), inplace=True)
+02 Nov 06:00    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'uniform', 'sample_num': 1, 'alpha': 1.0, 'dynamic': False, 'candidate_num': 0}]
+02 Nov 06:00    INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+/home/elicer/.local/lib/python3.10/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler(enabled=self.enable_scaler)
+02 Nov 06:00    INFO  epoch 0 training [time: 1.96s, train loss: 216.4484]
+02 Nov 06:00    INFO  epoch 1 training [time: 1.49s, train loss: 189.0027]
+02 Nov 06:00    INFO  epoch 2 training [time: 1.51s, train loss: 137.2692]
+02 Nov 06:00    INFO  epoch 3 training [time: 1.49s, train loss: 109.1163]
+02 Nov 06:00    INFO  epoch 4 training [time: 1.48s, train loss: 92.7561]
+02 Nov 06:02    INFO  epoch 4 evaluating [time: 126.76s, valid_score: 0.027200]
+02 Nov 06:02    INFO  valid result: 
+ndcg@20 : 0.0272
+02 Nov 06:02    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs_amazon/coserec-5pct-BPR-s1/recbole_ckpt/BPR-Nov-02-2026_06-00-15.pth
+02 Nov 06:02    INFO  epoch 5 training [time: 2.45s, train loss: 81.0545]
+02 Nov 06:02    INFO  epoch 6 training [time: 2.08s, train loss: 71.6163]
+02 Nov 06:02    INFO  epoch 7 training [time: 2.08s, train loss: 64.2491]
+02 Nov 06:02    INFO  epoch 8 training [time: 2.27s, train loss: 57.9039]
+02 Nov 06:02    INFO  epoch 9 training [time: 2.15s, train loss: 52.4105]
+02 Nov 06:06    INFO  epoch 9 evaluating [time: 224.90s, valid_score: 0.032300]
+02 Nov 06:06    INFO  valid result: 
+ndcg@20 : 0.0323
+02 Nov 06:06    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs_amazon/coserec-5pct-BPR-s1/recbole_ckpt/BPR-Nov-02-2026_06-00-15.pth
+02 Nov 06:06    INFO  epoch 10 training [time: 2.03s, train loss: 47.5990]
+02 Nov 06:06    INFO  epoch 11 training [time: 1.98s, train loss: 43.1237]
+02 Nov 06:06    INFO  epoch 12 training [time: 2.03s, train loss: 39.6488]
+02 Nov 06:06    INFO  epoch 13 training [time: 2.14s, train loss: 36.2875]
+02 Nov 06:06    INFO  epoch 14 training [time: 2.15s, train loss: 33.3022]
+02 Nov 06:10    INFO  epoch 14 evaluating [time: 221.44s, valid_score: 0.034800]
+02 Nov 06:10    INFO  valid result: 
+ndcg@20 : 0.0348
+02 Nov 06:10    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs_amazon/coserec-5pct-BPR-s1/recbole_ckpt/BPR-Nov-02-2026_06-00-15.pth
+02 Nov 06:10    INFO  epoch 15 training [time: 2.14s, train loss: 30.5833]
+02 Nov 06:10    INFO  epoch 16 training [time: 2.08s, train loss: 27.9892]
+02 Nov 06:10    INFO  epoch 17 training [time: 2.09s, train loss: 25.9286]
+02 Nov 06:10    INFO  epoch 18 training [time: 2.10s, train loss: 23.9186]
+02 Nov 06:10    INFO  epoch 19 training [time: 2.08s, train loss: 22.0075]
+02 Nov 06:14    INFO  epoch 19 evaluating [time: 222.72s, valid_score: 0.036800]
+02 Nov 06:14    INFO  valid result: 
+ndcg@20 : 0.0368
+02 Nov 06:14    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs_amazon/coserec-5pct-BPR-s1/recbole_ckpt/BPR-Nov-02-2026_06-00-15.pth
+02 Nov 06:14    INFO  epoch 20 training [time: 2.13s, train loss: 20.4574]
+02 Nov 06:14    INFO  epoch 21 training [time: 2.06s, train loss: 18.9460]
+02 Nov 06:14    INFO  epoch 22 training [time: 2.08s, train loss: 17.7110]
+02 Nov 06:14    INFO  epoch 23 training [time: 2.08s, train loss: 16.4795]
+02 Nov 06:14    INFO  epoch 24 training [time: 2.07s, train loss: 15.3318]
+02 Nov 06:18    INFO  epoch 24 evaluating [time: 222.98s, valid_score: 0.038400]
+02 Nov 06:18    INFO  valid result: 
+ndcg@20 : 0.0384
+02 Nov 06:18    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs_amazon/coserec-5pct-BPR-s1/recbole_ckpt/BPR-Nov-02-2026_06-00-15.pth
+02 Nov 06:18    INFO  epoch 25 training [time: 2.13s, train loss: 14.3946]
+02 Nov 06:18    INFO  epoch 26 training [time: 2.09s, train loss: 13.4555]
+02 Nov 06:18    INFO  epoch 27 training [time: 2.09s, train loss: 12.6721]
+02 Nov 06:18    INFO  epoch 28 training [time: 2.05s, train loss: 11.6952]
+02 Nov 06:18    INFO  epoch 29 training [time: 2.12s, train loss: 11.0353]
+02 Nov 06:22    INFO  epoch 29 evaluating [time: 229.08s, valid_score: 0.040000]
+02 Nov 06:22    INFO  valid result: 
+ndcg@20 : 0.04
+02 Nov 06:22    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs_amazon/coserec-5pct-BPR-s1/recbole_ckpt/BPR-Nov-02-2026_06-00-15.pth
+02 Nov 06:22    INFO  epoch 30 training [time: 2.21s, train loss: 10.4283]
+02 Nov 06:22    INFO  epoch 31 training [time: 2.15s, train loss: 9.9424]
+02 Nov 06:22    INFO  epoch 32 training [time: 2.18s, train loss: 9.3595]
+02 Nov 06:22    INFO  epoch 33 training [time: 2.26s, train loss: 8.7869]
+02 Nov 06:22    INFO  epoch 34 training [time: 2.26s, train loss: 8.3267]
+02 Nov 06:26    INFO  epoch 34 evaluating [time: 239.53s, valid_score: 0.040800]
+02 Nov 06:26    INFO  valid result: 
+ndcg@20 : 0.0408
+02 Nov 06:26    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs_amazon/coserec-5pct-BPR-s1/recbole_ckpt/BPR-Nov-02-2026_06-00-15.pth
+02 Nov 06:26    INFO  epoch 35 training [time: 2.20s, train loss: 7.9067]
+02 Nov 06:26    INFO  epoch 36 training [time: 2.11s, train loss: 7.5138]
+02 Nov 06:26    INFO  epoch 37 training [time: 2.10s, train loss: 7.1653]
+02 Nov 06:26    INFO  epoch 38 training [time: 2.16s, train loss: 6.8393]
+02 Nov 06:26    INFO  epoch 39 training [time: 2.12s, train loss: 6.4710]
+02 Nov 06:30    INFO  epoch 39 evaluating [time: 241.07s, valid_score: 0.041300]
+02 Nov 06:30    INFO  valid result: 
+ndcg@20 : 0.0413
+02 Nov 06:30    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs_amazon/coserec-5pct-BPR-s1/recbole_ckpt/BPR-Nov-02-2026_06-00-15.pth
+02 Nov 06:30    INFO  epoch 40 training [time: 2.12s, train loss: 6.1865]
+02 Nov 06:30    INFO  epoch 41 training [time: 1.99s, train loss: 5.9223]
+02 Nov 06:30    INFO  epoch 42 training [time: 2.12s, train loss: 5.7147]
+02 Nov 06:30    INFO  epoch 43 training [time: 2.15s, train loss: 5.4160]
+02 Nov 06:30    INFO  epoch 44 training [time: 2.35s, train loss: 5.2421]
+02 Nov 06:34    INFO  epoch 44 evaluating [time: 230.28s, valid_score: 0.041700]
+02 Nov 06:34    INFO  valid result: 
+ndcg@20 : 0.0417
+02 Nov 06:34    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs_amazon/coserec-5pct-BPR-s1/recbole_ckpt/BPR-Nov-02-2026_06-00-15.pth
+02 Nov 06:34    INFO  epoch 45 training [time: 2.18s, train loss: 5.0093]
+02 Nov 06:34    INFO  epoch 46 training [time: 2.13s, train loss: 4.8424]
+02 Nov 06:34    INFO  epoch 47 training [time: 2.54s, train loss: 4.5883]
+02 Nov 06:34    INFO  epoch 48 training [time: 2.09s, train loss: 4.4012]
+02 Nov 06:34    INFO  epoch 49 training [time: 2.16s, train loss: 4.2608]
+02 Nov 06:38    INFO  epoch 49 evaluating [time: 256.95s, valid_score: 0.042600]
+02 Nov 06:38    INFO  valid result: 
+ndcg@20 : 0.0426
+02 Nov 06:38    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs_amazon/coserec-5pct-BPR-s1/recbole_ckpt/BPR-Nov-02-2026_06-00-15.pth
+02 Nov 06:39    INFO  epoch 50 training [time: 2.37s, train loss: 4.1771]
+02 Nov 06:39    INFO  epoch 51 training [time: 2.34s, train loss: 3.9900]
+02 Nov 06:39    INFO  epoch 52 training [time: 2.15s, train loss: 3.8938]
+02 Nov 06:39    INFO  epoch 53 training [time: 2.04s, train loss: 3.7295]
+02 Nov 06:39    INFO  epoch 54 training [time: 2.14s, train loss: 3.6340]
+02 Nov 06:42    INFO  epoch 54 evaluating [time: 226.21s, valid_score: 0.042600]
+02 Nov 06:42    INFO  valid result: 
+ndcg@20 : 0.0426
+02 Nov 06:42    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs_amazon/coserec-5pct-BPR-s1/recbole_ckpt/BPR-Nov-02-2026_06-00-15.pth
+02 Nov 06:42    INFO  epoch 55 training [time: 2.10s, train loss: 3.5184]
+02 Nov 06:42    INFO  epoch 56 training [time: 2.06s, train loss: 3.4070]
+02 Nov 06:43    INFO  epoch 57 training [time: 1.92s, train loss: 3.3031]
+02 Nov 06:43    INFO  epoch 58 training [time: 1.93s, train loss: 3.1812]
+02 Nov 06:43    INFO  epoch 59 training [time: 1.96s, train loss: 3.1011]
+02 Nov 06:46    INFO  epoch 59 evaluating [time: 228.29s, valid_score: 0.042800]
+02 Nov 06:46    INFO  valid result: 
+ndcg@20 : 0.0428
+02 Nov 06:46    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs_amazon/coserec-5pct-BPR-s1/recbole_ckpt/BPR-Nov-02-2026_06-00-15.pth
+02 Nov 06:46    INFO  epoch 60 training [time: 1.98s, train loss: 3.0669]
+02 Nov 06:46    INFO  epoch 61 training [time: 1.93s, train loss: 2.9602]
+02 Nov 06:46    INFO  epoch 62 training [time: 1.92s, train loss: 2.8271]
+02 Nov 06:47    INFO  epoch 63 training [time: 2.15s, train loss: 2.7273]
+02 Nov 06:47    INFO  epoch 64 training [time: 2.10s, train loss: 2.6874]
+02 Nov 06:50    INFO  epoch 64 evaluating [time: 230.50s, valid_score: 0.043000]
+02 Nov 06:50    INFO  valid result: 
+ndcg@20 : 0.043
+02 Nov 06:50    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs_amazon/coserec-5pct-BPR-s1/recbole_ckpt/BPR-Nov-02-2026_06-00-15.pth
+02 Nov 06:50    INFO  epoch 65 training [time: 2.15s, train loss: 2.6354]
+02 Nov 06:50    INFO  epoch 66 training [time: 2.10s, train loss: 2.5467]
+02 Nov 06:51    INFO  epoch 67 training [time: 2.18s, train loss: 2.5159]
+02 Nov 06:51    INFO  epoch 68 training [time: 2.12s, train loss: 2.3994]
+02 Nov 06:51    INFO  epoch 69 training [time: 2.48s, train loss: 2.3416]
+02 Nov 06:54    INFO  epoch 69 evaluating [time: 228.11s, valid_score: 0.043100]
+02 Nov 06:54    INFO  valid result: 
+ndcg@20 : 0.0431
+02 Nov 06:54    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs_amazon/coserec-5pct-BPR-s1/recbole_ckpt/BPR-Nov-02-2026_06-00-15.pth
+02 Nov 06:54    INFO  epoch 70 training [time: 2.13s, train loss: 2.3088]
+02 Nov 06:54    INFO  epoch 71 training [time: 2.45s, train loss: 2.2376]
+02 Nov 06:55    INFO  epoch 72 training [time: 2.04s, train loss: 2.1919]
+02 Nov 06:55    INFO  epoch 73 training [time: 2.20s, train loss: 2.1682]
+02 Nov 06:55    INFO  epoch 74 training [time: 2.18s, train loss: 2.1151]
+02 Nov 06:58    INFO  epoch 74 evaluating [time: 229.37s, valid_score: 0.043400]
+02 Nov 06:58    INFO  valid result: 
+ndcg@20 : 0.0434
+02 Nov 06:58    INFO  Saving current: /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs_amazon/coserec-5pct-BPR-s1/recbole_ckpt/BPR-Nov-02-2026_06-00-15.pth
+02 Nov 06:58    INFO  epoch 75 training [time: 2.15s, train loss: 2.0490]
+02 Nov 06:58    INFO  epoch 76 training [time: 2.11s, train loss: 2.0643]
+02 Nov 06:59    INFO  epoch 77 training [time: 2.13s, train loss: 1.9440]
+02 Nov 06:59    INFO  epoch 78 training [time: 2.16s, train loss: 1.8940]
+02 Nov 06:59    INFO  epoch 79 training [time: 2.15s, train loss: 1.8311]
+02 Nov 07:02    INFO  epoch 79 evaluating [time: 225.84s, valid_score: 0.043200]
+02 Nov 07:02    INFO  valid result: 
+ndcg@20 : 0.0432
+02 Nov 07:02    INFO  epoch 80 training [time: 2.10s, train loss: 1.8339]
+02 Nov 07:02    INFO  epoch 81 training [time: 2.09s, train loss: 1.8292]
+02 Nov 07:02    INFO  epoch 82 training [time: 2.08s, train loss: 1.8019]
+02 Nov 07:02    INFO  epoch 83 training [time: 2.06s, train loss: 1.7340]
+02 Nov 07:03    INFO  epoch 84 training [time: 2.12s, train loss: 1.7329]
+02 Nov 07:08    INFO  epoch 84 evaluating [time: 307.59s, valid_score: 0.043100]
+02 Nov 07:08    INFO  valid result: 
+ndcg@20 : 0.0431
+02 Nov 07:08    INFO  epoch 85 training [time: 3.62s, train loss: 1.6733]
+02 Nov 07:08    INFO  epoch 86 training [time: 3.23s, train loss: 1.6503]
+02 Nov 07:08    INFO  epoch 87 training [time: 3.31s, train loss: 1.6240]
+02 Nov 07:08    INFO  epoch 88 training [time: 3.35s, train loss: 1.6086]
+02 Nov 07:08    INFO  epoch 89 training [time: 3.36s, train loss: 1.5498]
+02 Nov 07:19    INFO  epoch 89 evaluating [time: 641.91s, valid_score: 0.043200]
+02 Nov 07:19    INFO  valid result: 
+ndcg@20 : 0.0432
+02 Nov 07:19    INFO  epoch 90 training [time: 3.24s, train loss: 1.5896]
+02 Nov 07:19    INFO  epoch 91 training [time: 3.33s, train loss: 1.5153]
+02 Nov 07:19    INFO  epoch 92 training [time: 3.24s, train loss: 1.4978]
+02 Nov 07:19    INFO  epoch 93 training [time: 3.34s, train loss: 1.4383]
+02 Nov 07:19    INFO  epoch 94 training [time: 3.41s, train loss: 1.4205]
+02 Nov 07:30    INFO  epoch 94 evaluating [time: 640.36s, valid_score: 0.043100]
+02 Nov 07:30    INFO  valid result: 
+ndcg@20 : 0.0431
+02 Nov 07:30    INFO  epoch 95 training [time: 3.48s, train loss: 1.4288]
+02 Nov 07:30    INFO  epoch 96 training [time: 3.26s, train loss: 1.3724]
+02 Nov 07:30    INFO  epoch 97 training [time: 3.28s, train loss: 1.4196]
+02 Nov 07:30    INFO  epoch 98 training [time: 3.32s, train loss: 1.3389]
+02 Nov 07:30    INFO  epoch 99 training [time: 3.39s, train loss: 1.3435]
+02 Nov 07:41    INFO  epoch 99 evaluating [time: 642.65s, valid_score: 0.042900]
+02 Nov 07:41    INFO  valid result: 
+ndcg@20 : 0.0429
+02 Nov 07:41    INFO  Finished training, best eval result in epoch 74
+RecBole 1.2.1 shims applied -> numpy 2.2.6: restored 21 removed alias(es) | scipy 1.15.3: restored dok_matrix._update
+pandas 2.3.3: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+restored the best validation epoch (74) from BPR-Nov-02-2026_06-00-15.pth
+top-50 lists for 94762 users -> /home/elicer/Benchmarking-Cleaning-and-Augmentation/runs_amazon/coserec-5pct-BPR-s1/topk.csv
+best validation NDCG@20: 0.0434

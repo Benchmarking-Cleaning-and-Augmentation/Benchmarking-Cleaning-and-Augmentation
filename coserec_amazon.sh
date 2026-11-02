@@ -17,19 +17,31 @@
 # 두 프로세스가 같은 파일에 동시에 쓰는 충돌을 피한다). 마지막에 합치면 된다.
 set -euo pipefail
 
+# python 이 없고 python3 만 있는 서버 대응
+PY="${PY:-$(command -v python || command -v python3)}"
+PIP="$PY -m pip"
+
 DS=amazon_video_games
 BACKBONES="${BACKBONES:-BPR LightGCN SASRec}"
 METHODS="${METHODS:-coserec}"
 BUDGET_FRAC="${BUDGET_FRAC:-0.05}"
 SEED="${SEED:-1}"
 RESULTS="${RESULTS:-results/results_amazon.csv}"
+# run/log 디렉터리도 ML 쪽(runs/, logs/)과 분리: run 이름에 데이터셋이 안 들어가서
+# 같은 runs/ 를 쓰면 ML 의 coserec-5pct-BPR-s1 과 이름이 겹친다.
+RUNS="${RUNS:-runs_amazon}"
+LOGS="${LOGS:-logs_amazon}"
+# 동료 Amazon baseline 과 같은 학습 설정 (manifest: eval_step 5, stopping_step 4).
+# 검증 1회가 ~4분이라 매 epoch 검증하면 백본당 수 시간이 더 걸린다.
+EVAL_STEP="${EVAL_STEP:-5}"
+STOPPING_STEP="${STOPPING_STEP:-4}"
 
 if [ "${INSTALL_DEPS:-0}" = "1" ]; then
   echo "== 의존성 설치 =="
-  pip install torch --index-url https://download.pytorch.org/whl/cu121
-  pip install -r requirements.txt --no-deps
-  pip install -r requirements-runtime.txt
-  pip install psutil tabulate thop plotly
+  $PIP install torch --index-url https://download.pytorch.org/whl/cu121
+  $PIP install -r requirements.txt --no-deps
+  $PIP install -r requirements-runtime.txt
+  $PIP install psutil tabulate thop plotly
 fi
 
 if [ ! -f "data/$DS/train.csv" ]; then
@@ -45,16 +57,18 @@ echo " results   -> $RESULTS"
 echo "========================================"
 
 echo "== 학습 (resumable: 끝난 run 은 건너뜀) =="
-python run_grid.py --data "data/$DS" --methods $METHODS --backbones $BACKBONES \
-    --seeds "$SEED" --budget_frac "$BUDGET_FRAC" --device cuda --quiet
+"$PY" run_grid.py --data "data/$DS" --methods $METHODS --backbones $BACKBONES \
+    --seeds "$SEED" --budget_frac "$BUDGET_FRAC" --device cuda --quiet \
+    --runs "$RUNS" --logs "$LOGS" --results "$RESULTS" \
+    --eval_step "$EVAL_STEP" --stopping_step "$STOPPING_STEP"
 
 echo "== 채점 -> $RESULTS =="
-python src/evaluate.py --data "data/$DS" --run runs/${DS}-* --results "$RESULTS"
+"$PY" src/evaluate.py --data "data/$DS" --run "$RUNS"/* --results "$RESULTS"
 
 echo "========================================"
 echo " Amazon 완료: $RESULTS"
 echo "========================================"
-python - "$RESULTS" <<'PY'
+"$PY" - "$RESULTS" <<'PY'
 import sys, pandas as pd
 df = pd.read_csv(sys.argv[1])
 cols = ["backbone", "method", "recall@20", "ndcg@20",
