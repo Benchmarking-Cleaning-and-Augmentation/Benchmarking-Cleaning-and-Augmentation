@@ -33,4 +33,5 @@ python3 src/run_backbone.py --data data/ml1m --run runs/coserec-5pct-BPR-s1 --ba
 (`run_grid.py` 로 만든 run 이라면 `train_edited.csv` 를 만드는 정확한 명령은 각 run 의
 `manifest.json` 과 `run_grid.py` 의 개입 단계 참고.)
 
-top-200 은 이미 `method/coserec` 의 `results_a100/runs/*/*/topk200.csv.xz` 에 있다.
+top-200 목록은 이미 뽑아 두었다: 이 브랜치의 `<dataset>/<run>/topk200.csv.xz`
+(`pd.read_csv` 로 바로 읽힘, rank 1~50 은 `results_a100` 의 top-50 과 동일함을 확인).
