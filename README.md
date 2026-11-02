@@ -114,7 +114,7 @@ setsid nohup bash amazon_parallel.sh > amazon_parallel.log 2>&1 &
 | `runs/<dataset>/<run>/topk.csv.xz` | top-50 추천 목록. `pd.read_csv`로 바로 읽히고, 재학습 없이 재채점할 수 있음 |
 | `logs/<dataset>/` | run별 학습 로그 |
 
-**체크포인트와 top-200 목록**은 코드 기록과 섞이지 않게 별도 브랜치 [`artifacts/coserec-a100-ckpt`](../../tree/artifacts/coserec-a100-ckpt)에 있습니다(약 440MB, main에 merge하지 마세요). top-200의 1~50위는 위 top-50과 똑같은 것을 확인했습니다. 체크포인트에서 재학습 없이 원하는 K만큼 다시 뽑으려면 `run_backbone.py --export_only <ckpt> --topk_out <파일>`을 쓰면 됩니다. `train_edited.csv`는 `--seed 1`로 똑같이 다시 만들 수 있습니다.
+**체크포인트와 top-200 목록**은 코드 기록과 섞이지 않게 별도 브랜치 [`artifacts/coserec-a100-ckpt`](https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/tree/artifacts/coserec-a100-ckpt)에 있습니다(약 440MB, main에 merge하지 마세요). top-200의 1~50위는 위 top-50과 똑같은 것을 확인했습니다. 체크포인트에서 재학습 없이 원하는 K만큼 다시 뽑으려면 `run_backbone.py --export_only <ckpt> --topk_out <파일>`을 쓰면 됩니다. `train_edited.csv`는 `--seed 1`로 똑같이 다시 만들 수 있습니다.
 
 ---
 
