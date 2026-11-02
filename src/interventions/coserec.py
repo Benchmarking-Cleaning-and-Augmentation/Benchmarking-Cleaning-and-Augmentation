@@ -3,49 +3,55 @@
 CoSeRec (Liu et al., 2021) augments interaction sequences with *informative*
 operators driven by item correlations, rather than the purely random crop / mask
 / reorder of earlier contrastive methods. Its two informative operators are
-Substitute (replace an item with a correlated one) and Insert (add a correlated
-item next to an existing one).
+**Insert** (add a correlated item next to an existing one) and **Substitute**
+(replace an existing item with a correlated one). This file implements both.
 
 This study isolates the effect of the data edit alone, so CoSeRec is adapted
 into a data-level preprocessing step rather than a training-time contrastive
-objective. This file implements the **Insert** operator, which is the one that
-purely *adds* interactions and therefore maps cleanly onto ``direction="add"``
-under the shared edit budget. (Substitute removes and adds at once; it would be
-a ``direction="both"`` variant and is left for later.)
+objective:
+
+* **Insert** adds a correlated interaction            -> pure addition.
+* **Substitute** removes an item and adds a correlated one in its place
+  -> one removal + one addition.
+
+A run therefore both adds and removes, so its ``direction`` is ``both`` and the
+edit budget counts the symmetric difference: a substitution is two edits (the
+removed pair and the added pair), an insertion is one. ``--sub_frac`` is the
+fraction of the edit budget spent on substitution (0 = Insert only, the v1
+behaviour; 1 = Substitute only).
 
 Item correlation
 ----------------
-CoSeRec picks the inserted item from an item-similarity model. Here similarity is
-the **item-item cosine over training co-occurrence**: two items are related when
-they appear in the same user's training history, and the cosine normalises that
-by each item's own frequency so a blockbuster is not everyone's neighbour. This
-keeps the method dependency-light, CPU-only and deterministic, and it reads only
-the training split, so it never sees validation or test.
+Similarity is the **item-item cosine over training co-occurrence**: two items are
+related when they appear in the same user's training history, normalised by each
+item's own frequency so a blockbuster is not everyone's neighbour. Dependency
+-light, CPU-only, deterministic, and reads only the training split.
 
 Contract compliance
 -------------------
-* Reads ``train.csv`` only. Popularity for the *bias yardstick* is never
-  recomputed (co-occurrence here is the method's own internal signal, not the
-  evaluation yardstick in ``item_stats.csv``).
-* Never inserts a pair already observed for a user, nor any pair held out in
-  valid/test (``contract.heldout_pairs``); ``write_outputs`` also rejects a leak
-  centrally.
-* Fabricated interactions are stamped inside the user's own training time span,
-  so they stay in the training period and do not pile up at the sequence end
-  where a sequential backbone would weight them most.
+* Reads ``train.csv`` only; popularity for the bias yardstick is never recomputed.
+* Never fabricates a pair already observed for a user, nor one held out in
+  valid/test (``contract.heldout_pairs``).
+* A substitution never removes a user's last remaining interaction, so no user is
+  emptied (which would stop a sequential backbone).
+* Fabricated interactions are stamped inside the user's own training time span.
 * Deterministic given ``--seed``.
 
 Usage
 -----
     python src/interventions/coserec.py \
         --data data/ml1m --out runs/coserec_K5pct_seed1 \
-        --budget_frac 0.05 --seed 1
+        --budget_frac 0.05 --seed 1                 # insert + substitute (50/50)
+
+    ... --sub_frac 0      # Insert only
+    ... --sub_frac 1      # Substitute only
 """
 
 from __future__ import annotations
 
 import argparse
 import sys
+from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -60,6 +66,7 @@ from contract import (  # noqa: E402
     TIME,
     USER,
     add_standard_args,
+    count_edits,
     heldout_pairs,
     load_inputs,
     write_outputs,
@@ -124,16 +131,16 @@ def apply(
     rng: np.random.Generator,
     heldout: set | None = None,
     top_n: int = 20,
+    sub_frac: float = 0.5,
     max_tries: int = 50,
 ) -> pd.DataFrame:
-    """Insert ``budget`` correlated interactions and return the edited split.
+    """Return the edited split after Insert + Substitute under the edit budget.
 
-    Users are chosen with probability proportional to their history length, which
-    is how CoSeRec concentrates augmentation on the sequences that can carry it.
-    For each insertion an anchor item is drawn from the user's history and a
-    correlated neighbour of that anchor is sampled by similarity. A candidate is
-    rejected if the user already has that item, if it is held out, or if this run
-    already inserted it, and resampled.
+    ``sub_frac`` of the budget is spent on substitution (two edits each) and the
+    rest on insertion (one edit each). Users are chosen with probability
+    proportional to their history length, as CoSeRec concentrates augmentation on
+    the sequences that can carry it; the item inserted or substituted in is a
+    similarity-weighted neighbour of an item the user already has.
     """
     if budget <= 0:
         return train.copy()
@@ -142,56 +149,105 @@ def apply(
     neighbor_idx, neighbor_weight, item_list = build_neighbors(train, top_n)
     item_arr = np.array(item_list, dtype=object)
 
-    # Per-user history as item positions, and the set of observed pairs to avoid.
-    user_pos: dict[str, np.ndarray] = {}
-    observed: set[tuple[str, str]] = set(map(tuple, train[[USER, ITEM]].to_numpy()))
+    train = train.reset_index(drop=True)
+    item_col = train[ITEM].to_numpy()
+
+    rows_by_user: dict[str, list[int]] = defaultdict(list)
+    for ridx, user in enumerate(train[USER].to_numpy()):
+        rows_by_user[user].append(ridx)
+
+    observed: set[tuple] = set(map(tuple, train[[USER, ITEM]].to_numpy()))
     if heldout:
         observed |= heldout
-    for user, group in train.groupby(USER, sort=False):
-        user_pos[user] = items.get_indexer(group[ITEM])
 
-    users = np.array(list(user_pos.keys()), dtype=object)
-    lengths = np.array([len(user_pos[u]) for u in users], dtype=float)
+    users = np.array(list(rows_by_user.keys()), dtype=object)
+    lengths = np.array([len(rows_by_user[u]) for u in users], dtype=float)
     user_p = lengths / lengths.sum()
+    remaining = {u: len(rows_by_user[u]) for u in users}
 
-    # Timestamps stay inside each user's own training span, as random_add does.
     spans = train.groupby(USER)[TIME].agg(["min", "max"])
+    med_rating = float(train[RATING].median()) if len(train) else 1.0
 
-    collected: list[tuple[str, str, int]] = []  # (user, item, timestamp)
+    # Two edits per substitution, one per insertion, so they sum to the budget.
+    n_sub = int(round(budget * sub_frac)) // 2
+    n_ins = budget - 2 * n_sub
+
+    def neighbour_of(item_value) -> object | None:
+        pos = items.get_loc(item_value)
+        neigh = neighbor_idx[pos]
+        if len(neigh) == 0:
+            return None
+        weight = neighbor_weight[pos]
+        pick = neigh[rng.integers(len(neigh))] if weight is None else rng.choice(
+            neigh, p=weight
+        )
+        return item_arr[pick]
+
+    def stamp(user) -> int:
+        lo, hi = int(spans.at[user, "min"]), int(spans.at[user, "max"])
+        return int(rng.integers(lo, hi + 1)) if hi > lo else lo
+
+    remove_rows: set[int] = set()
+    added: list[tuple] = []  # (user, item, timestamp)
+
+    # --- Substitute: remove one of the user's items, add a correlated one ---
+    done = 0
     for _ in range(max_tries):
-        need = budget - len(collected)
-        if need <= 0:
+        if done >= n_sub:
             break
-        cand_users = rng.choice(users, size=need * 2, p=user_p)
-        for user in cand_users:
-            if len(collected) >= budget:
+        cand = rng.choice(users, size=(n_sub - done) * 3 + 1, p=user_p)
+        for user in cand:
+            if done >= n_sub:
                 break
-            hist = user_pos[user]
-            anchor = hist[rng.integers(len(hist))]
-            neigh = neighbor_idx[anchor]
-            if len(neigh) == 0:
+            if remaining[user] <= 1:  # never empty a user
                 continue
-            weight = neighbor_weight[anchor]
-            choice = neigh[rng.integers(len(neigh))] if weight is None else rng.choice(
-                neigh, p=weight
-            )
-            item = item_arr[choice]
-            pair = (user, item)
+            rows = rows_by_user[user]
+            ridx = rows[rng.integers(len(rows))]
+            if ridx in remove_rows:
+                continue
+            new_item = neighbour_of(item_col[ridx])
+            if new_item is None:
+                continue
+            pair = (user, new_item)
             if pair in observed:
                 continue
             observed.add(pair)
-            lo, hi = int(spans.at[user, "min"]), int(spans.at[user, "max"])
-            ts = int(rng.integers(lo, hi + 1)) if hi > lo else lo
-            collected.append((user, item, ts))
+            remove_rows.add(ridx)
+            remaining[user] -= 1
+            added.append((user, new_item, stamp(user)))
+            done += 1
 
-    if not collected:
-        return train.copy()
+    # --- Insert: add a correlated item without removing anything ---
+    done = 0
+    for _ in range(max_tries):
+        if done >= n_ins:
+            break
+        cand = rng.choice(users, size=(n_ins - done) * 3 + 1, p=user_p)
+        for user in cand:
+            if done >= n_ins:
+                break
+            rows = rows_by_user[user]
+            ridx = rows[rng.integers(len(rows))]
+            new_item = neighbour_of(item_col[ridx])
+            if new_item is None:
+                continue
+            pair = (user, new_item)
+            if pair in observed:
+                continue
+            observed.add(pair)
+            added.append((user, new_item, stamp(user)))
+            done += 1
 
-    extra = pd.DataFrame(collected, columns=[USER, ITEM, TIME])
-    extra[RATING] = float(train[RATING].median()) if len(train) else 1.0
-    return pd.concat(
-        [train, extra[[USER, ITEM, RATING, TIME]]], ignore_index=True
-    )
+    keep_mask = np.ones(len(train), dtype=bool)
+    if remove_rows:
+        keep_mask[list(remove_rows)] = False
+    kept = train[keep_mask]
+
+    if not added:
+        return kept.reset_index(drop=True)
+    extra = pd.DataFrame(added, columns=[USER, ITEM, TIME])
+    extra[RATING] = med_rating
+    return pd.concat([kept, extra[[USER, ITEM, RATING, TIME]]], ignore_index=True)
 
 
 def main() -> None:
@@ -199,6 +255,13 @@ def main() -> None:
     add_standard_args(parser)
     parser.add_argument(
         "--top_n", type=int, default=20, help="correlated neighbours per item"
+    )
+    parser.add_argument(
+        "--sub_frac",
+        type=float,
+        default=0.5,
+        help="fraction of the edit budget spent on substitution "
+        "(0 = insert only, 1 = substitute only)",
     )
     args = parser.parse_args()
 
@@ -212,18 +275,32 @@ def main() -> None:
         rng,
         heldout=heldout_pairs(args.data),
         top_n=args.top_n,
+        sub_frac=args.sub_frac,
     )
+
+    # Direction follows what actually happened, so the contract check passes
+    # whatever the sub_frac: both operators -> "both", insert only -> "add".
+    removed, added = count_edits(train, edited)
+    if removed and added:
+        direction = "both"
+    elif added:
+        direction = "add"
+    elif removed:
+        direction = "remove"
+    else:
+        direction = "none"
 
     write_outputs(
         args,
         train=train,
         edited=edited,
         method="coserec",
-        direction="add",
+        direction=direction,
         extra={
-            "operator": "insert",
+            "operator": "insert+substitute",
             "similarity": "cooccurrence_cosine",
             "top_n": args.top_n,
+            "sub_frac": args.sub_frac,
             "user_weighting": "history_length",
         },
     )
