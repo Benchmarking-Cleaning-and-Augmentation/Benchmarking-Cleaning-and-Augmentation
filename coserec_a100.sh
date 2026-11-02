@@ -15,7 +15,8 @@
 set -euo pipefail
 
 BACKBONES="${BACKBONES:-BPR LightGCN SASRec}"
-METHODS="${METHODS:-baseline coserec}"
+METHODS="${METHODS:-coserec}"   # 네 담당은 coserec 뿐. baseline 은 윤지 몫(이미 돌려둠).
+                                # 같은 GPU 비교가 필요하면 METHODS="baseline coserec".
 BUDGET_FRAC="${BUDGET_FRAC:-0.05}"
 SEED="${SEED:-1}"
 
