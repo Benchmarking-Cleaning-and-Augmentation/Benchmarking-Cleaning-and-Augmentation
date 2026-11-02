@@ -14,7 +14,7 @@
 # baseline 같이   : METHODS="baseline coserec" bash ...   (보통은 coserec 만 — 네 담당)
 set -euo pipefail
 
-DATASETS="${DATASETS:-ml1m amazon_video_games}"
+DATASETS="${DATASETS:-ml1m}"   # Amazon 은 coserec_amazon.sh 로 병렬 실행 (A100 놀지 않게)
 BACKBONES="${BACKBONES:-BPR LightGCN SASRec}"
 METHODS="${METHODS:-coserec}"   # 네 담당은 coserec 뿐. baseline 은 윤지 몫(이미 돌려둠).
 BUDGET_FRAC="${BUDGET_FRAC:-0.05}"
