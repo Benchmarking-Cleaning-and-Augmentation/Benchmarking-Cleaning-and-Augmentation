@@ -1,0 +1,31 @@
+{
+  "method": "coserec",
+  "direction": "both",
+  "budget_requested": 39986,
+  "n_edits_actual": 39986,
+  "n_train_before": 799721,
+  "n_train_after": 819715,
+  "seed": 1,
+  "data_dir": "/home/elicer/Benchmarking-Cleaning-and-Augmentation/data/ml1m",
+  "operator": "insert+substitute",
+  "similarity": "cooccurrence_cosine",
+  "top_n": 20,
+  "sub_frac": 0.5,
+  "user_weighting": "history_length",
+  "run_name": "coserec-5pct-SASRec-s1",
+  "backbone": "SASRec",
+  "backbone_seed": 1,
+  "topk_exported": 50,
+  "epochs_configured": 300,
+  "eval_step": 1,
+  "stopping_step": 10,
+  "best_epoch": 107,
+  "best_valid_score": 0.1345,
+  "best_valid_result": {
+    "ndcg@20": 0.1345
+  },
+  "n_duplicate_pairs_in_train": 0,
+  "embedding_size": 64,
+  "learning_rate": 0.001,
+  "max_item_list_length": 50
+}

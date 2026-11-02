@@ -1,0 +1,6 @@
+651fbd48d60ae0b0edbf20a4e5fefdacf72daaba33bee37fb6ebe1e265f74299  amazon_video_games/coserec-5pct-BPR-s1/BPR-Nov-02-2026_06-00-15.pth
+06ff7b7cf23312ce509d43256dd44f9cf16154ffcafe8f075fcabd7ea0d8631c  amazon_video_games/coserec-5pct-LightGCN-s1/LightGCN-Nov-02-2026_07-06-03.pth
+f3efa52a37b209dbea1ec7079032ec6abd9e1351d435feb3212ff5620e5933c4  amazon_video_games/coserec-5pct-SASRec-s1/SASRec-Nov-02-2026_07-06-49.pth
+a0a0a1bee40dc3d5dc7ce5d6745b8c6dc3127c8b6260b533db0abe48f7e63a17  ml1m/coserec-5pct-BPR-s1/BPR-Nov-02-2026_04-28-28.pth
+60667dde1f7016446cbd847af99c2c36d0ddc72194b67a2aa473e33bc3d72de7  ml1m/coserec-5pct-LightGCN-s1/LightGCN-Nov-02-2026_04-33-14.pth
+c49fd16d4116fce906ed13eb4c67f64dbe730297e64cd30e2ac5895f5240d3a1  ml1m/coserec-5pct-SASRec-s1/SASRec-Nov-02-2026_06-00-56.pth
