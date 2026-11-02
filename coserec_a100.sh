@@ -14,7 +14,7 @@
 # coserec 만 :  METHODS="coserec" bash coserec_a100.sh
 set -euo pipefail
 
-BACKBONES="${BACKBONES:-BPR LightGCN}"
+BACKBONES="${BACKBONES:-BPR LightGCN SASRec}"
 METHODS="${METHODS:-baseline coserec}"
 BUDGET_FRAC="${BUDGET_FRAC:-0.05}"
 SEED="${SEED:-1}"
@@ -30,6 +30,8 @@ echo "== 1/4 의존성 설치 =="
 pip install torch --index-url https://download.pytorch.org/whl/cu121
 pip install -r requirements.txt --no-deps
 pip install -r requirements-runtime.txt
+# RecBole 가 바닥 서버에서 import 하는 선택적 의존성 (Colab 엔 기본 설치됨)
+pip install psutil tabulate thop plotly
 
 echo "== 2/4 ML-1M 준비 =="
 if [ ! -f data/ml1m/train.csv ]; then
