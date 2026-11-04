@@ -29,14 +29,18 @@ set -uo pipefail
 cd "$(dirname "$0")"
 [ -f .venv/bin/activate ] && . .venv/bin/activate
 
-# 여러 담당을 한 서버에서: i 번째 담당에 GPU i 를 준다
+# 여러 담당을 한 서버에서: i 번째 담당에 GPU (i mod GPU수) 를 준다.
+# 담당이 GPU 보다 많으면(예: 1장 서버에 MACHINES='3 4') 한 GPU 를 나눠 쓴다.
 if [ -n "${MACHINES:-}" ] && [ "${PLAN_ONLY:-0}" != "1" ]; then
   mkdir -p logs
-  gpu=0
+  NGPU=$(nvidia-smi -L 2>/dev/null | wc -l)
+  [ "$NGPU" -ge 1 ] || NGPU=1
+  i=0
   for m in $MACHINES; do
-    echo "담당 $m -> GPU $gpu (로그: logs/machine$m.log)"
+    gpu=$((i % NGPU))
+    echo "담당 $m -> GPU $gpu / $NGPU장 (로그: logs/machine$m.log)"
     CUDA_VISIBLE_DEVICES=$gpu MACHINE=$m MACHINES= bash "$0" > "logs/machine$m.log" 2>&1 &
-    gpu=$((gpu + 1))
+    i=$((i + 1))
     sleep 5
   done
   wait
