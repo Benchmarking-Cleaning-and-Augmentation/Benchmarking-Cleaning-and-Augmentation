@@ -37,6 +37,23 @@ Contract compliance
 * Fabricated interactions are stamped inside the user's own training time span.
 * Deterministic given ``--seed``.
 
+Timestamps (``--stamp``)
+------------------------
+Only a sequential backbone (SASRec) reads the order; BPR and LightGCN ignore it.
+
+* ``adjacent`` (default) follows the original operators' positions. An inserted
+  item is stamped one tick before the item it is correlated with, so it sits
+  immediately in front of it in the sequence, as in the reference code
+  (``Insert`` puts the similar item before the current one). A substituted item
+  takes the removed item's timestamp, so it occupies that item's position.
+* ``random`` stamps every new item uniformly inside the user's training span.
+  This is how the 2026-11-02 A100 runs were made; pass it to reproduce their
+  ``train_edited.csv`` exactly.
+
+``coserec_insert.py`` runs this file with ``sub_frac 0`` under its own method
+name: a pure addition, comparable with the ``random_add`` / ``repeat_add``
+controls at the same budget.
+
 Usage
 -----
     python src/interventions/coserec.py \
@@ -133,6 +150,7 @@ def apply(
     top_n: int = 20,
     sub_frac: float = 0.5,
     max_tries: int = 50,
+    stamp_mode: str = "adjacent",
 ) -> pd.DataFrame:
     """Return the edited split after Insert + Substitute under the edit budget.
 
@@ -151,6 +169,7 @@ def apply(
 
     train = train.reset_index(drop=True)
     item_col = train[ITEM].to_numpy()
+    time_col = train[TIME].to_numpy()
 
     rows_by_user: dict[str, list[int]] = defaultdict(list)
     for ridx, user in enumerate(train[USER].to_numpy()):
@@ -183,9 +202,17 @@ def apply(
         )
         return item_arr[pick]
 
-    def stamp(user) -> int:
+    def stamp(user, ridx: int, op: str) -> int:
         lo, hi = int(spans.at[user, "min"]), int(spans.at[user, "max"])
-        return int(rng.integers(lo, hi + 1)) if hi > lo else lo
+        if stamp_mode == "random":
+            return int(rng.integers(lo, hi + 1)) if hi > lo else lo
+        anchor = int(time_col[ridx])
+        if op == "substitute":
+            return anchor
+        # One tick earlier puts the new item right in front of its anchor once
+        # sorted. At the very start of the span that would leave the span, so the
+        # anchor's own stamp is used; the stable sort then places it just after.
+        return anchor - 1 if anchor - 1 >= lo else anchor
 
     remove_rows: set[int] = set()
     added: list[tuple] = []  # (user, item, timestamp)
@@ -214,7 +241,7 @@ def apply(
             observed.add(pair)
             remove_rows.add(ridx)
             remaining[user] -= 1
-            added.append((user, new_item, stamp(user)))
+            added.append((user, new_item, stamp(user, ridx, "substitute")))
             done += 1
 
     # --- Insert: add a correlated item without removing anything ---
@@ -235,7 +262,7 @@ def apply(
             if pair in observed:
                 continue
             observed.add(pair)
-            added.append((user, new_item, stamp(user)))
+            added.append((user, new_item, stamp(user, ridx, "insert")))
             done += 1
 
     keep_mask = np.ones(len(train), dtype=bool)
@@ -250,7 +277,7 @@ def apply(
     return pd.concat([kept, extra[[USER, ITEM, RATING, TIME]]], ignore_index=True)
 
 
-def main() -> None:
+def main(method: str = "coserec", default_sub_frac: float = 0.5) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     add_standard_args(parser)
     parser.add_argument(
@@ -259,9 +286,16 @@ def main() -> None:
     parser.add_argument(
         "--sub_frac",
         type=float,
-        default=0.5,
+        default=default_sub_frac,
         help="fraction of the edit budget spent on substitution "
         "(0 = insert only, 1 = substitute only)",
+    )
+    parser.add_argument(
+        "--stamp",
+        choices=("adjacent", "random"),
+        default="adjacent",
+        help="timestamp for new items: next to the source item (adjacent) or "
+        "anywhere in the user's span (random, the 2026-11-02 A100 runs)",
     )
     args = parser.parse_args()
 
@@ -276,6 +310,7 @@ def main() -> None:
         heldout=heldout_pairs(args.data),
         top_n=args.top_n,
         sub_frac=args.sub_frac,
+        stamp_mode=args.stamp,
     )
 
     # Direction follows what actually happened, so the contract check passes
@@ -294,14 +329,15 @@ def main() -> None:
         args,
         train=train,
         edited=edited,
-        method="coserec",
+        method=method,
         direction=direction,
         extra={
-            "operator": "insert+substitute",
+            "operator": "insert" if args.sub_frac == 0 else "insert+substitute",
             "similarity": "cooccurrence_cosine",
             "top_n": args.top_n,
             "sub_frac": args.sub_frac,
             "user_weighting": "history_length",
+            "stamp": args.stamp,
         },
     )
 

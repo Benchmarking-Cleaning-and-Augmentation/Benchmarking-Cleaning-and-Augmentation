@@ -89,6 +89,21 @@ CoSeRec(Liu et al., 2021)은 아이템 상관관계를 기준으로 시퀀스를
 3. 인기도로 깎은 유사도: 유사도를 인기도^α로 나눠, α 값에 따른 정확도와 편향의 균형 곡선 그리기
 4. `sub_frac`(0 / 0.5 / 1)과 예산(1 / 5 / 10%) ablation, seed 3개
 
+## 6.1 2차 실험 (2026-11-04~): Insert 단독 + seed 3개
+
+제안서상 증강은 "같은 수만큼 추가"이므로 **본 조건은 Insert만(`coserec_insert`, `sub_frac 0`, direction `add`)** 으로 하고, 위 Insert+Substitute(`coserec`)는 변형 조건으로 둡니다.
+
+- **timestamp 수정** (`--stamp adjacent`, 기본값): 원본 CoSeRec 코드처럼 Insert는 기준 아이템 바로 앞, Substitute는 지운 아이템의 시각을 물려받습니다. 순서를 보는 SASRec에만 영향이 있습니다.
+- **Insert+Substitute(`coserec`)는 seed 1만 참고용으로 둡니다.** BPR/LightGCN은 위 A100 결과를 그대로 씁니다(timestamp를 쓰지 않으므로 영향 없음). SASRec은 A100 결과가 `--stamp random`(유저 기간 안 무작위)이라 폐기하고, 수정된 timestamp로 seed 1만 다시 돌립니다.
+- GPU는 맞추지 않기로 했습니다 (팀 결정).
+- 새로 돌릴 20 run: `coserec_insert` × BPR/LightGCN/SASRec × seed 1~3, `coserec` × SASRec × seed 1, 각각 ML-1M/Amazon.
+
+```bash
+bash server_setup.sh                                   # 새 서버 1회 (환경, 데이터)
+PLAN_ONLY=1 N_MACHINES=4 bash server_run.sh            # 배분표 보기
+MACHINE=1 N_MACHINES=4 bash server_run.sh              # 서버마다 번호만 다르게
+```
+
 ## 7. 재현
 
 ```bash
