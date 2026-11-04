@@ -34,13 +34,15 @@ cd "$(dirname "$0")"
 # 담당이 GPU 보다 많으면(예: 1장 서버에 MACHINES='3 4') 한 GPU 를 나눠 쓴다.
 if [ -n "${MACHINES:-}" ] && [ "${PLAN_ONLY:-0}" != "1" ]; then
   mkdir -p logs
-  NGPU=$(nvidia-smi -L 2>/dev/null | wc -l)
+  # 'GPU n:' 줄만 센다 (MIG 조각은 그 아래 'MIG ...' 줄로 따로 나온다)
+  NGPU=$(nvidia-smi -L 2>/dev/null | grep -c '^GPU ')
   [ "$NGPU" -ge 1 ] || NGPU=1
+  N_LOCAL=$(echo $MACHINES | wc -w)
   i=0
   for m in $MACHINES; do
     gpu=$((i % NGPU))
     echo "담당 $m -> GPU $gpu / $NGPU장 (로그: logs/machine$m.log)"
-    CUDA_VISIBLE_DEVICES=$gpu MACHINE=$m MACHINES= bash "$0" > "logs/machine$m.log" 2>&1 &
+    N_LOCAL=$N_LOCAL CUDA_VISIBLE_DEVICES=$gpu MACHINE=$m MACHINES= bash "$0" > "logs/machine$m.log" 2>&1 &
     i=$((i + 1))
     sleep 5
   done
@@ -57,6 +59,14 @@ BUDGET_FRAC="${BUDGET_FRAC:-0.05}"
 KEEP_CKPT="${KEEP_CKPT:-1}"
 SEEDS="${SEEDS:-1 2 3}"     # coserec_insert 의 seed. 모든 서버에서 같은 값이어야 한다
 MIX_SEEDS="${MIX_SEEDS:-1}" # coserec(반반) 의 seed. BPR/LightGCN seed 1 은 A100 결과를 쓰므로 제외
+
+# 동시에 도는 학습 프로세스끼리 CPU 코어를 나눠 쓴다. torch 는 기본으로 코어를 전부
+# 잡아서, 한 서버에 프로세스가 여러 개면 서로 빼앗느라 CPU 위주인 ML-1M run 이 느려진다.
+if [ -z "${OMP_NUM_THREADS:-}" ]; then
+  OMP_NUM_THREADS=$(( $(nproc) / (PARALLEL * ${N_LOCAL:-1}) ))
+  [ "$OMP_NUM_THREADS" -ge 1 ] || OMP_NUM_THREADS=1
+  export OMP_NUM_THREADS MKL_NUM_THREADS=$OMP_NUM_THREADS
+fi
 
 plan() {
   python - "$MACHINE" "$N_MACHINES" "${PLAN_ONLY:-0}" "$SEEDS" "$MIX_SEEDS" <<'PY'
