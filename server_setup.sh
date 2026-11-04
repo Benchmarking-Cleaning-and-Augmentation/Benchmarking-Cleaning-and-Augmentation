@@ -52,9 +52,12 @@ else
   DRV=$(nvidia-smi | grep -oE "CUDA Version: [0-9]+\.[0-9]+" | grep -oE "[0-9]+\.[0-9]+" || echo 12.8)
   CU=$(python -c "v=tuple(map(int,'$DRV'.split('.'))); print('cu128' if v>=(12,8) else 'cu126' if v>=(12,6) else 'cu124' if v>=(12,4) else 'cu121' if v>=(12,1) else 'cu118')")
   echo "드라이버 CUDA $DRV -> torch $CU 휠"
-  # --ignore-installed: 이미지에 CPU 전용 torch 가 있으면 pip 가 '이미 설치됨'으로
-  # 건너뛰므로, venv 안에 CUDA 빌드를 따로 깐다
-  python -m pip install -q --ignore-installed torch --index-url "https://download.pytorch.org/whl/$CU"
+  # 이미지에 CPU 전용 torch 가 있으면 pip 가 '이미 설치됨'으로 건너뛰므로 그때만
+  # --ignore-installed 로 venv 안에 CUDA 빌드를 따로 깐다. 3~4GB 라 진행률을 보여준다.
+  FORCE=""
+  python -c "import torch" 2>/dev/null && FORCE="--ignore-installed"
+  echo "torch 다운로드 (CUDA 라이브러리 포함 3~4GB, 회선에 따라 5~15분)"
+  python -m pip install $FORCE --progress-bar on torch --index-url "https://download.pytorch.org/whl/$CU"
 fi
 python - <<'PY'
 import platform, torch
