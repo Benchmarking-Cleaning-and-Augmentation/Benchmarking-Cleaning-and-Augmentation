@@ -6,7 +6,7 @@
 # 하는 일
 #   1) 시스템 패키지 (python3-venv, tmux, xz)
 #   2) .venv 생성. --system-site-packages 라서 이미지에 깔린 CUDA torch 를 그대로 씀
-#   3) torch 가 CUDA 를 못 쓰면 cu128 휠 설치 (aarch64 휠도 같은 인덱스에 있음)
+#   3) torch 가 CUDA 를 못 쓰면 드라이버 CUDA 버전에 맞는 휠 설치 (cu128~cu118)
 #   4) RecBole 와 런타임 의존성 (README "설치 주의사항": --no-deps 필수)
 #   5) ML-1M, Amazon Video Games 데이터 준비 + ML-1M 기준값 대조
 #   6) coserec_insert 1 run 을 dry-run 으로 계획만 확인
@@ -32,7 +32,11 @@ echo "== 3) torch =="
 if python -c "import torch, sys; sys.exit(0 if torch.cuda.is_available() else 1)" 2>/dev/null; then
   echo "이미지에 CUDA torch 있음, 그대로 씀"
 else
-  python -m pip install -q torch --index-url https://download.pytorch.org/whl/cu128
+  # 드라이버가 지원하는 최대 CUDA 버전(nvidia-smi 오른쪽 위)에 맞는 휠을 고른다
+  DRV=$(nvidia-smi | grep -oE "CUDA Version: [0-9]+\.[0-9]+" | grep -oE "[0-9]+\.[0-9]+" || echo 0)
+  CU=$(python -c "v=tuple(map(int,'$DRV'.split('.'))); print('cu128' if v>=(12,8) else 'cu126' if v>=(12,6) else 'cu124' if v>=(12,4) else 'cu121' if v>=(12,1) else 'cu118')")
+  echo "드라이버 CUDA $DRV -> torch $CU 휠"
+  python -m pip install -q torch --index-url "https://download.pytorch.org/whl/$CU"
 fi
 python - <<'PY'
 import platform, torch
