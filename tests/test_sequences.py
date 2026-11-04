@@ -244,13 +244,8 @@ def test_validate_catches_an_empty_table(splits):
     assert any("came out empty" in problem for problem in problems)
 
 
-def test_a_user_dropped_from_train_entirely_is_reported_not_ignored():
-    """An aggressive cleaning method can remove a user's whole history.
-
-    A sequential model cannot serve that user: there is no history to read. The
-    general backbones still would, from a randomly initialised embedding, so
-    carrying on would compare two different user sets. This must stop the run.
-    """
+def test_a_user_without_train_uses_valid_history_for_test():
+    """A valid history can serve as test input without becoming training data."""
     train = frame([("u1", "i1", 10), ("u1", "i2", 20), ("u1", "i3", 30)])
     valid = frame([("u1", "i4", 40), ("u2", "j4", 45)])
     test = frame([("u1", "i5", 50), ("u2", "j5", 55)])
@@ -258,7 +253,20 @@ def test_a_user_dropped_from_train_entirely_is_reported_not_ignored():
     built = sequences.build_sequences(train, valid, test, max_len=50)
     problems = sequences.validate(built, train, valid, test, max_len=50)
 
-    assert any("no test" in problem for problem in problems)
+    assert problems == []
+
+    # No training example is created from u2's validation interaction.
+    assert "u2" not in set(built["train"][USER])
+
+    # A single validation interaction has no preceding input history.
+    assert "u2" not in set(built["valid"][USER])
+
+    # Test input uses validation history; the test target stays separate.
+    assert set(built["test"][USER]) == {"u1", "u2"}
+    u2_test = built["test"].loc[built["test"][USER] == "u2"]
+    assert len(u2_test) == 1
+    assert u2_test.iloc[0][SEQ] == ["j4"]
+    assert u2_test.iloc[0][ITEM] == "j5"
 
 
 # --------------------------------------------------------------------------- #
@@ -301,10 +309,10 @@ def test_build_sequence_dataset_dir_lays_out_the_three_benchmark_files(splits, t
         assert split in built
 
 
-def test_build_sequence_dataset_dir_refuses_to_write_broken_tables(tmp_path):
-    """Better a SystemExit now than a forty minute run on leaked data."""
+def test_build_sequence_dataset_dir_refuses_users_without_any_history(tmp_path):
+    """A test user with neither train nor valid history must still stop the run."""
     train = frame([("u1", "i1", 10), ("u1", "i2", 20)])
-    valid = frame([("u1", "i3", 30), ("u2", "j1", 35)])
+    valid = frame([("u1", "i3", 30)])
     test = frame([("u1", "i4", 40), ("u2", "j2", 45)])
 
     with pytest.raises(SystemExit) as caught:
@@ -312,7 +320,8 @@ def test_build_sequence_dataset_dir_refuses_to_write_broken_tables(tmp_path):
             train, valid, test, tmp_path, "bench", max_len=50
         )
 
-    assert "not usable" in str(caught.value)
+    assert "no test sequence row" in str(caught.value)
+    assert not (tmp_path / "bench").exists()
 
 
 def _backbone_module():
@@ -370,3 +379,22 @@ def test_rebuilding_replaces_the_previous_dataset_dir(splits, tmp_path):
     )
 
     assert (target / "bench.train.inter").read_text(encoding="utf-8") != "stale"
+
+def test_build_sequence_dataset_dir_writes_users_with_valid_only_history(tmp_path):
+    train = frame([("u1", "i1", 10), ("u1", "i2", 20)])
+    valid = frame([("u1", "i3", 30), ("u2", "j1", 35)])
+    test = frame([("u1", "i4", 40), ("u2", "j2", 45)])
+
+    target, built = sequences.build_sequence_dataset_dir(
+        train, valid, test, tmp_path, "bench", max_len=50
+    )
+
+    assert set(built["test"][USER]) == {"u1", "u2"}
+
+    for split in ("train", "valid", "test"):
+        assert (target / f"bench.{split}.inter").exists()
+
+    lines = (target / "bench.test.inter").read_text(
+        encoding="utf-8"
+    ).splitlines()
+    assert "u2\tj1\tj2" in lines

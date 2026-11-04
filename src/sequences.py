@@ -77,8 +77,13 @@ def build_sequences(
 
     rows: dict[str, list] = {"train": [], "valid": [], "test": []}
 
-    for user, tr in h_train.items():
-        # training: every next-item decision inside the training split
+    ### Include users whose train history was removed but valid history remains.
+    users = dict.fromkeys([*h_train, *h_valid])
+
+    for user in users:
+        tr = h_train.get(user, [])
+
+    ### training: every next-item decision inside the training split
         for position in range(1, len(tr)):
             rows["train"].append((user, tr[max(0, position - max_len):position], tr[position]))
 
