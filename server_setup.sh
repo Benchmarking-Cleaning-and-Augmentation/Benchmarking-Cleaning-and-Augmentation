@@ -22,6 +22,22 @@ if command -v apt-get >/dev/null; then
   $SUDO apt-get install -y -qq python3-venv python3-pip tmux xz-utils curl >/dev/null
 fi
 
+echo "== GPU 드라이버 확인 =="
+# CUDA 툴킷은 필요 없다 (pip 의 torch 휠에 CUDA 런타임이 들어 있음). 드라이버만 있으면 된다.
+if ! command -v nvidia-smi >/dev/null || ! nvidia-smi >/dev/null 2>&1; then
+  if [ "${INSTALL_DRIVER:-0}" = "1" ] && command -v apt-get >/dev/null; then
+    $SUDO apt-get install -y -qq ubuntu-drivers-common >/dev/null
+    $SUDO ubuntu-drivers install
+    echo "드라이버 설치 끝. 'sudo reboot' 후 다시 bash server_setup.sh"
+    exit 1
+  fi
+  echo "ERROR: NVIDIA 드라이버가 없음 (nvidia-smi 실패)." >&2
+  echo "  자동 설치: INSTALL_DRIVER=1 bash server_setup.sh  -> 재부팅 -> 다시 실행" >&2
+  echo "  또는 대여 화면에서 'NVIDIA driver' / 'CUDA' 가 들어간 이미지로 다시 만들기" >&2
+  exit 1
+fi
+nvidia-smi --query-gpu=index,name,driver_version --format=csv,noheader
+
 echo "== 2) 가상환경 =="
 [ -d .venv ] || python3 -m venv --system-site-packages .venv
 # shellcheck disable=SC1091
@@ -33,10 +49,12 @@ if python -c "import torch, sys; sys.exit(0 if torch.cuda.is_available() else 1)
   echo "이미지에 CUDA torch 있음, 그대로 씀"
 else
   # 드라이버가 지원하는 최대 CUDA 버전(nvidia-smi 오른쪽 위)에 맞는 휠을 고른다
-  DRV=$(nvidia-smi | grep -oE "CUDA Version: [0-9]+\.[0-9]+" | grep -oE "[0-9]+\.[0-9]+" || echo 0)
+  DRV=$(nvidia-smi | grep -oE "CUDA Version: [0-9]+\.[0-9]+" | grep -oE "[0-9]+\.[0-9]+" || echo 12.8)
   CU=$(python -c "v=tuple(map(int,'$DRV'.split('.'))); print('cu128' if v>=(12,8) else 'cu126' if v>=(12,6) else 'cu124' if v>=(12,4) else 'cu121' if v>=(12,1) else 'cu118')")
   echo "드라이버 CUDA $DRV -> torch $CU 휠"
-  python -m pip install -q torch --index-url "https://download.pytorch.org/whl/$CU"
+  # --ignore-installed: 이미지에 CPU 전용 torch 가 있으면 pip 가 '이미 설치됨'으로
+  # 건너뛰므로, venv 안에 CUDA 빌드를 따로 깐다
+  python -m pip install -q --ignore-installed torch --index-url "https://download.pytorch.org/whl/$CU"
 fi
 python - <<'PY'
 import platform, torch
