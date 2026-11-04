@@ -1,8 +1,12 @@
 #!/usr/bin/env bash
-# CoSeRec 남은 20 run 을 서버 N 대에 나눠 돌린다 (Youngmin Im).
+# CoSeRec 남은 20 run 을 GPU N 장에 나눠 돌린다 (Youngmin Im).
+# "담당(MACHINE)" 하나 = GPU 한 장. 서버에 GPU 가 여러 장이면 MACHINES 로 여러
+# 담당을 한 번에 띄우고, 각자 CUDA_VISIBLE_DEVICES 로 GPU 를 하나씩 맡는다.
 #
-#   MACHINE=1 N_MACHINES=4 bash server_run.sh      # 서버마다 번호만 다르게
-#   PLAN_ONLY=1 N_MACHINES=4 bash server_run.sh    # 배분표만 보기
+#   (4장 서버) MACHINES="1 2 3 4" N_MACHINES=6 bash server_run.sh
+#   (2장 서버) MACHINES="5 6"     N_MACHINES=6 bash server_run.sh
+#   (1장 서버) MACHINE=1 N_MACHINES=4 bash server_run.sh
+#   PLAN_ONLY=1 N_MACHINES=6 bash server_run.sh    # 배분표만 보기
 #
 # run 목록 (각각 ml1m, amazon_video_games)
 #   coserec_insert (Insert 만)              BPR LightGCN SASRec × seed 1 2 3
@@ -24,6 +28,22 @@
 set -uo pipefail
 cd "$(dirname "$0")"
 [ -f .venv/bin/activate ] && . .venv/bin/activate
+
+# 여러 담당을 한 서버에서: i 번째 담당에 GPU i 를 준다
+if [ -n "${MACHINES:-}" ] && [ "${PLAN_ONLY:-0}" != "1" ]; then
+  mkdir -p logs
+  gpu=0
+  for m in $MACHINES; do
+    echo "담당 $m -> GPU $gpu (로그: logs/machine$m.log)"
+    CUDA_VISIBLE_DEVICES=$gpu MACHINE=$m MACHINES= bash "$0" > "logs/machine$m.log" 2>&1 &
+    gpu=$((gpu + 1))
+    sleep 5
+  done
+  wait
+  echo "이 서버의 담당 전부 끝남 $(date '+%F %T')"
+  ls -lh out/
+  exit 0
+fi
 
 MACHINE="${MACHINE:-1}"
 N_MACHINES="${N_MACHINES:-1}"
@@ -69,7 +89,19 @@ if [ "${PLAN_ONLY:-0}" = "1" ]; then plan; exit 0; fi
 
 JOBS="$(plan)"
 mkdir -p results/parts logs out
-echo "서버 $MACHINE/$N_MACHINES, 동시 $PARALLEL 개, 시작 $(date '+%F %T')"
+
+# RecBole 은 Config 를 만들 때 CUDA_VISIBLE_DEVICES 를 설정값 gpu_id(기본 0)로
+# 덮어쓴다. 그대로 두면 한 서버의 담당이 전부 GPU 0 에 몰리므로, gpu_id 만 바꾼
+# 설정 사본을 담당별로 만들어 넘긴다. 하이퍼파라미터는 그대로다.
+CONFIGS=config
+if [ -n "${CUDA_VISIBLE_DEVICES:-}" ]; then
+  CONFIGS="work/configs_gpu$CUDA_VISIBLE_DEVICES"
+  mkdir -p "$CONFIGS"
+  for y in config/*.yaml; do
+    { cat "$y"; printf "\ngpu_id: '%s'\n" "$CUDA_VISIBLE_DEVICES"; } > "$CONFIGS/$(basename "$y")"
+  done
+fi
+echo "서버 $MACHINE/$N_MACHINES, GPU ${CUDA_VISIBLE_DEVICES:-기본}, 동시 $PARALLEL 개, 시작 $(date '+%F %T')"
 echo "$JOBS" | sed 's/^/  /'
 
 run_job() {
@@ -81,7 +113,7 @@ run_job() {
   local t0=$SECONDS
   python run_grid.py --data "data/$ds" --methods "$m" --backbones "$b" --seeds "$s" \
     --budget_frac "$BUDGET_FRAC" --device cuda --quiet \
-    --runs "runs/$ds" --logs "logs/$ds" --work_dir "work/$ds" \
+    --runs "runs/$ds" --logs "logs/$ds" --work_dir "work/$ds" --configs "$CONFIGS" \
     --results "results/parts/$tag.csv" "${extra[@]}" > "logs/grid.$tag.log" 2>&1
   local rc=$?
   echo "[$(date +%T)] $tag exit=$rc ($(( (SECONDS - t0) / 60 ))분)"
@@ -96,25 +128,37 @@ while read -r ds m b s; do
 done <<< "$JOBS"
 wait
 
+# 같은 서버의 다른 담당과 폴더를 같이 쓰므로, 합치기와 묶기는 자기 run 만 다룬다
+TAG="$(python -c "print(f'{$BUDGET_FRAC * 100:g}pct')")"
+PARTS=() FILES=()
+[ -f "logs/machine$MACHINE.log" ] && FILES+=("logs/machine$MACHINE.log")
+while read -r ds m b s; do
+  [ -z "${ds:-}" ] && continue
+  part="results/parts/$ds.$m.$b.s$s.csv"
+  d="runs/$ds/$m-$TAG-$b-s$s/"
+  [ -f "$part" ] && PARTS+=("$part") && FILES+=("$part")
+  [ -f "logs/grid.$ds.$m.$b.s$s.log" ] && FILES+=("logs/grid.$ds.$m.$b.s$s.log")
+  [ -f "logs/$ds/$m-$TAG-$b-s$s.log" ] && FILES+=("logs/$ds/$m-$TAG-$b-s$s.log")
+  for f in manifest.json topk.csv; do [ -f "$d$f" ] && FILES+=("$d$f"); done
+  [ "$KEEP_CKPT" = "1" ] && [ -d "${d}recbole_ckpt" ] && FILES+=("${d}recbole_ckpt")
+done <<< "$JOBS"
+
 echo "== 결과 합치기 =="
-python - "$MACHINE" <<'PY'
-import sys, glob, pandas as pd
-parts = sorted(glob.glob("results/parts/*.csv"))
-if not parts:
-    sys.exit("results/parts 가 비어 있음: logs/grid.*.log 확인")
-df = pd.concat([pd.read_csv(p) for p in parts], ignore_index=True)
+if [ ${#PARTS[@]} -gt 0 ]; then
+  python - "$MACHINE" "${PARTS[@]}" <<'PY'
+import sys, pandas as pd
+df = pd.concat([pd.read_csv(p) for p in sys.argv[2:]], ignore_index=True)
 df.to_csv(f"results/results_m{sys.argv[1]}.csv", index=False)
 cols = ["run_name", "recall@20", "ndcg@20", "arp@20", "aplt@20",
         "tail_recall@20", "gini@20", "coverage@20"]
 print(df[[c for c in cols if c in df.columns]].to_string(index=False))
 PY
+  FILES+=("results/results_m$MACHINE.csv")
+else
+  echo "끝난 run 이 없음: logs/grid.*.log 확인"
+fi
 
 echo "== 묶기 =="
-FILES=(results logs)
-for d in runs/*/*/; do
-  for f in manifest.json topk.csv; do [ -f "$d$f" ] && FILES+=("$d$f"); done
-  [ "$KEEP_CKPT" = "1" ] && [ -d "${d}recbole_ckpt" ] && FILES+=("${d}recbole_ckpt")
-done
 tar -cJf "out/m$MACHINE.tar.xz" "${FILES[@]}"
 echo "완료 $(date '+%F %T'): $(pwd)/out/m$MACHINE.tar.xz ($(du -h "out/m$MACHINE.tar.xz" | cut -f1))"
 echo "로컬에서: scp <user>@<server>:$(pwd)/out/m$MACHINE.tar.xz ."
