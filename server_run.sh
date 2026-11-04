@@ -11,6 +11,7 @@
 # run 목록 (각각 ml1m, amazon_video_games)
 #   coserec_insert (Insert 만)              BPR LightGCN SASRec × seed 1 2 3
 #   coserec (Insert+Substitute 반반)        SASRec × seed 1   (timestamp 수정 후 재실행)
+#     MIX_SEEDS="1 2 3" 이면 반반도 seed 3개: SASRec × 1 2 3, BPR LightGCN × 2 3 (32 run)
 # coserec 반반의 BPR/LightGCN 은 A100 2026-11-02 seed 1 결과를 참고용으로 그대로 쓴다
 # (README 6.1). 그 A100 run 과 이름(coserec-5pct-SASRec-s1)이 같으니 결과를 합칠 때
 # A100 쪽 SASRec 행은 버린다.
@@ -54,13 +55,15 @@ N_MACHINES="${N_MACHINES:-1}"
 PARALLEL="${PARALLEL:-3}"
 BUDGET_FRAC="${BUDGET_FRAC:-0.05}"
 KEEP_CKPT="${KEEP_CKPT:-1}"
-SEEDS="${SEEDS:-1 2 3}"   # coserec_insert 의 seed. 모든 서버에서 같은 값이어야 한다
+SEEDS="${SEEDS:-1 2 3}"     # coserec_insert 의 seed. 모든 서버에서 같은 값이어야 한다
+MIX_SEEDS="${MIX_SEEDS:-1}" # coserec(반반) 의 seed. BPR/LightGCN seed 1 은 A100 결과를 쓰므로 제외
 
 plan() {
-  python - "$MACHINE" "$N_MACHINES" "${PLAN_ONLY:-0}" "$SEEDS" <<'PY'
+  python - "$MACHINE" "$N_MACHINES" "${PLAN_ONLY:-0}" "$SEEDS" "$MIX_SEEDS" <<'PY'
 import sys
 machine, n, show_all = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3] == "1"
 seeds = [int(s) for s in sys.argv[4].split()]
+mix_seeds = [int(s) for s in sys.argv[5].split()]
 # 예상 시간(시간), A100 80GB 2026-11-02 실측 기준 (Amazon 은 3개 병렬 실측에서 환산).
 cost = {("ml1m", "BPR"): 0.1, ("ml1m", "LightGCN"): 0.7, ("ml1m", "SASRec"): 1.5,
         ("amazon_video_games", "BPR"): 1.5, ("amazon_video_games", "LightGCN"): 1.5,
@@ -70,7 +73,11 @@ for ds in ("ml1m", "amazon_video_games"):
     for b in ("BPR", "LightGCN", "SASRec"):
         for s in seeds:
             jobs.append((ds, "coserec_insert", b, s))
-    jobs.append((ds, "coserec", "SASRec", 1))
+    for s in mix_seeds:
+        jobs.append((ds, "coserec", "SASRec", s))
+        if s != 1:
+            for b in ("BPR", "LightGCN"):
+                jobs.append((ds, "coserec", b, s))
 order = sorted(range(len(jobs)), key=lambda i: (-cost[jobs[i][0], jobs[i][2]], i))
 load, assigned = [0.0] * n, [[] for _ in range(n)]
 for i in order:
