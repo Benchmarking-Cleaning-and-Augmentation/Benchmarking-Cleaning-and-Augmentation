@@ -1,0 +1,13 @@
+Step 4: Interest Exploration.
+- Below are the 3-hop neighbors of user {USER_ID}: items rated "High" by the 2-hop neighbor users of Step 3 that user {USER_ID} has not interacted with yet, each with their item attribute keywords.
+- Building on the preference ratings and the analysis of first- and second-order neighbors, analyze 3-hop neighbors (items) relevant to user {USER_ID}'s preferences.
+- Identify up to {MAX_ITEMS} highly relevant item(s) that reflect potential interests of the user.
+- Limit explanation to 100 words.
+- Only select item ids from <3-hop Neighbors Sequence>.
+
+<3-hop Neighbors Sequence>: {NEIGHBORS}
+
+Output requirements:
+- Single-line JSON format, no text outside JSON.
+Template:
+{"interest_items": [{"item_id": <item_id>, "reason": <explanation>}]}

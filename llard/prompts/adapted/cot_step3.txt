@@ -1,0 +1,14 @@
+Step 3: Collaborative Enhancement.
+- Below are the 2-hop neighbors of user {USER_ID}: other users who also interacted with the items you rated "High" in Step 1, each with their user preference keywords.
+- Analyze 2-hop neighbors (users) similar to user {USER_ID}.
+- Please analyze the users with the most similar preferences to the current user from <2-hop Neighbors Sequence>.
+- Identify up to {MAX_USERS} highly similar user(s).
+- Limit explanation to 100 words.
+- Only select user ids from <2-hop Neighbors Sequence>.
+
+<2-hop Neighbors Sequence>: {NEIGHBORS}
+
+Output requirements:
+- Single-line JSON format, no text outside JSON.
+Template:
+{"similar_users": [{"user_id": <user_id>, "reason": <explanation>}]}
