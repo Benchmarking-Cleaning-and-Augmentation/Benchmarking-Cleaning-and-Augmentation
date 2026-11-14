@@ -1,0 +1,163 @@
+command line args [--data /workspace/Benchmarking-Cleaning-and-Augmentation/data/amazon_baby_products --run /workspace/experiments/baby_products/runs/baseline-0-LightGCN-s1 --backbone LightGCN --seed 1 --topk 50 --config /workspace/experiments/baby_products/code/method_coserec/config/lightgcn.yaml --device cpu --eval_step 5 --stopping_step 4] will not be used in RecBole
+/workspace/venvs/recsys/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:648: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/docs/dev/user_guide/migration.html#copy-on-write-cow
+  feat[field].fillna(value=0, inplace=True)
+/workspace/venvs/recsys/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:650: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/docs/dev/user_guide/migration.html#copy-on-write-cow
+  feat[field].fillna(value=feat[field].mean(), inplace=True)
+/workspace/venvs/recsys/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:2202: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:208.)
+  new_data[k] = torch.LongTensor(value)
+14 Nov 08:00    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'uniform', 'sample_num': 1, 'alpha': 1.0, 'dynamic': False, 'candidate_num': 0}]
+14 Nov 08:00    INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+/workspace/venvs/recsys/lib/python3.12/site-packages/recbole/model/general_recommender/lightgcn.py:125: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_new.cpp:668.)
+  SparseL = torch.sparse.FloatTensor(i, data, torch.Size(L.shape))
+/workspace/venvs/recsys/lib/python3.12/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler(enabled=self.enable_scaler)
+14 Nov 08:05    INFO  epoch 0 training [time: 282.49s, train loss: 201.8278]
+14 Nov 08:09    INFO  epoch 1 training [time: 271.18s, train loss: 144.5003]
+14 Nov 08:14    INFO  epoch 2 training [time: 272.53s, train loss: 136.5652]
+14 Nov 08:19    INFO  epoch 3 training [time: 273.55s, train loss: 129.6485]
+14 Nov 08:23    INFO  epoch 4 training [time: 274.58s, train loss: 122.5825]
+14 Nov 08:25    INFO  epoch 4 evaluating [time: 111.30s, valid_score: 0.014500]
+14 Nov 08:25    INFO  valid result: 
+ndcg@20 : 0.0145
+14 Nov 08:25    INFO  Saving current: /workspace/experiments/baby_products/runs/baseline-0-LightGCN-s1/recbole_ckpt/LightGCN-Nov-14-2026_08-00-41.pth
+14 Nov 08:30    INFO  epoch 5 training [time: 277.93s, train loss: 116.1352]
+14 Nov 08:34    INFO  epoch 6 training [time: 279.49s, train loss: 109.5550]
+14 Nov 08:39    INFO  epoch 7 training [time: 276.45s, train loss: 103.9723]
+14 Nov 08:44    INFO  epoch 8 training [time: 277.80s, train loss: 98.9726]
+14 Nov 08:48    INFO  epoch 9 training [time: 272.10s, train loss: 94.7506]
+14 Nov 08:50    INFO  epoch 9 evaluating [time: 109.67s, valid_score: 0.015400]
+14 Nov 08:50    INFO  valid result: 
+ndcg@20 : 0.0154
+14 Nov 08:50    INFO  Saving current: /workspace/experiments/baby_products/runs/baseline-0-LightGCN-s1/recbole_ckpt/LightGCN-Nov-14-2026_08-00-41.pth
+14 Nov 08:55    INFO  epoch 10 training [time: 275.80s, train loss: 91.6326]
+14 Nov 08:59    INFO  epoch 11 training [time: 274.22s, train loss: 88.1197]
+14 Nov 09:04    INFO  epoch 12 training [time: 274.95s, train loss: 85.2094]
+14 Nov 09:08    INFO  epoch 13 training [time: 276.62s, train loss: 82.9171]
+14 Nov 09:13    INFO  epoch 14 training [time: 278.26s, train loss: 80.6005]
+14 Nov 09:15    INFO  epoch 14 evaluating [time: 113.99s, valid_score: 0.015600]
+14 Nov 09:15    INFO  valid result: 
+ndcg@20 : 0.0156
+14 Nov 09:15    INFO  Saving current: /workspace/experiments/baby_products/runs/baseline-0-LightGCN-s1/recbole_ckpt/LightGCN-Nov-14-2026_08-00-41.pth
+14 Nov 09:20    INFO  epoch 15 training [time: 284.18s, train loss: 77.8373]
+14 Nov 09:24    INFO  epoch 16 training [time: 276.41s, train loss: 75.4720]
+14 Nov 09:29    INFO  epoch 17 training [time: 274.86s, train loss: 73.3579]
+14 Nov 09:33    INFO  epoch 18 training [time: 272.43s, train loss: 70.9887]
+14 Nov 09:38    INFO  epoch 19 training [time: 274.31s, train loss: 68.6038]
+14 Nov 09:40    INFO  epoch 19 evaluating [time: 113.15s, valid_score: 0.015700]
+14 Nov 09:40    INFO  valid result: 
+ndcg@20 : 0.0157
+14 Nov 09:40    INFO  Saving current: /workspace/experiments/baby_products/runs/baseline-0-LightGCN-s1/recbole_ckpt/LightGCN-Nov-14-2026_08-00-41.pth
+14 Nov 09:44    INFO  epoch 20 training [time: 277.44s, train loss: 66.2190]
+14 Nov 09:49    INFO  epoch 21 training [time: 273.14s, train loss: 63.6387]
+14 Nov 09:54    INFO  epoch 22 training [time: 274.60s, train loss: 60.8605]
+14 Nov 09:58    INFO  epoch 23 training [time: 271.88s, train loss: 58.3289]
+14 Nov 10:03    INFO  epoch 24 training [time: 272.37s, train loss: 55.5126]
+14 Nov 10:04    INFO  epoch 24 evaluating [time: 108.82s, valid_score: 0.016100]
+14 Nov 10:04    INFO  valid result: 
+ndcg@20 : 0.0161
+14 Nov 10:04    INFO  Saving current: /workspace/experiments/baby_products/runs/baseline-0-LightGCN-s1/recbole_ckpt/LightGCN-Nov-14-2026_08-00-41.pth
+14 Nov 10:09    INFO  epoch 25 training [time: 273.40s, train loss: 53.1920]
+14 Nov 10:13    INFO  epoch 26 training [time: 269.85s, train loss: 50.3875]
+14 Nov 10:18    INFO  epoch 27 training [time: 274.22s, train loss: 47.8312]
+14 Nov 10:23    INFO  epoch 28 training [time: 269.81s, train loss: 45.0769]
+14 Nov 10:27    INFO  epoch 29 training [time: 274.75s, train loss: 42.7796]
+14 Nov 10:29    INFO  epoch 29 evaluating [time: 113.12s, valid_score: 0.017300]
+14 Nov 10:29    INFO  valid result: 
+ndcg@20 : 0.0173
+14 Nov 10:29    INFO  Saving current: /workspace/experiments/baby_products/runs/baseline-0-LightGCN-s1/recbole_ckpt/LightGCN-Nov-14-2026_08-00-41.pth
+14 Nov 10:34    INFO  epoch 30 training [time: 274.00s, train loss: 40.3060]
+14 Nov 10:38    INFO  epoch 31 training [time: 272.31s, train loss: 38.0863]
+14 Nov 10:43    INFO  epoch 32 training [time: 271.64s, train loss: 35.7748]
+14 Nov 10:47    INFO  epoch 33 training [time: 270.87s, train loss: 33.8928]
+14 Nov 10:52    INFO  epoch 34 training [time: 272.86s, train loss: 31.9058]
+14 Nov 10:54    INFO  epoch 34 evaluating [time: 112.23s, valid_score: 0.018200]
+14 Nov 10:54    INFO  valid result: 
+ndcg@20 : 0.0182
+14 Nov 10:54    INFO  Saving current: /workspace/experiments/baby_products/runs/baseline-0-LightGCN-s1/recbole_ckpt/LightGCN-Nov-14-2026_08-00-41.pth
+14 Nov 10:58    INFO  epoch 35 training [time: 278.19s, train loss: 29.8223]
+14 Nov 11:03    INFO  epoch 36 training [time: 277.11s, train loss: 28.1734]
+14 Nov 11:07    INFO  epoch 37 training [time: 279.32s, train loss: 26.7228]
+14 Nov 11:12    INFO  epoch 38 training [time: 273.17s, train loss: 25.3600]
+14 Nov 11:17    INFO  epoch 39 training [time: 273.77s, train loss: 23.8089]
+14 Nov 11:18    INFO  epoch 39 evaluating [time: 113.81s, valid_score: 0.018900]
+14 Nov 11:18    INFO  valid result: 
+ndcg@20 : 0.0189
+14 Nov 11:18    INFO  Saving current: /workspace/experiments/baby_products/runs/baseline-0-LightGCN-s1/recbole_ckpt/LightGCN-Nov-14-2026_08-00-41.pth
+14 Nov 11:23    INFO  epoch 40 training [time: 279.32s, train loss: 22.5206]
+14 Nov 11:28    INFO  epoch 41 training [time: 272.98s, train loss: 21.4356]
+14 Nov 11:32    INFO  epoch 42 training [time: 278.39s, train loss: 20.2497]
+14 Nov 11:37    INFO  epoch 43 training [time: 276.65s, train loss: 19.0853]
+14 Nov 11:42    INFO  epoch 44 training [time: 277.18s, train loss: 18.1950]
+14 Nov 11:43    INFO  epoch 44 evaluating [time: 112.87s, valid_score: 0.019300]
+14 Nov 11:43    INFO  valid result: 
+ndcg@20 : 0.0193
+14 Nov 11:43    INFO  Saving current: /workspace/experiments/baby_products/runs/baseline-0-LightGCN-s1/recbole_ckpt/LightGCN-Nov-14-2026_08-00-41.pth
+14 Nov 11:48    INFO  epoch 45 training [time: 277.71s, train loss: 17.0868]
+14 Nov 11:53    INFO  epoch 46 training [time: 272.47s, train loss: 16.3988]
+14 Nov 11:57    INFO  epoch 47 training [time: 275.79s, train loss: 15.6424]
+14 Nov 12:02    INFO  epoch 48 training [time: 277.21s, train loss: 14.9356]
+14 Nov 12:07    INFO  epoch 49 training [time: 280.78s, train loss: 14.1438]
+14 Nov 12:08    INFO  epoch 49 evaluating [time: 111.90s, valid_score: 0.019400]
+14 Nov 12:08    INFO  valid result: 
+ndcg@20 : 0.0194
+14 Nov 12:08    INFO  Saving current: /workspace/experiments/baby_products/runs/baseline-0-LightGCN-s1/recbole_ckpt/LightGCN-Nov-14-2026_08-00-41.pth
+14 Nov 12:13    INFO  epoch 50 training [time: 274.25s, train loss: 13.3672]
+14 Nov 12:18    INFO  epoch 51 training [time: 279.47s, train loss: 12.9546]
+14 Nov 12:22    INFO  epoch 52 training [time: 274.95s, train loss: 12.2072]
+14 Nov 12:27    INFO  epoch 53 training [time: 280.09s, train loss: 11.7633]
+14 Nov 12:31    INFO  epoch 54 training [time: 277.71s, train loss: 11.2230]
+14 Nov 12:33    INFO  epoch 54 evaluating [time: 116.14s, valid_score: 0.019300]
+14 Nov 12:33    INFO  valid result: 
+ndcg@20 : 0.0193
+14 Nov 12:38    INFO  epoch 55 training [time: 279.88s, train loss: 10.7483]
+14 Nov 12:43    INFO  epoch 56 training [time: 274.34s, train loss: 10.2483]
+14 Nov 12:47    INFO  epoch 57 training [time: 281.66s, train loss: 9.9469]
+14 Nov 12:52    INFO  epoch 58 training [time: 276.46s, train loss: 9.5593]
+14 Nov 12:57    INFO  epoch 59 training [time: 279.92s, train loss: 9.0160]
+14 Nov 12:58    INFO  epoch 59 evaluating [time: 111.98s, valid_score: 0.019100]
+14 Nov 12:58    INFO  valid result: 
+ndcg@20 : 0.0191
+14 Nov 13:03    INFO  epoch 60 training [time: 281.15s, train loss: 8.8788]
+14 Nov 13:08    INFO  epoch 61 training [time: 276.76s, train loss: 8.4861]
+14 Nov 13:12    INFO  epoch 62 training [time: 279.90s, train loss: 8.1663]
+14 Nov 13:17    INFO  epoch 63 training [time: 281.21s, train loss: 7.9563]
+14 Nov 13:22    INFO  epoch 64 training [time: 282.86s, train loss: 7.4466]
+14 Nov 13:24    INFO  epoch 64 evaluating [time: 112.80s, valid_score: 0.018800]
+14 Nov 13:24    INFO  valid result: 
+ndcg@20 : 0.0188
+14 Nov 13:29    INFO  epoch 65 training [time: 285.78s, train loss: 7.2864]
+14 Nov 13:33    INFO  epoch 66 training [time: 280.28s, train loss: 7.0609]
+14 Nov 13:38    INFO  epoch 67 training [time: 282.15s, train loss: 6.8104]
+14 Nov 13:43    INFO  epoch 68 training [time: 283.51s, train loss: 6.6761]
+14 Nov 13:47    INFO  epoch 69 training [time: 287.11s, train loss: 6.3358]
+14 Nov 13:49    INFO  epoch 69 evaluating [time: 111.86s, valid_score: 0.018500]
+14 Nov 13:49    INFO  valid result: 
+ndcg@20 : 0.0185
+14 Nov 13:54    INFO  epoch 70 training [time: 282.37s, train loss: 6.1958]
+14 Nov 13:59    INFO  epoch 71 training [time: 274.95s, train loss: 6.0041]
+14 Nov 14:03    INFO  epoch 72 training [time: 282.50s, train loss: 5.9227]
+14 Nov 14:08    INFO  epoch 73 training [time: 283.51s, train loss: 5.6674]
+14 Nov 14:13    INFO  epoch 74 training [time: 282.04s, train loss: 5.5206]
+14 Nov 14:15    INFO  epoch 74 evaluating [time: 116.52s, valid_score: 0.018100]
+14 Nov 14:15    INFO  valid result: 
+ndcg@20 : 0.0181
+14 Nov 14:15    INFO  Finished training, best eval result in epoch 49
+RecBole 1.2.1 shims applied -> numpy 2.5.4: restored 22 removed alias(es) | scipy 1.18.1: restored dok_matrix._update
+pandas 3.1.1: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+restored the best validation epoch (49) from LightGCN-Nov-14-2026_08-00-41.pth
+top-50 lists for 150777 users -> /workspace/experiments/baby_products/runs/baseline-0-LightGCN-s1/topk.csv
+best validation NDCG@20: 0.0194
+              run_name backbone   method  seed  recall@10  ndcg@10   arp@10  gini@10  coverage@10  tail_recall@10  recall@20  ndcg@20   arp@20  gini@20  coverage@20  tail_recall@20  recall@50  ndcg@50   arp@50  gini@50  coverage@50  tail_recall@50
+baseline-0-LightGCN-s1 LightGCN baseline     1     0.0219   0.0115 902.7808   0.9876       0.2489          0.0006     0.0343   0.0146 776.9945   0.9820       0.3553          0.0012     0.0629   0.0202 618.2662   0.9704       0.5286          0.0024
+
+appended to /workspace/experiments/baby_products/results/baseline-0-LightGCN-s1.csv (1 rows total)
