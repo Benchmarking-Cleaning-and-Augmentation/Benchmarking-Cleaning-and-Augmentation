@@ -1,0 +1,12 @@
+{
+  "method": "baseline",
+  "direction": "none",
+  "budget_requested": 46976,
+  "n_edits_actual": 0,
+  "n_train_before": 939529,
+  "n_train_after": 939529,
+  "seed": 1,
+  "data_dir": "/home/user/Benchmarking-Cleaning-and-Augmentation/data/amazon_baby_products"
+}
+
+NOTE: asked for 46976 edits but applied 0. The matched budget comparison uses n_edits_actual.
