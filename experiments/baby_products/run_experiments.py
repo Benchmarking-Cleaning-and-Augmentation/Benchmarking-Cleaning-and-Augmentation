@@ -8,27 +8,31 @@ PY=sys.executable
 CODE=BASE/'code/method_coserec'
 METHODS=['baseline','random_drop','random_add','repeat_add','uniform_prune','coserec']
 MODELS=['BPR','LightGCN','SASRec']
+SHARDS={'A':['baseline','random_drop'], 'B':['random_add','repeat_add'], 'C':['uniform_prune','coserec']}
 ENV=dict(os.environ,PYTHONDONTWRITEBYTECODE='1',OMP_NUM_THREADS='4',OPENBLAS_NUM_THREADS='4',MKL_NUM_THREADS='4',MPLCONFIGDIR='/workspace/.cache/matplotlib')
 STATE=BASE/'training-status.json'
 def save(status):
     tmp=STATE.with_suffix('.tmp'); tmp.write_text(json.dumps(status,indent=2)+'\n'); tmp.replace(STATE)
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--methods', nargs='+', choices=METHODS, default=METHODS)
+    parser.add_argument('--methods', nargs='+', choices=METHODS, default=None)
     parser.add_argument('--backbones', nargs='+', choices=MODELS, default=MODELS)
+    parser.add_argument('--shard', choices=['A','B','C','all'], default='A')
     parser.add_argument('--device', default='cpu')
     parser.add_argument('--dry-run', action='store_true')
     args=parser.parse_args()
+    selected=args.methods if args.methods is not None else (METHODS if args.shard=='all' else SHARDS[args.shard])
     if args.dry_run:
         for model in args.backbones:
-            for method in args.methods: print(method, model, 'seed=1 budget=5% device='+args.device)
+            for method in selected: print(method, model, 'seed=1 budget=5% device='+args.device)
         return
     BASE.mkdir(parents=True,exist_ok=True)
     (BASE/'logs').mkdir(exist_ok=True)
     status={'data':str(DATA),'device':args.device,'epochs_max':300,'eval_step':5,'stopping_step':4,'seed':1,'budget_frac':0.05,'runs':{}}
     if STATE.exists(): status=json.loads(STATE.read_text())
+    status.update(shard=args.shard, planned_training_runs=len(selected)*len(args.backbones), selected_methods=selected, selected_backbones=args.backbones)
     for model in args.backbones:
-        for method in args.methods:
+        for method in selected:
             name=f'{method}-'+('0' if method=='baseline' else '5pct')+f'-{model}-s1'
             run=BASE/'runs'/name; run.mkdir(parents=True,exist_ok=True)
             result=BASE/'results'/(name+'.csv'); result.parent.mkdir(exist_ok=True)

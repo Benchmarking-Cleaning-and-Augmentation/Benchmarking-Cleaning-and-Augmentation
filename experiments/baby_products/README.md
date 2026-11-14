@@ -37,7 +37,7 @@ CoSeRec은 cooccurrence cosine, 이웃 20개, sub_frac=0.5, history_length 사�
 python experiments/baby_products/prepare.py
 python experiments/baby_products/apply_methods.py
 python experiments/baby_products/run_experiments.py --dry-run
-python experiments/baby_products/run_experiments.py --device cpu
+python experiments/baby_products/run_experiments.py --shard A --device cpu
 ```
 
 `prepare.py`는 공식 분할 다운로드와 고정 소스 추출을 수행하며 worktree를 만들지 않습니다. `apply_methods.py`는 baseline과 다섯 편집 조건을 생성합니다. `uniform_augmentation` 별도 API를 확인하려면 다음을 실행합니다. 이 출력에 대한 중복 학습은 필요하지 않습니다.
@@ -51,7 +51,30 @@ python src/interventions/uniform_augmentation.py \
 
 출력은 기본적으로 `runs/baby_products/` 아래에 저장됩니다. `BABY_EXPERIMENT_DIR`로 위치를 바꿀 수 있습니다. 원본 데이터, 편집 데이터, 체크포인트와 학습 결과는 Git에 포함하지 않습니다. 메서드별 출처는 `provenance.json`, 학습 진행 상태는 `training-status.json`, 상세 로그는 `logs/`, 완료된 지표는 `results/`에 기록됩니다.
 
-여러 머신에서는 서로 겹치지 않게 조건을 나눕니다. 예를 들어 한 머신은 `--methods baseline random_drop random_add`, 다른 머신은 `--methods repeat_add uniform_prune coserec`을 사용합니다. `--backbones BPR LightGCN SASRec`으로 백본도 선택할 수 있습니다. 동일 출력 경로에 실행 큐를 중복 기동하지 마세요. 성공적으로 평가된 조건은 건너뛰며, 미완료 학습은 재실행 시 처음부터 시작합니다.
+## 3개 세션에 6개씩 배분
+
+브랜치는 `youngmin`입니다. 각 세션에서 준비·기법 적용 명령을 실행한 뒤 아래 학습 명령 중 해당 묶음 하나만 실행합니다. **기본값은 A 묶음(6회)**이며, 전체 18회를 한 번에 실행하려면 명시적으로 `--shard all`을 사용합니다.
+
+| 묶음 | 담당 조건 | BPR | LightGCN | SASRec | 합계 |
+|---|---|---:|---:|---:|---:|
+| A · 현재 세션 | baseline, random_drop | 2 | 2 | 2 | 6 |
+| B · 두 번째 세션 | random_add, repeat_add | 2 | 2 | 2 | 6 |
+| C · 세 번째 세션 | uniform_prune, coserec | 2 | 2 | 2 | 6 |
+
+각 묶음에 무거운 SASRec을 2개씩 배정해 백본별 계산량을 분산합니다. 방법별 수렴 속도는 달라 실제 종료 시간이 같지는 않을 수 있습니다. 현재 세션의 진행 중인 baseline BPR은 A에 포함하며 재시작하지 않습니다.
+
+```bash
+# 현재 세션: 이미 실행 중이므로 중복 기동하지 않습니다.
+python experiments/baby_products/run_experiments.py --shard A --device cpu
+# 두 번째 독립 머신
+python experiments/baby_products/run_experiments.py --shard B --device cpu
+# 세 번째 독립 머신
+python experiments/baby_products/run_experiments.py --shard C --device cpu
+```
+
+`--dry-run`으로 해당 묶음의 6개 작업을 확인할 수 있습니다. 모든 세션은 seed 1, 동일 데이터·예산·설정을 사용합니다. `uniform_augmentation`은 `random_add`의 별칭으로 별도 학습하지 않습니다. 결과는 머신마다 `runs/baby_products/results/`에 저장되며 마지막에 세 묶음을 합칩니다.
+
+`--methods`와 `--backbones`로 직접 조건을 지정할 수도 있습니다. 동일 출력 경로에 실행 큐를 중복 기동하지 마세요. 성공적으로 평가된 조건은 건너뛰며, 미완료 학습은 재실행 시 처음부터 시작합니다.
 
 ## 검증 및 진행 상태
 
