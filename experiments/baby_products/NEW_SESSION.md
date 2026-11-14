@@ -1,14 +1,37 @@
-# 새 Codex 세션용 작업 지시서
+# 새 Codex 세션용 작업 지시서 · 3회씩 6개 세션
 
-두 개의 **독립 클라우드 머신**에 아래 B/C 지시문을 하나씩 전달합니다. 같은 머신에 채팅만 추가하면 CPU를 공유합니다. 기존 세션 A는 이미 학습 중이므로 중복 실행하지 않습니다. 세션마다 현재 CPU/GPU와 프로세스를 확인하고, 자원을 공유하는 환경이면 먼저 기존 작업 여부를 확인하세요.
+총 18회 학습을 **독립 머신 6개에 3회씩** 배분합니다. 이전 A/B/C 각 6회 배분은 폐기했습니다. 기존 세션 A는 baseline 세 백본만 담당하며, 진행 중인 baseline BPR은 유지합니다. 새 세션은 B–F 중 하나씩만 맡습니다. 같은 머신에 채팅만 추가하면 CPU를 공유합니다.
+
+| 세션 | 기법 | 백본 | 학습 수 |
+|---|---|---|---:|
+| A · 기존 | baseline | BPR, LightGCN, SASRec | 3 |
+| B | random_drop | BPR, LightGCN, SASRec | 3 |
+| C | random_add | BPR, LightGCN, SASRec | 3 |
+| D | repeat_add | BPR, LightGCN, SASRec | 3 |
+| E | uniform_prune | BPR, LightGCN, SASRec | 3 |
+| F | coserec | BPR, LightGCN, SASRec | 3 |
+
+새 세션마다 해당 지시문 하나만 전달합니다. 아직 새 세션들이 생성되거나 실행되었다고 가정하지 않습니다.
 
 ## 세션 B에 복사할 지시문
 
-> Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation 저장소의 `youngmin` 브랜치에서 작업해줘. `experiments/baby_products/NEW_SESSION.md`와 README를 읽고 Baby Products의 **shard B만** 실행해. 담당은 random_add와 repeat_add 각각 BPR·LightGCN·SASRec, seed 1로 총 6회야. A와 C, uniform_augmentation, LLaRD, LLMRec은 실행하지 마. 독립 머신의 기존 환경과 파일을 확인하고, 준비 스크립트로 데이터를 준비한 뒤 dry-run이 정확히 6개인지 확인해. 학습 설정과 데이터는 가이드 그대로 유지해. 가능하면 기존 CUDA 환경을 쓰고, 없으면 CPU로 진행해. 시작만 하고 성공이라고 하지 말고 학습·추천 생성·평가 상태와 실패 로그를 구분해 보고해. 완료된 CSV와 상태/로그를 보존해서 원래 세션으로 전달할 수 있게 해줘.
+> Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation 저장소의 `youngmin` 최신 브랜치에서 작업해줘. `experiments/baby_products/NEW_SESSION.md`와 README를 읽고 Baby Products의 **shard B만** 실행해. 담당은 **random_drop × BPR·LightGCN·SASRec**, seed 1, 총 **3회**야. 다른 shard나 uniform_augmentation, LLaRD, LLMRec은 실행하지 마. 독립 머신인지와 기존 프로세스·파일을 확인하고 준비 스크립트로 데이터를 준비한 뒤 `--shard B --dry-run`이 정확히 3개인지 확인해. 설정과 데이터는 가이드 그대로 유지해. 기존 CUDA가 실제로 사용 가능하면 쓰고 없으면 CPU로 진행해. 학습·추천 생성·평가 성공 여부와 실패 로그를 구분해 보고하고, 완료 CSV 3개와 상태·로그를 보존해서 원래 세션에 전달할 수 있게 해줘.
 
 ## 세션 C에 복사할 지시문
 
-> Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation 저장소의 `youngmin` 브랜치에서 작업해줘. `experiments/baby_products/NEW_SESSION.md`와 README를 읽고 Baby Products의 **shard C만** 실행해. 담당은 uniform_prune과 coserec 각각 BPR·LightGCN·SASRec, seed 1로 총 6회야. A와 B, uniform_augmentation, LLaRD, LLMRec은 실행하지 마. 독립 머신의 기존 환경과 파일을 확인하고, 준비 스크립트로 데이터를 준비한 뒤 dry-run이 정확히 6개인지 확인해. 학습 설정과 데이터는 가이드 그대로 유지해. 가능하면 기존 CUDA 환경을 쓰고, 없으면 CPU로 진행해. 시작만 하고 성공이라고 하지 말고 학습·추천 생성·평가 상태와 실패 로그를 구분해 보고해. 완료된 CSV와 상태/로그를 보존해서 원래 세션으로 전달할 수 있게 해줘.
+> Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation 저장소의 `youngmin` 최신 브랜치에서 작업해줘. `experiments/baby_products/NEW_SESSION.md`와 README를 읽고 Baby Products의 **shard C만** 실행해. 담당은 **random_add × BPR·LightGCN·SASRec**, seed 1, 총 **3회**야. 다른 shard나 uniform_augmentation, LLaRD, LLMRec은 실행하지 마. 독립 머신인지와 기존 프로세스·파일을 확인하고 준비 스크립트로 데이터를 준비한 뒤 `--shard C --dry-run`이 정확히 3개인지 확인해. 설정과 데이터는 가이드 그대로 유지해. 기존 CUDA가 실제로 사용 가능하면 쓰고 없으면 CPU로 진행해. 학습·추천 생성·평가 성공 여부와 실패 로그를 구분해 보고하고, 완료 CSV 3개와 상태·로그를 보존해서 원래 세션에 전달할 수 있게 해줘.
+
+## 세션 D에 복사할 지시문
+
+> Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation 저장소의 `youngmin` 최신 브랜치에서 작업해줘. `experiments/baby_products/NEW_SESSION.md`와 README를 읽고 Baby Products의 **shard D만** 실행해. 담당은 **repeat_add × BPR·LightGCN·SASRec**, seed 1, 총 **3회**야. 다른 shard나 uniform_augmentation, LLaRD, LLMRec은 실행하지 마. 독립 머신인지와 기존 프로세스·파일을 확인하고 준비 스크립트로 데이터를 준비한 뒤 `--shard D --dry-run`이 정확히 3개인지 확인해. 설정과 데이터는 가이드 그대로 유지해. 기존 CUDA가 실제로 사용 가능하면 쓰고 없으면 CPU로 진행해. 학습·추천 생성·평가 성공 여부와 실패 로그를 구분해 보고하고, 완료 CSV 3개와 상태·로그를 보존해서 원래 세션에 전달할 수 있게 해줘.
+
+## 세션 E에 복사할 지시문
+
+> Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation 저장소의 `youngmin` 최신 브랜치에서 작업해줘. `experiments/baby_products/NEW_SESSION.md`와 README를 읽고 Baby Products의 **shard E만** 실행해. 담당은 **uniform_prune × BPR·LightGCN·SASRec**, seed 1, 총 **3회**야. 다른 shard나 uniform_augmentation, LLaRD, LLMRec은 실행하지 마. 독립 머신인지와 기존 프로세스·파일을 확인하고 준비 스크립트로 데이터를 준비한 뒤 `--shard E --dry-run`이 정확히 3개인지 확인해. 설정과 데이터는 가이드 그대로 유지해. 기존 CUDA가 실제로 사용 가능하면 쓰고 없으면 CPU로 진행해. 학습·추천 생성·평가 성공 여부와 실패 로그를 구분해 보고하고, 완료 CSV 3개와 상태·로그를 보존해서 원래 세션에 전달할 수 있게 해줘.
+
+## 세션 F에 복사할 지시문
+
+> Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation 저장소의 `youngmin` 최신 브랜치에서 작업해줘. `experiments/baby_products/NEW_SESSION.md`와 README를 읽고 Baby Products의 **shard F만** 실행해. 담당은 **coserec × BPR·LightGCN·SASRec**, seed 1, 총 **3회**야. 다른 shard나 uniform_augmentation, LLaRD, LLMRec은 실행하지 마. 독립 머신인지와 기존 프로세스·파일을 확인하고 준비 스크립트로 데이터를 준비한 뒤 `--shard F --dry-run`이 정확히 3개인지 확인해. 설정과 데이터는 가이드 그대로 유지해. 기존 CUDA가 실제로 사용 가능하면 쓰고 없으면 CPU로 진행해. 학습·추천 생성·평가 성공 여부와 실패 로그를 구분해 보고하고, 완료 CSV 3개와 상태·로그를 보존해서 원래 세션에 전달할 수 있게 해줘.
 
 ## 1. 브랜치와 기존 파일 확인
 
@@ -58,33 +81,19 @@ python experiments/baby_products/apply_methods.py
 
 필요한 도메인은 `mcauleylab.ucsd.edu`와 GitHub입니다. 403이 발생하면 네트워크 정책을 확인하고 허용 설정을 요청하세요. HTML 오류 페이지를 데이터로 사용하지 않습니다. 준비 단계가 여섯 조건의 편집 파일을 모두 만드는 것은 정상이며, 실제 학습은 선택한 shard만 실행합니다.
 
-## 4. 정확히 6개만 학습
+## 4. 해당 세션의 3개만 학습
 
-세션 B:
+아래 `SHARD=B`를 자신의 세션 문자 B/C/D/E/F 중 하나로 지정합니다. A는 기존 세션이 실행 중이므로 새 세션에서 사용하지 않습니다. 준비가 끝난 후 저장소 루트에서 실행합니다.
 
 ```bash
-python experiments/baby_products/run_experiments.py --shard B --dry-run
-nohup python -u experiments/baby_products/run_experiments.py --shard B --device cpu \
-  > runs/baby_products/queue-B.log 2>&1 < /dev/null &
+SHARD=B  # 담당 세션에 맞춰 C/D/E/F 중 하나로 변경
+python experiments/baby_products/run_experiments.py --shard "$SHARD" --dry-run
+nohup python -u experiments/baby_products/run_experiments.py --shard "$SHARD" --device cpu \
+  > "runs/baby_products/queue-$SHARD.log" 2>&1 < /dev/null &
 echo $!
 ```
 
-세션 C:
-
-```bash
-python experiments/baby_products/run_experiments.py --shard C --dry-run
-nohup python -u experiments/baby_products/run_experiments.py --shard C --device cpu \
-  > runs/baby_products/queue-C.log 2>&1 < /dev/null &
-echo $!
-```
-
-**하나의 세션에서 B/C 명령을 모두 실행하지 않습니다.** CUDA를 실제로 사용할 수 있고 올바른 PyTorch가 설치되어 있으면 시작 전에 `--device cuda`로 바꿀 수 있습니다. Apple MPS는 검증하지 않았습니다. `--shard`를 생략하면 기본값 A이므로 반드시 B 또는 C를 명시합니다. `--shard all`도 사용하지 않습니다.
-
-| shard | 방법 | 백본별 개수 | 총 학습 |
-|---|---|---|---:|
-| A (기존 세션) | baseline, random_drop | BPR 2 / LightGCN 2 / SASRec 2 | 6 |
-| B | random_add, repeat_add | BPR 2 / LightGCN 2 / SASRec 2 | 6 |
-| C | uniform_prune, coserec | BPR 2 / LightGCN 2 / SASRec 2 | 6 |
+한 머신에 여러 shard를 실행하지 않습니다. 실제 CUDA가 사용 가능하고 맞는 PyTorch가 설치된 경우 시작 전에 `--device cuda`를 선택할 수 있습니다. Apple MPS는 검증하지 않았습니다. `--shard`를 생략하면 A이므로 반드시 자신의 B/C/D/E/F를 명시합니다. `--shard all`은 사용하지 않습니다.
 
 최대 300 epochs, 5 epochs마다 검증, stopping_step=4, valid NDCG@20 기준 최적 체크포인트 선택, top-50 추천 및 K=10/20/50 평가입니다. 시간을 줄이려고 epochs, 임베딩 크기, early stopping, 후보 상품 집합 등을 임의로 축소하지 않습니다. `uniform_augmentation`은 random_add와 동일해 별도 학습하지 않습니다.
 
@@ -92,10 +101,12 @@ echo $!
 
 ```bash
 cat runs/baby_products/training-status.json
-tail -n 30 runs/baby_products/queue-B.log  # C에서는 queue-C.log
+tail -n 30 "runs/baby_products/queue-$SHARD.log"
 ls runs/baby_products/results/
 ```
 
-개별 학습 로그는 `runs/baby_products/logs/`에 있습니다. 프로세스가 존재하는 것만으로 완료가 아닙니다. `training-status.json`의 해당 6개가 모두 `completed`이고, 각 run에 `topk.csv`와 지표 CSV가 생성되고 평가가 성공해야 완료입니다. 실패하면 원인 로그를 조사하고 보고합니다. 성공한 run은 재실행 시 건너뛰지만 미완료 모델 학습은 처음부터 다시 시작하므로 실행 중인 큐를 중복 기동하지 않습니다.
+상태 파일의 `planned_training_runs`가 3인지 확인합니다. 개별 로그는 `runs/baby_products/logs/`에 있습니다. 프로세스가 존재하는 것만으로 완료가 아닙니다. 해당 3개가 모두 `completed`이고, run별 `topk.csv` 및 지표 CSV가 생성되고 평가가 성공해야 완료입니다. 실패하면 원인 로그를 조사하고 보고합니다. 성공한 run은 재실행 시 건너뛰지만 미완료 모델 학습은 처음부터 다시 시작하므로 실행 중인 큐를 중복 기동하지 않습니다.
 
-완료 후 shard 이름, 실행 커밋(`git rev-parse HEAD`), 하드웨어, 6개 조건의 상태, `results/`의 6개 지표 CSV, `training-status.json`, 관련 로그를 원래 세션에 전달합니다. 파일 전달에는 플랫폼이 지원하는 아티팩트/공유 경로를 사용하며 다른 머신의 로컬 파일이 자동 공유된다고 가정하지 않습니다. CSV는 방법·백본·seed 기준으로 합치고 중복 행을 확인합니다. 데이터와 체크포인트는 별도 요청 없이 Git에 커밋하지 않습니다.
+완료 후 shard, 실행 커밋(`git rev-parse HEAD`), 하드웨어, 3개 조건의 상태, `results/`의 지표 CSV 3개, `training-status.json`, 관련 로그를 원래 세션에 전달합니다. 파일 전달에는 플랫폼이 지원하는 아티팩트/공유 경로를 사용하며 다른 머신의 로컬 파일이 자동 공유된다고 가정하지 않습니다. 총 18개 조건을 방법·백본·seed 기준으로 합치고 중복을 확인합니다. 데이터·체크포인트는 별도 요청 없이 Git에 커밋하지 않습니다.
+
+이전 6회 배분 가이드로 이미 작업을 시작한 세션이 있다면 새 큐를 추가 기동하기 전에 기존 담당·프로세스·완료 결과를 확인하고 새 3회 배분과 충돌을 해소해야 합니다. 기존 모델을 무조건 중단하거나 다시 학습하지 않습니다.
