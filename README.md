@@ -6,6 +6,7 @@
 
 - 구현: `src/interventions/uniform_augmentation.py`
 - 세션 A 완료 결과: [baseline BPR·LightGCN 지표 및 가중치 보관 정보](experiments/baby_products/results/session_A/README.md)
+- 세션 D 완료 결과: [repeat_add BPR·LightGCN 지표 및 가중치 보관 정보](experiments/baby_products/results/session_D/README.md)
 - 새 세션용 복사 지시문: [B–L 실행 가이드](experiments/baby_products/NEW_SESSION.md)
 - 재현 방법 및 실험 기록: [experiments/baby_products/README.md](experiments/baby_products/README.md)
 - 실험 배분: A는 baseline BPR/LightGCN 2회, L은 baseline SASRec 1회, B는 random_drop BPR/LightGCN 2회, K는 random_drop SASRec 1회. C·D·E·F는 각각 random_add·repeat_add·uniform_prune·coserec의 BPR/LightGCN 2회, I·H·G·J는 같은 기법의 SASRec 1회씩입니다. `--shard A|B|C|D|E|F|G|H|I|J|K|L`로 실행합니다.

@@ -1,0 +1,6 @@
+START repeat_add-5pct-BPR-s1
+COMPLETED repeat_add-5pct-BPR-s1
+START repeat_add-5pct-LightGCN-s1
+COMPLETED repeat_add-5pct-LightGCN-s1
+START repeat_add-5pct-SASRec-s1
+2026-11-14T17:46:18Z stopped queue 597 after LightGCN; SASRec handed off to shard H
