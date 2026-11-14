@@ -1,0 +1,82 @@
+{
+  "data": "/workspace/Benchmarking-Cleaning-and-Augmentation/data/amazon_baby_products",
+  "device": "cpu",
+  "epochs_max": 300,
+  "eval_step": 5,
+  "stopping_step": 4,
+  "seed": 1,
+  "budget_frac": 0.05,
+  "runs": {
+    "baseline-0-BPR-s1": {
+      "state": "completed",
+      "started": 1794641200.6691046,
+      "command": [
+        "/workspace/venvs/recsys/bin/python",
+        "/workspace/experiments/baby_products/code/method_coserec/src/run_backbone.py",
+        "--data",
+        "/workspace/Benchmarking-Cleaning-and-Augmentation/data/amazon_baby_products",
+        "--run",
+        "/workspace/experiments/baby_products/runs/baseline-0-BPR-s1",
+        "--backbone",
+        "BPR",
+        "--seed",
+        "1",
+        "--topk",
+        "50",
+        "--config",
+        "/workspace/experiments/baby_products/code/method_coserec/config/bpr.yaml",
+        "--device",
+        "cpu",
+        "--eval_step",
+        "5",
+        "--stopping_step",
+        "4"
+      ],
+      "log": "/workspace/experiments/baby_products/logs/baseline-0-BPR-s1.log",
+      "adopted_training_pid": 1536,
+      "exit_code": 0,
+      "finished": 1794643221.817382
+    },
+    "baseline-0-LightGCN-s1": {
+      "state": "completed",
+      "started": 1794643221.8260407,
+      "command": [
+        "/workspace/venvs/recsys/bin/python",
+        "/workspace/experiments/baby_products/code/method_coserec/src/run_backbone.py",
+        "--data",
+        "/workspace/Benchmarking-Cleaning-and-Augmentation/data/amazon_baby_products",
+        "--run",
+        "/workspace/experiments/baby_products/runs/baseline-0-LightGCN-s1",
+        "--backbone",
+        "LightGCN",
+        "--seed",
+        "1",
+        "--topk",
+        "50",
+        "--config",
+        "/workspace/experiments/baby_products/code/method_coserec/config/lightgcn.yaml",
+        "--device",
+        "cpu",
+        "--eval_step",
+        "5",
+        "--stopping_step",
+        "4"
+      ],
+      "log": "/workspace/experiments/baby_products/logs/baseline-0-LightGCN-s1.log",
+      "exit_code": 0,
+      "finished": 1794665752.6037645
+    }
+  },
+  "equivalent_methods": {
+    "uniform_augmentation": "random_add"
+  },
+  "planned_training_runs": 2,
+  "shard": "A",
+  "selected_methods": [
+    "baseline"
+  ],
+  "selected_backbones": [
+    "BPR",
+    "LightGCN"
+  ]
+}
