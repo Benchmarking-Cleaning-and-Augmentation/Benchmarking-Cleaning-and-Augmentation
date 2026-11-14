@@ -8,7 +8,9 @@ PY=sys.executable
 CODE=BASE/'code/method_coserec'
 METHODS=['baseline','random_drop','random_add','repeat_add','uniform_prune','coserec']
 MODELS=['BPR','LightGCN','SASRec']
-SHARDS={'A':['baseline'], 'B':['random_drop'], 'C':['random_add'], 'D':['repeat_add'], 'E':['uniform_prune'], 'F':['coserec']}
+# shard -> (methods, backbones). E covers uniform_prune BPR/LightGCN only; its SASRec run is shard G.
+SHARDS={'A':(['baseline'],MODELS), 'B':(['random_drop'],MODELS), 'C':(['random_add'],MODELS), 'D':(['repeat_add'],MODELS),
+        'E':(['uniform_prune'],['BPR','LightGCN']), 'F':(['coserec'],MODELS), 'G':(['uniform_prune'],['SASRec'])}
 ENV=dict(os.environ,PYTHONDONTWRITEBYTECODE='1',OMP_NUM_THREADS='4',OPENBLAS_NUM_THREADS='4',MKL_NUM_THREADS='4',MPLCONFIGDIR='/workspace/.cache/matplotlib')
 STATE=BASE/'training-status.json'
 def save(status):
@@ -16,12 +18,14 @@ def save(status):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--methods', nargs='+', choices=METHODS, default=None)
-    parser.add_argument('--backbones', nargs='+', choices=MODELS, default=MODELS)
+    parser.add_argument('--backbones', nargs='+', choices=MODELS, default=None)
     parser.add_argument('--shard', choices=[*SHARDS,'all'], default='A')
     parser.add_argument('--device', default='cpu')
     parser.add_argument('--dry-run', action='store_true')
     args=parser.parse_args()
-    selected=args.methods if args.methods is not None else (METHODS if args.shard=='all' else SHARDS[args.shard])
+    shard_methods,shard_backbones=(METHODS,MODELS) if args.shard=='all' else SHARDS[args.shard]
+    selected=args.methods if args.methods is not None else shard_methods
+    if args.backbones is None: args.backbones=shard_backbones
     if args.dry_run:
         for model in args.backbones:
             for method in selected: print(method, model, 'seed=1 budget=5% device='+args.device)
