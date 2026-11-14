@@ -5,10 +5,9 @@
 이 브랜치는 `yeji`를 기반으로 `uniform_augmentation`을 추가합니다. `uniform_prune`처럼 공통 입출력 계약을 사용하며, 균등 무작위로 뽑은 미관측 사용자–상품 쌍을 추가합니다. 검증·테스트 쌍과 이미 존재하는 쌍은 제외합니다. 브랜치 이름은 `youngmin`입니다. 기존 `random_add`와 같은 알고리즘이므로 **두 방법은 한 번만 학습하고 결과를 공유**합니다.
 
 - 구현: `src/interventions/uniform_augmentation.py`
-- baseline SASRec 별도 작업: [작업 L 가이드](experiments/baby_products/TASK_L.md)
-- 새 세션용 복사 지시문: [B–G·I·L 실행 가이드](experiments/baby_products/NEW_SESSION.md)
+- 새 세션용 복사 지시문: [B–I 실행 가이드](experiments/baby_products/NEW_SESSION.md)
 - 재현 방법 및 실험 기록: [experiments/baby_products/README.md](experiments/baby_products/README.md)
-- 실험 배분: A는 baseline BPR/LightGCN 2회, L은 baseline SASRec 1회, B·D·F 각 3회(BPR/LightGCN/SASRec), C는 random_add BPR/LightGCN 2회, E는 uniform_prune BPR/LightGCN 2회, G는 uniform_prune SASRec 1회, I는 random_add SASRec 1회. `--shard A|B|C|D|E|F|G|I|L`로 실행합니다.
+- 실험 배분: A·B 각 3회(BPR/LightGCN/SASRec). C·D·E·F는 각각 random_add·repeat_add·uniform_prune·coserec의 BPR/LightGCN 2회, I·H·G·J는 같은 기법의 SASRec 1회씩입니다. `--shard A|B|C|D|E|F|G|H|I|J`로 실행합니다.
 - 검증: `python -m pytest tests checks -q` — 118개 통과
 - Baby Products 데이터 편집은 완료했으며 전체 모델 학습은 진행 중입니다. 아래 수치는 학습 성능 결과가 아닙니다.
 
@@ -474,3 +473,5 @@ notebooks/
 ```
 
 전부 평범한 파이썬입니다. 노트북은 이 스크립트들을 부르기만 하므로 GPU 서버에는 Jupyter가 필요 없고, `run_grid.py` 하나로 연구 전체가 돌아갑니다.
+
+작업 L: baseline SASRec은 현재 A에서 제외하고 [별도 세션 가이드](experiments/baby_products/TASK_L.md)에 따라 `--shard L`로 실행합니다. A는 BPR·LightGCN 두 건만 담당합니다.
