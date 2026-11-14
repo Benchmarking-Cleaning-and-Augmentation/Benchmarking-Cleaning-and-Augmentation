@@ -2,7 +2,7 @@
 
 총 18회 학습을 **독립 머신 11개**에 배분합니다. B는 3회, A·C·D·E·F는 2회씩, G·H·I·J·L은 1회씩입니다. 이전 A/B/C 각 6회 배분은 폐기했습니다. 기존 세션 A는 baseline BPR·LightGCN만 담당합니다. BPR은 완료됐고 LightGCN은 진행 중입니다. baseline SASRec은 작업 L로 이전합니다. 새 세션은 B–J 중 하나씩만 맡습니다. 같은 머신에 채팅만 추가하면 CPU를 공유합니다.
 
-CPU에서 LightGCN이 epoch당 약 5분 걸려 세션 E의 부담이 커졌으므로, **uniform_prune × SASRec을 E에서 떼어 별도 세션 G**로 옮겼습니다. 세션 E는 BPR·LightGCN 2회만 실행하며 SASRec은 실행하지 않습니다. 같은 이유로 **random_add × SASRec을 C에서 떼어 별도 세션 I**로 옮겼습니다. 세션 C는 BPR·LightGCN 2회만 실행합니다(BPR 완료, LightGCN 진행 중). **repeat_add × SASRec도 D에서 떼어 별도 세션 H**로 옮겼습니다. 세션 D는 BPR·LightGCN 2회만 실행합니다(BPR 완료, LightGCN 진행 중). **coserec × SASRec도 F에서 떼어 별도 세션 J**로 옮겼습니다. J는 증강만 하는 `coserec_insert`(Insert만, sub_frac 0)를 실행하며, F의 Insert+Substitute 반반 `coserec`과는 다른 조건입니다. 세션 F는 BPR·LightGCN 2회만 실행합니다(BPR 완료, LightGCN 진행 중). 세션 D의 LightGCN은 CPU 4코어에서 epoch당 약 6~8분이 걸렸고, 희소 행렬곱 때문에 4코어 중 약 2코어분만 썼습니다.
+CPU에서 LightGCN이 epoch당 약 5분 걸려 세션 E의 부담이 커졌으므로, **uniform_prune × SASRec을 E에서 떼어 별도 세션 G**로 옮겼습니다. 세션 E는 BPR·LightGCN 2회만 실행하며 SASRec은 실행하지 않습니다. 같은 이유로 **random_add × SASRec을 C에서 떼어 별도 세션 I**로 옮겼습니다. 세션 C는 BPR·LightGCN 2회만 실행합니다(BPR 완료, LightGCN 진행 중). **repeat_add × SASRec도 D에서 떼어 별도 세션 H**로 옮겼습니다. 세션 D는 BPR·LightGCN 2회만 실행합니다(BPR 완료, LightGCN 진행 중). **coserec × SASRec도 F에서 떼어 별도 세션 J**로 옮겼습니다. F와 J는 증강만 하는 `coserec_insert`(Insert만, sub_frac 0)를 실행합니다. F가 이전에 실행한 반반 `coserec`(Insert+Substitute) BPR·LightGCN은 변형 조건이므로 본 조건 결과로 쓰지 않고 `coserec_insert`로 다시 실행합니다. 세션 F는 BPR·LightGCN 2회만 실행합니다(BPR 완료, LightGCN 진행 중). 세션 D의 LightGCN은 CPU 4코어에서 epoch당 약 6~8분이 걸렸고, 희소 행렬곱 때문에 4코어 중 약 2코어분만 썼습니다.
 
 | 세션 | 기법 | 백본 | 학습 수 |
 |---|---|---|---:|
@@ -12,7 +12,7 @@ CPU에서 LightGCN이 epoch당 약 5분 걸려 세션 E의 부담이 커졌으�
 | C · 진행 중 | random_add | BPR, LightGCN | 2 |
 | D · 진행 중 | repeat_add | BPR, LightGCN | 2 |
 | E · 진행 중 | uniform_prune | BPR, LightGCN | 2 |
-| F · 진행 중 | coserec | BPR, LightGCN | 2 |
+| F · 재실행 필요 | coserec_insert (Insert만) | BPR, LightGCN | 2 |
 | G | uniform_prune | SASRec | 1 |
 | H | repeat_add | SASRec | 1 |
 | I | random_add | SASRec | 1 |
@@ -38,7 +38,7 @@ CPU에서 LightGCN이 epoch당 약 5분 걸려 세션 E의 부담이 커졌으�
 
 ## 세션 F에 복사할 지시문
 
-> Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation 저장소의 `youngmin` 최신 브랜치에서 작업해줘. `experiments/baby_products/NEW_SESSION.md`와 README를 읽고 Baby Products의 **shard F만** 실행해. 담당은 **coserec × BPR·LightGCN**, seed 1, 총 **2회**야. coserec × SASRec은 세션 J 담당이니 실행하지 마. 다른 shard나 uniform_augmentation, LLaRD, LLMRec도 실행하지 마. 독립 머신인지와 기존 프로세스·파일을 확인하고 준비 스크립트로 데이터를 준비한 뒤 `--shard F --dry-run`이 정확히 2개인지 확인해. 설정과 데이터는 가이드 그대로 유지해. 기존 CUDA가 실제로 사용 가능하면 쓰고 없으면 CPU로 진행해. 학습·추천 생성·평가 성공 여부와 실패 로그를 구분해 보고하고, 완료 CSV 2개와 상태·로그를 보존해서 원래 세션에 전달할 수 있게 해줘.
+> Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation 저장소의 `youngmin` 최신 브랜치에서 작업해줘. `experiments/baby_products/NEW_SESSION.md`와 README를 읽고 Baby Products의 **shard F만** 실행해. 담당은 **coserec_insert(Insert만, 증강만) × BPR·LightGCN**, seed 1, 총 **2회**야. 반반 coserec(Insert+Substitute)으로 이미 돌던 학습이 있으면 중단하고 그 결과는 변형 조건으로 따로 보존해. coserec_insert × SASRec은 세션 J 담당이니 실행하지 마. 다른 shard나 uniform_augmentation, LLaRD, LLMRec도 실행하지 마. 독립 머신인지와 기존 프로세스·파일을 확인하고 준비 스크립트로 데이터를 준비한 뒤 `--shard F --dry-run`이 정확히 2개(coserec_insert BPR·LightGCN)인지 확인해. 설정과 데이터는 가이드 그대로 유지해. 기존 CUDA가 실제로 사용 가능하면 쓰고 없으면 CPU로 진행해. 학습·추천 생성·평가 성공 여부와 실패 로그를 구분해 보고하고, 완료 CSV 2개와 상태·로그를 보존해서 원래 세션에 전달할 수 있게 해줘.
 
 ## 세션 G에 복사할 지시문
 
