@@ -1,0 +1,65 @@
+# 작업 L · Baby Products baseline SASRec 최종 결과
+
+담당 run은 baseline SASRec(seed 1) 하나입니다. 이 run의 학습, 최적 체크포인트 복원, 사용자 150,777명의 top-50 추천 생성, K=10/20/50 평가를 모두 마쳤습니다(exit 0). 실패 로그는 없습니다. BPR과 LightGCN은 세션 A 담당이라 이 세션에서는 학습하지 않았습니다.
+
+## 테스트 지표 @20
+
+| 백본 | Recall | NDCG | ARP | APLT | Gini | Coverage | Tail recall |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| SASRec | 0.059585 | 0.026157 | 825.109224 | 0.035207 | 0.984420 | 0.292367 | 0.005342 |
+
+K=10/20/50 전체 지표는 반올림하지 않은 값으로 [metrics.csv](metrics.csv)에 있습니다. 위 표는 테스트 성능이고, 아래 표는 검증 성능이므로 서로 다른 값입니다.
+
+| 백본 | 학습한 epoch 수 | 최적 epoch (0부터 셈) | 최적 valid NDCG@20 | 전체 소요 |
+|---|---:|---:|---:|---|
+| SASRec | 35 | 9 | 0.0272 | 약 8시간 26분 (재시작 이후) |
+
+- 검증 기록(valid NDCG@20)은 epoch 4 0.0241 → **9 0.0272** → 14 0.0268 → 19 0.0267 → 24 0.0269 → 29 0.0269 → 34 0.0265입니다. 5회 연속(`stopping_step+1`) 개선이 없어 epoch 34에서 조기 종료됐고, epoch 9 체크포인트를 복원했습니다.
+- 평가 완료 시각은 2026-11-14 20:59 UTC(한국 시간 2026-11-15 05:59경)입니다.
+- jemalloc 적용 후 epoch당 약 770~935초, 검증 1회당 약 25~29초가 걸렸습니다. 학습 프로세스는 CPU를 약 2.9코어분 썼고, RSS는 약 6.3GiB였습니다.
+
+## 실행 경위 · 할당기 교체 후 재시작
+
+1. 2026-11-14 11:42 UTC에 `youngmin` `51da0c0`에서 `--shard L --device cpu`로 시작했습니다. 이때 epoch당 1,235~1,261초가 걸렸습니다.
+2. glibc malloc이 epoch마다 대량의 page fault를 일으켰습니다. 15초 동안 minflt가 약 413만 회였고, sys 시간이 12초였습니다.
+3. epoch 2를 진행하던 12:32 UTC에 큐를 중단했습니다. 작업 K가 공유한 설정으로 같은 명령을 처음부터 다시 실행했습니다.
+   ```bash
+   export LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libjemalloc.so.2
+   export MALLOC_CONF="oversize_threshold:0,background_thread:true,dirty_decay_ms:-1,muzzy_decay_ms:-1"
+   ```
+4. 재시작 뒤에는 10초당 minflt 0, sys 0초로 떨어졌고, epoch 0이 809초 만에 끝나 약 34% 빨라졌습니다.
+5. 학습 명령과 설정은 그대로 두고 할당기만 바꿨습니다. 재시작 전후 epoch 0·1의 train loss(3618.5128, 3467.1624)가 소수점 넷째 자리까지 같았습니다.
+6. [training-status.json](training-status.json)의 `started`는 재시작 시각입니다. 이 경위는 같은 파일의 `note`에 남겼습니다. [logs/baseline-0-SASRec-s1.log](logs/baseline-0-SASRec-s1.log)에는 중단된 첫 실행(epoch 0·1)과 재시작 이후 기록이 이어져 있습니다.
+
+## 데이터·학습 조건과 출처
+
+- **데이터**
+  - Amazon Reviews 2023 `Baby_Products`의 공식 5-core leave-last-out 분할입니다.
+  - 사용자 150,777명, 상품 36,013개, train 939,529건 / valid 150,777건 / test 150,777건입니다.
+  - [data-sha256.json](data-sha256.json)의 train, valid, test, item_stats 해시는 세션 A와 같습니다.
+  - `meta.json`은 원본 파일의 절대 경로만 달라 세션 A와 해시가 다르고, 세션 D와는 같습니다.
+- **baseline**
+  - 편집 0건입니다(train 939,529건 그대로).
+  - 출력의 budget=5%(46,976건)는 전체 실험에 공통으로 붙는 예산 표기일 뿐입니다.
+  - 편집 소스 출처는 [manifests/baseline-s1.provenance.json](manifests/baseline-s1.provenance.json)에 있습니다.
+- **학습 설정**
+  - seed 1, 최대 300 epochs, eval_step=5, stopping_step=4입니다.
+  - 모델은 valid NDCG@20 기준으로 선택했고, 평가는 전체 상품을 후보로 했습니다.
+  - `config/sasrec.yaml`을 그대로 썼습니다: hidden 64, 2층, 2헤드, MAX_ITEM_LIST_LENGTH 50, CE 손실, batch 2048, lr 0.001.
+  - 인기도와 head/tail 구분은 편집 전 train으로 고정했습니다.
+- **환경**
+  - CPU 4코어(Intel Xeon @ 2.10GHz, 클라우드 컨테이너), 메모리 15GiB, GPU 없음(`--device cpu`)입니다.
+  - Python 3.12.3, PyTorch 2.15.0(PyPI 빌드, CUDA 미사용), RecBole 1.2.1, pandas 3.1.1, numpy 2.5.4를 썼습니다.
+  - `download.pytorch.org`가 차단돼 PyPI의 torch를 설치했습니다.
+  - pandas 3의 `ChainedAssignmentError` 경고가 RecBole 데이터 로딩 중에 나오지만 결과에는 영향이 없습니다. 시퀀스 필드에 NaN이 있었다면 바로 다음 `split` 호출에서 실패했을 것입니다.
+- **학습 코드**: `method/coserec` 커밋 `9cf11dda8828b9aabf1a92ebcd8284789b05da2e`의 동결된 코드입니다.
+- **함께 보관한 파일**: [manifests/](manifests/), [logs/](logs/), [training-status.json](training-status.json), [data-meta.json](data-meta.json), [edited-train-sha256.json](edited-train-sha256.json)
+
+## 가중치·top-50 보관
+
+이 커밋에 넣지 않은 파일이 두 개 있습니다. 둘 다 파일명, 크기, SHA-256, 현재 머신의 로컬 경로를 [weights.json](weights.json)에 적어 두었습니다.
+
+- **체크포인트**: `SASRec-Nov-14-2026_12-33-53.pth`, 약 28MiB입니다. 가이드가 체크포인트 커밋을 금지해서 넣지 않았습니다.
+- **top-50 원본 CSV**: 약 308MiB로 GitHub 파일 크기 제한을 넘습니다.
+
+**두 파일은 이 클라우드 컨테이너에만 있고, 외부로 업로드하지 않았습니다.** 컨테이너가 회수되면 함께 사라지므로, 보관하려면 그 전에 옮겨야 합니다.
