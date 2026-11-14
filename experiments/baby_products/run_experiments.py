@@ -6,13 +6,14 @@ BASE=Path(os.environ.get('BABY_EXPERIMENT_DIR', str(ROOT/'runs/baby_products')))
 DATA=ROOT/'data/amazon_baby_products'
 PY=sys.executable
 CODE=BASE/'code/method_coserec'
-METHODS=['baseline','random_drop','random_add','repeat_add','uniform_prune','coserec']
+METHODS=['baseline','random_drop','random_add','repeat_add','uniform_prune','coserec','coserec_insert']
 MODELS=['BPR','LightGCN','SASRec']
 # shard -> (methods, backbones). C, D, E and F cover BPR/LightGCN only; their SASRec runs are shards I, H, G and J.
+# Shard J uses coserec_insert (CoSeRec Insert only, sub_frac 0), the main augmentation condition; coserec is the Insert+Substitute hybrid.
 SHARDS={'A':(['baseline'],['BPR','LightGCN']), 'B':(['random_drop'],MODELS), 'C':(['random_add'],['BPR','LightGCN']), 'D':(['repeat_add'],['BPR','LightGCN']),
         'E':(['uniform_prune'],['BPR','LightGCN']), 'F':(['coserec'],['BPR','LightGCN']), 'G':(['uniform_prune'],['SASRec']),
         'H':(['repeat_add'],['SASRec']), 'I':(['random_add'],['SASRec']),
-        'J':(['coserec'],['SASRec']), 'L':(['baseline'],['SASRec'])}
+        'J':(['coserec_insert'],['SASRec']), 'L':(['baseline'],['SASRec'])}
 ENV=dict(os.environ,PYTHONDONTWRITEBYTECODE='1',OMP_NUM_THREADS='4',OPENBLAS_NUM_THREADS='4',MKL_NUM_THREADS='4',MPLCONFIGDIR='/workspace/.cache/matplotlib')
 STATE=BASE/'training-status.json'
 def save(status):
@@ -25,7 +26,7 @@ def main():
     parser.add_argument('--device', default='cpu')
     parser.add_argument('--dry-run', action='store_true')
     args=parser.parse_args()
-    shard_methods,shard_backbones=(METHODS,MODELS) if args.shard=='all' else SHARDS[args.shard]
+    shard_methods,shard_backbones=([m for m in METHODS if m!='coserec_insert'],MODELS) if args.shard=='all' else SHARDS[args.shard]
     selected=args.methods if args.methods is not None else shard_methods
     if args.backbones is None: args.backbones=shard_backbones
     if args.dry_run:

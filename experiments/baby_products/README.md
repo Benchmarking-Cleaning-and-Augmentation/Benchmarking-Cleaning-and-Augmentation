@@ -22,7 +22,8 @@ Amazon Reviews 2023의 `Baby_Products`에 기존 Amazon Video Games 실험의 �
 | random_add | yunji | 986,505 |
 | repeat_add | yunji | 986,505 |
 | uniform_prune | yeji | 892,553 |
-| coserec | method/coserec | 963,017 |
+| coserec (Insert+Substitute, sub_frac 0.5) | method/coserec | 963,017 |
+| coserec_insert (Insert만, sub_frac 0) | method/coserec | 986,505 |
 | uniform_augmentation | 현재 브랜치 | 986,505 |
 
 CoSeRec은 cooccurrence cosine, 이웃 20개, sub_frac=0.5, history_length 사용자 가중치를 그대로 사용합니다. `uniform_augmentation`과 `random_add`는 seed 1에서 편집 파일의 SHA-256까지 동일합니다. 기본 학습 큐는 `random_add`만 포함하므로 **6개 조건 × 3개 백본 = 18회**입니다. 두 이름의 결과를 독립적인 실험 증거로 취급하지 않습니다.
@@ -67,9 +68,9 @@ python src/interventions/uniform_augmentation.py \
 | G · 새 세션 | uniform_prune | 0 | 0 | 1 | 1 |
 | H · 새 세션 | repeat_add | 0 | 0 | 1 | 1 |
 | I · 새 세션 | random_add | 0 | 0 | 1 | 1 |
-| J · 새 세션 | coserec | 0 | 0 | 1 | 1 |
+| J · 새 세션 | coserec_insert | 0 | 0 | 1 | 1 |
 
-CPU에서 LightGCN이 epoch당 약 5분으로 느려, E의 uniform_prune × SASRec은 별도 묶음 G로, D의 repeat_add × SASRec은 별도 묶음 H로, C의 random_add × SASRec은 별도 묶음 I로, F의 coserec × SASRec은 별도 묶음 J로 분리했습니다. 나머지 묶음은 SASRec을 하나씩 맡습니다. 기법별 수렴 속도 차이로 종료 시간이 같지는 않을 수 있습니다. 현재 진행 중인 baseline BPR은 A에 포함하며 재시작하지 않습니다. 이전 6회씩의 배분은 폐기하고 아래 새 배분을 사용합니다.
+CPU에서 LightGCN이 epoch당 약 5분으로 느려, E의 uniform_prune × SASRec은 별도 묶음 G로, D의 repeat_add × SASRec은 별도 묶음 H로, C의 random_add × SASRec은 별도 묶음 I로, F의 coserec × SASRec은 별도 묶음 J로 분리했습니다. 단, J는 증강만 하는 `coserec_insert`(Insert만, sub_frac 0, direction add)를 실행합니다. 이는 원본 `method/coserec` README가 정한 CoSeRec 본 조건이며, F의 `coserec`(Insert+Substitute 반반)은 변형 조건이므로 두 결과를 같은 조건으로 합치지 않습니다. 나머지 묶음은 SASRec을 하나씩 맡습니다. 기법별 수렴 속도 차이로 종료 시간이 같지는 않을 수 있습니다. 현재 진행 중인 baseline BPR은 A에 포함하며 재시작하지 않습니다. 이전 6회씩의 배분은 폐기하고 아래 새 배분을 사용합니다.
 
 ```bash
 # 현재 세션 A는 이미 실행 중이므로 추가 기동하지 않습니다.
