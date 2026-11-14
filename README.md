@@ -7,7 +7,7 @@
 - 구현: `src/interventions/uniform_augmentation.py`
 - 새 세션용 복사 지시문: [B–I 실행 가이드](experiments/baby_products/NEW_SESSION.md)
 - 재현 방법 및 실험 기록: [experiments/baby_products/README.md](experiments/baby_products/README.md)
-- 실험 배분: A·B·F 각 3회(BPR/LightGCN/SASRec). C·D·E는 각각 random_add·repeat_add·uniform_prune의 BPR/LightGCN 2회, I·H·G는 같은 기법의 SASRec 1회씩입니다. `--shard A|B|C|D|E|F|G|H|I`로 실행합니다.
+- 실험 배분: A·B 각 3회(BPR/LightGCN/SASRec). C·D·E·F는 각각 random_add·repeat_add·uniform_prune·coserec의 BPR/LightGCN 2회, I·H·G·J는 같은 기법의 SASRec 1회씩입니다. `--shard A|B|C|D|E|F|G|H|I|J`로 실행합니다.
 - 검증: `python -m pytest tests checks -q` — 118개 통과
 - Baby Products 데이터 편집은 완료했으며 전체 모델 학습은 진행 중입니다. 아래 수치는 학습 성능 결과가 아닙니다.
 
