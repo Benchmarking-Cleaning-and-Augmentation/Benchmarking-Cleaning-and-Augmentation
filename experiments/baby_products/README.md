@@ -51,30 +51,31 @@ python src/interventions/uniform_augmentation.py \
 
 출력은 기본적으로 `runs/baby_products/` 아래에 저장됩니다. `BABY_EXPERIMENT_DIR`로 위치를 바꿀 수 있습니다. 원본 데이터, 편집 데이터, 체크포인트와 학습 결과는 Git에 포함하지 않습니다. 메서드별 출처는 `provenance.json`, 학습 진행 상태는 `training-status.json`, 상세 로그는 `logs/`, 완료된 지표는 `results/`에 기록됩니다.
 
-## 7개 세션(A–G)에 배분
+## 8개 세션(A–G, I)에 배분
 
-브랜치는 `youngmin`입니다. 새 세션에 복사할 B–G 작업 지시문과 설치·실행·결과 전달 절차는 [NEW_SESSION.md](NEW_SESSION.md)를 따릅니다. **기본값은 A 묶음(3회)**이며 전체 18회는 명시적인 `--shard all`로만 선택합니다.
+브랜치는 `youngmin`입니다. 새 세션에 복사할 B–G, I 작업 지시문과 설치·실행·결과 전달 절차는 [NEW_SESSION.md](NEW_SESSION.md)를 따릅니다. **기본값은 A 묶음(3회)**이며 전체 18회는 명시적인 `--shard all`로만 선택합니다.
 
 | 묶음 | 담당 기법 | BPR | LightGCN | SASRec | 합계 |
 |---|---|---:|---:|---:|---:|
 | A · 현재 세션 | baseline | 1 | 1 | 1 | 3 |
 | B · 새 세션 | random_drop | 1 | 1 | 1 | 3 |
-| C · 새 세션 | random_add | 1 | 1 | 1 | 3 |
+| C · 진행 중 | random_add | 1 | 1 | 0 | 2 |
 | D · 새 세션 | repeat_add | 1 | 1 | 1 | 3 |
 | E · 진행 중 | uniform_prune | 1 | 1 | 0 | 2 |
 | F · 새 세션 | coserec | 1 | 1 | 1 | 3 |
 | G · 새 세션 | uniform_prune | 0 | 0 | 1 | 1 |
+| I · 새 세션 | random_add | 0 | 0 | 1 | 1 |
 
-CPU에서 LightGCN이 epoch당 약 5분으로 느려, E의 uniform_prune × SASRec은 별도 묶음 G로 분리했습니다. 나머지 묶음은 SASRec을 하나씩 맡습니다. 기법별 수렴 속도 차이로 종료 시간이 같지는 않을 수 있습니다. 현재 진행 중인 baseline BPR은 A에 포함하며 재시작하지 않습니다. 이전 6회씩의 배분은 폐기하고 아래 새 배분을 사용합니다.
+CPU에서 LightGCN이 epoch당 약 5분으로 느려, E의 uniform_prune × SASRec은 별도 묶음 G로, C의 random_add × SASRec은 별도 묶음 I로 분리했습니다. 나머지 묶음은 SASRec을 하나씩 맡습니다. 기법별 수렴 속도 차이로 종료 시간이 같지는 않을 수 있습니다. 현재 진행 중인 baseline BPR은 A에 포함하며 재시작하지 않습니다. 이전 6회씩의 배분은 폐기하고 아래 새 배분을 사용합니다.
 
 ```bash
 # 현재 세션 A는 이미 실행 중이므로 추가 기동하지 않습니다.
 python experiments/baby_products/run_experiments.py --shard A --device cpu
-# 각각 서로 다른 새 머신에서 B/C/D/E/F/G 중 하나만 지정합니다.
+# 각각 서로 다른 새 머신에서 B/C/D/E/F/G/I 중 하나만 지정합니다.
 python experiments/baby_products/run_experiments.py --shard B --device cpu
 ```
 
-`--dry-run`으로 해당 묶음의 작업 수(E=2, G=1, 나머지 3)를 확인합니다. 모든 세션은 seed 1, 동일 데이터·예산·설정을 사용합니다. `uniform_augmentation`은 `random_add`의 별칭으로 별도 학습하지 않습니다. 결과는 머신마다 `runs/baby_products/results/`에 저장하고 마지막에 일곱 묶음을 합칩니다.
+`--dry-run`으로 해당 묶음의 작업 수(C·E=2, G·I=1, 나머지 3)를 확인합니다. 모든 세션은 seed 1, 동일 데이터·예산·설정을 사용합니다. `uniform_augmentation`은 `random_add`의 별칭으로 별도 학습하지 않습니다. 결과는 머신마다 `runs/baby_products/results/`에 저장하고 마지막에 여덟 묶음을 합칩니다.
 
 `--methods`와 `--backbones`로 직접 조건을 지정할 수도 있습니다. 동일 출력 경로에 실행 큐를 중복 기동하지 마세요. 성공적으로 평가된 조건은 건너뛰며, 미완료 학습은 재실행 시 처음부터 시작합니다.
 
