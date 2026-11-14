@@ -8,7 +8,8 @@ PY=sys.executable
 CODE=BASE/'code/method_coserec'
 METHODS=['baseline','random_drop','random_add','repeat_add','uniform_prune','coserec']
 MODELS=['BPR','LightGCN','SASRec']
-SHARDS={'A':['baseline'], 'B':['random_drop'], 'C':['random_add'], 'D':['repeat_add'], 'E':['uniform_prune'], 'F':['coserec']}
+SHARDS={'A':['baseline'], 'B':['random_drop'], 'C':['random_add'], 'D':['repeat_add'], 'E':['uniform_prune'], 'F':['coserec'], 'L':['baseline']}
+SHARD_MODELS={'A':['BPR','LightGCN'], 'L':['SASRec']}
 ENV=dict(os.environ,PYTHONDONTWRITEBYTECODE='1',OMP_NUM_THREADS='4',OPENBLAS_NUM_THREADS='4',MKL_NUM_THREADS='4',MPLCONFIGDIR='/workspace/.cache/matplotlib')
 STATE=BASE/'training-status.json'
 def save(status):
@@ -16,22 +17,23 @@ def save(status):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--methods', nargs='+', choices=METHODS, default=None)
-    parser.add_argument('--backbones', nargs='+', choices=MODELS, default=MODELS)
+    parser.add_argument('--backbones', nargs='+', choices=MODELS, default=None)
     parser.add_argument('--shard', choices=[*SHARDS,'all'], default='A')
     parser.add_argument('--device', default='cpu')
     parser.add_argument('--dry-run', action='store_true')
     args=parser.parse_args()
     selected=args.methods if args.methods is not None else (METHODS if args.shard=='all' else SHARDS[args.shard])
+    models=args.backbones if args.backbones is not None else SHARD_MODELS.get(args.shard, MODELS)
     if args.dry_run:
-        for model in args.backbones:
+        for model in models:
             for method in selected: print(method, model, 'seed=1 budget=5% device='+args.device)
         return
     BASE.mkdir(parents=True,exist_ok=True)
     (BASE/'logs').mkdir(exist_ok=True)
     status={'data':str(DATA),'device':args.device,'epochs_max':300,'eval_step':5,'stopping_step':4,'seed':1,'budget_frac':0.05,'runs':{}}
     if STATE.exists(): status=json.loads(STATE.read_text())
-    status.update(shard=args.shard, planned_training_runs=len(selected)*len(args.backbones), selected_methods=selected, selected_backbones=args.backbones)
-    for model in args.backbones:
+    status.update(shard=args.shard, planned_training_runs=len(selected)*len(models), selected_methods=selected, selected_backbones=models)
+    for model in models:
         for method in selected:
             name=f'{method}-'+('0' if method=='baseline' else '5pct')+f'-{model}-s1'
             run=BASE/'runs'/name; run.mkdir(parents=True,exist_ok=True)

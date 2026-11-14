@@ -1,17 +1,18 @@
-# 새 Codex 세션용 작업 지시서 · 3회씩 6개 세션
+# 새 Codex 세션용 작업 지시서 · B~F 및 작업 L
 
-총 18회 학습을 **독립 머신 6개에 3회씩** 배분합니다. 이전 A/B/C 각 6회 배분은 폐기했습니다. 기존 세션 A는 baseline 세 백본만 담당하며, 진행 중인 baseline BPR은 유지합니다. 새 세션은 B–F 중 하나씩만 맡습니다. 같은 머신에 채팅만 추가하면 CPU를 공유합니다.
+총 18회 학습은 A 2회 + B~F 각각 3회 + L 1회로 배분합니다. 기존 세션 A는 baseline BPR·LightGCN만 담당합니다. baseline SASRec은 [작업 L](TASK_L.md)로 이동했으며 A에서 실행하지 않습니다. B~F의 배분은 그대로입니다. 같은 머신에 채팅만 추가하면 CPU를 공유합니다.
 
 | 세션 | 기법 | 백본 | 학습 수 |
 |---|---|---|---:|
-| A · 기존 | baseline | BPR, LightGCN, SASRec | 3 |
+| A · 기존 | baseline | BPR, LightGCN | 2 |
+| L · 별도 | baseline | SASRec | 1 |
 | B | random_drop | BPR, LightGCN, SASRec | 3 |
 | C | random_add | BPR, LightGCN, SASRec | 3 |
 | D | repeat_add | BPR, LightGCN, SASRec | 3 |
 | E | uniform_prune | BPR, LightGCN, SASRec | 3 |
 | F | coserec | BPR, LightGCN, SASRec | 3 |
 
-새 세션마다 해당 지시문 하나만 전달합니다. 아직 새 세션들이 생성되거나 실행되었다고 가정하지 않습니다.
+새 세션마다 해당 지시문 하나만 전달합니다. 아직 새 세션들이 생성되거나 실행되었다고 가정하지 않습니다. L을 맡은 세션은 이 문서의 B~F용 3회 지시 대신 [TASK_L.md](TASK_L.md)의 1회 지시를 따릅니다.
 
 ## 세션 B에 복사할 지시문
 
