@@ -10,6 +10,8 @@ def main():
         out=BASE/'interventions'/f'{method}-s1'
         cmd=[PY,str(BASE/'code'/branch/script),'--data',str(DATA),'--out',str(out),'--seed','1','--budget_frac','0.05']
         if script.endswith('intervene.py'): cmd+=['--method',method]
+        # CoSeRec is applied as augmentation only: every edit inserts a correlated item, nothing is removed or substituted.
+        if method=='coserec': cmd+=['--sub_frac','0']
         log=BASE/'logs'/f'intervene-{method}.log'; log.parent.mkdir(exist_ok=True)
         print('START',method,flush=True)
         with log.open('w') as f: p=subprocess.run(cmd,stdout=f,stderr=subprocess.STDOUT,env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1',OMP_NUM_THREADS='2',OPENBLAS_NUM_THREADS='2'))

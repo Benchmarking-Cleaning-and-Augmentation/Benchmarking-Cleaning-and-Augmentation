@@ -22,10 +22,10 @@ Amazon Reviews 2023의 `Baby_Products`에 기존 Amazon Video Games 실험의 �
 | random_add | yunji | 986,505 |
 | repeat_add | yunji | 986,505 |
 | uniform_prune | yeji | 892,553 |
-| coserec | method/coserec | 963,017 |
+| coserec | method/coserec | 986,505 |
 | uniform_augmentation | 현재 브랜치 | 986,505 |
 
-CoSeRec은 cooccurrence cosine, 이웃 20개, sub_frac=0.5, history_length 사용자 가중치를 그대로 사용합니다. `uniform_augmentation`과 `random_add`는 seed 1에서 편집 파일의 SHA-256까지 동일합니다. 기본 학습 큐는 `random_add`만 포함하므로 **6개 조건 × 3개 백본 = 18회**입니다. 두 이름의 결과를 독립적인 실험 증거로 취급하지 않습니다.
+CoSeRec은 **증강(insert)만** 적용합니다(`--sub_frac 0`). 46,976건 전부 상관 아이템 삽입이며 제거·치환은 없습니다. cooccurrence cosine, 이웃 20개, history_length 사용자 가중치는 원본 기본값 그대로입니다. 이전에 쓰던 원본 기본값 sub_frac=0.5(insert 23,488 + substitute 11,744쌍, train 963,017)는 폐기했습니다. `uniform_augmentation`과 `random_add`는 seed 1에서 편집 파일의 SHA-256까지 동일합니다. 기본 학습 큐는 `random_add`만 포함하므로 **6개 조건 × 3개 백본 = 18회**입니다. 두 이름의 결과를 독립적인 실험 증거로 취급하지 않습니다.
 
 공통 학습·평가 코드는 `method/coserec`의 고정 커밋을 사용합니다. 소스 커밋은 [sources.json](sources.json)에 기록합니다. YAML을 유지하고, Amazon 기록에 맞춰 최대 300 epochs, eval_step=5, stopping_step=4, valid NDCG@20 기준 모델 선택, top-50 추천, K=10/20/50 평가를 사용합니다.
 
@@ -90,7 +90,7 @@ python experiments/baby_products/run_experiments.py --shard B --device cpu
 - 현재 클라우드는 CPU 4코어, 메모리 32GB이며 GPU는 없습니다. 다른 머신의 CUDA 환경은 `--device cuda`로 선택할 수 있으나 여기서는 검증하지 않았습니다.
 - 2026-11-14 기준 기존 클라우드의 baseline BPR은 완료됐고 LightGCN이 진행 중이며 전체 학습 성능 표는 아직 없습니다. 실측 학습은 epoch당 약 13~14초, 전체 검증은 약 114초였습니다. 다른 백본의 총시간은 아직 측정하지 않았습니다.
 - 세션 D(CPU 4코어, RAM 15GB, GPU 없음): repeat_add BPR 완료. epoch 14가 최적(valid NDCG@20 0.0151)이었고 epoch 39에서 조기 종료됐으며 test NDCG@20은 0.0129입니다. BPR은 epoch당 약 25초에 4코어를 거의 다 썼습니다. LightGCN은 epoch당 약 6~8분이 걸리고 CPU를 약 2코어분만 씁니다. 5 epoch마다 하는 검증은 약 2.5분입니다.
-- 세션 F(CPU 4코어, RAM 15GB, GPU 없음): coserec BPR 완료. epoch 9가 최적(valid NDCG@20 0.0153)이었고 epoch 34에서 조기 종료됐으며 test NDCG@20은 0.0130입니다. BPR은 epoch당 약 21초, LightGCN은 epoch당 약 7~8분, 검증은 약 3분입니다. coserec × SASRec은 세션 J로 넘겼습니다.
+- 세션 F(CPU 4코어, RAM 15GB, GPU 없음): coserec을 insert 전용으로 바꿔 BPR부터 다시 학습 중입니다. sub_frac=0.5로 얻은 이전 BPR 결과(test NDCG@20 0.0130)는 무효이며 집계에 쓰지 않습니다. BPR은 epoch당 약 21~24초, LightGCN은 epoch당 약 7~8분, 검증은 약 3분입니다. coserec × SASRec은 세션 J로 넘겼습니다.
 - 기존 클라우드 작업은 `/workspace/experiments/baby_products`의 실행 큐를 사용합니다. 이 README의 새 큐를 같은 머신에서 추가 기동하면 중복 학습이 됩니다. 진행 중인 모델 학습은 재시작하지 않고 유지했으며, 후속 큐만 A 묶음 BPR·LightGCN 2회로 제한했습니다.
 
 ## 작업 L 추가 · baseline SASRec 이전
