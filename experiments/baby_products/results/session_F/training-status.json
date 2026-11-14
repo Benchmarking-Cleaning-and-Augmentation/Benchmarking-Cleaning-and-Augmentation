@@ -1,0 +1,79 @@
+{
+  "data": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/../../data/amazon_baby_products",
+  "device": "cpu",
+  "epochs_max": 300,
+  "eval_step": 5,
+  "stopping_step": 4,
+  "seed": 1,
+  "budget_frac": 0.05,
+  "runs": {
+    "coserec-5pct-BPR-s1": {
+      "state": "completed",
+      "started": 1794656640.6603181,
+      "command": [
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/.venv/bin/python",
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/code/method_coserec/src/run_backbone.py",
+        "--data",
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/data/amazon_baby_products",
+        "--run",
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/coserec-5pct-BPR-s1",
+        "--backbone",
+        "BPR",
+        "--seed",
+        "1",
+        "--topk",
+        "50",
+        "--config",
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/code/method_coserec/config/bpr.yaml",
+        "--device",
+        "cpu",
+        "--eval_step",
+        "5",
+        "--stopping_step",
+        "4"
+      ],
+      "log": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/logs/coserec-5pct-BPR-s1.log",
+      "exit_code": 0,
+      "finished": 1794659171.2530239
+    },
+    "coserec-5pct-LightGCN-s1": {
+      "state": "completed",
+      "started": 1794659171.2550588,
+      "command": [
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/.venv/bin/python",
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/code/method_coserec/src/run_backbone.py",
+        "--data",
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/data/amazon_baby_products",
+        "--run",
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/coserec-5pct-LightGCN-s1",
+        "--backbone",
+        "LightGCN",
+        "--seed",
+        "1",
+        "--topk",
+        "50",
+        "--config",
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/code/method_coserec/config/lightgcn.yaml",
+        "--device",
+        "cpu",
+        "--eval_step",
+        "5",
+        "--stopping_step",
+        "4"
+      ],
+      "log": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/logs/coserec-5pct-LightGCN-s1.log",
+      "exit_code": 0,
+      "finished": 1794691679.4388494
+    }
+  },
+  "shard": "F",
+  "planned_training_runs": 2,
+  "selected_methods": [
+    "coserec"
+  ],
+  "selected_backbones": [
+    "BPR",
+    "LightGCN"
+  ],
+  "note": "Queue started from youngmin 9b1400d+ with --shard F (coserec x BPR/LightGCN). An earlier attempt used the source default sub_frac=0.5 (insert+substitute, train 963,017); it was stopped at LightGCN epoch 19 and discarded when CoSeRec was switched to insert-only (--sub_frac 0, train 986,505, commit 'Apply CoSeRec as insert-only augmentation'). Both runs here use the insert-only edit. coserec SASRec belongs to shard J and was not run in this session."
+}

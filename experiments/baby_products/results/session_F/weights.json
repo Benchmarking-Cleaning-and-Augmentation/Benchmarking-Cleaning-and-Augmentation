@@ -1,0 +1,16 @@
+[
+  {
+    "backbone": "BPR",
+    "checkpoint": "BPR-Nov-14-2026_11-44-17.pth",
+    "bytes": 143465659,
+    "sha256": "76bb12be2072440055a6239bfa20a559728a2562a87cf330856a72b940443a9e",
+    "local_path": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/coserec-5pct-BPR-s1/recbole_ckpt/BPR-Nov-14-2026_11-44-17.pth"
+  },
+  {
+    "backbone": "LightGCN",
+    "checkpoint": "LightGCN-Nov-14-2026_12-26-31.pth",
+    "bytes": 191284947,
+    "sha256": "1bbb0f369561ffaca348fcc364384d482de8a92a91147fcfd2ce77545f62f137",
+    "local_path": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/coserec-5pct-LightGCN-s1/recbole_ckpt/LightGCN-Nov-14-2026_12-26-31.pth"
+  }
+]

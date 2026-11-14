@@ -63,7 +63,7 @@ python src/interventions/uniform_augmentation.py \
 | C · 진행 중 | random_add | 1 | 1 | 0 | 2 |
 | D · 완료 | repeat_add | 1 | 1 | 0 | 2 |
 | E · 진행 중 | uniform_prune | 1 | 1 | 0 | 2 |
-| F · 진행 중 | coserec | 1 | 1 | 0 | 2 |
+| F · 완료 | coserec | 1 | 1 | 0 | 2 |
 | G · 새 세션 | uniform_prune | 0 | 0 | 1 | 1 |
 | H · 새 세션 | repeat_add | 0 | 0 | 1 | 1 |
 | I · 새 세션 | random_add | 0 | 0 | 1 | 1 |
@@ -90,7 +90,7 @@ python experiments/baby_products/run_experiments.py --shard B --device cpu
 - 현재 클라우드는 CPU 4코어, 메모리 32GB이며 GPU는 없습니다. 다른 머신의 CUDA 환경은 `--device cuda`로 선택할 수 있으나 여기서는 검증하지 않았습니다.
 - 2026-11-14 기준 기존 클라우드의 baseline BPR은 완료됐고 LightGCN이 진행 중이며 전체 학습 성능 표는 아직 없습니다. 실측 학습은 epoch당 약 13~14초, 전체 검증은 약 114초였습니다. 다른 백본의 총시간은 아직 측정하지 않았습니다.
 - 세션 D(CPU 4코어, RAM 15GB, GPU 없음): repeat_add BPR·LightGCN 완료. 결과는 [results/session_D](results/session_D/README.md)에 있습니다. test NDCG@20은 BPR 0.0129(최적 epoch 14), LightGCN 0.0146(최적 epoch 54)입니다. 걸린 시간은 BPR 약 40분, LightGCN 약 8시간 47분입니다. BPR은 epoch당 약 25초에 4코어를 거의 다 썼습니다. LightGCN은 epoch당 약 5~8분이 걸렸고, 희소 행렬곱 때문에 CPU를 약 2코어분만 썼습니다. 5 epoch마다 하는 검증은 약 2.5분입니다.
-- 세션 F(CPU 4코어, RAM 15GB, GPU 없음): coserec을 insert 전용으로 바꿔 BPR부터 다시 학습 중입니다. sub_frac=0.5로 얻은 이전 BPR 결과(test NDCG@20 0.0130)는 무효이며 집계에 쓰지 않습니다. BPR은 epoch당 약 21~24초, LightGCN은 epoch당 약 7~8분, 검증은 약 3분입니다. coserec × SASRec은 세션 J로 넘겼습니다.
+- 세션 F(CPU 4코어, RAM 15GB, GPU 없음): coserec(insert 전용) BPR·LightGCN 완료. 결과는 [results/session_F](results/session_F/README.md)에 있습니다. test NDCG@20은 BPR 0.0130(최적 epoch 14), LightGCN 0.0149(최적 epoch 44)입니다. 걸린 시간은 BPR 약 42분, LightGCN 약 9시간 2분입니다. sub_frac=0.5로 얻은 이전 결과는 무효이며 집계에 쓰지 않습니다. coserec × SASRec은 세션 J로 넘겼습니다.
 - 기존 클라우드 작업은 `/workspace/experiments/baby_products`의 실행 큐를 사용합니다. 이 README의 새 큐를 같은 머신에서 추가 기동하면 중복 학습이 됩니다. 진행 중인 모델 학습은 재시작하지 않고 유지했으며, 후속 큐만 A 묶음 BPR·LightGCN 2회로 제한했습니다.
 
 ## 작업 L 추가 · baseline SASRec 이전

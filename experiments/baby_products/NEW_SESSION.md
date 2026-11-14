@@ -2,7 +2,7 @@
 
 총 18회 학습을 **독립 머신 12개**에 배분합니다. A–F는 2회씩, G–L은 1회씩입니다. 이전 A/B/C 각 6회 배분은 폐기했습니다. 기존 세션 A는 baseline BPR·LightGCN만 담당합니다. BPR은 완료됐고 LightGCN은 진행 중입니다. baseline SASRec은 작업 L로 이전합니다. 새 세션은 B–L 중 하나씩만 맡습니다. 같은 머신에 채팅만 추가하면 CPU를 공유합니다.
 
-CPU에서 LightGCN이 epoch당 약 5분 걸려 세션 E의 부담이 커졌으므로, **uniform_prune × SASRec을 E에서 떼어 별도 세션 G**로 옮겼습니다. 세션 E는 BPR·LightGCN 2회만 실행하며 SASRec은 실행하지 않습니다. 같은 이유로 **random_add × SASRec을 C에서 떼어 별도 세션 I**로 옮겼습니다. 세션 C는 BPR·LightGCN 2회만 실행합니다(BPR 완료, LightGCN 진행 중). **repeat_add × SASRec도 D에서 떼어 별도 세션 H**로 옮겼습니다. 세션 D는 BPR·LightGCN 2회만 실행하며, 둘 다 완료했습니다([results/session_D](results/session_D/README.md)). **coserec × SASRec도 F에서 떼어 별도 세션 J**로 옮겼습니다. 세션 F는 BPR·LightGCN 2회만 실행합니다. coserec은 **증강(insert)만** 적용하도록(`--sub_frac 0`, train 986,505건) 바뀌어 F는 BPR부터 다시 학습 중입니다. 이전 sub_frac=0.5 편집(train 963,017건)으로 만든 결과는 쓰지 않습니다. 세션 D의 LightGCN은 CPU 4코어에서 epoch당 약 6~8분이 걸렸고, 희소 행렬곱 때문에 4코어 중 약 2코어분만 썼습니다.
+CPU에서 LightGCN이 epoch당 약 5분 걸려 세션 E의 부담이 커졌으므로, **uniform_prune × SASRec을 E에서 떼어 별도 세션 G**로 옮겼습니다. 세션 E는 BPR·LightGCN 2회만 실행하며 SASRec은 실행하지 않습니다. 같은 이유로 **random_add × SASRec을 C에서 떼어 별도 세션 I**로 옮겼습니다. 세션 C는 BPR·LightGCN 2회만 실행합니다(BPR 완료, LightGCN 진행 중). **repeat_add × SASRec도 D에서 떼어 별도 세션 H**로 옮겼습니다. 세션 D는 BPR·LightGCN 2회만 실행하며, 둘 다 완료했습니다([results/session_D](results/session_D/README.md)). **coserec × SASRec도 F에서 떼어 별도 세션 J**로 옮겼습니다. 세션 F는 BPR·LightGCN 2회만 실행합니다. coserec은 **증강(insert)만** 적용하도록(`--sub_frac 0`, train 986,505건) 바뀌어 F는 BPR부터 다시 학습했고 두 run 모두 완료했습니다([results/session_F](results/session_F/README.md)). 이전 sub_frac=0.5 편집(train 963,017건)으로 만든 결과는 쓰지 않습니다. 세션 D의 LightGCN은 CPU 4코어에서 epoch당 약 6~8분이 걸렸고, 희소 행렬곱 때문에 4코어 중 약 2코어분만 썼습니다.
 
 | 세션 | 기법 | 백본 | 학습 수 |
 |---|---|---|---:|
@@ -12,7 +12,7 @@ CPU에서 LightGCN이 epoch당 약 5분 걸려 세션 E의 부담이 커졌으�
 | C · 진행 중 | random_add | BPR, LightGCN | 2 |
 | D · 완료 | repeat_add | BPR, LightGCN | 2 |
 | E · 진행 중 | uniform_prune | BPR, LightGCN | 2 |
-| F · 진행 중 | coserec | BPR, LightGCN | 2 |
+| F · 완료 | coserec | BPR, LightGCN | 2 |
 | G | uniform_prune | SASRec | 1 |
 | H | repeat_add | SASRec | 1 |
 | I | random_add | SASRec | 1 |
