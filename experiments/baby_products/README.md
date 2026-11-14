@@ -70,16 +70,16 @@ python src/interventions/uniform_augmentation.py \
 | J · 새 세션 | coserec | 0 | 0 | 1 | 1 |
 | K · 별도 작업 | random_drop | 0 | 0 | 1 | 1 |
 
-CPU에서 LightGCN이 epoch당 약 5분으로 느려, E의 uniform_prune × SASRec은 별도 묶음 G로, D의 repeat_add × SASRec은 별도 묶음 H로, C의 random_add × SASRec은 별도 묶음 I로, F의 coserec × SASRec은 별도 묶음 J로 분리했습니다. 나머지 묶음은 SASRec을 하나씩 맡습니다. 기법별 수렴 속도 차이로 종료 시간이 같지는 않을 수 있습니다. baseline BPR은 완료됐고 A의 LightGCN은 진행 중이며 재시작하지 않습니다. 이전 6회씩의 배분은 폐기하고 아래 새 배분을 사용합니다.
+CPU에서 LightGCN이 epoch당 약 5분으로 느려, E의 uniform_prune × SASRec은 별도 묶음 G로, D의 repeat_add × SASRec은 별도 묶음 H로, C의 random_add × SASRec은 별도 묶음 I로, F의 coserec × SASRec은 별도 묶음 J로 분리했습니다. B의 random_drop × SASRec은 K로, A의 baseline × SASRec은 L로 분리했습니다. 기법별 수렴 속도 차이로 종료 시간이 같지는 않을 수 있습니다. baseline BPR은 완료됐고 A의 LightGCN은 진행 중이며 재시작하지 않습니다. 이전 6회씩의 배분은 폐기하고 아래 새 배분을 사용합니다.
 
 ```bash
 # 현재 세션 A는 이미 실행 중이므로 추가 기동하지 않습니다.
 python experiments/baby_products/run_experiments.py --shard A --device cpu
-# 각각 서로 다른 새 머신에서 B/C/D/E/F/G/H/I/J/K 중 하나만 지정합니다.
+# 각각 서로 다른 새 머신에서 B/C/D/E/F/G/H/I/J/K/L 중 하나만 지정합니다.
 python experiments/baby_products/run_experiments.py --shard B --device cpu
 ```
 
-`--dry-run`으로 해당 묶음의 작업 수(A–F=2, G–L=1)를 확인합니다. 모든 세션은 seed 1, 동일 데이터·예산·설정을 사용합니다. `uniform_augmentation`은 `random_add`의 별칭으로 별도 학습하지 않습니다. 결과는 머신마다 `runs/baby_products/results/`에 저장하고 마지막에 열한 묶음의 18개 결과를 합칩니다.
+`--dry-run`으로 해당 묶음의 작업 수(A–F=2, G–L=1)를 확인합니다. 모든 세션은 seed 1, 동일 데이터·예산·설정을 사용합니다. `uniform_augmentation`은 `random_add`의 별칭으로 별도 학습하지 않습니다. 결과는 머신마다 `runs/baby_products/results/`에 저장하고 마지막에 열두 작업의 18개 결과를 합칩니다.
 
 `--methods`와 `--backbones`로 직접 조건을 지정할 수도 있습니다. 동일 출력 경로에 실행 큐를 중복 기동하지 마세요. 성공적으로 평가된 조건은 건너뛰며, 미완료 학습은 재실행 시 처음부터 시작합니다.
 
