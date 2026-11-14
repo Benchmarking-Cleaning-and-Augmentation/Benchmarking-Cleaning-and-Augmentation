@@ -51,30 +51,34 @@ python src/interventions/uniform_augmentation.py \
 
 출력은 기본적으로 `runs/baby_products/` 아래에 저장됩니다. `BABY_EXPERIMENT_DIR`로 위치를 바꿀 수 있습니다. 원본 데이터, 편집 데이터, 체크포인트와 학습 결과는 Git에 포함하지 않습니다. 메서드별 출처는 `provenance.json`, 학습 진행 상태는 `training-status.json`, 상세 로그는 `logs/`, 완료된 지표는 `results/`에 기록됩니다.
 
-## 세션 배분 · baseline SASRec은 작업 L로 이동
+## 9개 세션(A–G, I, L)에 배분
 
-브랜치는 `youngmin`입니다. 새 세션에 복사할 B–F 작업 지시문과 설치·실행·결과 전달 절차는 [NEW_SESSION.md](NEW_SESSION.md)를 따릅니다. **기본값은 A 묶음(BPR·LightGCN 2회)**이며 전체 18회는 명시적인 `--shard all`로만 선택합니다.
+브랜치는 `youngmin`입니다. 새 세션에 복사할 B–G, I, L 작업 지시문과 설치·실행·결과 전달 절차는 [NEW_SESSION.md](NEW_SESSION.md)를 따릅니다. **기본값은 A 묶음(BPR·LightGCN 2회)**이며 전체 18회는 명시적인 `--shard all`로만 선택합니다.
 
 | 묶음 | 담당 기법 | BPR | LightGCN | SASRec | 합계 |
 |---|---|---:|---:|---:|---:|
 | A · 현재 세션 | baseline | 1 | 1 | 0 | 2 |
 | L · 별도 세션 | baseline | 0 | 0 | 1 | 1 |
 | B · 새 세션 | random_drop | 1 | 1 | 1 | 3 |
-| C · 새 세션 | random_add | 1 | 1 | 1 | 3 |
+| C · 진행 중 | random_add | 1 | 1 | 0 | 2 |
 | D · 새 세션 | repeat_add | 1 | 1 | 1 | 3 |
-| E · 새 세션 | uniform_prune | 1 | 1 | 1 | 3 |
+| E · 진행 중 | uniform_prune | 1 | 1 | 0 | 2 |
 | F · 새 세션 | coserec | 1 | 1 | 1 | 3 |
+| G · 새 세션 | uniform_prune | 0 | 0 | 1 | 1 |
+| I · 새 세션 | random_add | 0 | 0 | 1 | 1 |
 
-현재 세션은 SASRec을 실행하지 않습니다. baseline SASRec 한 건은 [작업 L 가이드](TASK_L.md)에 따라 별도 세션이 실행합니다. B~F는 각 기법의 세 백본을 그대로 담당합니다. 기법별 수렴 속도 차이로 종료 시간이 같지는 않을 수 있습니다. baseline BPR은 완료됐고 LightGCN은 진행 중입니다. 현재 LightGCN은 재시작하지 않습니다. 이전 6회씩의 배분은 폐기하고 아래 새 배분을 사용합니다.
+baseline SASRec은 A에서 제외하고 [작업 L](TASK_L.md)로 이전했습니다. BPR은 완료됐고 현재 LightGCN 학습은 유지합니다.
+
+CPU에서 LightGCN이 epoch당 약 5분으로 느려, E의 uniform_prune × SASRec은 별도 묶음 G로, C의 random_add × SASRec은 별도 묶음 I로 분리했습니다. 나머지 묶음은 SASRec을 하나씩 맡습니다. 기법별 수렴 속도 차이로 종료 시간이 같지는 않을 수 있습니다. 현재 진행 중인 baseline BPR은 A에 포함하며 재시작하지 않습니다. 이전 6회씩의 배분은 폐기하고 아래 새 배분을 사용합니다.
 
 ```bash
 # 현재 세션 A는 이미 실행 중이므로 추가 기동하지 않습니다.
 python experiments/baby_products/run_experiments.py --shard A --device cpu
-# 각각 서로 다른 새 머신에서 B/C/D/E/F 중 하나만 지정합니다.
+# 각각 서로 다른 새 머신에서 B/C/D/E/F/G/I 중 하나만 지정합니다.
 python experiments/baby_products/run_experiments.py --shard B --device cpu
 ```
 
-`--dry-run`으로 해당 묶음의 작업 수(A 2개, L 1개, B~F 3개)을 확인합니다. 모든 세션은 seed 1, 동일 데이터·예산·설정을 사용합니다. `uniform_augmentation`은 `random_add`의 별칭으로 별도 학습하지 않습니다. 결과는 머신마다 `runs/baby_products/results/`에 저장하고 마지막에 A·B~F·L의 18개 결과를 합칩니다.
+`--dry-run`으로 해당 묶음의 작업 수(C·E=2, G·I=1, 나머지 3)를 확인합니다. 모든 세션은 seed 1, 동일 데이터·예산·설정을 사용합니다. `uniform_augmentation`은 `random_add`의 별칭으로 별도 학습하지 않습니다. 결과는 머신마다 `runs/baby_products/results/`에 저장하고 마지막에 여덟 묶음을 합칩니다.
 
 `--methods`와 `--backbones`로 직접 조건을 지정할 수도 있습니다. 동일 출력 경로에 실행 큐를 중복 기동하지 마세요. 성공적으로 평가된 조건은 건너뛰며, 미완료 학습은 재실행 시 처음부터 시작합니다.
 
@@ -84,4 +88,4 @@ python experiments/baby_products/run_experiments.py --shard B --device cpu
 - 데이터 분할, 편집 예산, held-out 제외와 random_add/augmentation 입력 동일성을 확인했습니다.
 - 현재 클라우드는 CPU 4코어, 메모리 32GB이며 GPU는 없습니다. 다른 머신의 CUDA 환경은 `--device cuda`로 선택할 수 있으나 여기서는 검증하지 않았습니다.
 - 2026-11-14 기준 기존 클라우드의 baseline BPR은 완료됐고 LightGCN이 진행 중이며 전체 학습 성능 표는 아직 없습니다. 실측 학습은 epoch당 약 13~14초, 전체 검증은 약 114초였습니다. 다른 백본의 총시간은 아직 측정하지 않았습니다.
-- 기존 클라우드 작업은 `/workspace/experiments/baby_products`의 실행 큐를 사용합니다. 이 README의 새 큐를 같은 머신에서 추가 기동하면 중복 학습이 됩니다. 진행 중인 모델 학습은 재시작하지 않고 유지했으며, 후속 큐는 A 묶음 BPR·LightGCN 2회로 제한했습니다.
+- 기존 클라우드 작업은 `/workspace/experiments/baby_products`의 실행 큐를 사용합니다. 이 README의 새 큐를 같은 머신에서 추가 기동하면 중복 학습이 됩니다. 진행 중인 모델 학습은 재시작하지 않고 유지했으며, 후속 큐만 A 묶음 BPR·LightGCN 2회로 제한했습니다.
