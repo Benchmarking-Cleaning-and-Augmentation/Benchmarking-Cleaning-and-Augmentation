@@ -53,6 +53,8 @@ python src/interventions/uniform_augmentation.py \
 
 ## 3개 세션에 6개씩 배분
 
+새 세션에 복사할 B/C 작업 지시문과 설치·실행·결과 전달 절차는 [NEW_SESSION.md](NEW_SESSION.md)를 따릅니다.
+
 브랜치는 `youngmin`입니다. 각 세션에서 준비·기법 적용 명령을 실행한 뒤 아래 학습 명령 중 해당 묶음 하나만 실행합니다. **기본값은 A 묶음(6회)**이며, 전체 18회를 한 번에 실행하려면 명시적으로 `--shard all`을 사용합니다.
 
 | 묶음 | 담당 조건 | BPR | LightGCN | SASRec | 합계 |
@@ -82,4 +84,4 @@ python experiments/baby_products/run_experiments.py --shard C --device cpu
 - 데이터 분할, 편집 예산, held-out 제외와 random_add/augmentation 입력 동일성을 확인했습니다.
 - 현재 클라우드는 CPU 4코어, 메모리 32GB이며 GPU는 없습니다. 다른 머신의 CUDA 환경은 `--device cuda`로 선택할 수 있으나 여기서는 검증하지 않았습니다.
 - 2026-11-14 기준 기존 클라우드의 baseline BPR 학습이 진행 중이며 전체 학습 성능 표는 아직 없습니다. 실측 학습은 epoch당 약 13~14초, 전체 검증은 약 114초였습니다. 다른 백본의 총시간은 아직 측정하지 않았습니다.
-- 기존 클라우드 작업은 `/workspace/experiments/baby_products`의 실행 큐를 사용합니다. 이 README의 새 큐를 같은 머신에서 추가 기동하면 중복 학습이 됩니다. 진행 중인 큐는 수정하거나 재시작하지 않았습니다.
+- 기존 클라우드 작업은 `/workspace/experiments/baby_products`의 실행 큐를 사용합니다. 이 README의 새 큐를 같은 머신에서 추가 기동하면 중복 학습이 됩니다. 진행 중인 모델 학습은 재시작하지 않고 유지했으며, 후속 큐만 A 묶음 6회로 제한했습니다.
