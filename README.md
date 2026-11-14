@@ -1,5 +1,14 @@
 # recsys-bench
 
+## Baby Products · uniform augmentation
+
+이 브랜치는 `yeji`를 기반으로 `uniform_augmentation`을 추가합니다. `uniform_prune`처럼 공통 입출력 계약을 사용하며, 균등 무작위로 뽑은 미관측 사용자–상품 쌍을 추가합니다. 검증·테스트 쌍과 이미 존재하는 쌍은 제외합니다. 기존 `random_add`와 같은 알고리즘이므로 **두 방법은 한 번만 학습하고 결과를 공유**합니다.
+
+- 구현: `src/interventions/uniform_augmentation.py`
+- 재현 방법 및 실험 기록: [experiments/baby_products/README.md](experiments/baby_products/README.md)
+- 검증: `python -m pytest tests checks -q` — 118개 통과
+- Baby Products 데이터 편집은 완료했으며 전체 모델 학습은 진행 중입니다. 아래 수치는 학습 성능 결과가 아닙니다.
+
 데이터 정제와 데이터 증강을 **동일한 편집 예산**에서 비교하고, 정확도와 인기도 편향 두 축으로 측정하는 벤치마크 코드입니다.
 
 연구 질문은 "학습 데이터를 편집해서 얻은 정확도 향상이 진짜 개선인가, 아니면 인기 아이템에 더 기댄 결과인가"입니다. 이걸 답하려면 모델, 분할, 측정 도구가 전부 고정된 채로 데이터 편집만 달라져야 합니다. 이 레포는 그걸 규칙이 아니라 코드로 강제합니다.

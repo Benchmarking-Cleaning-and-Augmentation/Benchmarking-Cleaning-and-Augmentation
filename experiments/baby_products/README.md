@@ -1,0 +1,62 @@
+# Baby Products 재현 실험
+
+Amazon Reviews 2023의 `Baby_Products`에 기존 Amazon Video Games 실험의 기법과 설정을 적용합니다. LLaRD와 LLMRec은 제외합니다.
+
+## 데이터와 설정
+
+공식 `5core/last_out_w_his` 분할을 사용합니다. train/valid/test 합집합은 원본 rating-only 데이터에 직접 반복 5-core를 적용한 결과와 평점·타임스탬프까지 일치함을 확인했습니다. 상품 식별자는 `parent_asin`입니다. 별도의 평점 제한은 적용하지 않습니다.
+
+| 항목 | 개수 |
+|---|---:|
+| 원본 상호작용 | 5,953,891 |
+| 5-core 상호작용 | 1,241,083 |
+| 사용자 / 상품 | 150,777 / 36,013 |
+| train / valid / test | 939,529 / 150,777 / 150,777 |
+
+인기도는 편집 전 train에서 고정하고, head는 상품의 상위 20%입니다. 편집 예산은 train의 5%인 46,976건, seed는 1입니다.
+
+| 기법 | 원본 브랜치 | 편집 후 train |
+|---|---|---:|
+| baseline | yunji | 939,529 |
+| random_drop | yunji | 892,553 |
+| random_add | yunji | 986,505 |
+| repeat_add | yunji | 986,505 |
+| uniform_prune | yeji | 892,553 |
+| coserec | method/coserec | 963,017 |
+| uniform_augmentation | 현재 브랜치 | 986,505 |
+
+CoSeRec은 cooccurrence cosine, 이웃 20개, sub_frac=0.5, history_length 사용자 가중치를 그대로 사용합니다. `uniform_augmentation`과 `random_add`는 seed 1에서 편집 파일의 SHA-256까지 동일합니다. 기본 학습 큐는 `random_add`만 포함하므로 **6개 조건 × 3개 백본 = 18회**입니다. 두 이름의 결과를 독립적인 실험 증거로 취급하지 않습니다.
+
+공통 학습·평가 코드는 `method/coserec`의 고정 커밋을 사용합니다. 소스 커밋은 [sources.json](sources.json)에 기록합니다. YAML을 유지하고, Amazon 기록에 맞춰 최대 300 epochs, eval_step=5, stopping_step=4, valid NDCG@20 기준 모델 선택, top-50 추천, K=10/20/50 평가를 사용합니다.
+
+## 실행
+
+이 저장소의 README에 따라 PyTorch와 RecBole 런타임을 먼저 설치하고 Python 환경을 활성화합니다. 현재 준비된 클라우드에서는 `source /workspace/venvs/recsys/bin/activate`를 사용합니다. 데이터 다운로드에는 `mcauleylab.ucsd.edu`, 원본 소스 가져오기에는 GitHub 접근이 필요합니다. 저장소 루트에서 실행합니다.
+
+```bash
+python experiments/baby_products/prepare.py
+python experiments/baby_products/apply_methods.py
+python experiments/baby_products/run_experiments.py --dry-run
+python experiments/baby_products/run_experiments.py --device cpu
+```
+
+`prepare.py`는 공식 분할 다운로드와 고정 소스 추출을 수행하며 worktree를 만들지 않습니다. `apply_methods.py`는 baseline과 다섯 편집 조건을 생성합니다. `uniform_augmentation` 별도 API를 확인하려면 다음을 실행합니다. 이 출력에 대한 중복 학습은 필요하지 않습니다.
+
+```bash
+python src/interventions/uniform_augmentation.py \
+  --data data/amazon_baby_products \
+  --out runs/baby_products/interventions/uniform_augmentation-s1 \
+  --budget_frac 0.05 --seed 1
+```
+
+출력은 기본적으로 `runs/baby_products/` 아래에 저장됩니다. `BABY_EXPERIMENT_DIR`로 위치를 바꿀 수 있습니다. 원본 데이터, 편집 데이터, 체크포인트와 학습 결과는 Git에 포함하지 않습니다. 메서드별 출처는 `provenance.json`, 학습 진행 상태는 `training-status.json`, 상세 로그는 `logs/`, 완료된 지표는 `results/`에 기록됩니다.
+
+여러 머신에서는 서로 겹치지 않게 조건을 나눕니다. 예를 들어 한 머신은 `--methods baseline random_drop random_add`, 다른 머신은 `--methods repeat_add uniform_prune coserec`을 사용합니다. `--backbones BPR LightGCN SASRec`으로 백본도 선택할 수 있습니다. 동일 출력 경로에 실행 큐를 중복 기동하지 마세요. 성공적으로 평가된 조건은 건너뛰며, 미완료 학습은 재실행 시 처음부터 시작합니다.
+
+## 검증 및 진행 상태
+
+- 공유 테스트와 새 메서드 체크를 합쳐 118개 통과했습니다.
+- 데이터 분할, 편집 예산, held-out 제외와 random_add/augmentation 입력 동일성을 확인했습니다.
+- 현재 클라우드는 CPU 4코어, 메모리 32GB이며 GPU는 없습니다. 다른 머신의 CUDA 환경은 `--device cuda`로 선택할 수 있으나 여기서는 검증하지 않았습니다.
+- 2026-11-14 기준 기존 클라우드의 baseline BPR 학습이 진행 중이며 전체 학습 성능 표는 아직 없습니다. 실측 학습은 epoch당 약 13~14초, 전체 검증은 약 114초였습니다. 다른 백본의 총시간은 아직 측정하지 않았습니다.
+- 기존 클라우드 작업은 `/workspace/experiments/baby_products`의 실행 큐를 사용합니다. 이 README의 새 큐를 같은 머신에서 추가 기동하면 중복 학습이 됩니다. 진행 중인 큐는 수정하거나 재시작하지 않았습니다.
