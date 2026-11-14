@@ -8,11 +8,11 @@ PY=sys.executable
 CODE=BASE/'code/method_coserec'
 METHODS=['baseline','random_drop','random_add','repeat_add','uniform_prune','coserec']
 MODELS=['BPR','LightGCN','SASRec']
-# shard -> (methods, backbones). C, D, E and F cover BPR/LightGCN only; their SASRec runs are shards I, H, G and J.
-SHARDS={'A':(['baseline'],['BPR','LightGCN']), 'B':(['random_drop'],MODELS), 'C':(['random_add'],['BPR','LightGCN']), 'D':(['repeat_add'],['BPR','LightGCN']),
+# shard -> (methods, backbones). B, C, D, E and F cover BPR/LightGCN only; their SASRec runs are shards K, I, H, G and J.
+SHARDS={'A':(['baseline'],['BPR','LightGCN']), 'B':(['random_drop'],['BPR','LightGCN']), 'C':(['random_add'],['BPR','LightGCN']), 'D':(['repeat_add'],['BPR','LightGCN']),
         'E':(['uniform_prune'],['BPR','LightGCN']), 'F':(['coserec'],['BPR','LightGCN']), 'G':(['uniform_prune'],['SASRec']),
         'H':(['repeat_add'],['SASRec']), 'I':(['random_add'],['SASRec']),
-        'J':(['coserec'],['SASRec']), 'L':(['baseline'],['SASRec'])}
+        'J':(['coserec'],['SASRec']), 'K':(['random_drop'],['SASRec']), 'L':(['baseline'],['SASRec'])}
 ENV=dict(os.environ,PYTHONDONTWRITEBYTECODE='1',OMP_NUM_THREADS='4',OPENBLAS_NUM_THREADS='4',MKL_NUM_THREADS='4',MPLCONFIGDIR='/workspace/.cache/matplotlib')
 STATE=BASE/'training-status.json'
 def save(status):
