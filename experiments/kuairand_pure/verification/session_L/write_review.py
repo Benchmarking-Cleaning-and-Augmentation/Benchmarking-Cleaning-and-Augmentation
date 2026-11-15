@@ -46,7 +46,7 @@ def main():
     for k, s in smokes.items():
         if not s["passed"]:
             problems.append(f"smoke review {k} has failures")
-    need = {"SASRec_glibc", "SASRec_jemalloc", "BPR", "LightGCN"}
+    need = {"SASRec_glibc", "SASRec_jemalloc", "BPR"}
     if need - set(smokes):
         problems.append(f"missing smoke reviews: {sorted(need - set(smokes))}")
     if problems:
@@ -90,7 +90,8 @@ def main():
                                        HERE / "independence_checks.py", HERE / "metric_cases.py", HERE / "smoke_review.py"] if Path(p).exists()],
         "scope_not_covered": [
             "300-epoch / early-stopping behaviour (smokes are 2 epochs, not final results)",
-            "BPR and LightGCN beyond a 2-epoch smoke on this machine",
+            "LightGCN: no 2-epoch smoke on this machine (the run was not approved); covered only by A's smoke and A's checkpoint round-trip test",
+            "BPR beyond a 2-epoch smoke on this machine",
             "any run's final metrics (no final run has started)",
         ],
     }

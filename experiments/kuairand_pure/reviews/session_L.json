@@ -1,0 +1,58 @@
+{
+  "reviewer_session": "L",
+  "independent": true,
+  "passed": true,
+  "protocol": "pure-v1",
+  "reviewed_at_utc": "2026-11-15T17:38Z",
+  "code_signature": "830b9649fff3aa75baf3728c1761c448e26a0818978efd13b30b428e0fce7a8e",
+  "inputs_signature": "b7b1778dfd2c5e4c1411184af792dd1f6f41ca994a980ef1f5235f3e120f6875",
+  "reviewed_code_commit": "86fe0d8ff6bb2a8f3350d7bfcb521f537315a59a",
+  "checks": {
+    "auc_hand_calculation": true,
+    "candidate_ranking": true,
+    "fixed_sasrec_history": true,
+    "empty_history": true,
+    "train_only_editing": true,
+    "real_data_support": true,
+    "checkpoint_restore": true,
+    "queue_and_lock": true
+  },
+  "counts": {
+    "data_comparison": "74/74",
+    "independence_checks": "46/46",
+    "smoke_review_BPR": "19/19",
+    "smoke_review_SASRec_glibc": "19/19",
+    "smoke_review_SASRec_jemalloc": "19/19"
+  },
+  "reviewer_environment": {
+    "torch": "2.15.0+cpu",
+    "packages": {
+      "torch": "2.15.0+cpu",
+      "recbole": "1.2.1",
+      "numpy": "2.5.4",
+      "pandas": "3.1.1",
+      "scipy": "1.18.1"
+    },
+    "note": "independent machine; prepare.py and apply_methods.py were rerun from the official archive and reproduced every locked input hash"
+  },
+  "evidence": [
+    "experiments/kuairand_pure/verification/session_L/data_comparison.json",
+    "experiments/kuairand_pure/verification/session_L/independence_checks.json",
+    "experiments/kuairand_pure/verification/session_L/reference.json",
+    "experiments/kuairand_pure/verification/session_L/smoke_review_BPR.json",
+    "experiments/kuairand_pure/verification/session_L/smoke_review_SASRec_glibc.json",
+    "experiments/kuairand_pure/verification/session_L/smoke_review_SASRec_jemalloc.json",
+    "experiments/kuairand_pure/verification/session_L/README.md",
+    "experiments/kuairand_pure/verification/session_L/reference_checks.py",
+    "experiments/kuairand_pure/verification/session_L/compare_with_A.py",
+    "experiments/kuairand_pure/verification/session_L/independence_checks.py",
+    "experiments/kuairand_pure/verification/session_L/metric_cases.py",
+    "experiments/kuairand_pure/verification/session_L/smoke_review.py"
+  ],
+  "scope_not_covered": [
+    "300-epoch / early-stopping behaviour (smokes are 2 epochs, not final results)",
+    "LightGCN: no 2-epoch smoke on this machine (the run was not approved); covered only by A's smoke and A's checkpoint round-trip test",
+    "BPR beyond a 2-epoch smoke on this machine",
+    "any run's final metrics (no final run has started)"
+  ]
+}

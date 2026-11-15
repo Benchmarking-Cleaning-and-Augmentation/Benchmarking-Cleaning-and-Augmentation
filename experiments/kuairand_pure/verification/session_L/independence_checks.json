@@ -2,9 +2,9 @@
   "protocol": "pure-v1",
   "reviewer": "session L",
   "passed": true,
-  "n_checks": 45,
+  "n_checks": 46,
   "n_failed": 0,
-  "code_signature": "7b593e7985a700351a57943534f2e61bf51e08398714fc49b7a25c29bf2e982b",
+  "code_signature": "830b9649fff3aa75baf3728c1761c448e26a0818978efd13b30b428e0fce7a8e",
   "inputs_signature": "b7b1778dfd2c5e4c1411184af792dd1f6f41ca994a980ef1f5235f3e120f6875",
   "checks": [
     {
@@ -75,6 +75,27 @@
       "evidence": {
         "sklearn": 0.611021806501453,
         "A": 0.6110218065014531
+      }
+    },
+    {
+      "section": "C",
+      "check": "pooled AUC on float32 scores equals the exact integer-counted AUC (valid 82k and random_test 1.0M events)",
+      "pass": true,
+      "evidence": {
+        "standard_valid": {
+          "events": 81957,
+          "exact": 0.5014691635076772,
+          "A_pooled_auc": 0.5014691635076772,
+          "abs_diff": 0.0,
+          "ties": 76340
+        },
+        "random_test": {
+          "events": 1001763,
+          "exact": 0.5015499559002333,
+          "A_pooled_auc": 0.5015499559002333,
+          "abs_diff": 0.0,
+          "ties": 994549
+        }
       }
     },
     {

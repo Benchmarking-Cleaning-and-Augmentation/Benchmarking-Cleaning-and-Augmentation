@@ -1,0 +1,41 @@
+{
+  "compared": "smoke_SASRec_baseline (glibc malloc) vs smoke_SASRec_jemalloc (LD_PRELOAD=libjemalloc, MALLOC_CONF=oversize_threshold:0,background_thread:true,dirty_decay_ms:-1,muzzy_decay_ms:-1)",
+  "files": {
+    "standard_valid-scores.csv.gz": {
+      "rows": 81957,
+      "identical": true
+    },
+    "standard_test-scores.csv.gz": {
+      "rows": 270957,
+      "identical": true
+    },
+    "random_test-scores.csv.gz": {
+      "rows": 1001763,
+      "identical": true
+    },
+    "top50.csv.gz": {
+      "rows": 1182750,
+      "identical": true
+    }
+  },
+  "epochs": {
+    "loss_identical": true,
+    "valid_gauc_identical": true,
+    "train_seconds_glibc": [
+      616.9,
+      586.4
+    ],
+    "train_seconds_jemalloc": [
+      708.1,
+      485.4
+    ],
+    "note": "jemalloc epoch 1 ran while L ran other CPU jobs; epoch 2 ran on an otherwise idle machine"
+  },
+  "checkpoint_sha256_identical": true,
+  "checkpoint_sha256": "2cd1b20dbe4fbeb77823f3a74ac8bbbb09b9e2f8fb30862fe20f66287efc25d8",
+  "page_faults_sampled": {
+    "glibc": "2,957,249 minor faults / 10 s, sys 6 s of 32 s CPU",
+    "jemalloc": "2,042 minor faults / 20 s, sys 0 s of 55 s CPU"
+  },
+  "all_identical": true
+}
