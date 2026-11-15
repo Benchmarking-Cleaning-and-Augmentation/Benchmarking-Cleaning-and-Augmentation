@@ -1,0 +1,22 @@
+{
+  "archive": "KuaiRand-Pure.tar.gz",
+  "url": "https://zenodo.org/records/10439422/files/KuaiRand-Pure.tar.gz",
+  "bytes": 47432272,
+  "md5": "0820331067a3784d9691136f772b35a7",
+  "md5_matches_protocol": true,
+  "sha256": "c814bf6f3624c0cfae83c57de3df26b2ed206e5c57bab4c4dcbfabbabe20cbf0",
+  "files_sha256": {
+    "log_random_4_22_to_5_08_pure.csv": "60b80994da969cd53da4d50c37ba3dafd6fb185df804c92c8410df34845a9d2c",
+    "log_standard_4_08_to_4_21_pure.csv": "5bb6eb0b3d9f47e5436cb5dc82ee1899b845ebf9750a5560b801e929e18bd41c",
+    "log_standard_4_22_to_5_08_pure.csv": "429e3b948828942e572f2c3a5be5a25799ffe75591d22d18cf417b9b534d31fd",
+    "user_features_pure.csv": "dc729a656301b4c6d07f713fe41d05ec9bfaab670b90e531c70037caf033c011",
+    "video_features_basic_pure.csv": "a6f7ee02684c5777422306cdc416e170302288aa89aca9dfea995edbd625bcc2",
+    "video_features_statistic_pure.csv": "d5c9e237ef2c6c1fc0e7f27e952f215d6626ecd934b01a6c53ecfcc72540f6b6"
+  },
+  "rows_excluding_header": {
+    "log_standard_4_08_to_4_21_pure.csv": 1141112,
+    "log_standard_4_22_to_5_08_pure.csv": 295497,
+    "log_random_4_22_to_5_08_pure.csv": 1186059
+  },
+  "header": "user_id,video_id,date,hourmin,time_ms,is_click,is_like,is_follow,is_comment,is_forward,is_hate,long_view,play_time_ms,duration_ms,profile_stay_time,comment_stay_time,is_profile_enter,is_rand,tab"
+}

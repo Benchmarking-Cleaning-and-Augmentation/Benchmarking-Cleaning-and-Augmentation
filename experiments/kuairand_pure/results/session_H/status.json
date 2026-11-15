@@ -1,0 +1,36 @@
+{
+  "session": "H",
+  "dataset": "KuaiRand-Pure",
+  "protocol_version": "pure-v1",
+  "method": "repeat_add",
+  "backbone": "SASRec",
+  "seed": 1,
+  "planned_training_runs": 1,
+  "state": "waiting_for_protocol_lock",
+  "training_started": false,
+  "reason": "youngmin 3c15350: draft protocol-lock.json has ready=false and reviews/session_L.json does not exist. Separately, the lock pins torch 2.15.0+cpu but this machine has torch 2.15.0 (download.pytorch.org is blocked, 403), so verify would reject the queue even after ready=true. See proposals.md.",
+  "done_before_lock": [
+    "environment check",
+    "download and MD5 check of KuaiRand-Pure.tar.gz",
+    "CSV header, row count and date checks",
+    "repeat_add x SASRec review (review/)",
+    "ran A prepare.py and apply_methods.py; reproduced code, input and all six edited-train hashes of the draft lock; only the torch version string differs"
+  ],
+  "weights_archive": "none (no training yet)",
+  "lock_check": {
+    "lock_commit_seen": "3c15350",
+    "ready": false,
+    "code_commit": "667d3ea279b38846071ab8b92ddd0b2d290ef905",
+    "code_match": true,
+    "inputs_match": true,
+    "inputs_signature_match": true,
+    "repeat_add_edited_sha256": "ff31155135e36345bc0242f3e116e6e4f75dcba324fc02b65fb8d180f621e0bc",
+    "packages_match": false,
+    "package_diff": {
+      "torch": {
+        "lock": "2.15.0+cpu",
+        "this_machine": "2.15.0"
+      }
+    }
+  }
+}

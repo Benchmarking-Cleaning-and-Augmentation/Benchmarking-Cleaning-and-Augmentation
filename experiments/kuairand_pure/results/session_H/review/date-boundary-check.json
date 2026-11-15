@@ -1,0 +1,29 @@
+{
+  "note": "Session H pre-lock check of PROTOCOL.md section 2: does the date field agree with time_ms and the split boundaries? Read-only; the lock's own check is authoritative.",
+  "date_matches_time_ms_utc+8_share": {
+    "log_standard_4_08_to_4_21_pure.csv": 0.991929,
+    "log_standard_4_22_to_5_08_pure.csv": 0.990809,
+    "log_random_4_22_to_5_08_pure.csv": 0.992726
+  },
+  "date_mismatch_rows": {
+    "log_standard_4_08_to_4_21_pure.csv": 9210,
+    "log_standard_4_22_to_5_08_pure.csv": 2716,
+    "log_random_4_22_to_5_08_pure.csv": 8627
+  },
+  "mismatch_pattern": "All mismatching rows have hourmin 0 (or 100 in 13 rows) and time_ms between 21:49 and 23:59 UTC+8 on the previous day: date/hourmin look like a rounded hour, so late-evening events carry the next day's date.",
+  "date_monotone_in_time_ms": false,
+  "earliest_date_in_log_standard_4_08_to_4_21": 20220409,
+  "train_valid_boundary": {
+    "train_max_time_utc+8": "2022-04-17 23:52:06.489",
+    "valid_min_time_utc+8": "2022-04-17 23:04:10.713",
+    "train_events_after_earliest_valid_event": 1335,
+    "valid_events_before_latest_train_event": 40,
+    "users_with_a_valid_event_before_their_own_last_train_event": 0
+  },
+  "valid_test_boundary": {
+    "valid_max_time_utc+8": "2022-04-21 23:52:08.855",
+    "standard_test_min_time_utc+8": "2022-04-21 22:52:47.170",
+    "random_test_min_time_utc+8": "2022-04-22 10:42:12.831",
+    "valid_events_after_earliest_test_event": 1204
+  }
+}

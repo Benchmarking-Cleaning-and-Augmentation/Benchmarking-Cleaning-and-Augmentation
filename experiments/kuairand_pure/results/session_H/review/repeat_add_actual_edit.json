@@ -1,0 +1,22 @@
+{
+  "baseline_events": 488927,
+  "edited_events": 513373,
+  "synthetic": 24446,
+  "sasrec_targets_baseline": 465272,
+  "sasrec_targets_edited": 489718,
+  "back_to_back_baseline": 4684,
+  "back_to_back_edited": 27937,
+  "back_to_back_added": 23253,
+  "synthetic_preceded_by_same_item": 23254,
+  "share_of_synthetic_easy": 0.9512394665793995,
+  "synthetic_inside_last50": 22399,
+  "users_history_ends_x_x_baseline": 217,
+  "users_history_ends_x_x_edited": 1383,
+  "users_touched": 12463,
+  "rows_inside_last50_baseline": 453922,
+  "original_rows_pushed_out_of_last50": 4801,
+  "share_edited_targets_synthetic_easy": 0.04748447065453996,
+  "share_edited_targets_any_back_to_back": 0.05704711691218211,
+  "share_baseline_targets_back_to_back": 0.010067229491566224,
+  "synthetic_with_original_at_same_timestamp": 24446
+}

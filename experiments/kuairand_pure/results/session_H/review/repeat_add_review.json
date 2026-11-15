@@ -1,0 +1,112 @@
+{
+  "standard_4_08_to_4_21_rows": 1141112,
+  "standard_4_08_to_4_21_date_range": [
+    20220409,
+    20220421
+  ],
+  "standard_4_08_to_4_21_is_rand_values": [
+    0
+  ],
+  "standard_4_08_to_4_21_nulls": 0,
+  "date_matches_time_ms_utc+0": 0.8562060516408556,
+  "date_matches_time_ms_utc+8": 0.9919289254691914,
+  "train_period_exposures": 1055237,
+  "valid_period_exposures": 85875,
+  "train_period_click_rate": 0.46465959779651395,
+  "train_period_tab_click_rate": {
+    "0": [
+      139491,
+      0.09288771318579693
+    ],
+    "1": [
+      771723,
+      0.5308873779840694
+    ],
+    "2": [
+      36884,
+      0.4820789502223186
+    ],
+    "3": [
+      3458,
+      0.022556390977443608
+    ],
+    "4": [
+      69738,
+      0.6218704293211735
+    ],
+    "5": [
+      3206,
+      0.28914535246412976
+    ],
+    "6": [
+      26713,
+      0.18380563770448846
+    ],
+    "7": [
+      284,
+      0.4084507042253521
+    ],
+    "8": [
+      2182,
+      0.04216315307057745
+    ],
+    "9": [
+      194,
+      0.9948453608247423
+    ],
+    "10": [
+      65,
+      1.0
+    ],
+    "11": [
+      361,
+      0.0
+    ],
+    "12": [
+      676,
+      0.1346153846153846
+    ],
+    "13": [
+      253,
+      0.1976284584980237
+    ],
+    "14": [
+      9,
+      0.0
+    ]
+  },
+  "train_positive_events_all_users": 490326,
+  "users_with_train_positive": 25054,
+  "eligible_users_ge2_positives": 23655,
+  "excluded_users_lt2_positives": 1399,
+  "N_train_positive_events_eligible": 488927,
+  "budget_floor_0.05N": 24446,
+  "vocabulary_items": 7083,
+  "unique_user_item_pairs": 483563,
+  "natural_duplicate_events": 5364,
+  "natural_back_to_back_repeats": 4684,
+  "natural_same_user_time_ms_ties": 25908,
+  "sim_distinct_events_copied": 23863,
+  "sim_events_copied_more_than_once": 572,
+  "sim_max_copies_of_one_event": 3,
+  "sim_edited_rows": 513373,
+  "sim_back_to_back_repeats_total": 27989,
+  "sim_back_to_back_repeats_added": 23305,
+  "sim_synthetic_targets_preceded_by_same_item": 23312,
+  "sim_share_of_synthetic_that_are_easy_targets": 0.9536120428699992,
+  "sasrec_train_targets_baseline": 465272,
+  "sasrec_train_targets_edited": 489718,
+  "share_of_edited_targets_that_are_synthetic_easy_repeats": 0.04760290616232199,
+  "share_of_edited_targets_that_are_any_back_to_back_repeat": 0.057153300470883246,
+  "share_of_baseline_targets_that_are_natural_back_to_back_repeat": 0.010067229491566224,
+  "sim_synthetic_rows_inside_last50_history": 22506,
+  "sim_users_whose_history_ends_in_x_x": 1389,
+  "baseline_users_whose_history_ends_in_x_x": 217,
+  "sim_users_touched": 12465,
+  "baseline_rows_inside_last50_history": 453922,
+  "sim_original_rows_pushed_out_of_last50": 4869,
+  "log_standard_4_22_to_5_08_pure.csv:eligible_user_events": 272685,
+  "log_standard_4_22_to_5_08_pure.csv:share_item_in_user_train_positives": 0.0005317490877752718,
+  "log_random_4_22_to_5_08_pure.csv:eligible_user_events": 1074189,
+  "log_random_4_22_to_5_08_pure.csv:share_item_in_user_train_positives": 6.516544109090672e-06
+}

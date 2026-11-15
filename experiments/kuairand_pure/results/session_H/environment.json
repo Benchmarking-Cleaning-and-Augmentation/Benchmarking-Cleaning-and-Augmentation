@@ -1,0 +1,23 @@
+{
+  "checked_utc": "2026-11-15T09:40Z",
+  "machine": "separate cloud container (Claude Code remote); no other training process running at check time",
+  "cpu": "Intel Xeon @ 2.10GHz, 4 cores (1 thread per core)",
+  "ram_gib": 15,
+  "gpu": null,
+  "disk_free_gb_at_check": 20,
+  "python": "3.12.3",
+  "torch": "2.15.0+cu132",
+  "cuda_available": false,
+  "recbole": "1.2.1",
+  "numpy": "2.5.4",
+  "pandas": "3.1.1",
+  "scipy": "1.18.1",
+  "jemalloc": "/usr/lib/x86_64-linux-gnu/libjemalloc.so.2 available (used for Baby Products H; Pure use to be decided by the lock)",
+  "existing_outputs_on_machine": "runs/baby_products (Baby Products shard H, completed) left untouched; Pure runtime output will go to runs/kuairand_pure/pure-v1",
+  "network": {
+    "zenodo.org": "reachable",
+    "download": "KuaiRand-Pure.tar.gz downloaded"
+  },
+  "pure_runtime_outputs": "runs/kuairand_pure/pure-v1 (data, edits from A prepare.py/apply_methods.py; no runs); not committed",
+  "torch_metadata_version": "2.15.0 (torch.__version__ 2.15.0+cu132, CUDA unavailable)"
+}
