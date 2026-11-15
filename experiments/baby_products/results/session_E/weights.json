@@ -1,0 +1,16 @@
+[
+  {
+    "backbone": "BPR",
+    "checkpoint": "BPR-Nov-14-2026_08-19-45.pth",
+    "bytes": 143465659,
+    "sha256": "ea41e1383b5610ad27e47531e3eaa336c6d8b8cb8b5c58a8994bfa6ae63b1e17",
+    "local_path": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/uniform_prune-5pct-BPR-s1/recbole_ckpt/BPR-Nov-14-2026_08-19-45.pth"
+  },
+  {
+    "backbone": "LightGCN",
+    "checkpoint": "LightGCN-Nov-14-2026_08-51-53.pth",
+    "bytes": 191284947,
+    "sha256": "d0b5da54265ab31ca9b74ec189acc992ee29260a6ced59c37bdf419e02d31911",
+    "local_path": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/uniform_prune-5pct-LightGCN-s1/recbole_ckpt/LightGCN-Nov-14-2026_08-51-53.pth"
+  }
+]
