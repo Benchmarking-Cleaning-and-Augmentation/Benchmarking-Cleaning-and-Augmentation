@@ -68,7 +68,7 @@ python src/interventions/uniform_augmentation.py \
 | H · 완료 | repeat_add | 0 | 0 | 1 | 1 |
 | I · 새 세션 | random_add | 0 | 0 | 1 | 1 |
 | J · 새 세션 | coserec | 0 | 0 | 1 | 1 |
-| K · 별도 작업 | random_drop | 0 | 0 | 1 | 1 |
+| K · 완료 | random_drop | 0 | 0 | 1 | 1 |
 
 CPU에서 LightGCN이 epoch당 약 5분으로 느려, E의 uniform_prune × SASRec은 별도 묶음 G로, D의 repeat_add × SASRec은 별도 묶음 H로, C의 random_add × SASRec은 별도 묶음 I로, F의 coserec × SASRec은 별도 묶음 J로 분리했습니다. B의 random_drop × SASRec은 K로, A의 baseline × SASRec은 L로 분리했습니다. 기법별 수렴 속도 차이로 종료 시간이 같지는 않을 수 있습니다. baseline BPR은 완료됐고 A의 LightGCN은 진행 중이며 재시작하지 않습니다. 이전 6회씩의 배분은 폐기하고 아래 새 배분을 사용합니다.
 
@@ -93,6 +93,7 @@ python experiments/baby_products/run_experiments.py --shard B --device cpu
 - 세션 F(CPU 4코어, RAM 15GB, GPU 없음): coserec(insert 전용) BPR·LightGCN 완료. 결과는 [results/session_F](results/session_F/README.md)에 있습니다. test NDCG@20은 BPR 0.0130(최적 epoch 14), LightGCN 0.0149(최적 epoch 44)입니다. 걸린 시간은 BPR 약 42분, LightGCN 약 9시간 2분입니다. sub_frac=0.5로 얻은 이전 결과는 무효이며 집계에 쓰지 않습니다. coserec × SASRec은 세션 J로 넘겼습니다.
 - 작업 L(CPU 4코어, RAM 15GB, GPU 없음): baseline SASRec 완료. 결과는 [results/session_L](results/session_L/README.md)에 있습니다. test NDCG@20은 0.0262(최적 epoch 9, valid NDCG@20 0.0272)이고, epoch 34에서 조기 종료됐습니다. jemalloc 적용 후 epoch당 약 13~15분, 검증은 약 25초였고 전체 약 8시간 26분 걸렸습니다. glibc malloc에서는 page fault 때문에 epoch당 약 21분이 걸려 epoch 2에서 jemalloc으로 재시작했습니다.
 - 세션 H(CPU 4코어, RAM 15GB, GPU 없음): repeat_add SASRec 완료. 결과는 [results/session_H](results/session_H/README.md)에 있습니다. test NDCG@20은 0.0262(최적 epoch 24, valid 0.0251)이고 epoch 49에서 조기 종료됐습니다. glibc malloc으로는 epoch당 약 27분이었고, jemalloc(`oversize_threshold:0,background_thread:true,dirty_decay_ms:-1,muzzy_decay_ms:-1`)으로 바꾼 뒤 약 15~18분이 됐습니다. 재시작 후 전체 약 13.5시간이 걸렸습니다.
+- 작업 K(CPU 4코어, RAM 15GB, GPU 없음): random_drop SASRec 완료. 결과는 [results/session_K](results/session_K/README.md)에 있습니다. test NDCG@20은 0.0253(최적 epoch 9, valid 0.0258)이고 epoch 34에서 조기 종료됐습니다. jemalloc 설정으로 epoch당 약 13~15분, 검증은 약 27초였고 전체 약 8시간 8분 걸렸습니다. top-50 추천과 편집된 train은 `outputs/`에 분할 압축으로 들어 있고, 가중치는 올리지 않았습니다.
 - 기존 클라우드 작업은 `/workspace/experiments/baby_products`의 실행 큐를 사용합니다. 이 README의 새 큐를 같은 머신에서 추가 기동하면 중복 학습이 됩니다. 진행 중인 모델 학습은 재시작하지 않고 유지했으며, 후속 큐만 A 묶음 BPR·LightGCN 2회로 제한했습니다.
 
 ## 작업 L 추가 · baseline SASRec 이전

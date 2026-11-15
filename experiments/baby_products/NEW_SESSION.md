@@ -17,7 +17,7 @@ CPU에서 LightGCN이 epoch당 약 5분 걸려 세션 E의 부담이 커졌으�
 | H · 완료 | repeat_add | SASRec | 1 |
 | I | random_add | SASRec | 1 |
 | J | coserec | SASRec | 1 |
-| K · 별도 작업 | random_drop | SASRec | 1 |
+| K · 완료 | random_drop | SASRec | 1 |
 
 새 세션마다 해당 지시문 하나만 전달합니다. 아직 새 세션들이 생성되거나 실행되었다고 가정하지 않습니다.
 
