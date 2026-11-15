@@ -13,7 +13,7 @@
     "experiments/kuairand_pure/protocol_lock.py": "cf53b84646fd25dba1a74e1bfa6f85e2e2fea18476401d8781dd130263f3bac9",
     "experiments/kuairand_pure/requirements.txt": "5dcdac774535f52d69facba1138d864f7f982c0ec9fcd85b5d8803fc497ae96a",
     "experiments/kuairand_pure/run_experiments.py": "15e506050b2b212c2fce7f69868785fed15440356154634a07f7b241530be30a",
-    "experiments/kuairand_pure/train.py": "3e1e4f5da6ba50c67d7a978cf929aabd284c8fdc661eee1358bed60d66472c36",
+    "experiments/kuairand_pure/train.py": "b6e8ae79480c8ac03e4d23cd8d5962c957c1fbe0a37b0ecc39cccaab2aab60b4",
     "experiments/kuairand_pure/validate_data.py": "987f7b819beb34b2b91c9070ace857c397f5c57faf491123195d21d6aa08f3ee"
   },
   "inputs": {
@@ -57,8 +57,8 @@
   },
   "protocol": "pure-v1",
   "ready": false,
-  "code_commit": "7776fa2cb14ca283d0a64aff2f4584167eeef455",
-  "code_signature": "b0bb3403a22529e5af321fb4655b9077203014ea82e6e4f36057aaa91d8bb447",
+  "code_commit": "667d3ea279b38846071ab8b92ddd0b2d290ef905",
+  "code_signature": "492baa2e052011d2337295018ed59ddfc35318f56aeb46cef12e3ced23ed8ae6",
   "inputs_signature": "b7b1778dfd2c5e4c1411184af792dd1f6f41ca994a980ef1f5235f3e120f6875",
   "required_review": "Independent session L; no full training before approval",
   "data_summary": {

@@ -1,0 +1,2 @@
+{"epoch": 1, "train_seconds": 35.421540914991056, "loss": 0.4698422036701786, "valid_gauc": 0.573014986098535, "validation_seconds": 5.088194886993733, "consecutive_nonimprovements": 0}
+{"epoch": 2, "train_seconds": 34.26233009599673, "loss": 0.2938554058872807, "valid_gauc": 0.5725490759293639, "validation_seconds": 4.850860242993804, "consecutive_nonimprovements": 1}

@@ -1,0 +1,20 @@
+{
+  "session": "A",
+  "smoke": false,
+  "state": "waiting_for_independent_L_review",
+  "implementation_completed": true,
+  "training_completed": false,
+  "evaluation_completed": false,
+  "protocol_lock_ready": false,
+  "locked_code_commit": "667d3ea279b38846071ab8b92ddd0b2d290ef905",
+  "runs": {
+    "baseline-BPR-s1": {
+      "state": "not_started",
+      "reason": "L independent review and ready=true protocol lock required"
+    },
+    "baseline-LightGCN-s1": {
+      "state": "not_started",
+      "reason": "L independent review and ready=true protocol lock required"
+    }
+  }
+}

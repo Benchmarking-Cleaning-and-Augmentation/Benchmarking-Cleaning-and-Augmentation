@@ -1,0 +1,91 @@
+{
+  "dataset": "KuaiRand-Pure",
+  "protocol": "pure-v1",
+  "method": "baseline",
+  "model": "BPR",
+  "seed": 1,
+  "smoke": true,
+  "state": "completed",
+  "started": 1794736041.5405118,
+  "code_commit": "7776fa2cb14ca283d0a64aff2f4584167eeef455",
+  "config_sha256": "abd633112c95d43d81aa366bd73738099e0c198863d1f9b0759d7268571e54d3",
+  "data_manifest_sha256": "76ae81c354cb5cd9900059da7f07ea05a661f97ae8b46a3b18c337a6eaaa6b90",
+  "edited_train_sha256": "549f8a3fcfdef35146371ea4ab5a9d83f0e0dec0582705d783f17974be429cdc",
+  "weights": {
+    "status": "not_uploaded"
+  },
+  "implementation_hashes": {
+    "evaluation.py": "37cc28d73bac6f7f70b75785cea7033b62fb5b50b251bb6d8d8d28da9ca8de3c",
+    "protocol_lock.py": "cf53b84646fd25dba1a74e1bfa6f85e2e2fea18476401d8781dd130263f3bac9",
+    "apply_methods.py": "aaf66a4b19ea847a2aca39b93df453f6afa42a4e8c0f08a4a759685b367193e9",
+    "common.py": "7b293beba1d99527f535c67711a341761f3ba071156b6da726528b9454e6693e",
+    "train.py": "3e1e4f5da6ba50c67d7a978cf929aabd284c8fdc661eee1358bed60d66472c36",
+    "models.py": "79853e41593798ab7791d40556588956eb6d233baad88f05b3f1087a52dc3426",
+    "validate_data.py": "987f7b819beb34b2b91c9070ace857c397f5c57faf491123195d21d6aa08f3ee",
+    "prepare.py": "87a14144707d50a054e900b59dbb1b81623007cc2e0218316b256f3ddc4cadae",
+    "audit_results.py": "fdef8dab564fe3bbfddcd4d9a4193798fed120f822c2ed55ac261c71a1cfa2f8",
+    "run_experiments.py": "15e506050b2b212c2fce7f69868785fed15440356154634a07f7b241530be30a"
+  },
+  "training_completed": true,
+  "evaluation_completed": true,
+  "edit_manifest": {
+    "method": "baseline",
+    "seed": 1,
+    "input_sha256": "549f8a3fcfdef35146371ea4ab5a9d83f0e0dec0582705d783f17974be429cdc",
+    "forbidden_pairs_sha256": "891df5673e7142aaaf3f4607a0f70a74bac4202b1352bba76a11d5af80695da5",
+    "edited_sha256": "549f8a3fcfdef35146371ea4ab5a9d83f0e0dec0582705d783f17974be429cdc",
+    "budget": 0,
+    "removed": 0,
+    "added": 0,
+    "events": 488927,
+    "unique_pairs": 483563,
+    "empty_history_users": 0,
+    "active_items": 7083,
+    "timestamp_range": [
+      1649476421916,
+      1650210725783
+    ],
+    "operator": "baseline",
+    "coserec": null,
+    "timestamp_rule": "retain original timestamp",
+    "future_inputs_read": []
+  },
+  "evaluation_input_hashes": {
+    "standard_valid": "a948c53c3f48d4dd0a1dd4bc7b3c50238176ada3d3ee93e972d8afb86b7bbda0",
+    "standard_test": "5db43bcc398d266a482603e6b49aa7b9bc56e379f2016c8b8a2eacde7bbae6eb",
+    "random_test": "7a4c3ee517b749f820476b400792f58c523bd9734284f557409ae11207914711"
+  },
+  "mapping_hashes": {
+    "users.csv": "488d615350737d8a7b9d9645c5aa784db7879bba2a813d15fc001d0a5e05b537",
+    "items.csv": "8d7092dfa535a658a74c760594d2967ec49254574de470ceeadf2864fe69e4ce",
+    "popularity.csv": "d064296e617db1d0a36fa480464d609e16129a87164302b78cf02010ca331bcd"
+  },
+  "best_epoch": 2,
+  "best_valid_gauc": 0.5730355774547696,
+  "epochs_trained": 2,
+  "exit_code": 0,
+  "finished": 1794736090.6212556,
+  "elapsed_seconds": 49.08074402809143,
+  "timings": {
+    "standard_valid": 0.8362676960095996,
+    "standard_test": 2.5294150919944514,
+    "random_test": 9.240174260994536,
+    "full_vocabulary": 14.29734646101133
+  },
+  "empty_history_users": 0,
+  "peak_rss_kib": 1116136,
+  "checkpoint_sha256": "58c791ee7f43f1b4c1bd87ab3ac5682cf2cb08849b0cf02a5d84ef84130253c1",
+  "outputs": {
+    "resolved_config.json": "6952e6f1c8eaf60aa57823bf24843d2f4c96c5fed61ec0ff73f3416c18c1681a",
+    "metrics.csv": "7c046af1d29686b38454beb754bbbe4322301353acbc1c186bd25e2849c03230",
+    "metrics.json": "7360d8c6206b9a7afcb5bf5909eacec2df6a8f963a2f48666660f1008036c0d1",
+    "best.pth": "58c791ee7f43f1b4c1bd87ab3ac5682cf2cb08849b0cf02a5d84ef84130253c1",
+    "standard_test-scores.csv.gz": "030e4571ffb02a9cd5c2d2e456a66b3d297142b1a5ffcb9fe69b9e2a49bf70ae",
+    "epochs.csv": "e62f4652bac35abb698487479ad204b19a176d7f1aac559e30acda2bbe4749d7",
+    "standard_valid-scores.csv.gz": "fa99aa724388aca4e19c69b3a0763ffc52509533015a140daae13557f341a163",
+    "top50.csv.gz": "b7148ab0cc1182d84b7ec8484fc79ab154930f25c8108bdbbba0c924fbf38ea4",
+    "random_test-scores.csv.gz": "c9802e47ab4ad298035f6e80d64c3b0bcb2aca978605c3aae3c4b27fb9d2e5af"
+  },
+  "metadata_export_code_commit": "667d3ea279b38846071ab8b92ddd0b2d290ef905",
+  "metadata_export_note": "After smoke, provenance columns were added to CSV; training, checkpoint, event scores and metric values unchanged."
+}
