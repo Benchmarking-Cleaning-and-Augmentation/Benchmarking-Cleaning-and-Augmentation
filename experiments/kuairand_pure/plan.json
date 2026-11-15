@@ -1,8 +1,8 @@
 {
   "dataset": "KuaiRand-Pure",
   "protocol_version": "pure-v1",
-  "status": "planned_implementation_required",
-  "scope": "실험 계획 및 세션 지시서. 이 커밋은 학습을 시작하지 않는다.",
+  "status": "implementation_ready_for_independent_review",
+  "scope": "공통 Pure 실행기 구현. L 독립 검증과 ready lock 전 최종 학습 차단.",
   "seed": 1,
   "budget_frac": 0.05,
   "planned_training_runs": 18,
@@ -140,5 +140,8 @@
       "runs": 1,
       "responsibility": "SASRec 공통 어댑터·고정 이력·패딩/빈 이력·평가 손검산을 A와 독립 점검하고 baseline SASRec 1회."
     }
-  }
+  },
+  "implementation_revision": "r1",
+  "budget_population": "eligible baseline positive train events only; N=488927, K=24446 on official source",
+  "date_boundary_policy": "original date authoritative; report timestamp mismatches/overlaps without correction"
 }

@@ -1,0 +1,8 @@
+# Use a CPU PyTorch wheel on CPU workers. Existing compatible venv may be reused.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+recbole==1.2.1
+numpy==2.5.4
+pandas==3.1.1
+scipy==1.18.1
+pytest==9.2.0

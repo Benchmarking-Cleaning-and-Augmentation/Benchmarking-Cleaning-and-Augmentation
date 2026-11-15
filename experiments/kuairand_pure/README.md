@@ -1,6 +1,6 @@
 # KuaiRand-Pure · A–L 세션 실행 계획
 
-2026-11-15 결정. Amazon Baby Products와 분리한 새 실험이다. **이 디렉터리는 계획 문서이며 Pure 실행기는 아직 구현되지 않았다.** 기존 `experiments/baby_products/run_experiments.py`는 Baby Products 경로·평가를 사용하므로 Pure용으로 실행하면 안 된다. 이 문서 배포는 새 세션 생성이나 학습 기동을 의미하지 않는다.
+2026-11-15 결정. Amazon Baby Products와 분리한 새 실험이다. **Pure 전용 공통 실행기를 구현했다. 독립 L 검증과 ready lock 전에는 최종 학습을 시작하지 않는다.** 기존 `experiments/baby_products/run_experiments.py`는 Baby Products 경로·평가를 사용하므로 Pure용으로 실행하면 안 된다. 이 문서 배포는 새 세션 생성이나 학습 기동을 의미하지 않는다.
 
 기계 판독 배분은 [plan.json](plan.json), 공통 실험 규칙은 [PROTOCOL.md](PROTOCOL.md), 각 세션에 복사할 지시문은 [NEW_SESSION.md](NEW_SESSION.md)에 있다.
 
@@ -34,7 +34,7 @@
 
 ## 구현할 실행 인터페이스
 
-다음 경로와 인자는 **A가 구현할 계약**이며 현재 실행 가능한 명령으로 간주하지 않는다.
+다음 Pure 전용 인터페이스를 구현했다. 설치·준비·검증·실행과 L 인수 방법은 [IMPLEMENTATION.md](IMPLEMENTATION.md), 현재 상태는 [SESSION_A_STATUS.json](SESSION_A_STATUS.json)을 따른다.
 
 ```text
 experiments/kuairand_pure/prepare.py
@@ -44,7 +44,7 @@ experiments/kuairand_pure/run_experiments.py --shard A --device cpu
 experiments/kuairand_pure/audit_results.py
 ```
 
-학습 큐는 [plan.json](plan.json)의 sessions를 읽고 고정된 프로토콜과 lock을 검사해야 한다. 실수로 기존 Baby 큐를 재실행하거나 `--shard all`로 한 머신에 18개를 기동하지 않는다. 구현 완료 후 A가 실제 설치·준비·실행 명령을 이 문서에 추가한다. 예상 시간을 측정 전 확정하지 않는다.
+학습 큐는 [plan.json](plan.json)의 sessions를 읽고 고정된 프로토콜과 lock을 검사해야 한다. 실수로 기존 Baby 큐를 재실행하거나 `--shard all`로 한 머신에 18개를 기동하지 않는다. 실제 명령은 IMPLEMENTATION.md에 있다. smoke는 별도 결과이며 최종 학습 완료와 구분한다.
 
 ## 자료와 해석
 

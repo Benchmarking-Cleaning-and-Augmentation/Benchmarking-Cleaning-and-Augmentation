@@ -1,0 +1,12 @@
+{
+  "session": "A",
+  "implementation": "implemented_under_self_verification",
+  "independent_L_review": "pending",
+  "protocol_lock_ready": false,
+  "final_runs": {
+    "baseline-BPR-s1": "not_started",
+    "baseline-LightGCN-s1": "not_started"
+  },
+  "smoke": "first BPR completed; LightGCN scipy float dtype corrected, final smoke pending",
+  "preserved_previous_work": "Baby Products untouched; previous CoSeRec insights preserved in git stash"
+}

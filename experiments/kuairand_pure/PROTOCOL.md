@@ -120,3 +120,15 @@ B가 18개 run을 모아 lock 일치, 누락·중복, 기법별 편집 해시, �
 - https://kuairand.com/ : 버전·원본 로그·라벨·date/time_ms/is_rand/tab 정의와 Pure의 불완전한 시퀀스 한계.
 - https://zenodo.org/records/10439422 : 공식 파일 및 MD5.
 - 위의 split 날짜, train-only 편집, GAUC 모델 선택과 세션 배분은 이번 연구가 정의한 pure-v1 규칙이다.
+
+## 구현 명확화 r1 · 원본 날짜와 학습 모집단 (A, 2026-11-15)
+
+분할 날짜·라벨·예산 비율·학습 설정은 변경하지 않는다. 실제 입력으로 다음을 확인했다.
+
+- 일반 초기 로그 실제 date 최소는 20220409다. 허용 범위 안이므로 4/08 행을 만들지 않는다.
+- `time_ms`를 Asia/Shanghai로 변환한 날짜와 원본 date가 다른 행은 초기 일반 9,210건, 후기 일반 2,716건, 무작위 8,627건이다. train/valid 전역 timestamp 구간은 2,875,776ms, valid/standard_test는 3,561,685ms 겹친다. **원본 date를 분할 기준으로 유지**하고 timestamp는 각 train 이력 내부의 정렬에 쓴다. 원본 시간이나 날짜를 보정·삭제하지 않는다. 동일 사용자 train/valid timestamp 역전은 준비 manifest에 따로 기록한다(현재 0명). 따라서 전역 timestamp 구간이 엄격히 분리됐다고 표현하지 않는다.
+- 학습 기간 일반 양성 전체 490,326건에서 baseline 이력 2개 미만 사용자를 제외한 **공통 eligible 학습 양성 N=488,927건**이 실제 편집·학습 입력이다. 예산은 floor(0.05*N)=24,446이다. 이 모집단으로 사용자 23,655명과 아이템 7,083개를 고정한다. 제외된 1,399개의 단일 양성은 모델/편집 입력에 넣지 않는다.
+- RecBole 1.2.1의 세 모델 구현을 사용하되, 고정 ID dataset adapter와 Pure 학습/평가 루프를 별도로 둔다. LightGCN의 제거된 SciPy DOK `_update` 호출은 같은 binary 정규화 인접행렬을 만드는 CSR 연산으로 대체한다. 자연 반복·합성 복제는 학습 이벤트의 반복 가중치에 남고 그래프 연결 자체는 기존 RecBole처럼 binary다. BPR의 설정 `reg_weight`는 기존 RecBole BPR 구현에서도 사용하지 않는 값이며 새로운 L2 항을 임의로 추가하지 않는다.
+- SASRec은 각 편집 train의 모든 prefix/다음 아이템 학습 예제를 만든다. 평가의 마지막 50개 이력은 train만으로 고정하며, padding 토큰 0은 추천 vocabulary에서 제외한다. 빈 이력 사용자에게는 모델과 무관하게 모든 후보 점수 0을 적용한다.
+
+이 명확화와 구현은 L의 독립 검증 대상이며, 검증 전 lock은 ready=false다. 오류로 위 수치나 실행 코드가 바뀌면 새 코드/데이터 서명에 대한 검증을 다시 받아야 한다.
