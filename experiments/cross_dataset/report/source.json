@@ -1,0 +1,13 @@
+{
+  "filename": "DS535_AX512_2026F_Team_8 (1).pdf",
+  "bytes": 243468,
+  "sha256": "d19d2768838cccbd99a2092cff82b5f0724e773142ccec4417ba1c10e5351016",
+  "title": "More or Less? Benchmarking Data Cleaning and Augmentation for Popularity Bias in Recommendation",
+  "source_page": 3,
+  "source_table": 2,
+  "selected_by": "user supplied PDF as sufficient result source",
+  "extraction": "pdftotext -layout and visual inspection of rendered PDF page 3",
+  "numeric_seed": null,
+  "seed_note": "PDF states single seed, but does not identify it as seed 1",
+  "units": "relative change percent vs unchanged-data baseline, not percentage-point difference"
+}
