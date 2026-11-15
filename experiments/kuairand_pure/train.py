@@ -104,7 +104,9 @@ def execute(model_name,method,data,edits,run,device='cpu',smoke=False,lock_ident
             'rank':np.tile(np.arange(1,top.shape[1]+1),nusers),'item_id':top.ravel()})
         csv(top_frame,run/'top50.csv.gz'); timings['full_vocabulary']=time.perf_counter()-start
         save_json(run/'metrics.json',metrics)
-        csv(flatten_metrics(metrics,{k:manifest[k] for k in ['dataset','protocol','method','model','seed']}),run/'metrics.csv')
+        metric_identity={k:manifest[k] for k in ['dataset','protocol','method','model','seed','code_commit','config_sha256','data_manifest_sha256','edited_train_sha256','best_epoch','best_valid_gauc']}
+        metric_identity.update(lock_sha256=manifest.get('lock_sha256'),locked_code_commit=manifest.get('locked_code_commit'),actual_edit_budget=manifest['edit_manifest']['budget'],smoke=smoke)
+        csv(flatten_metrics(metrics,metric_identity),run/'metrics.csv')
         manifest.update(evaluation_completed=True,exit_code=0,finished=time.time(),elapsed_seconds=time.time()-started,
             timings=timings,empty_history_users=int((scorer.lengths[1:]==0).sum()),
             peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
