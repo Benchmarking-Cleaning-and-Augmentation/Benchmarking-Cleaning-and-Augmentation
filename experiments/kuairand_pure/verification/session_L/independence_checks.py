@@ -436,6 +436,18 @@ def section_g():
     record("G", "a second queue on the same machine is refused while one holds the flock",
            r.returncode != 0 and "another Pure queue is running" in (r.stderr + r.stdout), r.stderr.strip().splitlines()[-1] if r.stderr else None)
 
+    import run_experiments as RE
+    v2_present = Path("/sys/fs/cgroup/cpu.max").exists() and Path("/sys/fs/cgroup/memory.max").exists()
+    values = {"cpu_max": RE.cgroup_value("/sys/fs/cgroup/cpu.max"),
+              "memory_max": RE.cgroup_value("/sys/fs/cgroup/memory.max", "/sys/fs/cgroup/memory/memory.limit_in_bytes"),
+              "cfs_quota_period_v1": [RE.cgroup_value("/sys/fs/cgroup/cpu/cpu.cfs_quota_us"), RE.cgroup_value("/sys/fs/cgroup/cpu/cpu.cfs_period_us")]}
+    record("G", "the queue's environment record no longer raises on a host without cgroup v2 files (session I's finding)",
+           RE.cgroup_value("/nonexistent/a", "/nonexistent/b") == "unavailable"
+           and (v2_present or values["cpu_max"] == "unavailable"),
+           {"this_host_has_cgroup_v2_files": v2_present, **values})
+    leftovers = re.findall(r"Path\('/sys[^)]*\)\.read_text", (PURE / "run_experiments.py").read_text())
+    record("G", "run_experiments.py has no remaining unguarded read of a /sys file", not leftovers, leftovers)
+
     r = run([str(PURE / "train.py"), "--model", "SASRec", "--run", str(ROOT / "runs/kuairand_pure/verification_L/should_not_exist")])
     record("G", "train.py cannot be started directly for a full run", r.returncode != 0 and "full runs require" in r.stderr,
            r.stderr.strip().splitlines()[-1] if r.stderr else None)
