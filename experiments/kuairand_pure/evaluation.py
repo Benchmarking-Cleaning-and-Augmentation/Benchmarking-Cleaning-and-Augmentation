@@ -5,13 +5,15 @@ from scipy.stats import rankdata
 KS=(10,20,50)
 
 def auc(y,s):
-    y=np.asarray(y); s=np.asarray(s)
+    # Model scores are float32 and scipy's rankdata keeps that dtype, so rank sums of ~1e9..1e11 would round in float32.
+    y=np.asarray(y); s=np.asarray(s,dtype=np.float64)
     if not np.isfinite(s).all(): raise ValueError('nonfinite model score')
     pos=int(y.sum()); neg=len(y)-pos
     if not pos or not neg: return None
     return float((rankdata(s)[y==1].sum()-pos*(pos+1)/2)/(pos*neg))
 
 def response_metrics(d,s):
+    s=np.asarray(s,dtype=np.float64)
     d=d[['user_id','label']].copy(); d['score']=s
     if not np.isfinite(s).all(): raise ValueError('nonfinite model score')
     d['rank']=d.groupby('user_id').score.rank(method='average')
