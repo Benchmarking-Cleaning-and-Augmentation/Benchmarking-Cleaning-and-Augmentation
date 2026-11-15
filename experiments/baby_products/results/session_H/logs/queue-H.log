@@ -1,0 +1,5 @@
+START repeat_add-5pct-SASRec-s1
+=== RESTART 2026-11-14T12:33:05Z: jemalloc (LD_PRELOAD + MALLOC_CONF oversize_threshold:0,background_thread:true,dirty_decay_ms:-1,muzzy_decay_ms:-1); previous attempt stopped after epoch 0 ===
+START repeat_add-5pct-SASRec-s1
+COMPLETED repeat_add-5pct-SASRec-s1
+QUEUE FINISHED

@@ -1,0 +1,15 @@
+{
+  "naming": "method-backbone",
+  "archives": [
+    {
+      "method": "repeat_add",
+      "backbone": "SASRec",
+      "file": "repeat-add-sasrec.tar.gz",
+      "bytes": 71162950,
+      "sha256": "6d841e65ed5933407ac959ac7bd8f32dfe0ca4d8ebbe2db1f43003cf53cf4194",
+      "local_path": "/tmp/claude-0/-home-user-Benchmarking-Cleaning-and-Augmentation/b07b29df-c4f5-5f10-9839-14ebb17ef287/scratchpad/artifacts/repeat-add-sasrec.tar.gz",
+      "external_upload_status": "not_uploaded",
+      "verified_checkpoint_count": 1
+    }
+  ]
+}

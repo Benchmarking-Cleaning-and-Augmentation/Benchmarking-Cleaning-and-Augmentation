@@ -14,7 +14,7 @@ CPU에서 LightGCN이 epoch당 약 5분 걸려 세션 E의 부담이 커졌으�
 | E · 진행 중 | uniform_prune | BPR, LightGCN | 2 |
 | F · 완료 | coserec | BPR, LightGCN | 2 |
 | G | uniform_prune | SASRec | 1 |
-| H | repeat_add | SASRec | 1 |
+| H · 완료 | repeat_add | SASRec | 1 |
 | I | random_add | SASRec | 1 |
 | J | coserec | SASRec | 1 |
 | K · 별도 작업 | random_drop | SASRec | 1 |

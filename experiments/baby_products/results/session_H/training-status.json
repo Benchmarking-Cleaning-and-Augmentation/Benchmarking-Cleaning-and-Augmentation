@@ -1,0 +1,49 @@
+{
+  "data": "/home/user/Benchmarking-Cleaning-and-Augmentation/data/amazon_baby_products",
+  "device": "cpu",
+  "epochs_max": 300,
+  "eval_step": 5,
+  "stopping_step": 4,
+  "seed": 1,
+  "budget_frac": 0.05,
+  "runs": {
+    "repeat_add-5pct-SASRec-s1": {
+      "state": "completed",
+      "started": 1794659585.7354417,
+      "command": [
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/.venv/bin/python",
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/code/method_coserec/src/run_backbone.py",
+        "--data",
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/data/amazon_baby_products",
+        "--run",
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/repeat_add-5pct-SASRec-s1",
+        "--backbone",
+        "SASRec",
+        "--seed",
+        "1",
+        "--topk",
+        "50",
+        "--config",
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/code/method_coserec/config/sasrec.yaml",
+        "--device",
+        "cpu",
+        "--eval_step",
+        "5",
+        "--stopping_step",
+        "4"
+      ],
+      "log": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/logs/repeat_add-5pct-SASRec-s1.log",
+      "exit_code": 0,
+      "finished": 1794708347.4580436,
+      "note": "Queue started from youngmin 7d2c594 with --shard H --device cpu. The first attempt used glibc malloc (epoch 0: 1642.20s) and was stopped right after epoch 0, before any checkpoint, then restarted at 2026-11-14T12:33:05Z with LD_PRELOAD=libjemalloc.so.2 and MALLOC_CONF=oversize_threshold:0,background_thread:true,dirty_decay_ms:-1,muzzy_decay_ms:-1. Training settings and data were unchanged; epoch 0 train loss was 3811.9718 in both attempts. 'started' is the restart time."
+    }
+  },
+  "shard": "H",
+  "planned_training_runs": 1,
+  "selected_methods": [
+    "repeat_add"
+  ],
+  "selected_backbones": [
+    "SASRec"
+  ]
+}
