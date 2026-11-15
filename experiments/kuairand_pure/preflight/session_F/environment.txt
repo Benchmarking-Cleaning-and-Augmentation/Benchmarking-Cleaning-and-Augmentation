@@ -1,0 +1,26 @@
+# Session F preflight environment (pure venv: runs/kuairand_pure/venv-pure, not committed)
+checked_utc: 2026-11-15T12:05:39Z
+repo_head: a0a21f621fdfe795fec5589583e035f4a5a85b8f
+lock_code_commit: 667d3ea279b38846071ab8b92ddd0b2d290ef905
+cpu: Intel(R) Xeon(R) Processor @ 2.30GHz x4
+memory: 15 GiB total
+disk_free: 17G of 252G
+gpu: none (torch.cuda.is_available=False)
+python: Python 3.12.3
+jemalloc_installed: 1
+
+colorama==0.4.6
+colorlog==6.12.0
+numpy==2.5.4
+pandas==3.1.1
+pytest==9.2.0
+PyYAML==6.0.3
+recbole==1.2.1
+scikit-learn==1.9.1
+scipy==1.18.1
+tensorboard==2.21.0
+torch==2.15.0+cpu
+tqdm==4.70.1
+
+# Reused environment for Baby Products (untouched): .venv
+torch 2.15.0+cu132

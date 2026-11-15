@@ -1,0 +1,52 @@
+{
+  "checked_by_session": "F",
+  "edited_train_sha256": "407fefd66947261367216719fa3c1039f6bd1e20af04094cc1f0252a391f01d5",
+  "lock_edited_train_sha256": "407fefd66947261367216719fa3c1039f6bd1e20af04094cc1f0252a391f01d5",
+  "edited_train_hash_matches_lock": true,
+  "manifest_operator": "insert-only",
+  "manifest_coserec": {
+    "sub_frac": 0,
+    "top_n": 20,
+    "user_weighting": "history_length",
+    "stamp": "adjacent"
+  },
+  "manifest_future_inputs_read": [],
+  "baseline_events_N": 488927,
+  "budget_floor_5pct_N": 24446,
+  "manifest_budget": 24446,
+  "added_events": 24446,
+  "removed_events": 0,
+  "added_equals_budget": true,
+  "edited_events": 513373,
+  "event_ids_unique": true,
+  "original_rows_byte_identical_in_edit": true,
+  "added_label_values": [
+    1
+  ],
+  "added_event_id_prefix": [
+    "synthetic:coserec:s1"
+  ],
+  "added_unique_pairs": 24446,
+  "added_pairs_already_baseline_positive": 0,
+  "added_pairs_known_train_negative": 0,
+  "added_users_outside_eligible": 0,
+  "added_items_outside_vocabulary": 0,
+  "eligible_users": 23655,
+  "vocabulary_items": 7083,
+  "added_timestamps_inside_user_train_span": 24446,
+  "added_date_range": [
+    20220409,
+    20220417
+  ],
+  "users_receiving_inserts": 13018,
+  "max_inserts_per_user": 12,
+  "corr_inserts_vs_history_length": 0.6081,
+  "distinct_inserted_items": 4928,
+  "empty_history_users_after_edit": 0,
+  "audit_only_added_pairs_also_present_in_evaluation_files": {
+    "standard_valid": 248,
+    "standard_test": 691,
+    "random_test": 148
+  },
+  "audit_only_note": "Counted after the edit was fixed. Not used to filter candidates or change labels."
+}
