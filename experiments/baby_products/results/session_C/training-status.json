@@ -1,0 +1,80 @@
+{
+  "data": "/home/user/Benchmarking-Cleaning-and-Augmentation/data/amazon_baby_products",
+  "device": "cpu",
+  "epochs_max": 300,
+  "eval_step": 5,
+  "stopping_step": 4,
+  "seed": 1,
+  "budget_frac": 0.05,
+  "runs": {
+    "random_add-5pct-BPR-s1": {
+      "state": "completed",
+      "started": 1794643248.3814847,
+      "command": [
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/.venv/bin/python",
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/code/method_coserec/src/run_backbone.py",
+        "--data",
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/data/amazon_baby_products",
+        "--run",
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/random_add-5pct-BPR-s1",
+        "--backbone",
+        "BPR",
+        "--seed",
+        "1",
+        "--topk",
+        "50",
+        "--config",
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/code/method_coserec/config/bpr.yaml",
+        "--device",
+        "cpu",
+        "--eval_step",
+        "5",
+        "--stopping_step",
+        "4"
+      ],
+      "log": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/logs/random_add-5pct-BPR-s1.log",
+      "exit_code": 0,
+      "finished": 1794645097.7982476
+    },
+    "random_add-5pct-LightGCN-s1": {
+      "state": "completed",
+      "started": 1794645097.79923,
+      "command": [
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/.venv/bin/python",
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/code/method_coserec/src/run_backbone.py",
+        "--data",
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/data/amazon_baby_products",
+        "--run",
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/random_add-5pct-LightGCN-s1",
+        "--backbone",
+        "LightGCN",
+        "--seed",
+        "1",
+        "--topk",
+        "50",
+        "--config",
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/code/method_coserec/config/lightgcn.yaml",
+        "--device",
+        "cpu",
+        "--eval_step",
+        "5",
+        "--stopping_step",
+        "4"
+      ],
+      "log": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/logs/random_add-5pct-LightGCN-s1.log",
+      "exit_code": 0,
+      "finished": 1794671384.511919,
+      "note": "queue parent stopped before SASRec; evaluate.py run by finisher with identical arguments"
+    }
+  },
+  "shard": "C",
+  "planned_training_runs": 2,
+  "selected_methods": [
+    "random_add"
+  ],
+  "selected_backbones": [
+    "BPR",
+    "LightGCN"
+  ],
+  "sasrec_moved_to_session": "I"
+}

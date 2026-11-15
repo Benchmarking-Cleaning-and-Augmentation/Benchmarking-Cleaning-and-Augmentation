@@ -1,0 +1,48 @@
+{
+  "naming": "method-backbone",
+  "archives": [
+    {
+      "method": "random_add",
+      "backbone": "BPR",
+      "file": "random-add-bpr.tar.gz",
+      "bytes": 178584238,
+      "sha256": "62941d6c2f4698e7d7afe2cee5a208e2e6c5d755cb609409745661f88003cff8",
+      "stored_as": "git parts in archives/ (45 MiB each)",
+      "parts": [
+        "random-add-bpr.tar.gz.part00",
+        "random-add-bpr.tar.gz.part01",
+        "random-add-bpr.tar.gz.part02",
+        "random-add-bpr.tar.gz.part03"
+      ],
+      "weights_in_package": "weights/random-add-bpr.pth",
+      "original_checkpoint": "BPR-Nov-14-2026_08-01-00.pth",
+      "original_checkpoint_sha256": "1d793bba592591544edf2e5921e55596f076924bb54d274db90a2bb69f44a75c",
+      "topk_csv_xz": "random_add-5pct-BPR-s1.topk.csv.xz",
+      "topk_csv_sha256": "4610d7d7e292424cba5b7fefb6aaca5de31f545ec1e87765fbfdfaa572900ac9",
+      "external_upload_status": "committed to youngmin as split parts (no Release token used)",
+      "verified_reassembly": true
+    },
+    {
+      "method": "random_add",
+      "backbone": "LightGCN",
+      "file": "random-add-lightgcn.tar.gz",
+      "bytes": 221458964,
+      "sha256": "0ddfc1885311c12c68e09284def308bc21389a6a3497872f56bf0801ac1c6237",
+      "stored_as": "git parts in archives/ (45 MiB each)",
+      "parts": [
+        "random-add-lightgcn.tar.gz.part00",
+        "random-add-lightgcn.tar.gz.part01",
+        "random-add-lightgcn.tar.gz.part02",
+        "random-add-lightgcn.tar.gz.part03",
+        "random-add-lightgcn.tar.gz.part04"
+      ],
+      "weights_in_package": "weights/random-add-lightgcn.pth",
+      "original_checkpoint": "LightGCN-Nov-14-2026_08-31-54.pth",
+      "original_checkpoint_sha256": "6fd2cfb0d53ede84f8ddaf76964b04fa7a7cf6603f0f2347f3e7d30043da2e3c",
+      "topk_csv_xz": "random_add-5pct-LightGCN-s1.topk.csv.xz",
+      "topk_csv_sha256": "8b7d648e4350a0dd9d938923de57e2da75fe6501aabf05b3f1f58b937db6b154",
+      "external_upload_status": "committed to youngmin as split parts (no Release token used)",
+      "verified_reassembly": true
+    }
+  ]
+}
