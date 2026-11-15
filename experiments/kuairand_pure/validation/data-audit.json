@@ -1,0 +1,162 @@
+{
+  "passed": true,
+  "supports": {
+    "standard_valid": {
+      "pooled_auc": 0.5,
+      "user_weighted_auc": 0.5,
+      "macro_user_auc": 0.5,
+      "events": 81957,
+      "positives": 37153,
+      "negatives": 44804,
+      "users": 17859,
+      "auc_users": 9743,
+      "auc_events": 64141,
+      "auc_excluded_users": 8116,
+      "auc_excluded_events": 17816
+    },
+    "standard_test": {
+      "pooled_auc": 0.5,
+      "user_weighted_auc": 0.5,
+      "macro_user_auc": 0.5,
+      "events": 270957,
+      "positives": 121504,
+      "negatives": 149453,
+      "users": 22878,
+      "auc_users": 18940,
+      "auc_events": 257169,
+      "auc_excluded_users": 3938,
+      "auc_excluded_events": 13788
+    },
+    "random_test": {
+      "pooled_auc": 0.5,
+      "user_weighted_auc": 0.5,
+      "macro_user_auc": 0.5,
+      "events": 1001763,
+      "positives": 179952,
+      "negatives": 821811,
+      "users": 23655,
+      "auc_users": 19800,
+      "auc_events": 935934,
+      "auc_excluded_users": 3855,
+      "auc_excluded_events": 65829
+    }
+  },
+  "methods": {
+    "baseline": {
+      "edited_sha256": "549f8a3fcfdef35146371ea4ab5a9d83f0e0dec0582705d783f17974be429cdc",
+      "empty_history_users": 0,
+      "budget": 0,
+      "posthoc_future_pair_overlap": {
+        "standard_valid": {
+          "synthetic_pairs_observed_later": 0,
+          "synthetic_pairs_with_later_positive": 0
+        },
+        "standard_test": {
+          "synthetic_pairs_observed_later": 0,
+          "synthetic_pairs_with_later_positive": 0
+        },
+        "random_test": {
+          "synthetic_pairs_observed_later": 0,
+          "synthetic_pairs_with_later_positive": 0
+        }
+      }
+    },
+    "random_drop": {
+      "edited_sha256": "e8fdce9845e7d0819e1ef2ce57a3c46efcd64e22e556a3a751ba39a8b2b302c9",
+      "empty_history_users": 3,
+      "budget": 24446,
+      "posthoc_future_pair_overlap": {
+        "standard_valid": {
+          "synthetic_pairs_observed_later": 0,
+          "synthetic_pairs_with_later_positive": 0
+        },
+        "standard_test": {
+          "synthetic_pairs_observed_later": 0,
+          "synthetic_pairs_with_later_positive": 0
+        },
+        "random_test": {
+          "synthetic_pairs_observed_later": 0,
+          "synthetic_pairs_with_later_positive": 0
+        }
+      }
+    },
+    "random_add": {
+      "edited_sha256": "7c05caf8f39f37a3092f8db5bee46e04da8cbccfc0b89657123380e40bebc5ed",
+      "empty_history_users": 0,
+      "budget": 24446,
+      "posthoc_future_pair_overlap": {
+        "standard_valid": {
+          "synthetic_pairs_observed_later": 11,
+          "synthetic_pairs_with_later_positive": 4
+        },
+        "standard_test": {
+          "synthetic_pairs_observed_later": 39,
+          "synthetic_pairs_with_later_positive": 19
+        },
+        "random_test": {
+          "synthetic_pairs_observed_later": 138,
+          "synthetic_pairs_with_later_positive": 27
+        }
+      }
+    },
+    "repeat_add": {
+      "edited_sha256": "ff31155135e36345bc0242f3e116e6e4f75dcba324fc02b65fb8d180f621e0bc",
+      "empty_history_users": 0,
+      "budget": 24446,
+      "posthoc_future_pair_overlap": {
+        "standard_valid": {
+          "synthetic_pairs_observed_later": 3,
+          "synthetic_pairs_with_later_positive": 0
+        },
+        "standard_test": {
+          "synthetic_pairs_observed_later": 7,
+          "synthetic_pairs_with_later_positive": 2
+        },
+        "random_test": {
+          "synthetic_pairs_observed_later": 0,
+          "synthetic_pairs_with_later_positive": 0
+        }
+      }
+    },
+    "uniform_prune": {
+      "edited_sha256": "bafb4e0c22082ba272fe1367a9ec42b2fabc51333c4a99a23dbd90fef69edc9a",
+      "empty_history_users": 2,
+      "budget": 24446,
+      "posthoc_future_pair_overlap": {
+        "standard_valid": {
+          "synthetic_pairs_observed_later": 0,
+          "synthetic_pairs_with_later_positive": 0
+        },
+        "standard_test": {
+          "synthetic_pairs_observed_later": 0,
+          "synthetic_pairs_with_later_positive": 0
+        },
+        "random_test": {
+          "synthetic_pairs_observed_later": 0,
+          "synthetic_pairs_with_later_positive": 0
+        }
+      }
+    },
+    "coserec": {
+      "edited_sha256": "407fefd66947261367216719fa3c1039f6bd1e20af04094cc1f0252a391f01d5",
+      "empty_history_users": 0,
+      "budget": 24446,
+      "posthoc_future_pair_overlap": {
+        "standard_valid": {
+          "synthetic_pairs_observed_later": 248,
+          "synthetic_pairs_with_later_positive": 162
+        },
+        "standard_test": {
+          "synthetic_pairs_observed_later": 691,
+          "synthetic_pairs_with_later_positive": 418
+        },
+        "random_test": {
+          "synthetic_pairs_observed_later": 148,
+          "synthetic_pairs_with_later_positive": 50
+        }
+      }
+    }
+  },
+  "all_edit_hashes_unchanged_after_future_audit": true,
+  "test_usage": "posthoc overlap/support audit only; no future-pair exclusion or labels supplied to editing"
+}
