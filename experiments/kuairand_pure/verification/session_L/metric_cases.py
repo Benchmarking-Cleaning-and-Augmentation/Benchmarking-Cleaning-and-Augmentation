@@ -35,6 +35,26 @@ def auc_pairs(scores, labels):
     return total / (len(pos) * len(neg))
 
 
+def auc_exact(labels, scores):
+    """Exact pooled AUC by integer counting over tie groups; no ranks, no floating-point accumulation.
+
+    Twice the number of favourable pairs (a tie counts one half) is an integer, so the
+    only rounding is the final division. Works for any score dtype.
+    """
+    import numpy as np
+    y = np.asarray(labels, dtype=np.int64)
+    s = np.asarray(scores)
+    o = np.argsort(s, kind="stable")
+    y, s = y[o], s[o]
+    _, start, count = np.unique(s, return_index=True, return_counts=True)
+    pos = np.add.reduceat(y, start)
+    neg = count - pos
+    below_neg = np.cumsum(neg) - neg
+    twice = 2 * int((pos * below_neg).sum()) + int((pos * neg).sum())
+    n_pos, n_neg = int(y.sum()), int(len(y) - y.sum())
+    return twice / (2 * n_pos * n_neg)
+
+
 def gauc(users, scores, labels):
     """User AUC weighted by the user's evaluated event count; single-class users excluded."""
     by = defaultdict(lambda: ([], []))

@@ -182,6 +182,19 @@ def section_c():
     record("C", "pooled AUC equals sklearn.roc_auc_score on the real valid set", abs(pooled - r["pooled_auc"]) < 1e-12,
            {"sklearn": pooled, "A": r["pooled_auc"]})
 
+    # model scores are float32 (Scorer.events), so check pooled AUC on float32 scores with many ties
+    rng32 = np.random.default_rng(11)
+    worst, detail = 0.0, {}
+    for name in ("standard_valid", "random_test"):
+        d32 = valid if name == "standard_valid" else read(DATA / f"{name}.csv")
+        s32 = np.round(rng32.normal(size=len(d32)), 3).astype(np.float32)
+        exact = M.auc_exact(d32.label.to_numpy(), s32)
+        got = A_eval.response_metrics(d32, s32)["pooled_auc"]
+        detail[name] = {"events": len(d32), "exact": exact, "A_pooled_auc": got, "abs_diff": abs(got - exact), "ties": int(len(s32) - len(np.unique(s32)))}
+        worst = max(worst, abs(got - exact))
+    record("C", "pooled AUC on float32 scores equals the exact integer-counted AUC (valid 82k and random_test 1.0M events)",
+           worst < 1e-12, detail)
+
     num = den = 0.0
     macro = []
     for _, g in valid.groupby("user_id"):

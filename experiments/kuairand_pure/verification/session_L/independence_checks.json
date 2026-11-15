@@ -1,0 +1,398 @@
+{
+  "protocol": "pure-v1",
+  "reviewer": "session L",
+  "passed": true,
+  "n_checks": 45,
+  "n_failed": 0,
+  "code_signature": "7b593e7985a700351a57943534f2e61bf51e08398714fc49b7a25c29bf2e982b",
+  "inputs_signature": "b7b1778dfd2c5e4c1411184af792dd1f6f41ca994a980ef1f5235f3e120f6875",
+  "checks": [
+    {
+      "section": "A",
+      "check": "tampered file keeps every train row and changes the validation rows",
+      "pass": true,
+      "evidence": {
+        "train_rows_identical": true,
+        "valid_rows_changed": 85875
+      }
+    },
+    {
+      "section": "A",
+      "check": "train_only/ (ID maps, train, forbidden pairs, popularity) byte-identical after tampering valid/test",
+      "pass": true,
+      "evidence": {
+        "files": 6,
+        "differ": []
+      }
+    },
+    {
+      "section": "A",
+      "check": "all six edited train files byte-identical after tampering valid/test",
+      "pass": true,
+      "evidence": {
+        "files": 13,
+        "differ": []
+      }
+    },
+    {
+      "section": "A",
+      "check": "apply_methods.py and models.py never name a validation/test source",
+      "pass": true,
+      "evidence": {}
+    },
+    {
+      "section": "B",
+      "check": "A's AUC / GAUC / candidate ranking agree with every hand-computed case",
+      "pass": true,
+      "evidence": "11 cases"
+    },
+    {
+      "section": "B",
+      "check": "A's pooled AUC matches scikit-learn on the hand cases",
+      "pass": true,
+      "evidence": "sklearn roc_auc_score agrees on every defined AUC case"
+    },
+    {
+      "section": "B",
+      "check": "A's head set = top 20% by event frequency, ties by item_id ascending",
+      "pass": true,
+      "evidence": {
+        "expected": [
+          2,
+          9
+        ],
+        "got": [
+          2,
+          9
+        ],
+        "vocabulary": 8
+      }
+    },
+    {
+      "section": "C",
+      "check": "pooled AUC equals sklearn.roc_auc_score on the real valid set",
+      "pass": true,
+      "evidence": {
+        "sklearn": 0.611021806501453,
+        "A": 0.6110218065014531
+      }
+    },
+    {
+      "section": "C",
+      "check": "weighted GAUC and macro AUC equal a per-user sklearn loop",
+      "pass": true,
+      "evidence": {
+        "sklearn_gauc": 0.5722164852226495,
+        "A_gauc": 0.5722164852226511,
+        "sklearn_macro": 0.5686480706240084,
+        "A_macro": 0.5686480706240084
+      }
+    },
+    {
+      "section": "C",
+      "check": "GAUC supports equal reference_checks (9,743 users / 64,141 events on valid)",
+      "pass": true,
+      "evidence": [
+        9743,
+        64141
+      ]
+    },
+    {
+      "section": "C",
+      "check": "candidate Recall/NDCG@10/20/50 equal a pair-free reference on 4,000 real users (tie-heavy scores)",
+      "pass": true,
+      "evidence": {
+        "max_abs_diff": 1.1102230246251565e-16,
+        "users": 4000,
+        "support_users": 3040
+      }
+    },
+    {
+      "section": "D",
+      "check": "ARP / APLT / Gini / Coverage @10/20/50 match plain counting and a pairwise-difference Gini",
+      "pass": true,
+      "evidence": {
+        "max_relative_diff_by_k": {
+          "10": 5.551115123125783e-17,
+          "20": 1.1102230246251565e-16,
+          "50": 0.0
+        },
+        "users": 23655,
+        "items": 7083
+      }
+    },
+    {
+      "section": "D",
+      "check": "everyone recommended the same 50 items: coverage 50/n and Gini = 1 - 50/n",
+      "pass": true,
+      "evidence": {
+        "coverage": 0.007059155724975293,
+        "gini": 0.9929408442750247
+      }
+    },
+    {
+      "section": "E",
+      "check": "baseline: no user has an empty history",
+      "pass": true,
+      "evidence": {
+        "empty_users": 0,
+        "expected": 0
+      }
+    },
+    {
+      "section": "E",
+      "check": "random_drop: 3 users lose their whole history",
+      "pass": true,
+      "evidence": {
+        "empty_users": 3,
+        "expected": 3,
+        "eval_rows_of_empty_users": {
+          "standard_valid": 7,
+          "standard_test": 21,
+          "random_test": 56
+        }
+      }
+    },
+    {
+      "section": "E",
+      "check": "random_drop/BPR(untrained): empty users score exactly 0 and get top-50 = items 1..50 by id",
+      "pass": true,
+      "evidence": {
+        "zero_scores": true,
+        "top50_by_id": true
+      }
+    },
+    {
+      "section": "E",
+      "check": "random_drop/BPR: other users are not forced into the fallback list",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "section": "E",
+      "check": "random_drop/SASRec(untrained): empty users score exactly 0 and get top-50 = items 1..50 by id",
+      "pass": true,
+      "evidence": {
+        "zero_scores": true,
+        "top50_by_id": true
+      }
+    },
+    {
+      "section": "E",
+      "check": "random_drop/SASRec: other users are not forced into the fallback list",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "section": "E",
+      "check": "uniform_prune: 2 users lose their whole history",
+      "pass": true,
+      "evidence": {
+        "empty_users": 2,
+        "expected": 2,
+        "eval_rows_of_empty_users": {
+          "standard_valid": 3,
+          "standard_test": 11,
+          "random_test": 62
+        }
+      }
+    },
+    {
+      "section": "E",
+      "check": "uniform_prune/BPR(untrained): empty users score exactly 0 and get top-50 = items 1..50 by id",
+      "pass": true,
+      "evidence": {
+        "zero_scores": true,
+        "top50_by_id": true
+      }
+    },
+    {
+      "section": "E",
+      "check": "uniform_prune/BPR: other users are not forced into the fallback list",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "section": "E",
+      "check": "uniform_prune/SASRec(untrained): empty users score exactly 0 and get top-50 = items 1..50 by id",
+      "pass": true,
+      "evidence": {
+        "zero_scores": true,
+        "top50_by_id": true
+      }
+    },
+    {
+      "section": "E",
+      "check": "uniform_prune/SASRec: other users are not forced into the fallback list",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "section": "E",
+      "check": "evaluation files do not depend on the edit: one fixed hash per source for all conditions",
+      "pass": true,
+      "evidence": {
+        "standard_valid": "a948c53c3f48d4dd0a1dd4bc7b3c50238176ada3d3ee93e972d8afb86b7bbda0",
+        "standard_test": "5db43bcc398d266a482603e6b49aa7b9bc56e379f2016c8b8a2eacde7bbae6eb",
+        "random_test": "7a4c3ee517b749f820476b400792f58c523bd9734284f557409ae11207914711"
+      }
+    },
+    {
+      "section": "F",
+      "check": "a user's vector is identical alone (no padding) and inside the padded evaluation batch",
+      "pass": true,
+      "evidence": {
+        "max_abs_diff": 1.1920928955078125e-07,
+        "lengths_tested": [
+          2,
+          7,
+          20,
+          50
+        ]
+      }
+    },
+    {
+      "section": "F",
+      "check": "history array = last 50 train positives in (timestamp, event_id) order",
+      "pass": true,
+      "evidence": 50
+    },
+    {
+      "section": "F",
+      "check": "flipping all validation labels and shuffling rows leaves every score bit-identical",
+      "pass": true,
+      "evidence": {
+        "events": 81957
+      }
+    },
+    {
+      "section": "F",
+      "check": "Scorer is constructed from the edited train only (no eval data in its signature)",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "section": "F",
+      "check": "training examples = one per (user, position>=1) over the edited train",
+      "pass": true,
+      "evidence": {
+        "examples": 465272,
+        "expected": 465272
+      }
+    },
+    {
+      "section": "F",
+      "check": "batches are right-padded with 0, lengths in 1..50, targets are real items (never 0)",
+      "pass": true,
+      "evidence": {
+        "min_len": 1,
+        "max_len": 50
+      }
+    },
+    {
+      "section": "F",
+      "check": "RecBole SASRec fails on a zero-length history, and the Scorer never sends one",
+      "pass": true,
+      "evidence": {
+        "recbole_error": "RuntimeError",
+        "scorer_skips_empty": false
+      }
+    },
+    {
+      "section": "G",
+      "check": "dry-run for A..L: 12 shards, 18 runs, 18 unique (method, model), A-F=2 / G-L=1, no training started",
+      "pass": true,
+      "evidence": {
+        "runs": 18,
+        "unique": 18
+      }
+    },
+    {
+      "section": "G",
+      "check": "shard L dry-run is exactly baseline x SASRec",
+      "pass": true,
+      "evidence": [
+        {
+          "shard": "L",
+          "method": "baseline",
+          "model": "SASRec",
+          "seed": 1
+        }
+      ]
+    },
+    {
+      "section": "G",
+      "check": "full run refused while the lock is not ready",
+      "pass": true,
+      "evidence": "ValueError: protocol-lock ready=false: independent L verification pending"
+    },
+    {
+      "section": "G",
+      "check": "that refusal wrote no result directory for shard L",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "section": "G",
+      "check": "verify(require_ready=True) raises on ready=false",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "section": "G",
+      "check": "this machine reproduces the lock's code, inputs and package versions (verify with ready not required)",
+      "pass": true,
+      "evidence": true
+    },
+    {
+      "section": "G",
+      "check": "one extra row in an edited train file makes verify refuse",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "section": "G",
+      "check": "a wrong code hash in the lock makes verify refuse",
+      "pass": true,
+      "evidence": "experiments/kuairand_pure/PROTOCOL.md"
+    },
+    {
+      "section": "G",
+      "check": "a second queue on the same machine is refused while one holds the flock",
+      "pass": true,
+      "evidence": "another Pure queue is running on this machine"
+    },
+    {
+      "section": "G",
+      "check": "the queue's environment record no longer raises on a host without cgroup v2 files (session I's finding)",
+      "pass": true,
+      "evidence": {
+        "this_host_has_cgroup_v2_files": false,
+        "cpu_max": "unavailable",
+        "memory_max": "9223372036854771712",
+        "cfs_quota_period_v1": [
+          "-1",
+          "100000"
+        ]
+      }
+    },
+    {
+      "section": "G",
+      "check": "run_experiments.py has no remaining unguarded read of a /sys file",
+      "pass": true,
+      "evidence": []
+    },
+    {
+      "section": "G",
+      "check": "train.py cannot be started directly for a full run",
+      "pass": true,
+      "evidence": "train.py: error: full runs require run_experiments.py and an independently verified ready lock"
+    },
+    {
+      "section": "G",
+      "check": "--smoke is reserved for shard A",
+      "pass": true,
+      "evidence": "run_experiments.py: error: common full-data smoke belongs to A"
+    }
+  ]
+}

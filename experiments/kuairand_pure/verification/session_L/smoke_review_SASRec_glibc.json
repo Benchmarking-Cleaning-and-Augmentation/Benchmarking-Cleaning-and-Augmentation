@@ -1,0 +1,191 @@
+{
+  "run": "runs/kuairand_pure/verification_L/smoke_SASRec_baseline",
+  "model": "SASRec",
+  "method": "baseline",
+  "passed": true,
+  "n_checks": 19,
+  "n_failed": 0,
+  "checks": [
+    {
+      "check": "manifest: completed, exit 0, training and evaluation done",
+      "pass": true,
+      "evidence": {
+        "state": "completed",
+        "exit_code": 0,
+        "smoke": true,
+        "epochs_trained": 2,
+        "best_epoch": 2
+      }
+    },
+    {
+      "check": "best_epoch is the first epoch with the highest validation GAUC (strict improvement)",
+      "pass": true,
+      "evidence": {
+        "best_epoch": 2,
+        "best_valid_gauc": 0.5812784709590111
+      }
+    },
+    {
+      "check": "standard_valid: score export has exactly the evaluation events, in order, with the original labels, finite scores",
+      "pass": true,
+      "evidence": {
+        "rows": 81957,
+        "expected": 81957
+      }
+    },
+    {
+      "check": "standard_valid: GAUC recomputed with scikit-learn from the export matches the run's metric (1e-9)",
+      "pass": true,
+      "evidence": {
+        "sklearn_gauc": 0.5812784709590101,
+        "run_gauc": 0.5812784709590111
+      }
+    },
+    {
+      "check": "standard_valid: pooled AUC recomputed with scikit-learn from the export matches the run's metric (1e-07, run predates the float64 fix)",
+      "pass": true,
+      "evidence": {
+        "sklearn_pooled": 0.6092876837231146,
+        "run_pooled": 0.609287679195404,
+        "abs_diff": 4.527710539825591e-09
+      }
+    },
+    {
+      "check": "standard_valid: A's current evaluation code on the exported float32 scores gives the exact pooled AUC and the same GAUC",
+      "pass": true,
+      "evidence": {
+        "exact_integer_count": 0.6092876837231146,
+        "current_code": 0.6092876837231146,
+        "sklearn": 0.6092876837231146
+      }
+    },
+    {
+      "check": "standard_test: score export has exactly the evaluation events, in order, with the original labels, finite scores",
+      "pass": true,
+      "evidence": {
+        "rows": 270957,
+        "expected": 270957
+      }
+    },
+    {
+      "check": "standard_test: GAUC recomputed with scikit-learn from the export matches the run's metric (1e-9)",
+      "pass": true,
+      "evidence": {
+        "sklearn_gauc": 0.5774900261047567,
+        "run_gauc": 0.5774900261047556
+      }
+    },
+    {
+      "check": "standard_test: pooled AUC recomputed with scikit-learn from the export matches the run's metric (1e-07, run predates the float64 fix)",
+      "pass": true,
+      "evidence": {
+        "sklearn_pooled": 0.6031270822685213,
+        "run_pooled": 0.603127121925354,
+        "abs_diff": 3.965683270656939e-08
+      }
+    },
+    {
+      "check": "standard_test: A's current evaluation code on the exported float32 scores gives the exact pooled AUC and the same GAUC",
+      "pass": true,
+      "evidence": {
+        "exact_integer_count": 0.6031270822685214,
+        "current_code": 0.6031270822685214,
+        "sklearn": 0.6031270822685213
+      }
+    },
+    {
+      "check": "random_test: score export has exactly the evaluation events, in order, with the original labels, finite scores",
+      "pass": true,
+      "evidence": {
+        "rows": 1001763,
+        "expected": 1001763
+      }
+    },
+    {
+      "check": "random_test: GAUC recomputed with scikit-learn from the export matches the run's metric (1e-9)",
+      "pass": true,
+      "evidence": {
+        "sklearn_gauc": 0.6089665675905976,
+        "run_gauc": 0.608966567590598
+      }
+    },
+    {
+      "check": "random_test: pooled AUC recomputed with scikit-learn from the export matches the run's metric (1e-07, run predates the float64 fix)",
+      "pass": true,
+      "evidence": {
+        "sklearn_pooled": 0.5761350756902136,
+        "run_pooled": 0.5761350393295288,
+        "abs_diff": 3.636068479639931e-08
+      }
+    },
+    {
+      "check": "random_test: A's current evaluation code on the exported float32 scores gives the exact pooled AUC and the same GAUC",
+      "pass": true,
+      "evidence": {
+        "exact_integer_count": 0.5761350756902136,
+        "current_code": 0.5761350756902136,
+        "sklearn": 0.5761350756902136
+      }
+    },
+    {
+      "check": "standard_valid GAUC in the export equals the best validation score recorded during training",
+      "pass": true,
+      "evidence": 0.5812784709590111
+    },
+    {
+      "check": "checkpoint restore: a fresh model loaded from best.pth reproduces every exported validation score bit for bit",
+      "pass": true,
+      "evidence": {
+        "epoch_in_checkpoint": 2,
+        "max_abs_diff": 2.3803710913483656e-07
+      }
+    },
+    {
+      "check": "checkpoint epoch and score match the manifest",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "check": "top50: one row of 50 distinct vocabulary items for each of the 23,655 users",
+      "pass": true,
+      "evidence": {
+        "rows": 1182750
+      }
+    },
+    {
+      "check": "popularity metrics recomputed from top50.csv.gz match the run's full_vocabulary metrics",
+      "pass": true,
+      "evidence": {
+        "max_relative_diff": 1.1102230246251565e-16
+      }
+    }
+  ],
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_seconds": 616.9346418889999,
+      "loss": 7.6945742694418096,
+      "valid_gauc": 0.5748284873788305,
+      "validation_seconds": 8.847829176999994,
+      "consecutive_nonimprovements": 0
+    },
+    {
+      "epoch": 2,
+      "train_seconds": 586.371747873,
+      "loss": 7.15632530074432,
+      "valid_gauc": 0.5812784709590111,
+      "validation_seconds": 9.188956992000158,
+      "consecutive_nonimprovements": 0
+    }
+  ],
+  "summary": {
+    "peak_rss_kib": 3467920,
+    "elapsed_seconds": 1266.3337545394897,
+    "timings": {
+      "standard_valid": 0.8552060410002014,
+      "standard_test": 2.4695683929999177,
+      "random_test": 8.851799247000145,
+      "full_vocabulary": 12.144934399000249
+    }
+  }
+}
