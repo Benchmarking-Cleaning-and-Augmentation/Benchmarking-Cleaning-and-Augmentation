@@ -1,0 +1,112 @@
+{
+  "budget": {
+    "N_train_positive_events": 488927,
+    "expected_budget_floor_5pct": 24446,
+    "synthetic_rows": 24446,
+    "removed_rows": 0,
+    "original_rows_unchanged": true,
+    "edited_rows": 513373,
+    "edited_sha256": "7c05caf8f39f37a3092f8db5bee46e04da8cbccfc0b89657123380e40bebc5ed",
+    "lock_edited_sha256": "7c05caf8f39f37a3092f8db5bee46e04da8cbccfc0b89657123380e40bebc5ed"
+  },
+  "synthetic_fields": {
+    "label_all_1": true,
+    "tab_values": [
+      -1
+    ],
+    "is_rand_values": [
+      0
+    ],
+    "event_ids_unique": true
+  },
+  "timestamps": {
+    "synthetic_range": [
+      1649482080459,
+      1650209488006
+    ],
+    "baseline_train_range": [
+      1649476421916,
+      1650210725783
+    ],
+    "valid_min_global": 1650207850713,
+    "outside_user_train_span": 0,
+    "after_global_train_max": 0,
+    "at_or_after_user_first_valid_event": 0,
+    "users_with_synthetic_and_valid_rows": 11528,
+    "synthetic_with_date_after_20220417": 0,
+    "synthetic_ts_ties_with_real_event_same_user": 61,
+    "rule": "uniform integer ms inside the user baseline train [min,max]; drawn after the pair is accepted, independent of item and label"
+  },
+  "pairs": {
+    "in_train_negative_forbidden": 0,
+    "in_train_positive": 0,
+    "duplicate_synthetic_pairs": 0,
+    "user_outside_eligible": 0,
+    "item_outside_vocabulary": 0,
+    "forbidden_pairs_rows": 523238,
+    "forbidden_built_from": "train_only/forbidden_pairs.csv = train-period is_click=0 exposures (prepare.py:51)"
+  },
+  "overlap_with_evaluation_audit_only": {
+    "standard_valid": {
+      "eval_unique_pairs": 79972,
+      "eval_positive_pairs": 36808,
+      "synthetic_in_eval_pairs": 11,
+      "synthetic_in_eval_positive_pairs": 4,
+      "expected_by_chance_pairs": 11.74,
+      "expected_by_chance_positive_pairs": 5.4
+    },
+    "standard_test": {
+      "eval_unique_pairs": 262906,
+      "eval_positive_pairs": 120187,
+      "synthetic_in_eval_pairs": 39,
+      "synthetic_in_eval_positive_pairs": 19,
+      "expected_by_chance_pairs": 38.59,
+      "expected_by_chance_positive_pairs": 17.64
+    },
+    "random_test": {
+      "eval_unique_pairs": 1001739,
+      "eval_positive_pairs": 179952,
+      "synthetic_in_eval_pairs": 138,
+      "synthetic_in_eval_positive_pairs": 27,
+      "expected_by_chance_pairs": 147.03,
+      "expected_by_chance_positive_pairs": 26.41
+    }
+  },
+  "determinism": {
+    "edit_signature": "edit(train, negative, nitems, method, seed)",
+    "recomputed_sha256": "7c05caf8f39f37a3092f8db5bee46e04da8cbccfc0b89657123380e40bebc5ed",
+    "matches_file": true,
+    "budget": 24446,
+    "apply_methods_mentions": {
+      "standard_valid": false,
+      "standard_test": false,
+      "random_test": false,
+      "valid.csv": false,
+      "test.csv": false
+    }
+  },
+  "sasrec_input": {
+    "identical_after_scrambling_label_tab_is_rand_date": true,
+    "columns_read_by_history_builders": [
+      "user_id",
+      "timestamp",
+      "event_id",
+      "item_id"
+    ],
+    "users_with_history": 23655,
+    "empty_history_users": 0,
+    "users_with_synthetic_in_last50_eval_history": 15135,
+    "users_whose_last_train_event_is_synthetic": 18,
+    "train_prefix_examples": 489718,
+    "synthetic_events_as_next_item_targets_approx": 24446
+  },
+  "verdict": {
+    "budget_ok": true,
+    "hash_matches_lock": true,
+    "timestamps_inside_train": true,
+    "pairs_train_only_rules": true,
+    "deterministic_and_train_only": true,
+    "sasrec_label_independent": true,
+    "all_passed": true
+  }
+}

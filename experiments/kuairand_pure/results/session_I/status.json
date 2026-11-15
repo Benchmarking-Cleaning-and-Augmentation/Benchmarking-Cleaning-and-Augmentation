@@ -1,0 +1,55 @@
+{
+  "session": "I",
+  "dataset": "KuaiRand-Pure",
+  "protocol_version": "pure-v1",
+  "method": "random_add",
+  "backbone": "SASRec",
+  "seed": 1,
+  "planned_training_runs": 1,
+  "state": "waiting_for_protocol_lock",
+  "training_started": false,
+  "reason": "protocol-lock.json has ready=false and experiments/kuairand_pure/reviews/session_L.json does not exist on youngmin (independent L review pending). No Pure run was started on this machine.",
+  "run_stages": {
+    "random_add-SASRec-s1": "not_started"
+  },
+  "done_before_lock": [
+    "environment check (CPU/RAM/disk/GPU/processes)",
+    "download and MD5/SHA-256 check of KuaiRand-Pure.tar.gz",
+    "ran A prepare.py and apply_methods.py; reproduced all 26 input hashes of the draft lock (0 mismatches)",
+    "built .venv-pure with torch 2.15.0+cpu; lock packages match; 19 Pure self-checks passed",
+    "random_add x SASRec synthetic timestamp and label-leakage review (review/)",
+    "shard I dry-run prints exactly one run: random_add SASRec seed=1"
+  ],
+  "lock_check": {
+    "youngmin_head_seen": "2c829e7d8b2cfc8935821a4c307c14fb691dd3fc",
+    "ready": false,
+    "code_commit": "667d3ea279b38846071ab8b92ddd0b2d290ef905",
+    "code_match": true,
+    "locked_code_files_changed_since_code_commit": false,
+    "inputs_match": true,
+    "packages_match": true,
+    "verify_require_ready_false": "OK",
+    "verify_require_ready_true": "rejected: protocol-lock ready=false: independent L verification pending",
+    "random_add_edited_sha256": "7c05caf8f39f37a3092f8db5bee46e04da8cbccfc0b89657123380e40bebc5ed",
+    "random_add_edited_sha256_equals_lock": true,
+    "random_add_edited_sha256_equals_session_C_check": true,
+    "dry_run_shard_I": "random_add SASRec seed=1 (1 run), training_started=false"
+  },
+  "blockers": [
+    {
+      "id": "L_review",
+      "blocking": true,
+      "detail": "reviews/session_L.json and ready=true lock are required before the final run."
+    },
+    {
+      "id": "cgroup_v1_environment_json",
+      "blocking": "after ready=true, on this machine",
+      "detail": "run_experiments.py lines 36-38 read /sys/fs/cgroup/cpu.max and memory.max unconditionally. This machine uses cgroup v1, so both files are missing and the queue would raise FileNotFoundError after lock verification and before any training. Shared code is locked, so this was not patched here. See proposals.md."
+    }
+  ],
+  "review": {
+    "random_add_review_json": "review/random_add_review.json",
+    "all_passed": true
+  },
+  "weights_archive": "none (no training yet)"
+}
