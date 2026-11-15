@@ -30,3 +30,20 @@
 3. lock의 실행 코드 커밋, resolved config, split·ID mapping·원본/편집 train 해시를 로컬에서 재현.
 4. coserec 편집 train의 manifest가 insert-only(`sub_frac=0`, 삭제 0, 실제 추가 = 예산)이고 해시가 lock 및 세션 F와 같은지.
 5. `--shard J --dry-run`이 coserec SASRec 정확히 1개인지와 같은 머신에 다른 큐가 없는지.
+
+## 2026-11-15 A의 공통 구현·draft lock 재현 결과
+
+A가 공통 실행기와 draft lock(`ready=false`, 코드 커밋 `667d3ea`)을 올렸다. 이 머신에서 `prepare.py`와 `apply_methods.py`를 그대로 실행해 재현했다. 상세는 [lock-reproduction.json](lock-reproduction.json). 학습은 시작하지 않았다.
+
+- 코드·입력 해시와 두 서명이 lock과 같다. `train.csv` `549f8a3f…`, `forbidden_pairs.csv` `891df567…`. 편집 6종의 `edited_sha256`이 모두 lock과 일치한다.
+- **coserec 편집(`407fefd6…`):** insert-only, `sub_frac=0`, top_n 20, history_length 가중, adjacent. 예산 24,446건을 모두 추가했고 삭제 0, 빈 이력 사용자 0, 미래 입력 0이다. 편집 전 N=488,927(양성 2개 이상 사용자 기준)이라 내가 예비 점검에서 짚은 모호함은 A가 이 정의로 정했다.
+- `run_experiments.py --shard J --dry-run`은 coserec × SASRec 정확히 1개다. 큐는 `--shard all`을 거부한다.
+- 같은 기법의 편집은 세 백본이 공유하는 하나의 `apply_methods` 산출물이다. F와 해시가 같은지는 F가 같은 lock으로 재현해 제출할 때 대조한다.
+
+### 학습을 막는 항목
+
+1. **L의 독립 검증이 없다.** `reviews/session_L.json`이 없고 lock은 `ready=false`다. 큐는 이 상태에서 전체 학습을 거부한다.
+2. **torch 빌드 불일치.** lock은 `torch==2.15.0+cpu`인데 이 머신은 PyPI의 `2.15.0`(`__version__`은 `2.15.0+cu132`, CUDA 없음)이다. `verify()`가 패키지 버전을 정확히 비교해서, `ready=true`가 되어도 이 머신에서는 큐가 시작되지 않는다. `requirements.txt`가 쓰는 `download.pytorch.org`는 이 환경의 네트워크 정책이 403으로 막는다(Baby Products 때와 같다). 해결 방법은 둘 중 하나다.
+   - 이 환경에서 `download.pytorch.org`를 허용해 `+cpu` 휠을 설치한다.
+   - A가 패키지 비교를 공개 버전(`2.15.0`)으로 낮춰 lock을 다시 발행한다. 이 경우 L 재검증이 필요하다.
+   - 어느 쪽이든 CUDA 빌드 휠과 `+cpu` 휠이 CPU에서 비트 단위로 같은 결과를 내는지는 확인하지 못했다.
