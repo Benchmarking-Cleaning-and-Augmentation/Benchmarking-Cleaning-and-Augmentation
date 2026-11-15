@@ -1,5 +1,9 @@
 # recsys-bench
 
+## 다음 실험 · KuaiRand-Pure
+
+[Pure A–L 작업 배분 및 준비 순서](experiments/kuairand_pure/README.md), [세션별 복사 지시문](experiments/kuairand_pure/NEW_SESSION.md), [공통 프로토콜](experiments/kuairand_pure/PROTOCOL.md). 총 18개 조건이며 A–F는 BPR·LightGCN, G–L은 SASRec을 담당합니다. 현재는 계획 단계로, A의 Pure 전용 구현과 L의 검증·공통 lock 발행 후 학습합니다.
+
 ## Baby Products · uniform augmentation
 
 이 브랜치는 `yeji`를 기반으로 `uniform_augmentation`을 추가합니다. `uniform_prune`처럼 공통 입출력 계약을 사용하며, 균등 무작위로 뽑은 미관측 사용자–상품 쌍을 추가합니다. 검증·테스트 쌍과 이미 존재하는 쌍은 제외합니다. 브랜치 이름은 `youngmin`입니다. 기존 `random_add`와 같은 알고리즘이므로 **두 방법은 한 번만 학습하고 결과를 공유**합니다.

@@ -1,0 +1,144 @@
+{
+  "dataset": "KuaiRand-Pure",
+  "protocol_version": "pure-v1",
+  "status": "planned_implementation_required",
+  "scope": "실험 계획 및 세션 지시서. 이 커밋은 학습을 시작하지 않는다.",
+  "seed": 1,
+  "budget_frac": 0.05,
+  "planned_training_runs": 18,
+  "download_url": "https://zenodo.org/records/10439422/files/KuaiRand-Pure.tar.gz",
+  "raw_archive_md5": "0820331067a3784d9691136f772b35a7",
+  "label": "is_click",
+  "train_dates_inclusive": [
+    20220408,
+    20220417
+  ],
+  "validation_dates_inclusive": [
+    20220418,
+    20220421
+  ],
+  "test_dates_inclusive": [
+    20220422,
+    20220508
+  ],
+  "primary_selection_metric": "standard_valid/user_weighted_auc",
+  "primary_test": "random_exposure",
+  "training": {
+    "epochs_max": 300,
+    "eval_step": 5,
+    "stopping_step": 4,
+    "early_stop": "strict_improvement; stop at 5 consecutive non-improving validations",
+    "embedding_size": 64,
+    "learning_rate": 0.001,
+    "train_batch_size": 2048,
+    "eval_batch_size": 4096,
+    "sasrec_max_history": 50
+  },
+  "runtime_output": "runs/kuairand_pure/pure-v1",
+  "committed_results": "experiments/kuairand_pure/results",
+  "prerequisite": "A가 구현·발행하는 protocol-lock.json의 ready=true, 실행 코드 커밋, 데이터/편집 train 해시, L 검증 결과를 확인한다.",
+  "sessions": {
+    "A": {
+      "method": "baseline",
+      "backbones": [
+        "BPR",
+        "LightGCN"
+      ],
+      "runs": 2,
+      "responsibility": "공통 prepare/편집/학습/평가/큐 구현과 protocol-lock 발행. baseline 2회."
+    },
+    "B": {
+      "method": "random_drop",
+      "backbones": [
+        "BPR",
+        "LightGCN"
+      ],
+      "runs": 2,
+      "responsibility": "random_drop 2회. 마지막에 A–L 결과 18개 수집·중복/해시/평가 분모 점검."
+    },
+    "C": {
+      "method": "random_add",
+      "backbones": [
+        "BPR",
+        "LightGCN"
+      ],
+      "runs": 2,
+      "responsibility": "random_add 2회. 합성 양성의 학습 범위·예산·시간 범위 점검."
+    },
+    "D": {
+      "method": "repeat_add",
+      "backbones": [
+        "BPR",
+        "LightGCN"
+      ],
+      "runs": 2,
+      "responsibility": "repeat_add 2회. 기존 이벤트 복제와 실제 반복 시청을 구분해 기록."
+    },
+    "E": {
+      "method": "uniform_prune",
+      "backbones": [
+        "BPR",
+        "LightGCN"
+      ],
+      "runs": 2,
+      "responsibility": "uniform_prune 2회. random_drop과 같은 균등 삭제 분포임을 명시."
+    },
+    "F": {
+      "method": "coserec",
+      "backbones": [
+        "BPR",
+        "LightGCN"
+      ],
+      "runs": 2,
+      "responsibility": "CoSeRec insert-only 2회. sub_frac=0 및 실제 추가 예산 점검."
+    },
+    "G": {
+      "method": "uniform_prune",
+      "backbones": [
+        "SASRec"
+      ],
+      "runs": 1,
+      "responsibility": "uniform_prune SASRec 1회. pruning으로 빈 이력이 생겨도 평가 분모 유지 검증."
+    },
+    "H": {
+      "method": "repeat_add",
+      "backbones": [
+        "SASRec"
+      ],
+      "runs": 1,
+      "responsibility": "repeat_add SASRec 1회. 연속 복제의 쉬운 다음 아이템 예측 효과를 별도 명시."
+    },
+    "I": {
+      "method": "random_add",
+      "backbones": [
+        "SASRec"
+      ],
+      "runs": 1,
+      "responsibility": "random_add SASRec 1회. 합성 타임스탬프와 label 입력 누출 점검."
+    },
+    "J": {
+      "method": "coserec",
+      "backbones": [
+        "SASRec"
+      ],
+      "runs": 1,
+      "responsibility": "CoSeRec insert-only SASRec 1회. F와 편집 train 해시 일치 확인."
+    },
+    "K": {
+      "method": "random_drop",
+      "backbones": [
+        "SASRec"
+      ],
+      "runs": 1,
+      "responsibility": "random_drop SASRec 1회. B와 편집 train 해시 일치 확인."
+    },
+    "L": {
+      "method": "baseline",
+      "backbones": [
+        "SASRec"
+      ],
+      "runs": 1,
+      "responsibility": "SASRec 공통 어댑터·고정 이력·패딩/빈 이력·평가 손검산을 A와 독립 점검하고 baseline SASRec 1회."
+    }
+  }
+}
