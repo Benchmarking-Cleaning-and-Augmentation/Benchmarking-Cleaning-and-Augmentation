@@ -8,7 +8,7 @@
   "planned_training_runs": 1,
   "state": "waiting_for_protocol_lock",
   "training_started": false,
-  "reason": "youngmin 3c15350: draft protocol-lock.json has ready=false and reviews/session_L.json does not exist. Separately, the lock pins torch 2.15.0+cpu but this machine has torch 2.15.0 (download.pytorch.org is blocked, 403), so verify would reject the queue even after ready=true. See proposals.md.",
+  "reason": "youngmin: draft protocol-lock.json has ready=false and reviews/session_L.json does not exist (independent L review pending). The torch mismatch (lock 2.15.0+cpu vs 2.15.0) was fixed in this session by installing torch 2.15.0+cpu into .venv-pure after download.pytorch.org was allowed; lock code, inputs and packages now all match.",
   "done_before_lock": [
     "environment check",
     "download and MD5 check of KuaiRand-Pure.tar.gz",
@@ -25,12 +25,11 @@
     "inputs_match": true,
     "inputs_signature_match": true,
     "repeat_add_edited_sha256": "ff31155135e36345bc0242f3e116e6e4f75dcba324fc02b65fb8d180f621e0bc",
-    "packages_match": false,
-    "package_diff": {
-      "torch": {
-        "lock": "2.15.0+cpu",
-        "this_machine": "2.15.0"
-      }
-    }
-  }
+    "packages_match": true,
+    "package_diff": null,
+    "venv": ".venv-pure (torch 2.15.0+cpu, recbole 1.2.1, numpy 2.5.4, pandas 3.1.1, scipy 1.18.1)",
+    "pure_checks": "19 passed",
+    "dry_run_shard_H": "repeat_add SASRec seed=1 (1 run)"
+  },
+  "blocker": "waiting_for_session_L_review_and_ready_true"
 }

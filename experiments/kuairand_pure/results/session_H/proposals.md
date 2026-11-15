@@ -2,7 +2,11 @@
 
 H는 공통 코드를 고치지 않았고 아래는 제안입니다. 결정은 A가 하고 L이 재검증합니다.
 
-## 1. torch 버전 불일치로 이 머신의 큐가 거부됩니다 (필수)
+## 1. torch 버전 불일치 (이 머신에서는 해결됨 · 다른 세션에는 참고)
+
+**H 처리 결과:** 환경의 허용 호스트에 `download.pytorch.org`가 추가되어 `.venv-pure`에 `torch==2.15.0+cpu`를 설치했고, lock의 패키지 해시가 일치합니다. lock과 코드는 바꾸지 않았습니다. 같은 문제가 있는 다른 세션은 아래 3번 방법(`download.pytorch.org` 허용)으로 같은 결과를 얻습니다. 아래는 해결 전에 적은 원래 설명입니다.
+
+### 원래 설명
 
 - `protocol-lock.json`의 `packages.torch`는 `2.15.0+cpu`이고, `protocol_lock.verify()`는 `importlib.metadata.version("torch")`를 문자열로 비교합니다.
 - H의 환경은 `download.pytorch.org`가 프록시에서 403이라 CPU 전용 휠을 설치할 수 없습니다. PyPI의 `torch 2.15.0`만 설치됩니다. Baby Products 세션들도 같은 이유로 PyPI torch를 썼습니다.

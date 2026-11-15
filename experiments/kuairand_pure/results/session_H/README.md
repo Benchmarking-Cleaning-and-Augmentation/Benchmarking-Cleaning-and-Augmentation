@@ -4,7 +4,7 @@
 
 - `youngmin` `3c15350` 기준으로 A의 공통 실행기와 draft `protocol-lock.json`이 올라와 있지만 `ready=false`입니다. `reviews/session_L.json`(L의 독립 검증)이 아직 없습니다.
 - 그래서 환경 확인, 원본 다운로드, 담당 기법 검토, A의 준비 스크립트로 해시 재현만 했습니다. 개인별 분할, 평가기, 학습 입력은 만들지 않았습니다.
-- **torch 버전 불일치가 있어 `ready=true`가 되어도 이 머신에서는 큐가 거부됩니다.** 아래 "lock 재현 결과"와 [proposals.md](proposals.md)를 보세요.
+- torch 버전 불일치는 **해결했습니다.** 환경에서 `download.pytorch.org`가 허용되어 `torch 2.15.0+cpu`를 별도 가상환경 `.venv-pure`에 설치했고, 이제 lock의 코드·입력·패키지가 모두 일치합니다. 남은 장애물은 L의 독립 검증과 `ready=true` 발행입니다.
 
 ## 실행 환경
 
@@ -91,11 +91,14 @@ A의 `apply_methods.py`가 만든 `repeat_add/train_edited.csv`(SHA-256 `ff31155
 | 원본 CSV 3개, train/valid/test, ID mapping, train-only 파일 | 일치 |
 | 편집 6종 train SHA-256 (repeat_add `ff311551…` 포함) | 일치 |
 | `inputs_signature` (`b7b1778d…`) | 일치 |
-| **패키지 버전: torch** | **불일치.** lock은 `2.15.0+cpu`, 이 머신은 `2.15.0` |
+| 패키지 버전 (`.venv-pure`: torch 2.15.0+cpu, recbole 1.2.1, numpy 2.5.4, pandas 3.1.1, scipy 1.18.1) | 일치 |
 | `protocol_lock.py verify` | `ready=false` 때문에 거부(정상) |
+| A의 Pure 검사 (`pytest experiments/kuairand_pure/checks`) | 19개 통과 |
+| `run_experiments.py --shard H --dry-run` | `repeat_add SASRec seed=1` 1개 |
 
 - 같은 입력에서 해시가 그대로 재현되므로, 이 머신의 데이터 준비는 A의 것과 같습니다.
-- **torch 불일치의 원인:** `requirements.txt`는 `download.pytorch.org/whl/cpu`의 `torch==2.15.0+cpu`를 요구하는데, 이 환경의 프록시가 그 호스트를 403으로 막습니다. 그래서 PyPI의 `torch 2.15.0`(CUDA 빌드, GPU 없이 CPU로 실행)을 씁니다. `verify`는 패키지 버전 문자열을 정확히 비교하므로, `ready=true`가 되어도 이 머신의 큐는 `lock packages mismatch`로 거부될 것입니다. 모델 연산이 같은지는 별도 문제이며 이 세션이 판단하지 않습니다. 해결 방법은 [proposals.md](proposals.md)에 적었습니다.
+- **torch 불일치와 해결:** 처음에는 `download.pytorch.org`가 이 환경의 프록시에서 403이라 `+cpu` 휠을 받지 못하고 PyPI의 `torch 2.15.0`(`__version__` 2.15.0+cu132, CPU로 실행)만 있었습니다. `verify`는 버전 문자열을 정확히 비교하므로 이대로면 `ready=true`가 되어도 큐가 거부됩니다. 환경의 허용 호스트에 `download.pytorch.org`가 추가된 뒤 `.venv-pure`(Python 3.12)에 `torch==2.15.0+cpu`를 설치해 해결했습니다. 기존 `.venv`(Baby Products용)는 그대로입니다. lock과 코드는 바꾸지 않았습니다.
+- `.venv-pure`는 RecBole을 `--no-deps`로 설치하고 `requirements-runtime.txt`로 나머지를 채웠습니다(RecBole 1.2.1의 `ray` 핀 때문에 필요한 Baby Products와 같은 방식). `pip`가 RecBole의 `colorlog`/`colorama` 핀 불일치를 경고하지만 A의 19개 검사와 dry-run은 통과합니다.
 
 ## lock 발행 후 할 일
 
