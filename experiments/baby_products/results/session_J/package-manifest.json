@@ -1,0 +1,46 @@
+{
+  "method": "coserec",
+  "method_label_in_run": "coserec_insert",
+  "backbone": "SASRec",
+  "seed": 1,
+  "note": "CoSeRec insert-only (sub_frac 0, direction add). Edited train SHA-256 equals youngmin session F coserec-s1/train_edited.csv, so this is the same condition as youngmin's coserec.",
+  "weights": "weights/coserec-sasrec.pth",
+  "original_checkpoint": "SASRec-Nov-14-2026_18-08-04.pth",
+  "original_sha256": "170ac51ca6073f22131d40f04659c280d6a89e37791aed3b794a3a4d215658d5",
+  "bytes": 28948631,
+  "best_epoch": 9,
+  "best_valid_ndcg@20": 0.0267,
+  "stopped_at_epoch": 34,
+  "train_settings": {
+    "epochs_max": 300,
+    "eval_step": 5,
+    "stopping_step": 4,
+    "embedding_size": 64,
+    "hidden_size": 64,
+    "n_layers": 2,
+    "loss_type": "CE",
+    "max_item_list_length": 50,
+    "learning_rate": 0.001,
+    "train_batch_size": 2048,
+    "device": "cpu",
+    "topk": 50,
+    "ks": [
+      10,
+      20,
+      50
+    ]
+  },
+  "source_commit": "9cf11dda8828b9aabf1a92ebcd8284789b05da2e",
+  "runner_commit": "0c5b7561c8a1848b2f004ed04792586dae1a9430",
+  "malloc": "jemalloc LD_PRELOAD, MALLOC_CONF=oversize_threshold:0,background_thread:true,dirty_decay_ms:-1,muzzy_decay_ms:-1 (allocator only)",
+  "hardware": "CPU 4 cores, RAM 15GiB, no GPU",
+  "files_sha256": {
+    "data/item_stats.csv": "6b2fe5110333dfba5d0560bc41d3b49fc1e6b8cc49531a386d55c68920764b8a",
+    "data/meta.json": "d181b710e4a8ce110af3e488e7d6cd16bb52ec1b480f98e255f8b979907d27d7",
+    "data/test.csv": "95889809d4cb15770730eab45d22799b08aa190787b2f48281c8012d9983a412",
+    "data/train.csv": "c244b5533e99e2f7affee4855fec64a04ae4289ad768a95a968ece23b7e58495",
+    "data/train_edited.csv": "b764aac9f9a72bc64a75e2b187301bad67741ed7db161bb68024402aed2a42a8",
+    "data/valid.csv": "fbff65750fe195349ba519941d3f5fd7d18282fd4506ee741243b4c9a7a888c0",
+    "weights/coserec-sasrec.pth": "170ac51ca6073f22131d40f04659c280d6a89e37791aed3b794a3a4d215658d5"
+  }
+}
