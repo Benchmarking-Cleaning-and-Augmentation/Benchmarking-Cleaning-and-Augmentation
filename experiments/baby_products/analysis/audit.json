@@ -1,0 +1,131 @@
+{
+  "source_commit": "764debcadc4d9dc35e42a52735a3603b6401d612",
+  "sessions": 12,
+  "unique_conditions": 18,
+  "failures": 0,
+  "original_data_hashes": {
+    "train.csv": "c244b5533e99e2f7affee4855fec64a04ae4289ad768a95a968ece23b7e58495",
+    "valid.csv": "fbff65750fe195349ba519941d3f5fd7d18282fd4506ee741243b4c9a7a888c0",
+    "test.csv": "95889809d4cb15770730eab45d22799b08aa190787b2f48281c8012d9983a412",
+    "item_stats.csv": "6b2fe5110333dfba5d0560bc41d3b49fc1e6b8cc49531a386d55c68920764b8a"
+  },
+  "edited_hashes_by_method": {
+    "baseline": "c244b5533e99e2f7affee4855fec64a04ae4289ad768a95a968ece23b7e58495",
+    "random_drop": "4851e5d94d77c0b16698f015cf254c28d626fceda3d0e74a90b242b20e8511ae",
+    "random_add": "5b79beebd20baa53d2868894dd320bf8257fe9cc4d640a7ae87ab13c389d7e0a",
+    "repeat_add": "aea1fe570c6711376438c1a3652df53b2298ad705dca8874edff4c13c4e2e04b",
+    "uniform_prune": "0b8c5c90038923d8943304c5b53cd75c014ccdba1fc0dab5c836060ddc678fe8",
+    "coserec": "b764aac9f9a72bc64a75e2b187301bad67741ed7db161bb68024402aed2a42a8"
+  },
+  "checks": [
+    {
+      "run": "baseline-0-BPR-s1",
+      "session": "session_A",
+      "checks": "passed",
+      "log": "experiments/baby_products/results/session_A/logs/baseline-0-BPR-s1.log"
+    },
+    {
+      "run": "baseline-0-LightGCN-s1",
+      "session": "session_A",
+      "checks": "passed",
+      "log": "experiments/baby_products/results/session_A/logs/baseline-0-LightGCN-s1.log"
+    },
+    {
+      "run": "random_drop-5pct-BPR-s1",
+      "session": "session_B",
+      "checks": "passed",
+      "log": "experiments/baby_products/results/session_B/logs/random_drop-5pct-BPR-s1.log"
+    },
+    {
+      "run": "random_drop-5pct-LightGCN-s1",
+      "session": "session_B",
+      "checks": "passed",
+      "log": "experiments/baby_products/results/session_B/logs/random_drop-5pct-LightGCN-s1.log"
+    },
+    {
+      "run": "random_add-5pct-BPR-s1",
+      "session": "session_C",
+      "checks": "passed",
+      "log": "experiments/baby_products/results/session_C/logs/random_add-5pct-BPR-s1.log"
+    },
+    {
+      "run": "random_add-5pct-LightGCN-s1",
+      "session": "session_C",
+      "checks": "passed",
+      "log": "experiments/baby_products/results/session_C/logs/random_add-5pct-LightGCN-s1.log"
+    },
+    {
+      "run": "repeat_add-5pct-BPR-s1",
+      "session": "session_D",
+      "checks": "passed",
+      "log": "experiments/baby_products/results/session_D/logs/repeat_add-5pct-BPR-s1.log"
+    },
+    {
+      "run": "repeat_add-5pct-LightGCN-s1",
+      "session": "session_D",
+      "checks": "passed",
+      "log": "experiments/baby_products/results/session_D/logs/repeat_add-5pct-LightGCN-s1.log"
+    },
+    {
+      "run": "uniform_prune-5pct-BPR-s1",
+      "session": "session_E",
+      "checks": "passed",
+      "log": "experiments/baby_products/results/session_E/logs/uniform_prune-5pct-BPR-s1.log"
+    },
+    {
+      "run": "uniform_prune-5pct-LightGCN-s1",
+      "session": "session_E",
+      "checks": "passed",
+      "log": "experiments/baby_products/results/session_E/logs/uniform_prune-5pct-LightGCN-s1.log"
+    },
+    {
+      "run": "coserec-5pct-BPR-s1",
+      "session": "session_F",
+      "checks": "passed",
+      "log": "experiments/baby_products/results/session_F/logs/coserec-5pct-BPR-s1.log"
+    },
+    {
+      "run": "coserec-5pct-LightGCN-s1",
+      "session": "session_F",
+      "checks": "passed",
+      "log": "experiments/baby_products/results/session_F/logs/coserec-5pct-LightGCN-s1.log"
+    },
+    {
+      "run": "uniform_prune-5pct-SASRec-s1",
+      "session": "session_G",
+      "checks": "passed",
+      "log": "experiments/baby_products/results/session_G/logs/uniform_prune-5pct-SASRec-s1.log"
+    },
+    {
+      "run": "repeat_add-5pct-SASRec-s1",
+      "session": "session_H",
+      "checks": "passed",
+      "log": "experiments/baby_products/results/session_H/logs/repeat_add-5pct-SASRec-s1.log"
+    },
+    {
+      "run": "random_add-5pct-SASRec-s1",
+      "session": "session_I",
+      "checks": "passed",
+      "log": "experiments/baby_products/results/session_I/logs/random_add-5pct-SASRec-s1.log"
+    },
+    {
+      "run": "coserec_insert-5pct-SASRec-s1",
+      "session": "session_J",
+      "checks": "passed",
+      "log": "experiments/baby_products/results/session_J/logs/coserec_insert-5pct-SASRec-s1.log"
+    },
+    {
+      "run": "random_drop-5pct-SASRec-s1",
+      "session": "session_K",
+      "checks": "passed",
+      "log": "experiments/baby_products/results/session_K/logs/random_drop-5pct-SASRec-s1.log"
+    },
+    {
+      "run": "baseline-0-SASRec-s1",
+      "session": "session_L",
+      "checks": "passed",
+      "log": "experiments/baby_products/results/session_L/logs/baseline-0-SASRec-s1.log"
+    }
+  ],
+  "scope": "Committed manifests, recorded hashes, CSV values and final logs; no full reranking of remote top-k files or remote checkpoint download."
+}
