@@ -1,0 +1,155 @@
+{
+  "dataset": "KuaiRand-Pure",
+  "protocol_version": "pure-v1",
+  "checked_at_utc": "2026-11-15T09:32:31.140649+00:00",
+  "status": "pending_no_pure_results",
+  "expected_runs": 18,
+  "present_runs": 0,
+  "final_audit_completed": false,
+  "expected": [
+    {
+      "session": "A",
+      "method": "baseline",
+      "backbone": "BPR",
+      "seed": 1,
+      "submission_state": "not_present",
+      "audit_state": "pending"
+    },
+    {
+      "session": "A",
+      "method": "baseline",
+      "backbone": "LightGCN",
+      "seed": 1,
+      "submission_state": "not_present",
+      "audit_state": "pending"
+    },
+    {
+      "session": "B",
+      "method": "random_drop",
+      "backbone": "BPR",
+      "seed": 1,
+      "submission_state": "not_present",
+      "audit_state": "pending"
+    },
+    {
+      "session": "B",
+      "method": "random_drop",
+      "backbone": "LightGCN",
+      "seed": 1,
+      "submission_state": "not_present",
+      "audit_state": "pending"
+    },
+    {
+      "session": "C",
+      "method": "random_add",
+      "backbone": "BPR",
+      "seed": 1,
+      "submission_state": "not_present",
+      "audit_state": "pending"
+    },
+    {
+      "session": "C",
+      "method": "random_add",
+      "backbone": "LightGCN",
+      "seed": 1,
+      "submission_state": "not_present",
+      "audit_state": "pending"
+    },
+    {
+      "session": "D",
+      "method": "repeat_add",
+      "backbone": "BPR",
+      "seed": 1,
+      "submission_state": "not_present",
+      "audit_state": "pending"
+    },
+    {
+      "session": "D",
+      "method": "repeat_add",
+      "backbone": "LightGCN",
+      "seed": 1,
+      "submission_state": "not_present",
+      "audit_state": "pending"
+    },
+    {
+      "session": "E",
+      "method": "uniform_prune",
+      "backbone": "BPR",
+      "seed": 1,
+      "submission_state": "not_present",
+      "audit_state": "pending"
+    },
+    {
+      "session": "E",
+      "method": "uniform_prune",
+      "backbone": "LightGCN",
+      "seed": 1,
+      "submission_state": "not_present",
+      "audit_state": "pending"
+    },
+    {
+      "session": "F",
+      "method": "coserec",
+      "backbone": "BPR",
+      "seed": 1,
+      "submission_state": "not_present",
+      "audit_state": "pending"
+    },
+    {
+      "session": "F",
+      "method": "coserec",
+      "backbone": "LightGCN",
+      "seed": 1,
+      "submission_state": "not_present",
+      "audit_state": "pending"
+    },
+    {
+      "session": "G",
+      "method": "uniform_prune",
+      "backbone": "SASRec",
+      "seed": 1,
+      "submission_state": "not_present",
+      "audit_state": "pending"
+    },
+    {
+      "session": "H",
+      "method": "repeat_add",
+      "backbone": "SASRec",
+      "seed": 1,
+      "submission_state": "not_present",
+      "audit_state": "pending"
+    },
+    {
+      "session": "I",
+      "method": "random_add",
+      "backbone": "SASRec",
+      "seed": 1,
+      "submission_state": "not_present",
+      "audit_state": "pending"
+    },
+    {
+      "session": "J",
+      "method": "coserec",
+      "backbone": "SASRec",
+      "seed": 1,
+      "submission_state": "not_present",
+      "audit_state": "pending"
+    },
+    {
+      "session": "K",
+      "method": "random_drop",
+      "backbone": "SASRec",
+      "seed": 1,
+      "submission_state": "not_present",
+      "audit_state": "pending"
+    },
+    {
+      "session": "L",
+      "method": "baseline",
+      "backbone": "SASRec",
+      "seed": 1,
+      "submission_state": "not_present",
+      "audit_state": "pending"
+    }
+  ]
+}
