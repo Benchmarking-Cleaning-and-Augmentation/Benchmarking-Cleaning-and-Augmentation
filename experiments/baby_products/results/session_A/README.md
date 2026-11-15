@@ -33,15 +33,19 @@ BPR 평가 완료는 2026-11-14 17:00경, LightGCN은 2026-11-14 23:15경(한국
 
 가중치 두 파일 합계는 334,750,414 bytes(약 319MiB)입니다. 각 파일이 GitHub 일반 Git 파일 제한 100MiB를 초과하므로 바이너리는 이 커밋에 포함하지 않았습니다. [weights.json](weights.json)에 파일명·크기·SHA-256과 현재 머신의 로컬 경로를 기록했습니다.
 
-현재 머신에는 외부 보관용 패키지를 다음 경로에 준비했습니다.
+현재 머신에는 모델별 외부 보관용 패키지를 다음 경로에 준비했습니다. 파일 이름은 세션 문자 대신 기법-모델 기준입니다.
 
 ```text
-/workspace/artifacts/baby-products-baseline-A.tar.gz
-/workspace/artifacts/baby-products-baseline-A.tar.gz.sha256
+/workspace/artifacts/baseline-bpr.tar.gz
+/workspace/artifacts/baseline-bpr.tar.gz.sha256
+/workspace/artifacts/baseline-lightgcn.tar.gz
+/workspace/artifacts/baseline-lightgcn.tar.gz.sha256
 ```
 
-패키지에는 두 `.pth` 체크포인트, 원래 train/valid/test·item_stats·meta, 실제 사용한 코드·config, 실행 패키지 버전, 평가 CSV·manifest·로그를 포함했습니다. 308MiB씩인 top-50 원본 CSV 두 개는 패키지에서 제외했으며 기존 run 디렉터리에는 남아 있습니다.
+각 패키지는 해당 모델의 `.pth` 체크포인트 하나와 원래 train/valid/test·item_stats·meta, 실제 사용한 코드·config, 실행 패키지 버전, 평가 CSV·manifest·로그를 포함했습니다. 308MiB씩인 top-50 원본 CSV 두 개는 패키지에서 제외했으며 기존 run 디렉터리에는 남아 있습니다.
 
 체크포인트는 학습 때의 ID 매핑을 재현할 수 있는 동일 데이터·코드와 함께 사용해야 합니다. `.pth`는 단순 weight tensor뿐 아니라 RecBole 설정·학습 상태도 포함하는 원래 체크포인트입니다. PyTorch 체크포인트는 신뢰할 수 있는 출처의 파일만 로드하세요.
 
 **패키지는 현재 머신 로컬에만 존재하며 외부 클라우드 업로드/영구 보관은 아직 완료되지 않았습니다.** 연결 대상과 업로드 성공을 확인하기 전에는 백업됐다고 간주하지 않습니다. 머신 삭제 전에 목적지로 전달하고 업로드된 파일의 크기·체크섬을 확인해야 합니다.
+
+기존 `baby-products-baseline-A.tar.gz`는 원본 보존용 이전 묶음이며 새 Release 업로드에는 사용하지 않습니다. 새 패키지의 내부 가중치도 `weights/baseline-bpr.pth`, `weights/baseline-lightgcn.pth`로 이름을 통일했습니다. 상세 규칙은 [WEIGHTS_HANDOFF.md](../../WEIGHTS_HANDOFF.md)를 따릅니다.
