@@ -36,18 +36,16 @@
 2. 08:01에 `--shard C`(당시 random_add × 3)로 다시 시작했습니다.
 3. SASRec을 세션 I로 넘기려고 11:32에 큐 부모 프로세스만 멈췄습니다. LightGCN 학습 프로세스는 그대로 계속했고, 학습이 끝난 뒤 [logs/finish_lightgcn.py](logs/finish_lightgcn.py)가 큐와 같은 인자로 `evaluate.py`를 실행하고 상태 파일을 갱신했습니다.
 
-## 가중치·top-50 보관 (Git 분할 파일)
+## 가중치·top-50 보관
 
-Release 업로드 토큰 없이 [archives/](archives/)에 45 MiB 단위로 나눠 커밋했습니다. 패키지는 [WEIGHTS_HANDOFF.md](../../WEIGHTS_HANDOFF.md)의 기법-모델 이름 규칙을 따르며, 가중치 1개, train/valid/test·item_stats·meta·train_edited, 동결 소스·config, 패키지 버전, 지표·로그, 파일별 `MANIFEST.sha256`을 담습니다. top-50 CSV는 패키지와 별도로 xz 압축해 두었습니다. 크기와 해시는 [archive.json](archive.json), [weights.json](weights.json)에 있습니다.
+가중치는 Git에 올리지 않습니다. [WEIGHTS_HANDOFF.md](../../WEIGHTS_HANDOFF.md) 규칙의 `random-add-bpr.tar.gz`(178,584,238바이트), `random-add-lightgcn.tar.gz`(221,458,964바이트) 패키지를 세션 C 머신에 만들어 두었고, 외부 업로드는 하지 않았습니다. 원본 체크포인트 파일명·크기·SHA-256은 [weights.json](weights.json), 패키지 해시는 [archive.json](archive.json)에 있습니다.
+
+top-50 추천 목록은 xz로 압축해 [archives/](archives/)에 두었습니다.
 
 ```bash
 cd experiments/baby_products/results/session_C/archives
-sha256sum -c parts.sha256 topk.csv.xz.sha256
-cat random-add-bpr.tar.gz.part* > random-add-bpr.tar.gz
-cat random-add-lightgcn.tar.gz.part* > random-add-lightgcn.tar.gz
-sha256sum -c random-add-bpr.tar.gz.sha256 random-add-lightgcn.tar.gz.sha256
-tar -xzf random-add-bpr.tar.gz && tar -xzf random-add-lightgcn.tar.gz
+sha256sum -c topk.csv.xz.sha256
 xz -dk random_add-5pct-BPR-s1.topk.csv.xz random_add-5pct-LightGCN-s1.topk.csv.xz
 ```
 
-조각을 합친 결과와 xz 해제 결과가 원본 SHA-256과 같음을 커밋 전에 확인했습니다.
+압축을 푼 CSV의 SHA-256은 weights.json의 `topk_csv.sha256`과 같음을 확인했습니다.
