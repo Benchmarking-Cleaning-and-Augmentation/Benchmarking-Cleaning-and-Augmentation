@@ -78,4 +78,9 @@
 - **제외한 것:** top-50 원본 CSV(323MB)는 패키지와 Git 모두에서 뺐습니다. SHA-256은 `303a7a4bf508a7187bc6a1df8ac3cfff2582361cf788179a174adf5cb5e4a026`입니다.
 - 체크포인트는 학습 때의 ID 매핑을 재현할 수 있도록 같은 데이터, 같은 코드와 함께 써야 합니다. 신뢰할 수 있는 출처의 파일만 로드하세요.
 
-**외부 업로드 상태는 [archive.json](archive.json)의 `external_upload_status`에 기록합니다.** 업로드한 뒤 파일 크기와 체크섬을 확인하기 전에는 백업이 끝난 것으로 보지 않습니다.
+**Google Drive에 업로드했습니다.** 폴더는 [baby-products-repeat-add-shard-H-checkpoints](https://drive.google.com/drive/folders/10p2CG5pmA9z8sVJig0jsB8cGgo1cJ3KH)입니다.
+
+- **분할:** Drive 커넥터의 호출당 크기 제한(약 3MB) 때문에 3,000,000 bytes 조각 24개(`part00`~`part23`)로 나눠 올렸습니다.
+- **복원:** `cat repeat-add-sasrec.tar.gz.part[0-9][0-9] > repeat-add-sasrec.tar.gz`로 합친 뒤 `sha256sum -c repeat-add-sasrec.tar.gz.sha256`으로 확인합니다. `part*`로 쓰면 체크섬 파일까지 붙어 버리니 주의하세요. 폴더의 `RESTORE.md`에 같은 내용이 있습니다.
+- **체크섬 파일:** 조각별 체크섬은 `repeat-add-sasrec.tar.gz.parts-3MB.sha256`에 있습니다. `repeat-add-sasrec.tar.gz.parts.sha256`은 업로드에 실패한 9MB 분할의 체크섬이라 쓰지 않습니다.
+- **검증:** 조각마다 SHA-256으로 고정한 로컬 파일을 올렸고, Drive가 알려 준 크기의 합이 패키지 크기(71,162,950 bytes)와 같습니다. 조각을 다시 내려받아 내용을 대조하지는 않았습니다.

@@ -1,0 +1,6 @@
+START random_drop-5pct-BPR-s1
+COMPLETED random_drop-5pct-BPR-s1
+START random_drop-5pct-LightGCN-s1
+Preserving LightGCN PID 1708; SASRec moved to K and will not run here.
+COMPLETED random_drop-5pct-LightGCN-s1
+QUEUE B FINISHED; SASRec is deferred to K.

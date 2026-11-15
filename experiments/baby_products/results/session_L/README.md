@@ -66,4 +66,22 @@ K=10/20/50 전체 지표는 반올림하지 않은 값으로 [metrics.csv](metri
 
 `.pth`는 RecBole 전체 체크포인트입니다. 설정, state_dict, optimizer 상태가 함께 들어 있습니다. 같은 데이터·ID 매핑·코드와 함께 써야 하며, 신뢰할 수 있는 출처의 파일만 로드해야 합니다.
 
-**외부 업로드 상태는 [archive.json](archive.json)의 `external_upload_status`를 따릅니다.** `not_uploaded`이면 파일이 이 클라우드 컨테이너에만 있다는 뜻입니다. 컨테이너가 회수되면 함께 사라집니다.
+**외부 보관: Google Drive에 24개 조각으로 업로드했습니다.**
+
+- **위치**: [baby-products-checkpoints 폴더](https://drive.google.com/drive/folders/1sXe_7q2f6BPIbqosmqJzetHnmtuHzxHL)
+- **올린 파일**: `baseline-sasrec.tar.gz.part00`~`part23`, 패키지 체크섬 `baseline-sasrec.tar.gz.sha256`, 조각별 체크섬 `baseline-sasrec.tar.gz.parts.sha256`([사본](baseline-sasrec.tar.gz.parts.sha256))
+- **나눈 이유**: Drive 연결 도구가 호출 한 번에 약 3.1MB까지만 보낼 수 있습니다. 그래서 `split -b 3000000`으로 나눴고, 마지막 조각만 591,710바이트입니다.
+- **확인한 것**:
+  - 모든 조각의 Drive `fileSize`가 로컬 조각 크기와 같습니다.
+  - 24개 조각을 로컬에서 이어 붙인 결과의 SHA-256이 패키지 해시와 같습니다.
+- **확인하지 못한 것**: Drive에서 다시 내려받아 해시를 비교하는 확인은 하지 않았습니다. 연결 도구로는 Drive의 내용 해시를 볼 수 없어서입니다. 처음 내려받을 때 아래 명령으로 꼭 확인하세요.
+
+```bash
+# Drive 폴더의 baseline-sasrec.tar.gz.* 파일을 모두 한 디렉터리에 내려받은 뒤
+sha256sum -c baseline-sasrec.tar.gz.parts.sha256
+cat baseline-sasrec.tar.gz.part?? > baseline-sasrec.tar.gz
+sha256sum -c baseline-sasrec.tar.gz.sha256
+tar -xzf baseline-sasrec.tar.gz
+```
+
+macOS에서는 `sha256sum -c` 대신 `shasum -a 256 -c`를 씁니다. 원본 패키지와 top-50 CSV는 이 클라우드 컨테이너에도 남아 있지만, 컨테이너가 회수되면 사라집니다.

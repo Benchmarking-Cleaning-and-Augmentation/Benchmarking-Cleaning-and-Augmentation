@@ -1,0 +1,9 @@
+{
+  "shard": "B",
+  "commit": "19d64558d54d456e1ef197abbc369e98c22c2f31",
+  "pid": 1331,
+  "started_unix": 1794643050.088028,
+  "cpu_quota": "400000 100000",
+  "memory_limit_bytes": "17179869184",
+  "device": "cpu"
+}
