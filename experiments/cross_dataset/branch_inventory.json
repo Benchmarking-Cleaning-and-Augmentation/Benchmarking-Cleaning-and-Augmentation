@@ -1,0 +1,350 @@
+[
+  {
+    "branch": "origin/artifacts/coserec-a100-ckpt",
+    "commit": "36c731f0278004d1e991c2a8c1198fc29eec0ba7",
+    "candidates": [
+      {
+        "path": "README.md",
+        "blob": "aa8da9a016aceb7d334316a1acb1e04139c277c1"
+      }
+    ]
+  },
+  {
+    "branch": "origin/bonwoo",
+    "commit": "424aa3a1eba89ef7a152b00598c4906eedf6e662",
+    "candidates": [
+      {
+        "path": "README.md",
+        "blob": "bd4c5699232171913c14e5bcd04b4bc8b66b8cda"
+      },
+      {
+        "path": "llard/README.md",
+        "blob": "b0383d6a8a7d2bbaa9be4c9c2b20d3e002de926f"
+      },
+      {
+        "path": "notebooks/pipeline.ipynb",
+        "blob": "17ca069bf0fe1f3b61abde9df13acd2d5823e6fd"
+      },
+      {
+        "path": "notebooks/verify_colab.ipynb",
+        "blob": "59be228d878e953043c0a22bbfa9e777dc5eaf17"
+      },
+      {
+        "path": "reference/ml1m_seed1.json",
+        "blob": "3609158097a5e7b147b109518adeac8f29fccc16"
+      }
+    ]
+  },
+  {
+    "branch": "origin/claude/adoring-hawking-7tugf1",
+    "commit": "95cc59811b3dbedfb12824d12c1516ad9789be3c",
+    "candidates": [
+      {
+        "path": "README.md",
+        "blob": "d0d3ca46d1412595f595973cdd68e643f04d65c7"
+      },
+      {
+        "path": "notebooks/pipeline.ipynb",
+        "blob": "17ca069bf0fe1f3b61abde9df13acd2d5823e6fd"
+      },
+      {
+        "path": "notebooks/verify_colab.ipynb",
+        "blob": "59be228d878e953043c0a22bbfa9e777dc5eaf17"
+      },
+      {
+        "path": "reference/ml1m_seed1.json",
+        "blob": "3609158097a5e7b147b109518adeac8f29fccc16"
+      }
+    ]
+  },
+  {
+    "branch": "origin/claude/affectionate-meitner-1yjr20",
+    "commit": "764debcadc4d9dc35e42a52735a3603b6401d612",
+    "candidates": [
+      {
+        "path": "README.md",
+        "blob": "ceee19878b7f94bcb3c859d7398c581b5e1b4cf8"
+      },
+      {
+        "path": "notebooks/pipeline.ipynb",
+        "blob": "17ca069bf0fe1f3b61abde9df13acd2d5823e6fd"
+      },
+      {
+        "path": "notebooks/verify_colab.ipynb",
+        "blob": "59be228d878e953043c0a22bbfa9e777dc5eaf17"
+      },
+      {
+        "path": "reference/ml1m_seed1.json",
+        "blob": "3609158097a5e7b147b109518adeac8f29fccc16"
+      }
+    ]
+  },
+  {
+    "branch": "origin/claude/amazing-mayer-1bk6yz",
+    "commit": "8464895e96413547fe8b4406d7901f823377eb45",
+    "candidates": [
+      {
+        "path": "README.md",
+        "blob": "d0d3ca46d1412595f595973cdd68e643f04d65c7"
+      },
+      {
+        "path": "notebooks/pipeline.ipynb",
+        "blob": "17ca069bf0fe1f3b61abde9df13acd2d5823e6fd"
+      },
+      {
+        "path": "notebooks/verify_colab.ipynb",
+        "blob": "59be228d878e953043c0a22bbfa9e777dc5eaf17"
+      },
+      {
+        "path": "reference/ml1m_seed1.json",
+        "blob": "3609158097a5e7b147b109518adeac8f29fccc16"
+      }
+    ]
+  },
+  {
+    "branch": "origin/claude/funny-newton-hq8kc2",
+    "commit": "ea67ea89687f58e64000d003681e6727ad27d600",
+    "candidates": [
+      {
+        "path": "README.md",
+        "blob": "d0d3ca46d1412595f595973cdd68e643f04d65c7"
+      },
+      {
+        "path": "notebooks/pipeline.ipynb",
+        "blob": "17ca069bf0fe1f3b61abde9df13acd2d5823e6fd"
+      },
+      {
+        "path": "notebooks/verify_colab.ipynb",
+        "blob": "59be228d878e953043c0a22bbfa9e777dc5eaf17"
+      },
+      {
+        "path": "reference/ml1m_seed1.json",
+        "blob": "3609158097a5e7b147b109518adeac8f29fccc16"
+      }
+    ]
+  },
+  {
+    "branch": "origin/claude/modest-hawking-dls2tc",
+    "commit": "78e23cb3e6b9eec797fb6f037c22bb40df8bf81e",
+    "candidates": [
+      {
+        "path": "README.md",
+        "blob": "2098ba2524e24fb3c2807c6ea76fe328f435b56c"
+      },
+      {
+        "path": "notebooks/pipeline.ipynb",
+        "blob": "17ca069bf0fe1f3b61abde9df13acd2d5823e6fd"
+      },
+      {
+        "path": "notebooks/verify_colab.ipynb",
+        "blob": "59be228d878e953043c0a22bbfa9e777dc5eaf17"
+      },
+      {
+        "path": "reference/ml1m_seed1.json",
+        "blob": "3609158097a5e7b147b109518adeac8f29fccc16"
+      }
+    ]
+  },
+  {
+    "branch": "origin/claude/stoic-tesla-qx5fys",
+    "commit": "01201588b1e21a9ee74903f16da7283d999d5c6c",
+    "candidates": [
+      {
+        "path": "README.md",
+        "blob": "d0d3ca46d1412595f595973cdd68e643f04d65c7"
+      },
+      {
+        "path": "notebooks/pipeline.ipynb",
+        "blob": "17ca069bf0fe1f3b61abde9df13acd2d5823e6fd"
+      },
+      {
+        "path": "notebooks/verify_colab.ipynb",
+        "blob": "59be228d878e953043c0a22bbfa9e777dc5eaf17"
+      },
+      {
+        "path": "reference/ml1m_seed1.json",
+        "blob": "3609158097a5e7b147b109518adeac8f29fccc16"
+      }
+    ]
+  },
+  {
+    "branch": "origin/esther",
+    "commit": "645b789cfeafe862374dfa947324123aac64cc72",
+    "candidates": [
+      {
+        "path": "README.md",
+        "blob": "dbad7d742986fe467f0dc0913b39f33609e58159"
+      },
+      {
+        "path": "llmrec/LATTICE/README.md",
+        "blob": "735eb5503f4326b814385657269274eb1b9f3763"
+      },
+      {
+        "path": "llmrec/README.md",
+        "blob": "0d61b43faf4e2fe81a01e53556b368eb8431be26"
+      },
+      {
+        "path": "llmrec/results/LLMRec_team_results.md",
+        "blob": "e4674677d905aaffe0cd6bf17a1735f68afe2660"
+      },
+      {
+        "path": "llmrec/results/final_seeds_summary.json",
+        "blob": "643cdc90954e3f614e4ddc4fcb85a2fa119415d7"
+      },
+      {
+        "path": "llmrec/results/niche_users_summary.json",
+        "blob": "06f8e4b26c58327ae45b87754fb464834f7dfde4"
+      },
+      {
+        "path": "llmrec/results/sparse_generations_niche.json",
+        "blob": "33f840bc14e2933d6db67b37c08f7e02194fee31"
+      },
+      {
+        "path": "llmrec/results/sparse_generations_summary.json",
+        "blob": "1f767cb64a844e9d159ff5bb7c4485c2100fc1bb"
+      }
+    ]
+  },
+  {
+    "branch": "origin/main",
+    "commit": "7ad835206b6ad50ca15af8f1733cf816c4f8b5bb",
+    "candidates": [
+      {
+        "path": "README.md",
+        "blob": "dbad7d742986fe467f0dc0913b39f33609e58159"
+      }
+    ]
+  },
+  {
+    "branch": "origin/method/coserec",
+    "commit": "9cf11dda8828b9aabf1a92ebcd8284789b05da2e",
+    "candidates": [
+      {
+        "path": "README.md",
+        "blob": "beb38b1422170d273489736941f7a2aed0c6feb2"
+      },
+      {
+        "path": "notebooks/pipeline.ipynb",
+        "blob": "17ca069bf0fe1f3b61abde9df13acd2d5823e6fd"
+      },
+      {
+        "path": "notebooks/verify_colab.ipynb",
+        "blob": "59be228d878e953043c0a22bbfa9e777dc5eaf17"
+      },
+      {
+        "path": "reference/ml1m_seed1.json",
+        "blob": "3609158097a5e7b147b109518adeac8f29fccc16"
+      },
+      {
+        "path": "results_a100/README.md",
+        "blob": "36817eb80b40546458ee054114ba940989df521a"
+      },
+      {
+        "path": "results_a100/baseline_colab_t4_results.csv",
+        "blob": "57a879edad6d8107616fa931c303ea2769ec7426"
+      },
+      {
+        "path": "results_a100/comparison_vs_baseline.csv",
+        "blob": "531b68b4093965040e3b531bc628bfddd029d9e6"
+      },
+      {
+        "path": "results_a100/results_amazon_video_games.csv",
+        "blob": "81df51192f46745116c7b14408bb98fb28627468"
+      },
+      {
+        "path": "results_a100/results_ml1m.csv",
+        "blob": "7ba654f4a037ac2416e867d4985aec94e9e3c97f"
+      },
+      {
+        "path": "results_a100/runs/amazon_video_games/coserec-5pct-BPR-s1/manifest.json",
+        "blob": "488437e31dc75db4deeb566004c9f7531cc91d48"
+      },
+      {
+        "path": "results_a100/runs/amazon_video_games/coserec-5pct-LightGCN-s1/manifest.json",
+        "blob": "958acb79f3c728672d5e7c15acfc498cdbe8dd1f"
+      },
+      {
+        "path": "results_a100/runs/amazon_video_games/coserec-5pct-SASRec-s1/manifest.json",
+        "blob": "a86f196d2d34abcf332b21727cc99f871ef62c5c"
+      },
+      {
+        "path": "results_a100/runs/ml1m/coserec-5pct-BPR-s1/manifest.json",
+        "blob": "23d9c5f8b579b75391cadc60093a76efd070fa28"
+      },
+      {
+        "path": "results_a100/runs/ml1m/coserec-5pct-LightGCN-s1/manifest.json",
+        "blob": "5d9840685bc0d310c41b81035e30ede287d71e34"
+      },
+      {
+        "path": "results_a100/runs/ml1m/coserec-5pct-SASRec-s1/manifest.json",
+        "blob": "13c17dd86e6725091c9d55898c48aeb293822747"
+      }
+    ]
+  },
+  {
+    "branch": "origin/yeji",
+    "commit": "9a6af506111f0dec3421f71347b54ed6cbe58610",
+    "candidates": [
+      {
+        "path": "README.md",
+        "blob": "bd4c5699232171913c14e5bcd04b4bc8b66b8cda"
+      },
+      {
+        "path": "notebooks/pipeline.ipynb",
+        "blob": "17ca069bf0fe1f3b61abde9df13acd2d5823e6fd"
+      },
+      {
+        "path": "notebooks/verify_colab.ipynb",
+        "blob": "59be228d878e953043c0a22bbfa9e777dc5eaf17"
+      },
+      {
+        "path": "reference/ml1m_seed1.json",
+        "blob": "3609158097a5e7b147b109518adeac8f29fccc16"
+      }
+    ]
+  },
+  {
+    "branch": "origin/youngmin",
+    "commit": "483278e071994f0606da2bcc77d5f7e038bda277",
+    "candidates": [
+      {
+        "path": "README.md",
+        "blob": "ceee19878b7f94bcb3c859d7398c581b5e1b4cf8"
+      },
+      {
+        "path": "notebooks/pipeline.ipynb",
+        "blob": "17ca069bf0fe1f3b61abde9df13acd2d5823e6fd"
+      },
+      {
+        "path": "notebooks/verify_colab.ipynb",
+        "blob": "59be228d878e953043c0a22bbfa9e777dc5eaf17"
+      },
+      {
+        "path": "reference/ml1m_seed1.json",
+        "blob": "3609158097a5e7b147b109518adeac8f29fccc16"
+      }
+    ]
+  },
+  {
+    "branch": "origin/yunji",
+    "commit": "2749d9c41892b3c949f1f69b6b93e79577bf6ec0",
+    "candidates": [
+      {
+        "path": "README.md",
+        "blob": "bd4c5699232171913c14e5bcd04b4bc8b66b8cda"
+      },
+      {
+        "path": "notebooks/pipeline.ipynb",
+        "blob": "17ca069bf0fe1f3b61abde9df13acd2d5823e6fd"
+      },
+      {
+        "path": "notebooks/verify_colab.ipynb",
+        "blob": "59be228d878e953043c0a22bbfa9e777dc5eaf17"
+      },
+      {
+        "path": "reference/ml1m_seed1.json",
+        "blob": "3609158097a5e7b147b109518adeac8f29fccc16"
+      }
+    ]
+  }
+]

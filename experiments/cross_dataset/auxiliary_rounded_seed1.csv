@@ -1,0 +1,13 @@
+dataset,method,backbone,seed,recall@20,ndcg@20,arp@20,aplt@20,tail_recall@20,gini@20,coverage@20,source_branch,source_commit,source_path,source_quality,eligibility
+ml1m,baseline,BPR,1,0.1046,0.0904,1142.0,0.12,0.0213,0.853,0.613,origin/bonwoo,424aa3a1eba89ef7a152b00598c4906eedf6e662,llard/README.md,rounded_markdown_only,auxiliary_not_primary
+ml1m,head_random_drop,BPR,1,0.0969,0.077,1180.0,0.119,0.0208,0.862,0.585,origin/bonwoo,424aa3a1eba89ef7a152b00598c4906eedf6e662,llard/README.md,rounded_markdown_only,auxiliary_not_primary
+ml1m,baseline,LightGCN,1,0.1095,0.0937,1077.0,0.134,0.0266,0.84,0.625,origin/bonwoo,424aa3a1eba89ef7a152b00598c4906eedf6e662,llard/README.md,rounded_markdown_only,auxiliary_not_primary
+ml1m,head_random_drop,LightGCN,1,0.1003,0.0782,1094.0,0.141,0.0286,0.843,0.615,origin/bonwoo,424aa3a1eba89ef7a152b00598c4906eedf6e662,llard/README.md,rounded_markdown_only,auxiliary_not_primary
+ml1m,baseline,SASRec,1,0.2744,0.2379,617.0,0.386,0.1719,0.658,0.801,origin/bonwoo,424aa3a1eba89ef7a152b00598c4906eedf6e662,llard/README.md,rounded_markdown_only,auxiliary_not_primary
+ml1m,head_random_drop,SASRec,1,0.2699,0.2334,636.0,0.38,0.1685,0.665,0.804,origin/bonwoo,424aa3a1eba89ef7a152b00598c4906eedf6e662,llard/README.md,rounded_markdown_only,auxiliary_not_primary
+amazon_video_games,baseline,BPR,1,0.071,0.0313,381.0,0.084,0.0103,0.918,0.75,origin/bonwoo,424aa3a1eba89ef7a152b00598c4906eedf6e662,llard/README.md,rounded_markdown_only,auxiliary_not_primary
+amazon_video_games,head_random_drop,BPR,1,0.0682,0.03,349.0,0.099,0.0115,0.902,0.803,origin/bonwoo,424aa3a1eba89ef7a152b00598c4906eedf6e662,llard/README.md,rounded_markdown_only,auxiliary_not_primary
+amazon_video_games,baseline,LightGCN,1,0.0833,0.037,338.0,0.06,0.0118,0.931,0.546,origin/bonwoo,424aa3a1eba89ef7a152b00598c4906eedf6e662,llard/README.md,rounded_markdown_only,auxiliary_not_primary
+amazon_video_games,head_random_drop,LightGCN,1,0.0797,0.0352,314.0,0.074,0.0129,0.918,0.626,origin/bonwoo,424aa3a1eba89ef7a152b00598c4906eedf6e662,llard/README.md,rounded_markdown_only,auxiliary_not_primary
+amazon_video_games,baseline,SASRec,1,0.1422,0.0673,303.0,0.143,0.0372,0.911,0.624,origin/bonwoo,424aa3a1eba89ef7a152b00598c4906eedf6e662,llard/README.md,rounded_markdown_only,auxiliary_not_primary
+amazon_video_games,head_random_drop,SASRec,1,0.1336,0.0625,317.0,0.113,0.0257,0.939,0.42,origin/bonwoo,424aa3a1eba89ef7a152b00598c4906eedf6e662,llard/README.md,rounded_markdown_only,auxiliary_not_primary
