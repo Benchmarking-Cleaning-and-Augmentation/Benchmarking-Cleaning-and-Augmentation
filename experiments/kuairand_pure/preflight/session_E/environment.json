@@ -1,0 +1,24 @@
+{
+  "session": "E",
+  "checked_at": "2026-11-15",
+  "independent_machine": true,
+  "running_training_processes_at_check": 0,
+  "cpu": {
+    "model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "logical_cpus": 4
+  },
+  "ram_bytes": 16869146624,
+  "gpu": null,
+  "cuda_available": false,
+  "disk_note": "per-session writable allowance; df reported ~19G available at check",
+  "python": "3.12.3",
+  "torch": "2.15.0 (PyPI build, no +cpu local tag)",
+  "recbole": "1.2.1",
+  "pandas": "3.1.1",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "torch_note": "PyPI build; download.pytorch.org is blocked by the proxy (403). Runs on CPU.",
+  "baby_products_outputs": "runs/baby_products and data/amazon_baby_products left untouched",
+  "pytorch_cpu_wheel_host": "download-r2.pytorch.org -> HTTP 403 via proxy (download.pytorch.org index itself reachable)",
+  "kuairand_pure_runtime": "runs/kuairand_pure/pure-v1 (separate from runs/baby_products)"
+}

@@ -1,0 +1,61 @@
+{
+  "session": "E",
+  "method": "uniform_prune",
+  "backbones": [
+    "BPR",
+    "LightGCN"
+  ],
+  "seed": 1,
+  "planned_training_runs": 2,
+  "state": "blocked_waiting_for_protocol_lock_and_torch_build",
+  "training_started": false,
+  "runs": {
+    "uniform_prune-BPR-s1": "not_started",
+    "uniform_prune-LightGCN-s1": "not_started"
+  },
+  "repo_commit_checked": "3c15350",
+  "lock": {
+    "ready": false,
+    "code_commit": "667d3ea279b38846071ab8b92ddd0b2d290ef905",
+    "code_signature": "492baa2e052011d2337295018ed59ddfc35318f56aeb46cef12e3ced23ed8ae6",
+    "inputs_signature": "b7b1778dfd2c5e4c1411184af792dd1f6f41ca994a980ef1f5235f3e120f6875",
+    "l_review_file_present": false
+  },
+  "reproduced_locally": {
+    "code_hashes_match": true,
+    "input_hashes_match": true,
+    "code_signature_match": true,
+    "inputs_signature_match": true,
+    "packages_match": false,
+    "packages_mismatch": "lock requires torch 2.15.0+cpu; this machine has 2.15.0 (PyPI)",
+    "uniform_prune_edited_train_sha256": "bafb4e0c22082ba272fe1367a9ec42b2fabc51333c4a99a23dbd90fef69edc9a",
+    "baseline_train_sha256": "549f8a3fcfdef35146371ea4ab5a9d83f0e0dec0582705d783f17974be429cdc",
+    "pytest": "19 Pure checks passed",
+    "validate_data": "passed; all edit hashes unchanged after future audit",
+    "dry_run_shard_E": [
+      "uniform_prune BPR s1",
+      "uniform_prune LightGCN s1"
+    ]
+  },
+  "uniform_prune_review": {
+    "budget": 24446,
+    "floor_0_05_times_N": 24446,
+    "N_eligible_positive_events": 488927,
+    "removed": 24446,
+    "added": 0,
+    "events_after": 464481,
+    "unique_pairs_after": 459591,
+    "empty_history_users": 2,
+    "active_items_after": 7057,
+    "vocabulary_items": 7083,
+    "implementation": "rng.permutation(len(train))[:budget]; random_drop uses rng.choice(len(train),budget,replace=False)",
+    "same_distribution_note": "uniform_prune and random_drop are both uniform draws without replacement from the same positive events but are different samples (edited train SHA-256 differ: bafb4e0c... vs e8fdce98...). Do not present them as different cleaning principles.",
+    "note_empty_history": "the 2 users left with no train history keep their evaluation events; fallback score 0, ties by ascending item_id"
+  },
+  "blockers": [
+    "protocol-lock ready=false and experiments/kuairand_pure/reviews/session_L.json absent (L review pending)",
+    "lock packages require torch 2.15.0+cpu; PyPI torch 2.15.0 here fails the exact package comparison and download-r2.pytorch.org is blocked (403)"
+  ],
+  "not_done": "no personal split/evaluator, no training, no checkpoints; Baby Products outputs untouched",
+  "weights": "not_uploaded (none exist)"
+}
