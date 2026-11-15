@@ -1,6 +1,6 @@
 {
   "code": {
-    "experiments/kuairand_pure/PROTOCOL.md": "ec1fe23ce50396fb14545d110b51974fd40cc3e4ba64e7887eea703db8d0a592",
+    "experiments/kuairand_pure/PROTOCOL.md": "ccab1309f734d2d061a421025685c8b1b2017971d95ed18804901bd07a6cc41e",
     "experiments/kuairand_pure/apply_methods.py": "aaf66a4b19ea847a2aca39b93df453f6afa42a4e8c0f08a4a759685b367193e9",
     "experiments/kuairand_pure/audit_results.py": "fdef8dab564fe3bbfddcd4d9a4193798fed120f822c2ed55ac261c71a1cfa2f8",
     "experiments/kuairand_pure/checks/test_pure_contract.py": "06e14cb572f2dfb3dde65e97be91dedf867a114d5ca22d425f1c662f21f8a384",
@@ -12,7 +12,7 @@
     "experiments/kuairand_pure/prepare.py": "87a14144707d50a054e900b59dbb1b81623007cc2e0218316b256f3ddc4cadae",
     "experiments/kuairand_pure/protocol_lock.py": "cf53b84646fd25dba1a74e1bfa6f85e2e2fea18476401d8781dd130263f3bac9",
     "experiments/kuairand_pure/requirements.txt": "5dcdac774535f52d69facba1138d864f7f982c0ec9fcd85b5d8803fc497ae96a",
-    "experiments/kuairand_pure/run_experiments.py": "15e506050b2b212c2fce7f69868785fed15440356154634a07f7b241530be30a",
+    "experiments/kuairand_pure/run_experiments.py": "d6fde598e5d62f722a9ee8de15bf6e824dc77c953d6e84cb1efb3e961e868526",
     "experiments/kuairand_pure/train.py": "b6e8ae79480c8ac03e4d23cd8d5962c957c1fbe0a37b0ecc39cccaab2aab60b4",
     "experiments/kuairand_pure/validate_data.py": "987f7b819beb34b2b91c9070ace857c397f5c57faf491123195d21d6aa08f3ee"
   },
@@ -57,8 +57,8 @@
   },
   "protocol": "pure-v1",
   "ready": false,
-  "code_commit": "667d3ea279b38846071ab8b92ddd0b2d290ef905",
-  "code_signature": "492baa2e052011d2337295018ed59ddfc35318f56aeb46cef12e3ced23ed8ae6",
+  "code_commit": "320bed479ef4e380b215b0125e83b5e8fe9001d8",
+  "code_signature": "7b593e7985a700351a57943534f2e61bf51e08398714fc49b7a25c29bf2e982b",
   "inputs_signature": "b7b1778dfd2c5e4c1411184af792dd1f6f41ca994a980ef1f5235f3e120f6875",
   "required_review": "Independent session L; no full training before approval",
   "data_summary": {
