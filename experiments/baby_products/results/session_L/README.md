@@ -57,9 +57,13 @@ K=10/20/50 전체 지표는 반올림하지 않은 값으로 [metrics.csv](metri
 
 ## 가중치·top-50 보관
 
-이 커밋에 넣지 않은 파일이 두 개 있습니다. 둘 다 파일명, 크기, SHA-256, 현재 머신의 로컬 경로를 [weights.json](weights.json)에 적어 두었습니다.
+[WEIGHTS_HANDOFF.md](../../WEIGHTS_HANDOFF.md)의 기법-모델 규칙에 따라 외부 보관용 패키지 `baseline-sasrec.tar.gz`(69,591,710바이트)를 만들었습니다. 크기, SHA-256, 업로드 상태는 [archive.json](archive.json)에 있습니다.
 
-- **체크포인트**: `SASRec-Nov-14-2026_12-33-53.pth`, 약 28MiB입니다. 가이드가 체크포인트 커밋을 금지해서 넣지 않았습니다.
-- **top-50 원본 CSV**: 약 308MiB로 GitHub 파일 크기 제한을 넘습니다.
+- **가중치**: `weights/baseline-sasrec.pth` 하나입니다. 원본 `SASRec-Nov-14-2026_12-33-53.pth`를 이름만 바꿔 넣었습니다(SHA-256 `5fb93ea6…`).
+- **재현 자료**: train, valid, test, item_stats, meta, train_edited를 넣었습니다. 실제 학습에 쓴 코드와 config(`method/coserec` `9cf11dd`), 패키지 버전, 지표, 상태, 로그, manifest도 들어 있습니다.
+- **MANIFEST.json**: 패키지 안의 모든 파일 크기·SHA-256과 학습 조건을 적었습니다.
+- **제외한 파일**: top-50 원본 CSV(약 308MiB)는 패키지에서 뺐습니다. run 디렉터리에만 있으며, 크기와 해시는 [weights.json](weights.json)에 있습니다.
 
-**두 파일은 이 클라우드 컨테이너에만 있고, 외부로 업로드하지 않았습니다.** 컨테이너가 회수되면 함께 사라지므로, 보관하려면 그 전에 옮겨야 합니다.
+`.pth`는 RecBole 전체 체크포인트입니다. 설정, state_dict, optimizer 상태가 함께 들어 있습니다. 같은 데이터·ID 매핑·코드와 함께 써야 하며, 신뢰할 수 있는 출처의 파일만 로드해야 합니다.
+
+**외부 업로드 상태는 [archive.json](archive.json)의 `external_upload_status`를 따릅니다.** `not_uploaded`이면 파일이 이 클라우드 컨테이너에만 있다는 뜻입니다. 컨테이너가 회수되면 함께 사라집니다.

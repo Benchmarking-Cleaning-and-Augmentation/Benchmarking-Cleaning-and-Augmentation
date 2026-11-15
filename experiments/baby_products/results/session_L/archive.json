@@ -1,0 +1,18 @@
+{
+  "naming": "method-backbone",
+  "archives": [
+    {
+      "method": "baseline",
+      "backbone": "SASRec",
+      "file": "baseline-sasrec.tar.gz",
+      "bytes": 69591710,
+      "sha256": "86e94fc1530fff8f18ebd0cabab3859fc0be029b9624aacb96e78315926f063d",
+      "weights_in_package": "weights/baseline-sasrec.pth",
+      "original_checkpoint": "SASRec-Nov-14-2026_12-33-53.pth",
+      "original_checkpoint_sha256": "5fb93ea6a55f9846847b65db5b5174b0146733ea14bcfefc407574a58ab7eb86",
+      "local_path": "/home/user/artifacts/baseline-sasrec.tar.gz",
+      "external_upload_status": "not_uploaded",
+      "verified_checkpoint_count": 1
+    }
+  ]
+}
