@@ -1,0 +1,32 @@
+{
+  "synthetic_rows": 24446,
+  "pre_edit_events": 488927,
+  "post_edit_events": 513373,
+  "users_total": 23655,
+  "users_with_synthetic": 15254,
+  "synthetic_per_touched_user": {
+    "mean": 1.603,
+    "max": 7,
+    "p99": 4
+  },
+  "synthetic_share_on_head_items": 0.1964,
+  "head_items_share_of_pre_edit_events": 0.8005,
+  "items_receiving_synthetic": 6837,
+  "vocab_items": 7083,
+  "median_pre_edit_count_of_synthetic_items": 15.0,
+  "median_pre_edit_count_of_real_events_items": 276.0,
+  "max_synthetic_added_to_one_item": 12,
+  "synthetic_tab_values": [
+    -1
+  ],
+  "synthetic_label_values": [
+    1
+  ],
+  "users_whose_history_grows_over_10pct": 7414,
+  "users_with_zero_time_span_but_synthetic": 18,
+  "synthetic_date_min_max": [
+    20220409,
+    20220417
+  ],
+  "timestamp_ties_after_edit": 30
+}
