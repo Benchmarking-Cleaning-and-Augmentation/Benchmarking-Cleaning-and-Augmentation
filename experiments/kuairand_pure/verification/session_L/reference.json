@@ -1,0 +1,771 @@
+{
+  "protocol": "pure-v1",
+  "checker": "session L reference_checks.py",
+  "ambiguities": [
+    {
+      "item": "edit budget N",
+      "detail": "PROTOCOL 4 says N is the pre-edit training positive count 'fixed above'. Section 3 fixes eligible users (>=2 positives) and the vocabulary from them, so N most naturally counts eligible users' positives. Both values are recorded; A's lock must state which one is used.",
+      "values": {
+        "eligible": 24446,
+        "all": 24516
+      }
+    },
+    {
+      "item": "head size",
+      "detail": "20% of the vocabulary is not an integer; floor and ceil both recorded.",
+      "values": {
+        "floor": 1416,
+        "ceil": 1417
+      }
+    }
+  ],
+  "raw_sha256": {
+    "log_standard_4_08_to_4_21_pure.csv": "5bb6eb0b3d9f47e5436cb5dc82ee1899b845ebf9750a5560b801e929e18bd41c",
+    "log_standard_4_22_to_5_08_pure.csv": "429e3b948828942e572f2c3a5be5a25799ffe75591d22d18cf417b9b534d31fd",
+    "log_random_4_22_to_5_08_pure.csv": "60b80994da969cd53da4d50c37ba3dafd6fb185df804c92c8410df34845a9d2c"
+  },
+  "raw": {
+    "log_standard_4_08_to_4_21_pure.csv": {
+      "rows": 1141112,
+      "nulls": 0,
+      "is_rand": {
+        "0": 1141112
+      },
+      "is_click_values": [
+        0,
+        1
+      ],
+      "exact_duplicate_rows": 15609,
+      "duplicate_user_video_time_ms": 16580,
+      "time": {
+        "date_matches_time_ms_in_asia_shanghai": 0.9919289254691914,
+        "date_mismatch_rows": 9210,
+        "date_mismatch_hourmin_values": {
+          "0": 9201,
+          "100": 9
+        },
+        "time_ms_minus_date_hourmin_hours": {
+          "0.0": -2.153,
+          "0.01": -0.254,
+          "0.5": 0.325,
+          "0.99": 0.85,
+          "1.0": 0.881
+        },
+        "date_monotone_in_time_ms_order": false
+      }
+    },
+    "log_standard_4_22_to_5_08_pure.csv": {
+      "rows": 295497,
+      "nulls": 0,
+      "is_rand": {
+        "0": 295497
+      },
+      "is_click_values": [
+        0,
+        1
+      ],
+      "exact_duplicate_rows": 6378,
+      "duplicate_user_video_time_ms": 6893,
+      "time": {
+        "date_matches_time_ms_in_asia_shanghai": 0.9908087053337259,
+        "date_mismatch_rows": 2716,
+        "date_mismatch_hourmin_values": {
+          "0": 2712,
+          "100": 4
+        },
+        "time_ms_minus_date_hourmin_hours": {
+          "0.0": -2.177,
+          "0.01": -0.262,
+          "0.5": 0.326,
+          "0.99": 0.852,
+          "1.0": 0.879
+        },
+        "date_monotone_in_time_ms_order": false
+      }
+    },
+    "log_random_4_22_to_5_08_pure.csv": {
+      "rows": 1186059,
+      "nulls": 0,
+      "is_rand": {
+        "1": 1186059
+      },
+      "is_click_values": [
+        0,
+        1
+      ],
+      "exact_duplicate_rows": 10,
+      "duplicate_user_video_time_ms": 10,
+      "time": {
+        "date_matches_time_ms_in_asia_shanghai": 0.9927263314894116,
+        "date_mismatch_rows": 8627,
+        "date_mismatch_hourmin_values": {
+          "0": 8627
+        },
+        "time_ms_minus_date_hourmin_hours": {
+          "0.0": -2.153,
+          "0.01": -0.244,
+          "0.5": 0.333,
+          "0.99": 0.855,
+          "1.0": 0.881
+        },
+        "date_monotone_in_time_ms_order": false
+      }
+    }
+  },
+  "split_coverage": {
+    "standard_early_rows": 1141112,
+    "train_plus_valid_rows": 1141112,
+    "standard_early_rows_outside_train_valid": 0,
+    "standard_late_rows_outside_test_dates": 0,
+    "random_rows_outside_test_dates": 0
+  },
+  "split_overlap_event_ids": {
+    "train&valid": 0,
+    "train&standard_test": 0,
+    "train&random_test": 0,
+    "valid&standard_test": 0,
+    "valid&random_test": 0,
+    "standard_test&random_test": 0
+  },
+  "splits_raw": {
+    "train": {
+      "rows": 1055237,
+      "users": 25887,
+      "items": 7530,
+      "clicks": 490326,
+      "non_clicks": 564911,
+      "click_rate": 0.46466,
+      "dates": [
+        20220409,
+        20220417
+      ],
+      "rows_per_date": {
+        "20220409": 52736,
+        "20220410": 227808,
+        "20220411": 278835,
+        "20220412": 166076,
+        "20220413": 94711,
+        "20220414": 71252,
+        "20220415": 58892,
+        "20220416": 60904,
+        "20220417": 44023
+      },
+      "tab": {
+        "0": {
+          "rows": 139491,
+          "clicks": 12957
+        },
+        "1": {
+          "rows": 771723,
+          "clicks": 409698
+        },
+        "2": {
+          "rows": 36884,
+          "clicks": 17781
+        },
+        "3": {
+          "rows": 3458,
+          "clicks": 78
+        },
+        "4": {
+          "rows": 69738,
+          "clicks": 43368
+        },
+        "5": {
+          "rows": 3206,
+          "clicks": 927
+        },
+        "6": {
+          "rows": 26713,
+          "clicks": 4910
+        },
+        "7": {
+          "rows": 284,
+          "clicks": 116
+        },
+        "8": {
+          "rows": 2182,
+          "clicks": 92
+        },
+        "9": {
+          "rows": 194,
+          "clicks": 193
+        },
+        "10": {
+          "rows": 65,
+          "clicks": 65
+        },
+        "11": {
+          "rows": 361,
+          "clicks": 0
+        },
+        "12": {
+          "rows": 676,
+          "clicks": 91
+        },
+        "13": {
+          "rows": 253,
+          "clicks": 50
+        },
+        "14": {
+          "rows": 9,
+          "clicks": 0
+        }
+      },
+      "event_hash": "7c2b0e3a861e0fb33dd3b2bc476007288960859ac1d019b655f79e9e99db376f"
+    },
+    "valid": {
+      "rows": 85875,
+      "users": 19219,
+      "items": 5556,
+      "clicks": 38519,
+      "non_clicks": 47356,
+      "click_rate": 0.448547,
+      "dates": [
+        20220418,
+        20220421
+      ],
+      "rows_per_date": {
+        "20220418": 24560,
+        "20220419": 20443,
+        "20220420": 20851,
+        "20220421": 20021
+      },
+      "tab": {
+        "0": {
+          "rows": 10522,
+          "clicks": 848
+        },
+        "1": {
+          "rows": 63153,
+          "clicks": 32515
+        },
+        "2": {
+          "rows": 2407,
+          "clicks": 1078
+        },
+        "3": {
+          "rows": 116,
+          "clicks": 2
+        },
+        "4": {
+          "rows": 5786,
+          "clicks": 3427
+        },
+        "5": {
+          "rows": 196,
+          "clicks": 45
+        },
+        "6": {
+          "rows": 2958,
+          "clicks": 455
+        },
+        "7": {
+          "rows": 49,
+          "clicks": 20
+        },
+        "8": {
+          "rows": 369,
+          "clicks": 14
+        },
+        "9": {
+          "rows": 58,
+          "clicks": 58
+        },
+        "10": {
+          "rows": 15,
+          "clicks": 15
+        },
+        "11": {
+          "rows": 56,
+          "clicks": 0
+        },
+        "12": {
+          "rows": 158,
+          "clicks": 28
+        },
+        "13": {
+          "rows": 30,
+          "clicks": 14
+        },
+        "14": {
+          "rows": 2,
+          "clicks": 0
+        }
+      },
+      "event_hash": "c7aef1237cb597c6d12d08cadf128335d571f2e95dfee877baffee62cf26f9e3"
+    },
+    "standard_test": {
+      "rows": 295497,
+      "users": 25877,
+      "items": 6618,
+      "clicks": 131497,
+      "non_clicks": 164000,
+      "click_rate": 0.445003,
+      "dates": [
+        20220422,
+        20220508
+      ],
+      "rows_per_date": {
+        "20220422": 22283,
+        "20220423": 26645,
+        "20220424": 18240,
+        "20220425": 14911,
+        "20220426": 14530,
+        "20220427": 14328,
+        "20220428": 13972,
+        "20220429": 15839,
+        "20220430": 21204,
+        "20220501": 20790,
+        "20220502": 19554,
+        "20220503": 18943,
+        "20220504": 17600,
+        "20220505": 13390,
+        "20220506": 13834,
+        "20220507": 13687,
+        "20220508": 15747
+      },
+      "tab": {
+        "0": {
+          "rows": 28074,
+          "clicks": 2372
+        },
+        "1": {
+          "rows": 223513,
+          "clicks": 111332
+        },
+        "2": {
+          "rows": 9073,
+          "clicks": 4359
+        },
+        "3": {
+          "rows": 440,
+          "clicks": 10
+        },
+        "4": {
+          "rows": 17641,
+          "clicks": 10548
+        },
+        "5": {
+          "rows": 767,
+          "clicks": 186
+        },
+        "6": {
+          "rows": 13114,
+          "clicks": 2151
+        },
+        "7": {
+          "rows": 171,
+          "clicks": 67
+        },
+        "8": {
+          "rows": 1358,
+          "clicks": 54
+        },
+        "9": {
+          "rows": 192,
+          "clicks": 190
+        },
+        "10": {
+          "rows": 72,
+          "clicks": 72
+        },
+        "11": {
+          "rows": 308,
+          "clicks": 0
+        },
+        "12": {
+          "rows": 638,
+          "clicks": 81
+        },
+        "13": {
+          "rows": 116,
+          "clicks": 75
+        },
+        "14": {
+          "rows": 20,
+          "clicks": 0
+        }
+      },
+      "event_hash": "4ed21f8fb0d7cd9c75bc133ae65ddf21697102ae99523118d0cb27fb623d2f68"
+    },
+    "random_test": {
+      "rows": 1186059,
+      "users": 27285,
+      "items": 7583,
+      "clicks": 208934,
+      "non_clicks": 977125,
+      "click_rate": 0.176158,
+      "dates": [
+        20220422,
+        20220508
+      ],
+      "rows_per_date": {
+        "20220422": 24849,
+        "20220423": 52359,
+        "20220424": 44441,
+        "20220425": 41837,
+        "20220426": 42367,
+        "20220427": 41737,
+        "20220428": 40748,
+        "20220429": 49595,
+        "20220430": 62716,
+        "20220501": 62044,
+        "20220502": 85874,
+        "20220503": 109627,
+        "20220504": 108543,
+        "20220505": 97170,
+        "20220506": 103245,
+        "20220507": 103982,
+        "20220508": 114925
+      },
+      "tab": {
+        "1": {
+          "rows": 1178025,
+          "clicks": 208847
+        },
+        "2": {
+          "rows": 764,
+          "clicks": 87
+        },
+        "11": {
+          "rows": 6755,
+          "clicks": 0
+        },
+        "14": {
+          "rows": 515,
+          "clicks": 0
+        }
+      },
+      "event_hash": "5b5ebe41b15ed4ed3fed5696453a845cbf1b818175ef11993808031037330400"
+    }
+  },
+  "time_boundary": {
+    "max_train_time_ms": 1650210726489,
+    "min_valid_time_ms": 1650207850713,
+    "train_events_at_or_after_global_min_valid_time": 1335,
+    "train_clicks_at_or_after_global_min_valid_time": 624,
+    "train_events_at_or_after_same_users_first_valid_event": 0,
+    "max_valid_time_ms": 1650556328855,
+    "min_standard_test_time_ms": 1650552767170,
+    "min_random_test_time_ms": 1650595332831,
+    "note": "date/hourmin are an hour-rounded label; events in the 23h hour can carry the next date. Splits follow the raw date field as PROTOCOL.md section 2 requires."
+  },
+  "train_positives": {
+    "events_all_users": 490326,
+    "unique_pairs_all_users": 484962,
+    "users_with_any_positive": 25054,
+    "users_with_exactly_one_positive_excluded": 1399,
+    "train_users_with_no_positive": 833,
+    "eligible_users": 23655,
+    "eligible_user_hash": "f9a752647d0a981813fc43a671cfce55c38bef0dd2afef8791c4155dffaaa0d3",
+    "events_eligible_users": 488927,
+    "unique_pairs_eligible_users": 483563,
+    "repeated_positive_events_eligible": 5364,
+    "vocabulary_items": 7083,
+    "vocabulary_hash": "e02aa82049b6bd81422b5394a681c0bcace69b4bf1d2a5c26d7786bbf31005fb",
+    "random_pool_items": 7583,
+    "random_pool_items_missing_from_vocabulary": 500,
+    "budget_if_N_is_eligible_events": 24446,
+    "budget_if_N_is_all_events": 24516
+  },
+  "warm_eval": {
+    "valid": {
+      "rows": 81957,
+      "users": 17859,
+      "items": 5365,
+      "clicks": 37153,
+      "non_clicks": 44804,
+      "click_rate": 0.453323,
+      "dates": [
+        20220418,
+        20220421
+      ],
+      "rows_per_date": {
+        "20220418": 23565,
+        "20220419": 19580,
+        "20220420": 19864,
+        "20220421": 18948
+      },
+      "tab": {
+        "0": {
+          "rows": 9665,
+          "clicks": 798
+        },
+        "1": {
+          "rows": 60711,
+          "clicks": 31428
+        },
+        "2": {
+          "rows": 2245,
+          "clicks": 1006
+        },
+        "3": {
+          "rows": 106,
+          "clicks": 2
+        },
+        "4": {
+          "rows": 5551,
+          "clicks": 3300
+        },
+        "5": {
+          "rows": 185,
+          "clicks": 45
+        },
+        "6": {
+          "rows": 2824,
+          "clicks": 439
+        },
+        "7": {
+          "rows": 44,
+          "clicks": 15
+        },
+        "8": {
+          "rows": 332,
+          "clicks": 11
+        },
+        "9": {
+          "rows": 54,
+          "clicks": 54
+        },
+        "10": {
+          "rows": 13,
+          "clicks": 13
+        },
+        "11": {
+          "rows": 42,
+          "clicks": 0
+        },
+        "12": {
+          "rows": 153,
+          "clicks": 28
+        },
+        "13": {
+          "rows": 30,
+          "clicks": 14
+        },
+        "14": {
+          "rows": 2,
+          "clicks": 0
+        }
+      },
+      "event_hash": "445013c46e9588d64d038584751e469682a3e69f4edef5f54e4892c6c7d1fd20",
+      "excluded_rows": 3918,
+      "excluded_rate": 0.045624,
+      "excluded_cold_user_rows": 3629,
+      "excluded_cold_item_rows_only": 289,
+      "gauc_support_users": 9743,
+      "gauc_support_events": 64141,
+      "gauc_excluded_users_single_class": 8116,
+      "ranking_users_with_positive": 13706,
+      "unique_user_item_pairs": 79972,
+      "repeated_exposure_rows": 1985
+    },
+    "standard_test": {
+      "rows": 270957,
+      "users": 22878,
+      "items": 6278,
+      "clicks": 121504,
+      "non_clicks": 149453,
+      "click_rate": 0.448425,
+      "dates": [
+        20220422,
+        20220508
+      ],
+      "rows_per_date": {
+        "20220422": 20963,
+        "20220423": 24978,
+        "20220424": 16872,
+        "20220425": 13833,
+        "20220426": 13430,
+        "20220427": 13196,
+        "20220428": 12865,
+        "20220429": 14518,
+        "20220430": 19233,
+        "20220501": 18788,
+        "20220502": 17730,
+        "20220503": 17108,
+        "20220504": 15908,
+        "20220505": 12145,
+        "20220506": 12589,
+        "20220507": 12410,
+        "20220508": 14391
+      },
+      "tab": {
+        "0": {
+          "rows": 24923,
+          "clicks": 2162
+        },
+        "1": {
+          "rows": 206570,
+          "clicks": 103099
+        },
+        "2": {
+          "rows": 8067,
+          "clicks": 3860
+        },
+        "3": {
+          "rows": 380,
+          "clicks": 7
+        },
+        "4": {
+          "rows": 16381,
+          "clicks": 9766
+        },
+        "5": {
+          "rows": 655,
+          "clicks": 142
+        },
+        "6": {
+          "rows": 11493,
+          "clicks": 1952
+        },
+        "7": {
+          "rows": 147,
+          "clicks": 59
+        },
+        "8": {
+          "rows": 1151,
+          "clicks": 51
+        },
+        "9": {
+          "rows": 189,
+          "clicks": 188
+        },
+        "10": {
+          "rows": 66,
+          "clicks": 66
+        },
+        "11": {
+          "rows": 211,
+          "clicks": 0
+        },
+        "12": {
+          "rows": 599,
+          "clicks": 77
+        },
+        "13": {
+          "rows": 116,
+          "clicks": 75
+        },
+        "14": {
+          "rows": 9,
+          "clicks": 0
+        }
+      },
+      "event_hash": "36e296548aeb5b1d56790febe40141b2942585f90a62acb2f32e61892a6e1901",
+      "excluded_rows": 24540,
+      "excluded_rate": 0.083047,
+      "excluded_cold_user_rows": 22812,
+      "excluded_cold_item_rows_only": 1728,
+      "gauc_support_users": 18940,
+      "gauc_support_events": 257169,
+      "gauc_excluded_users_single_class": 3938,
+      "ranking_users_with_positive": 20967,
+      "unique_user_item_pairs": 262906,
+      "repeated_exposure_rows": 8051
+    },
+    "random_test": {
+      "rows": 1001763,
+      "users": 23655,
+      "items": 7071,
+      "clicks": 179952,
+      "non_clicks": 821811,
+      "click_rate": 0.179635,
+      "dates": [
+        20220422,
+        20220508
+      ],
+      "rows_per_date": {
+        "20220422": 21499,
+        "20220423": 45203,
+        "20220424": 38118,
+        "20220425": 35483,
+        "20220426": 35833,
+        "20220427": 35300,
+        "20220428": 34581,
+        "20220429": 42286,
+        "20220430": 53431,
+        "20220501": 52465,
+        "20220502": 72038,
+        "20220503": 92140,
+        "20220504": 91285,
+        "20220505": 81733,
+        "20220506": 86574,
+        "20220507": 87093,
+        "20220508": 96701
+      },
+      "tab": {
+        "1": {
+          "rows": 996600,
+          "clicks": 179871
+        },
+        "2": {
+          "rows": 656,
+          "clicks": 81
+        },
+        "11": {
+          "rows": 4144,
+          "clicks": 0
+        },
+        "14": {
+          "rows": 363,
+          "clicks": 0
+        }
+      },
+      "event_hash": "77d25adce0316eacf6e29e0ff5f0fc67953dffbebc81b82d34322a7bdd75c7f5",
+      "excluded_rows": 184296,
+      "excluded_rate": 0.155385,
+      "excluded_cold_user_rows": 111870,
+      "excluded_cold_item_rows_only": 72426,
+      "gauc_support_users": 19800,
+      "gauc_support_events": 935934,
+      "gauc_excluded_users_single_class": 3855,
+      "ranking_users_with_positive": 19806,
+      "unique_user_item_pairs": 1001739,
+      "repeated_exposure_rows": 24
+    },
+    "standard_random_user_intersection": 22890
+  },
+  "forbidden_pairs_train_only": {
+    "train_negative_pairs_all": 535692,
+    "train_negative_pairs_eligible_vocab": 523238,
+    "train_pairs_with_both_labels_all_users": 10174,
+    "train_pairs_with_both_labels": 10150,
+    "eligible_positive_pairs": 483563,
+    "forbidden_union_eligible_vocab": 996651,
+    "candidate_pairs_eligible_x_vocab": 167548365,
+    "free_candidates_for_random_add": 166551714,
+    "forbidden_hash": "c85cab35dd83545b1fe5664ffa03d04c4f03b0acb007ace3b04301cdf8efbe28"
+  },
+  "sasrec_history": {
+    "order_key": "(time_ms, source row) ascending, last 50 kept",
+    "users": 23655,
+    "length_quantiles": {
+      "0.0": 2.0,
+      "0.25": 7.0,
+      "0.5": 15.0,
+      "0.75": 28.0,
+      "1.0": 50.0
+    },
+    "users_truncated_at_50": 1794,
+    "users_with_empty_history_in_baseline": 0,
+    "history_hash": "52df924340fe4dbc6b352bd8041ebf0d39560a6fa4cd555b71f37ca214ff17b8",
+    "items_in_history_outside_vocabulary": 0,
+    "users_whose_history_ends_after_first_valid_event": 0,
+    "users_whose_history_ends_after_first_standard_test_event": 0,
+    "users_whose_history_ends_after_first_random_test_event": 0
+  },
+  "popularity": {
+    "basis": "eligible users' pre-edit training positive event counts over the vocabulary",
+    "head_size_floor_20pct": 1416,
+    "head_size_ceil_20pct": 1417,
+    "head_hash_floor": "f9693e44f8fe15ffe521c0a120886d9e7926d90f1ea064babb96f40cfc8bd775",
+    "head_events_share_floor": 0.800387,
+    "freq_at_boundary": [
+      74,
+      74
+    ],
+    "ties_crossing_boundary": 17
+  }
+}
