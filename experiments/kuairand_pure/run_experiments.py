@@ -7,6 +7,13 @@ def queue(shard):
     plan=json.loads((HERE/'plan.json').read_text()); session=plan['sessions'][shard]
     return [{'shard':shard,'method':session['method'],'model':m,'seed':plan['seed']} for m in session['backbones']]
 
+def cgroup_value(*paths):
+    """Environment record only: cgroup v2 and v1 hosts expose different files; never let a missing one stop a run."""
+    for p in paths:
+        try: return Path(p).read_text().strip()
+        except OSError: pass
+    return 'unavailable'
+
 def audit_queue():
     runs=[r for shard in 'ABCDEFGHIJKL' for r in queue(shard)]
     if len(runs)!=18 or len({(r['method'],r['model'],r['seed']) for r in runs})!=18: raise ValueError('invalid queue')
@@ -34,8 +41,10 @@ def main():
         result_dir.mkdir(parents=True,exist_ok=True)
         state_path=result_dir/'status.json'; status=json.loads(state_path.read_text()) if state_path.exists() else {'session':a.shard,'smoke':a.smoke,'runs':{}}
         save_json(result_dir/'environment.json',{'python':sys.version,'platform':platform.platform(),
-            'cpu_max':Path('/sys/fs/cgroup/cpu.max').read_text().strip(),
-            'memory_max':Path('/sys/fs/cgroup/memory.max').read_text().strip(),
+            'cpu_max':cgroup_value('/sys/fs/cgroup/cpu.max'),
+            'cpu_cfs_quota_period_v1':[cgroup_value('/sys/fs/cgroup/cpu/cpu.cfs_quota_us'),cgroup_value('/sys/fs/cgroup/cpu/cpu.cfs_period_us')],
+            'cpu_affinity':len(os.sched_getaffinity(0)),
+            'memory_max':cgroup_value('/sys/fs/cgroup/memory.max','/sys/fs/cgroup/memory/memory.limit_in_bytes'),
             'device':a.device,'threads':4,'allocator_env':{k:os.environ.get(k) for k in ['LD_PRELOAD','MALLOC_CONF','OMP_NUM_THREADS','MKL_NUM_THREADS','OPENBLAS_NUM_THREADS']}})
         failures=[]
         for job in jobs:
