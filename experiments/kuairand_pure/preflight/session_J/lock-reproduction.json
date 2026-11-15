@@ -55,8 +55,19 @@
         "allow download.pytorch.org for this environment and install torch==2.15.0+cpu",
         "A relaxes the package check to the public version and re-issues the lock (needs L re-review)"
       ],
-      "numerics_note": "CPU-only CUDA-build wheels run the same CPU kernels; not verified bit-for-bit against the +cpu wheel"
+      "numerics_note": "CPU-only CUDA-build wheels run the same CPU kernels; not verified bit-for-bit against the +cpu wheel",
+      "status": "resolved",
+      "resolution": "download.pytorch.org and download-r2.pytorch.org were already in the environment's allowed hosts; installed torch==2.15.0+cpu (cpu-cp312 wheel, 209.5MB) into .venv. importlib.metadata torch is now 2.15.0+cpu and identity() packages match the lock.",
+      "resolved_at_utc": "2026-11-15T12:04:32.228447+00:00"
     }
   ],
-  "training_started": false
+  "training_started": false,
+  "lock_identity_after_fix": {
+    "code": "match",
+    "inputs": "match",
+    "packages": "match"
+  },
+  "remaining_blockers": [
+    "L_review_missing"
+  ]
 }

@@ -43,7 +43,4 @@ A가 공통 실행기와 draft lock(`ready=false`, 코드 커밋 `667d3ea`)을 �
 ### 학습을 막는 항목
 
 1. **L의 독립 검증이 없다.** `reviews/session_L.json`이 없고 lock은 `ready=false`다. 큐는 이 상태에서 전체 학습을 거부한다.
-2. **torch 빌드 불일치.** lock은 `torch==2.15.0+cpu`인데 이 머신은 PyPI의 `2.15.0`(`__version__`은 `2.15.0+cu132`, CUDA 없음)이다. `verify()`가 패키지 버전을 정확히 비교해서, `ready=true`가 되어도 이 머신에서는 큐가 시작되지 않는다. `requirements.txt`가 쓰는 `download.pytorch.org`는 이 환경의 네트워크 정책이 403으로 막는다(Baby Products 때와 같다). 해결 방법은 둘 중 하나다.
-   - 이 환경에서 `download.pytorch.org`를 허용해 `+cpu` 휠을 설치한다.
-   - A가 패키지 비교를 공개 버전(`2.15.0`)으로 낮춰 lock을 다시 발행한다. 이 경우 L 재검증이 필요하다.
-   - 어느 쪽이든 CUDA 빌드 휠과 `+cpu` 휠이 CPU에서 비트 단위로 같은 결과를 내는지는 확인하지 못했다.
+2. **torch 빌드 불일치: 해결됨.** lock은 `torch==2.15.0+cpu`인데 처음에는 PyPI의 `2.15.0`(CUDA 빌드)이 설치돼 있어서 `verify()`의 패키지 비교가 실패했다. 이 환경의 허용 호스트에 `download.pytorch.org`와 `download-r2.pytorch.org`가 이미 들어 있어 `+cpu` 휠(2.15.0+cpu, cp312)을 받아 venv에 설치했다. 이제 `code`, `inputs`, `packages`가 lock과 모두 일치한다. 남은 차단 항목은 1번(L의 독립 검증)뿐이다.
