@@ -1,0 +1,5 @@
+START uniform_prune-5pct-BPR-s1
+COMPLETED uniform_prune-5pct-BPR-s1
+START uniform_prune-5pct-LightGCN-s1
+STOPPED queue before SASRec (moved to shard G); LightGCN training continues, finished by finish_lightgcn.py
+COMPLETED uniform_prune-5pct-LightGCN-s1
