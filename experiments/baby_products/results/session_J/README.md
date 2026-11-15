@@ -47,4 +47,18 @@
 
 최적 체크포인트는 28,948,631 bytes이며 바이너리는 Git에 넣지 않았습니다. [weights.json](weights.json)에 원본 파일명·크기·SHA-256을 기록했습니다. [WEIGHTS_HANDOFF.md](../../WEIGHTS_HANDOFF.md) 규칙에 따라 기법-모델 이름의 패키지 `coserec-sasrec.tar.gz`(71,097,356 bytes, SHA-256 `c55bea97d1051c934fcc0f6f158df80625151d7870a32708ac6797d871cea083`)를 만들었습니다. 패키지에는 `weights/coserec-sasrec.pth`, 같은 데이터·ID 매핑을 재현할 train/valid/test·item_stats·meta·train_edited, 실제 소스·config, 패키지 버전, manifest, 지표, 로그가 들어 있습니다. top-50 원본 CSV(약 323MB, SHA-256 `a4728bc5…`)는 제외했습니다.
 
-외부 보관 위치는 Google Drive로 정했습니다. 업로드 상태는 [weights.json](weights.json)의 `external_upload_status`를 따릅니다.
+**외부 보관: Google Drive 폴더 [`baby-products-checkpoints`](https://drive.google.com/drive/folders/1sXe_7q2f6BPIbqosmqJzetHnmtuHzxHL)에 올렸습니다.** Drive 연결의 업로드 크기 제한(호출당 약 3MB) 때문에 패키지를 3,000,000바이트 조각 24개(`coserec-sasrec.tar.gz.part00`–`part23`)로 나눠 올렸습니다. 같은 폴더에 조각 체크섬 `coserec-sasrec.parts-sha256.txt`, 패키지 체크섬 `coserec-sasrec.tar.gz.sha256`, 복원 안내 `coserec-sasrec.RESTORE.txt`가 있습니다.
+
+- 업로드 전에 로컬에서 조각을 다시 합쳐 패키지 SHA-256과 내부 가중치 SHA-256이 일치함을 확인했습니다.
+- Drive에 올라간 24개 조각의 크기 합계가 71,097,356 bytes로 원본과 같습니다.
+- Drive에서 다시 내려받아 체크섬을 확인하는 단계는 아직 하지 않았습니다.
+- 폴더는 소유자만 볼 수 있는 비공개 상태입니다. 다른 사람이 받으려면 공유 설정이 필요합니다.
+
+복원은 폴더의 파일을 모두 한 디렉터리에 받은 뒤 다음을 실행합니다.
+
+```bash
+sha256sum -c coserec-sasrec.parts-sha256.txt
+cat coserec-sasrec.tar.gz.part[0-9][0-9] > coserec-sasrec.tar.gz
+sha256sum -c coserec-sasrec.tar.gz.sha256
+tar -xzf coserec-sasrec.tar.gz
+```
