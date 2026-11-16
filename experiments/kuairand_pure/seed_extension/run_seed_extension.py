@@ -1,5 +1,8 @@
 """Pure-v1 seed extension for one session's assignment. Outside protocol-lock.json; NOT covered by the L review.
 
+Results follow the shared extension convention: small files go to results/extension_<session>_seed<N>/ (never
+session_*, so audit_results.py and the 18-run audit never pick them up).
+
 The locked code fixes seed=1 in four places (plan.json, apply_methods.edit default, the apply_methods manifest, and
 train.execute's manifest) and takes the training seed from config.json. This script copies the locked *.py files
 into runs/kuairand_pure/seed-extension/code/, replaces exactly those spots with a PURE_SEED lookup, and runs the
@@ -58,21 +61,24 @@ def main():
     fork_hashes = build_fork()
     os.environ['PURE_ROOT'] = str(ROOT)
     sys.path.insert(0, str(EXT / 'code'))
-    results = HERE / 'results' / f'session_{a.session}'
-    results.mkdir(parents=True, exist_ok=True)
-    state_path = results / 'status-seed-extension.json'
-    status = json.loads(state_path.read_text()) if state_path.exists() else {
-        'session': a.session, 'scope': 'pure-v1 seed extension, outside protocol-lock, not L-reviewed', 'runs': {}}
-    status['fork_code_sha256'] = fork_hashes
-    status['patch_script_sha256'] = sha(__file__)
-    save = lambda: (results / 'status-seed-extension.tmp').write_text(json.dumps(status, indent=2) + '\n') or (results / 'status-seed-extension.tmp').replace(state_path)
+    state = {}
+    def use(seed):
+        results = HERE / 'results' / (f'extension_{a.session}_seed{seed}' if seed != 1 else f'extension_{a.session}_seed1_equivalence')
+        results.mkdir(parents=True, exist_ok=True)
+        path = results / 'status.json'
+        st = json.loads(path.read_text()) if path.exists() else {
+            'session': a.session, 'seed': seed, 'scope': 'pure-v1 seed extension, outside protocol-lock, not L-reviewed', 'runs': {}}
+        st['fork_code_sha256'] = fork_hashes; st['patch_script_sha256'] = sha(__file__)
+        state.update(results=results, status=st, path=path)
+    def save():
+        tmp = state['path'].with_suffix('.tmp'); tmp.write_text(json.dumps(state['status'], indent=2) + '\n'); tmp.replace(state['path'])
     LOCKED_RUNTIME.mkdir(parents=True, exist_ok=True)
     with (LOCKED_RUNTIME / '.machine-queue.lock').open('w') as handle:   # same flock as the locked queue
         try: fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError: raise SystemExit('another Pure queue is running on this machine')
         handle.write(str(os.getpid())); handle.flush()
         for seed in a.seeds:
-            os.environ['PURE_SEED'] = str(seed)
+            os.environ['PURE_SEED'] = str(seed); use(seed); results, status = state['results'], state['status']
             for mod in ['common', 'models', 'train', 'apply_methods', 'evaluation']: sys.modules.pop(mod, None)
             import apply_methods, train
             edits = EXT / f'seed{seed}/edits'
@@ -96,9 +102,8 @@ def main():
                         with contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
                             manifest = train.execute(model, method, LOCKED_RUNTIME / 'data', edits, run, a.device, False, identity,
                                                      results / f'{name}.manifest.json')
-                    if seed != 1:
-                        for f in ['manifest.json', 'metrics.json', 'metrics.csv', 'epochs.csv', 'resolved_config.json']:
-                            shutil.copyfile(run / f, results / f'{name}.{f}')
+                    for f in ['manifest.json', 'metrics.json', 'metrics.csv', 'epochs.csv', 'resolved_config.json']:
+                        shutil.copyfile(run / f, results / f'{name}.{f}')
                     status['runs'][name] = manifest
                 except Exception as e:
                     status['runs'][name].update(state='failed', error=repr(e)); save(); raise
