@@ -1,0 +1,13 @@
+{
+  "session": "E",
+  "extension": "extra seed, outside protocol-lock",
+  "seed": 2,
+  "method": "uniform_prune",
+  "runs": {
+    "uniform_prune-BPR-s2": {
+      "state": "running",
+      "started": 1794824222.604548,
+      "run": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/kuairand_pure/extra_seeds/s2/runs/uniform_prune-BPR-s2"
+    }
+  }
+}

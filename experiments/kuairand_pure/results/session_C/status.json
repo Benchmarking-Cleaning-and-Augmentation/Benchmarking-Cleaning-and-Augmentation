@@ -96,7 +96,7 @@
     },
     "random_add-LightGCN-s1": {
       "state": "running",
-      "started": 1794802322.5132153,
+      "started": 1794824186.4938285,
       "run": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/kuairand_pure/pure-v1/runs/random_add-LightGCN-s1"
     }
   }
