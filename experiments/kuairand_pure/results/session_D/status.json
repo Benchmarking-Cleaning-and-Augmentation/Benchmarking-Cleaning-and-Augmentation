@@ -1,0 +1,11 @@
+{
+  "session": "D",
+  "smoke": false,
+  "runs": {
+    "repeat_add-BPR-s1": {
+      "state": "running",
+      "started": 1794802265.2176774,
+      "run": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/kuairand_pure/pure-v1/runs/repeat_add-BPR-s1"
+    }
+  }
+}
