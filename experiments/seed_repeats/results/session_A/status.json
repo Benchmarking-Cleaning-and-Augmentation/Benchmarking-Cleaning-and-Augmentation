@@ -1,5 +1,5 @@
 {
-  "state": "running",
+  "state": "completed",
   "scope": "A baseline BPR/LightGCN",
   "additional_planned": 8,
   "reused_seed1": 4,
@@ -97,5 +97,6 @@
       "finished": 1794865605.2608964
     }
   },
-  "current": "baby_products/baseline-LightGCN-s3"
+  "current": null,
+  "additional_completed": 8
 }
