@@ -24,7 +24,11 @@
       "method": "baseline",
       "model": "LightGCN",
       "seed": 2,
-      "state": "queued"
+      "state": "completed",
+      "started": 1794803367.1504745,
+      "exit_code": 0,
+      "elapsed_seconds": 7617.673668146133,
+      "finished": 1794810984.824578
     },
     "kuairand_pure/baseline-BPR-s3": {
       "dataset": "kuairand_pure",
@@ -69,5 +73,5 @@
       "state": "queued"
     }
   },
-  "current": "kuairand_pure/baseline-BPR-s2"
+  "current": "kuairand_pure/baseline-LightGCN-s2"
 }
