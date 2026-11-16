@@ -1,0 +1,2 @@
+=== restart 2026-11-16T04:10:09Z with jemalloc (restart after ~2 min, no epoch completed) ===
+{"epoch": 1, "train_seconds": 673.783308164, "loss": 7.799560342573805}
