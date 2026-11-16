@@ -30,5 +30,13 @@
     "archive_bytes": 7248183,
     "local_archive": "/workspace/Benchmarking-Cleaning-and-Augmentation/runs/seed_repeats/session_A/artifacts/kuairand_pure-baseline-LightGCN-s3.tar.gz",
     "note": "local path is not a shared download link"
+  },
+  "baby_products/baseline-BPR-s2": {
+    "status": "not_uploaded",
+    "checkpoint_sha256": "ca583c1d324f4d5e70d8af1a58163372ad116a176cbe1682fc3ccca5452ef906",
+    "archive_sha256": "1d0fc8f1ecd17f70ce58511a265e823cb3966a79a84d905c1dde2c89d5e4d400",
+    "archive_bytes": 134408290,
+    "local_archive": "/workspace/Benchmarking-Cleaning-and-Augmentation/runs/seed_repeats/session_A/artifacts/baby_products-baseline-BPR-s2.tar.gz",
+    "note": "local path is not a shared download link"
   }
 }

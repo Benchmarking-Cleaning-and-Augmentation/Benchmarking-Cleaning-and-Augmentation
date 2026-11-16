@@ -30,5 +30,13 @@
     "seed": 3,
     "best_epoch": 10,
     "elapsed_seconds": 1297.8131837844849
+  },
+  {
+    "dataset": "baby_products",
+    "method": "baseline",
+    "model": "BPR",
+    "seed": 2,
+    "best_epoch": 14,
+    "elapsed_seconds": 1538.3139381408691
   }
 ]
