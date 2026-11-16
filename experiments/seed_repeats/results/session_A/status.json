@@ -1,5 +1,5 @@
 {
-  "state": "queued",
+  "state": "running",
   "scope": "A baseline BPR/LightGCN",
   "additional_planned": 8,
   "reused_seed1": 4,
@@ -13,7 +13,8 @@
       "method": "baseline",
       "model": "BPR",
       "seed": 2,
-      "state": "queued"
+      "state": "running",
+      "started": 1794802882.2615623
     },
     "kuairand_pure/baseline-LightGCN-s2": {
       "dataset": "kuairand_pure",
@@ -64,5 +65,6 @@
       "seed": 3,
       "state": "queued"
     }
-  }
+  },
+  "current": "kuairand_pure/baseline-BPR-s2"
 }
