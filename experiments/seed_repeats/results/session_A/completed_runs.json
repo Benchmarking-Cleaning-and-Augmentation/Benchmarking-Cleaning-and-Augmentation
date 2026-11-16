@@ -14,5 +14,13 @@
     "seed": 2,
     "best_epoch": 190,
     "elapsed_seconds": 7617.673668146133
+  },
+  {
+    "dataset": "kuairand_pure",
+    "method": "baseline",
+    "model": "BPR",
+    "seed": 3,
+    "best_epoch": 95,
+    "elapsed_seconds": 365.95110273361206
   }
 ]
