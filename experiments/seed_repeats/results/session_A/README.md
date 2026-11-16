@@ -1,6 +1,6 @@
 # A seed 반복 실행
 
-추가 최종 실행 **6/8개 완료**, 현재 단계: **Baby Products**. 기존 seed 1 네 결과를 재사용하고 seed 2·3만 추가한다. KuaiRand 4회가 모두 끝난 후 Baby Products 4회를 시작한다.
+추가 최종 실행 **7/8개 완료**, 현재 단계: **Baby Products**. 기존 seed 1 네 결과를 재사용하고 seed 2·3만 추가한다. KuaiRand 4회가 모두 끝난 후 Baby Products 4회를 시작한다.
 
 [상태](status.json) · [seed별 지표](per_seed_metrics.csv) · [평균·표본 표준편차](mean_std.csv) · [가중치 보관 SHA](weights.json)
 
