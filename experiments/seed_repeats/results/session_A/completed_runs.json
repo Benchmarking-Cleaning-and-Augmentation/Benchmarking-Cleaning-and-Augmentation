@@ -22,5 +22,13 @@
     "seed": 3,
     "best_epoch": 95,
     "elapsed_seconds": 365.95110273361206
+  },
+  {
+    "dataset": "kuairand_pure",
+    "method": "baseline",
+    "model": "LightGCN",
+    "seed": 3,
+    "best_epoch": 10,
+    "elapsed_seconds": 1297.8131837844849
   }
 ]
