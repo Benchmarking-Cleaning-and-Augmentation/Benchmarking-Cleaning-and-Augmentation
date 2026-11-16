@@ -1,18 +1,19 @@
 {
   "session": "A",
   "implementation": "implemented_self_checks_and_real_data_smoke_passed",
-  "independent_L_review": "pending_not_received",
-  "protocol_lock_ready": false,
-  "locked_code_commit": "667d3ea279b38846071ab8b92ddd0b2d290ef905",
-  "code_signature": "492baa2e052011d2337295018ed59ddfc35318f56aeb46cef12e3ced23ed8ae6",
+  "independent_L_review": "passed_verified",
+  "protocol_lock_ready": true,
+  "locked_code_commit": "86fe0d8ff6bb2a8f3350d7bfcb521f537315a59a",
+  "code_signature": "830b9649fff3aa75baf3728c1761c448e26a0818978efd13b30b428e0fce7a8e",
   "inputs_signature": "b7b1778dfd2c5e4c1411184af792dd1f6f41ca994a980ef1f5235f3e120f6875",
   "self_checks": "137 passed; includes 19 Pure checks",
   "smoke": "baseline BPR and LightGCN each 2 full-data epochs; checkpoint restore, score export, evaluation completed; not final results",
   "final_runs": {
-    "baseline-BPR-s1": "not_started_waiting_for_L",
-    "baseline-LightGCN-s1": "not_started_waiting_for_L"
+    "baseline-BPR-s1": "queued",
+    "baseline-LightGCN-s1": "queued"
   },
-  "required_next_artifact": "experiments/kuairand_pure/reviews/session_L.json with independent passed review and matching code/input signatures",
+  "required_next_artifact": null,
   "previous_work": "Baby Products runner/results untouched; prior uncommitted CoSeRec insights preserved in git stash",
-  "weights": "smoke checkpoints locally retained; not_uploaded"
+  "weights": "smoke checkpoints locally retained; not_uploaded",
+  "lock_sha256": "4e48c34271ac73b6314d5e84aa71adb37489d0a3e404ca457a85596e250cdc68"
 }

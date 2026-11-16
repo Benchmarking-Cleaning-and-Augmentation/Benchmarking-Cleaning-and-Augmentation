@@ -1,7 +1,7 @@
-# Pure 세션 A · 구현 완료 / 최종 학습 대기
+# Pure 세션 A · L 검증 통과 / 최종 baseline 큐
 
-공통 준비·6종 편집·3모델 어댑터·노출 평가기·세션별 큐·lock 검사를 구현했다. 자체 테스트 137개가 통과했고 baseline BPR/LightGCN은 각각 실데이터 2 epoch smoke에서 checkpoint 복원·점수 export·평가를 완료했다. [smoke 근거](../smoke_A/README.md)는 최종 결과가 아니다.
+공통 구현과 실데이터 smoke를 마쳤고 L의 독립 검증이 통과했다. 검증된 실행 코드 `86fe0d8ff6bb2a8f3350d7bfcb521f537315a59a`와 원본·분할·vocabulary·6종 편집 입력 해시를 대조해 **protocol-lock ready=true를 발행**했다. [L 인계](../../verification/session_L/HANDOFF_TO_A.md), [발행 lock](../../protocol-lock.json), [실행 상태](status.json)를 참고한다.
 
-최종 담당은 baseline × BPR, LightGCN 두 run이다. 현재 두 run 모두 **미시작**이다. L 독립 검증 결과가 아직 없어 PROTOCOL §7과 사용자 지시에 따라 protocol-lock을 ready=false로 유지했다. 최종 학습·평가를 완료로 표시하거나 검증을 대신 만들어 발행하지 않았다.
+최종 담당은 baseline × BPR, LightGCN, seed 1 총 두 run이며 한 머신에서 순차 실행한다. 최대 300 epoch, 5 epoch마다 일반 검증 GAUC로 선택, 5회 연속 비개선 시 종료한다. checkpoint 복원·노출 점수 export·두 테스트 평가까지 성공해야 completed다. 실제 진행 상황은 status와 모델별 manifest/log에 기록한다.
 
-L이 [IMPLEMENTATION.md](../../IMPLEMENTATION.md)에 따라 검증 결과를 `reviews/session_L.json`에 커밋하면 A가 서명을 대조해 lock을 발행한 뒤 `run_experiments.py --shard A --device cpu`로 두 run만 순차 실행한다. 현재 상태는 [status.json](status.json), 코드/데이터 서명은 [protocol-lock.json](../../protocol-lock.json)을 본다. 기존 Baby Products 코드와 결과는 변경하지 않았다.
+[smoke 근거](../smoke_A/README.md)는 최종 결과와 분리한다. 기존 Baby Products 코드·결과는 보존한다. 원본 데이터·가중치·점수는 runtime에 보존하며 가중치 공유 상태는 업로드 확인 전 `not_uploaded`다.
