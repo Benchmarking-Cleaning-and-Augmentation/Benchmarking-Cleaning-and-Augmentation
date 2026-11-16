@@ -1,0 +1,11 @@
+{
+  "session": "F",
+  "smoke": false,
+  "runs": {
+    "coserec-BPR-s1": {
+      "state": "running",
+      "started": 1794802159.1778111,
+      "run": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/kuairand_pure/pure-v1/runs/coserec-BPR-s1"
+    }
+  }
+}
