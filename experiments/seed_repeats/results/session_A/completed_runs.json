@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "dataset": "kuairand_pure",
+    "method": "baseline",
+    "model": "BPR",
+    "seed": 2,
+    "best_epoch": 135,
+    "elapsed_seconds": 477.9337809085846
+  }
+]

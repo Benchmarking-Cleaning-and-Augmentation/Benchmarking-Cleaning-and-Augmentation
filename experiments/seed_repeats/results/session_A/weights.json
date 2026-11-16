@@ -1,1 +1,10 @@
-{}
+{
+  "kuairand_pure/baseline-BPR-s2": {
+    "status": "not_uploaded",
+    "checkpoint_sha256": "b552a9a4512321f1173eeb42b27a7d587802454b26d78d651900577233148474",
+    "archive_sha256": "dd6492e7771e93880673d3df6381d4fc5ede1493be40fac9d26877aaf53ca267",
+    "archive_bytes": 7314526,
+    "local_archive": "/workspace/Benchmarking-Cleaning-and-Augmentation/runs/seed_repeats/session_A/artifacts/kuairand_pure-baseline-BPR-s2.tar.gz",
+    "note": "local path is not a shared download link"
+  }
+}
