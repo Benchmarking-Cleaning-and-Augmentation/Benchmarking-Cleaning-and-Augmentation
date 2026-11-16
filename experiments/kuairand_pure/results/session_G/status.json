@@ -4,7 +4,7 @@
   "runs": {
     "uniform_prune-SASRec-s1": {
       "state": "running",
-      "started": 1794802377.4332674,
+      "started": 1794824210.6002398,
       "run": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/kuairand_pure/pure-v1/runs/uniform_prune-SASRec-s1"
     }
   }
