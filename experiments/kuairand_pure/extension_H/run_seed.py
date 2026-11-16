@@ -17,7 +17,7 @@ written (resolved_config seed, manifest seed, metrics.csv seed column).
 to `train.py --smoke` apart from nothing at all, because seed 1 is unchanged.
 
 Results go to runs/kuairand_pure/pure-v1/extension/ and, for the small files,
-experiments/kuairand_pure/results/extension_H/ (not session_*, so the 18-run
+experiments/kuairand_pure/results/extension_H_seed<N>/ (not session_*, so the 18-run
 audit never picks them up).
 
     python experiments/kuairand_pure/extension_H/run_seed.py --seed 2
@@ -67,7 +67,7 @@ def main():
         lock = protocol_lock.verify(lock_path)       # ready=true, same code/inputs/packages/review as the locked runs
         name = f"repeat_add-SASRec-s{a.seed}"
         run = RUNTIME / ("extension_smoke" if a.smoke else "extension") / name
-        result_dir = PURE / "results" / "extension_H"
+        result_dir = PURE / "results" / f"extension_H_seed{a.seed}"
         seed = a.seed
         note = ("H extension run: not one of the 18 locked pure-v1 runs. Same locked code, inputs and config except "
                 "the training seed; relabelled from train.execute()'s literal seed=1.")
