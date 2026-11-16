@@ -88,7 +88,8 @@ def main():
         fcntl.flock(handle,fcntl.LOCK_EX|fcntl.LOCK_NB);handle.write(str(os.getpid()));handle.flush()
         PUBLIC.mkdir(parents=True,exist_ok=True)
         (RUNTIME/'.cache/matplotlib').mkdir(parents=True,exist_ok=True)
-        save_json(PUBLIC/'environment.json',{'cpu_max':Path('/sys/fs/cgroup/cpu.max').read_text().strip(),'memory_max':Path('/sys/fs/cgroup/memory.max').read_text().strip(),'device':'cpu','threads':4,'python':sys.version,'allocator_env':{key:os.environ.get(key) for key in ['LD_PRELOAD','MALLOC_CONF']},'extension_lock_sha256':sha(LOCK)})
+        from run_experiments import cgroup_value
+        save_json(PUBLIC/'environment.json',{'cpu_max':cgroup_value('/sys/fs/cgroup/cpu.max'),'memory_max':cgroup_value('/sys/fs/cgroup/memory.max','/sys/fs/cgroup/memory/memory.limit_in_bytes'),'device':'cpu','threads':4,'python':sys.version,'allocator_env':{key:os.environ.get(key) for key in ['LD_PRELOAD','MALLOC_CONF']},'extension_lock_sha256':sha(LOCK)})
         status_path=PUBLIC/'status.json';status=json.loads(status_path.read_text()) if status_path.exists() else {'state':'running','runs':{},'additional_planned':8,'reused_seed1':4,'scope':'A baseline BPR/LightGCN'}
         for job in jobs():
             verify_extension(a.baby_runtime)
