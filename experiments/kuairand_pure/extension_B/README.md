@@ -32,3 +32,5 @@ B의 AMD EPYC 환경에서 공통 prepare/apply_methods 실행 후 **모든 데�
 ```
 
 두 번째 명령은 전체 Pure lock verify가 통과할 때까지 대기한 뒤에만 학습한다. 그 후 Pure s1 → s2 → s3 → Baby s2 → s3 순서로 진행하며 각 seed 안에서는 BPR → LightGCN이다. 학습·평가 실패 시 후속 단계는 실행하지 않는다. 이 머신에서 동시에 다른 학습을 실행하지 않는다. 대기 상태와 최종 상태는 `runs/kuairand_pure/session_B_batch/status.json`에 기록한다. 대기는 학습 시작이 아니다.
+
+전 단계 성공 후 작은 결과·manifest·상태·텍스트 로그를 지정된 세 결과 디렉터리에서만 커밋·푸시한다. 푸시 실패는 학습 실패와 구분해 publication=needs_attention으로 기록한다.

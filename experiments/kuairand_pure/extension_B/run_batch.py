@@ -3,7 +3,7 @@
 Any nonzero prerequisite or job exit blocks all later phases. This does not
 modify lock/code/config nor mark pending runs as completed.
 """
-import argparse,fcntl,json,os,subprocess,sys,time
+import argparse,fcntl,json,os,shutil,subprocess,sys,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[3]
 PURE=ROOT/'experiments/kuairand_pure'
@@ -12,6 +12,23 @@ PY=sys.executable
 
 def save(value):
     p=RUNTIME/'status.json';tmp=p.with_suffix('.tmp');tmp.write_text(json.dumps(value,indent=2)+'\n');tmp.replace(p)
+
+def publish_results(state):
+    destination=PURE/'results/extension_B'
+    destination.mkdir(parents=True,exist_ok=True)
+    (destination/'batch-status.json').write_text(json.dumps(state,indent=2)+'\n')
+    shutil.copyfile(RUNTIME/'queue.log.txt',destination/'batch-queue.log.txt')
+    paths=['experiments/kuairand_pure/results/session_B','experiments/kuairand_pure/results/extension_B','experiments/baby_products/results/extension_B']
+    subprocess.run(['git','add','--',*paths],cwd=ROOT,check=True)
+    staged=subprocess.run(['git','diff','--cached','--quiet'],cwd=ROOT).returncode
+    if staged:
+        subprocess.run(['git','commit','-m','Archive B Pure seeds 1-3 and Baby training seeds 2-3'],cwd=ROOT,check=True)
+    for attempt in range(3):
+        if subprocess.run(['git','push','origin','youngmin'],cwd=ROOT).returncode==0:return
+        if subprocess.run(['git','diff','--quiet'],cwd=ROOT).returncode:break
+        subprocess.run(['git','fetch','origin','youngmin'],cwd=ROOT,check=True)
+        subprocess.run(['git','rebase','origin/youngmin'],cwd=ROOT,check=True)
+    raise RuntimeError('training completed but Git publication needs attention')
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--dry-run',action='store_true');p.add_argument('--wait-for-inputs',action='store_true');a=p.parse_args()
@@ -43,6 +60,12 @@ def main():
                 state.update(state='blocked_or_failed',blocked_phase=name,finished=time.time());save(state)
                 print('BLOCKED',name,'exit_code',rc,flush=True);return rc
             print('COMPLETED',name,flush=True)
-        state.update(state='completed',finished=time.time());save(state)
+        state.update(state='completed',finished=time.time(),publication='pending');save(state)
+        try:
+            publish_results(state)
+            state['publication']='pushed'
+        except Exception as error:
+            state.update(publication='needs_attention',publication_error=repr(error))
+        save(state)
     return 0
 if __name__=='__main__':sys.exit(main())
