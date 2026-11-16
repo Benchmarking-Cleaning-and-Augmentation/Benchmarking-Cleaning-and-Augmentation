@@ -1,0 +1,89 @@
+{
+  "state": "running",
+  "scope": "A baseline BPR/LightGCN",
+  "additional_planned": 8,
+  "reused_seed1": 4,
+  "order": [
+    "kuairand_pure",
+    "baby_products"
+  ],
+  "runs": {
+    "kuairand_pure/baseline-BPR-s2": {
+      "dataset": "kuairand_pure",
+      "method": "baseline",
+      "model": "BPR",
+      "seed": 2,
+      "state": "completed",
+      "started": 1794802882.2615623,
+      "exit_code": 0,
+      "elapsed_seconds": 477.9337809085846,
+      "finished": 1794803360.1958299
+    },
+    "kuairand_pure/baseline-LightGCN-s2": {
+      "dataset": "kuairand_pure",
+      "method": "baseline",
+      "model": "LightGCN",
+      "seed": 2,
+      "state": "completed",
+      "started": 1794803367.1504745,
+      "exit_code": 0,
+      "elapsed_seconds": 7617.673668146133,
+      "finished": 1794810984.824578
+    },
+    "kuairand_pure/baseline-BPR-s3": {
+      "dataset": "kuairand_pure",
+      "method": "baseline",
+      "model": "BPR",
+      "seed": 3,
+      "state": "completed",
+      "started": 1794810991.9356198,
+      "exit_code": 0,
+      "elapsed_seconds": 365.95110273361206,
+      "finished": 1794811357.8871083
+    },
+    "kuairand_pure/baseline-LightGCN-s3": {
+      "dataset": "kuairand_pure",
+      "method": "baseline",
+      "model": "LightGCN",
+      "seed": 3,
+      "state": "completed",
+      "started": 1794811362.5003238,
+      "exit_code": 0,
+      "elapsed_seconds": 1297.8131837844849,
+      "finished": 1794812660.3140407
+    },
+    "baby_products/baseline-BPR-s2": {
+      "dataset": "baby_products",
+      "method": "baseline",
+      "model": "BPR",
+      "seed": 2,
+      "state": "completed",
+      "started": 1794812665.1506581,
+      "exit_code": 0,
+      "elapsed_seconds": 1538.3139381408691,
+      "finished": 1794814203.4650197
+    },
+    "baby_products/baseline-LightGCN-s2": {
+      "dataset": "baby_products",
+      "method": "baseline",
+      "model": "LightGCN",
+      "seed": 2,
+      "state": "queued"
+    },
+    "baby_products/baseline-BPR-s3": {
+      "dataset": "baby_products",
+      "method": "baseline",
+      "model": "BPR",
+      "seed": 3,
+      "state": "queued"
+    },
+    "baby_products/baseline-LightGCN-s3": {
+      "dataset": "baby_products",
+      "method": "baseline",
+      "model": "LightGCN",
+      "seed": 3,
+      "state": "queued"
+    }
+  },
+  "current": "baby_products/baseline-BPR-s2"
+}

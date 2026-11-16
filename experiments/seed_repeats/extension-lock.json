@@ -1,0 +1,263 @@
+{
+  "version": "A-baseline-seed-repeats-v1",
+  "scope": "A baseline BPR and LightGCN only",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "additional_seeds": [
+    2,
+    3
+  ],
+  "order": [
+    "kuairand_pure",
+    "baby_products"
+  ],
+  "code_commit": "20ea4a54bb73bb4c27a70108b3a6171f68db0088",
+  "code": {
+    "experiments/seed_repeats/README.md": "79691a40a0a5aeb749b5125b99d1483c8d311c8c3ec22ecf18e0820e099698bc",
+    "experiments/seed_repeats/checks/test_seed_repeats.py": "5348ef2fa32e2b283a2b0025e2d06bcf19a36988c98aca60a4e4b9ea23479b4a",
+    "experiments/seed_repeats/pure_engine.py": "2ad7ed84bad53d949c0e11f85e3119b08df4c6be8911622001b24c1f6609b58b",
+    "experiments/seed_repeats/repeat_common.py": "f6a9008e451b92b3290083667cb70d64674af199ee3f0f0db7d8976194a8495e",
+    "experiments/seed_repeats/repeat_queue.py": "4c1fbb3f17e529ab6e0b4f64809c725b7476fb7307bb1821a6cd442fc91cecea",
+    "experiments/seed_repeats/summarize.py": "72f3595b1b8902e38446efde5f174e68f914cd1835dca43e25715266640bbca8"
+  },
+  "base_pure_lock_sha256": "4e48c34271ac73b6314d5e84aa71adb37489d0a3e404ca457a85596e250cdc68",
+  "base_pure_code_commit": "86fe0d8ff6bb2a8f3350d7bfcb521f537315a59a",
+  "base_pure_inputs_signature": "b7b1778dfd2c5e4c1411184af792dd1f6f41ca994a980ef1f5235f3e120f6875",
+  "base_pure_seed1_files": {
+    "experiments/kuairand_pure/results/session_A/baseline-BPR-s1.metrics.csv": "7b60445ac489a5103c0042918bf008936d037b0ba4de5f9481db182f422b005b",
+    "experiments/kuairand_pure/results/session_A/baseline-LightGCN-s1.metrics.csv": "02dd0d7770ffab00a8788db639a5e94f52809d27f92ca8f6f2bf6594a7663b62"
+  },
+  "pure_resolved_configs": {
+    "BPR-s2": {
+      "protocol": "pure-v1",
+      "seed": 2,
+      "embedding_size": 64,
+      "learning_rate": 0.001,
+      "train_batch_size": 2048,
+      "eval_batch_size": 4096,
+      "epochs": 300,
+      "eval_step": 5,
+      "stopping_step": 4,
+      "nonimprovement_limit": 5,
+      "cpu_threads": 4,
+      "optimizer": "Adam",
+      "weight_decay": 0.0,
+      "USER_ID_FIELD": "user_id",
+      "ITEM_ID_FIELD": "item_id",
+      "NEG_PREFIX": "neg_",
+      "LIST_SUFFIX": "_list",
+      "ITEM_LIST_LENGTH_FIELD": "item_length",
+      "MAX_ITEM_LIST_LENGTH": 50,
+      "negative_sampling": "uniform_one_excluding_edited_train_positives",
+      "BPR": {
+        "reg_weight": 1e-05
+      },
+      "LightGCN": {
+        "n_layers": 2,
+        "reg_weight": 0.0001,
+        "require_pow": false
+      },
+      "SASRec": {
+        "hidden_size": 64,
+        "inner_size": 256,
+        "n_layers": 2,
+        "n_heads": 2,
+        "hidden_dropout_prob": 0.5,
+        "attn_dropout_prob": 0.5,
+        "hidden_act": "gelu",
+        "layer_norm_eps": 1e-12,
+        "initializer_range": 0.02,
+        "loss_type": "CE",
+        "train_neg_sample_args": null
+      },
+      "reg_weight": 1e-05,
+      "model": "BPR",
+      "device": "cpu"
+    },
+    "BPR-s3": {
+      "protocol": "pure-v1",
+      "seed": 3,
+      "embedding_size": 64,
+      "learning_rate": 0.001,
+      "train_batch_size": 2048,
+      "eval_batch_size": 4096,
+      "epochs": 300,
+      "eval_step": 5,
+      "stopping_step": 4,
+      "nonimprovement_limit": 5,
+      "cpu_threads": 4,
+      "optimizer": "Adam",
+      "weight_decay": 0.0,
+      "USER_ID_FIELD": "user_id",
+      "ITEM_ID_FIELD": "item_id",
+      "NEG_PREFIX": "neg_",
+      "LIST_SUFFIX": "_list",
+      "ITEM_LIST_LENGTH_FIELD": "item_length",
+      "MAX_ITEM_LIST_LENGTH": 50,
+      "negative_sampling": "uniform_one_excluding_edited_train_positives",
+      "BPR": {
+        "reg_weight": 1e-05
+      },
+      "LightGCN": {
+        "n_layers": 2,
+        "reg_weight": 0.0001,
+        "require_pow": false
+      },
+      "SASRec": {
+        "hidden_size": 64,
+        "inner_size": 256,
+        "n_layers": 2,
+        "n_heads": 2,
+        "hidden_dropout_prob": 0.5,
+        "attn_dropout_prob": 0.5,
+        "hidden_act": "gelu",
+        "layer_norm_eps": 1e-12,
+        "initializer_range": 0.02,
+        "loss_type": "CE",
+        "train_neg_sample_args": null
+      },
+      "reg_weight": 1e-05,
+      "model": "BPR",
+      "device": "cpu"
+    },
+    "LightGCN-s2": {
+      "protocol": "pure-v1",
+      "seed": 2,
+      "embedding_size": 64,
+      "learning_rate": 0.001,
+      "train_batch_size": 2048,
+      "eval_batch_size": 4096,
+      "epochs": 300,
+      "eval_step": 5,
+      "stopping_step": 4,
+      "nonimprovement_limit": 5,
+      "cpu_threads": 4,
+      "optimizer": "Adam",
+      "weight_decay": 0.0,
+      "USER_ID_FIELD": "user_id",
+      "ITEM_ID_FIELD": "item_id",
+      "NEG_PREFIX": "neg_",
+      "LIST_SUFFIX": "_list",
+      "ITEM_LIST_LENGTH_FIELD": "item_length",
+      "MAX_ITEM_LIST_LENGTH": 50,
+      "negative_sampling": "uniform_one_excluding_edited_train_positives",
+      "BPR": {
+        "reg_weight": 1e-05
+      },
+      "LightGCN": {
+        "n_layers": 2,
+        "reg_weight": 0.0001,
+        "require_pow": false
+      },
+      "SASRec": {
+        "hidden_size": 64,
+        "inner_size": 256,
+        "n_layers": 2,
+        "n_heads": 2,
+        "hidden_dropout_prob": 0.5,
+        "attn_dropout_prob": 0.5,
+        "hidden_act": "gelu",
+        "layer_norm_eps": 1e-12,
+        "initializer_range": 0.02,
+        "loss_type": "CE",
+        "train_neg_sample_args": null
+      },
+      "n_layers": 2,
+      "reg_weight": 0.0001,
+      "require_pow": false,
+      "model": "LightGCN",
+      "device": "cpu"
+    },
+    "LightGCN-s3": {
+      "protocol": "pure-v1",
+      "seed": 3,
+      "embedding_size": 64,
+      "learning_rate": 0.001,
+      "train_batch_size": 2048,
+      "eval_batch_size": 4096,
+      "epochs": 300,
+      "eval_step": 5,
+      "stopping_step": 4,
+      "nonimprovement_limit": 5,
+      "cpu_threads": 4,
+      "optimizer": "Adam",
+      "weight_decay": 0.0,
+      "USER_ID_FIELD": "user_id",
+      "ITEM_ID_FIELD": "item_id",
+      "NEG_PREFIX": "neg_",
+      "LIST_SUFFIX": "_list",
+      "ITEM_LIST_LENGTH_FIELD": "item_length",
+      "MAX_ITEM_LIST_LENGTH": 50,
+      "negative_sampling": "uniform_one_excluding_edited_train_positives",
+      "BPR": {
+        "reg_weight": 1e-05
+      },
+      "LightGCN": {
+        "n_layers": 2,
+        "reg_weight": 0.0001,
+        "require_pow": false
+      },
+      "SASRec": {
+        "hidden_size": 64,
+        "inner_size": 256,
+        "n_layers": 2,
+        "n_heads": 2,
+        "hidden_dropout_prob": 0.5,
+        "attn_dropout_prob": 0.5,
+        "hidden_act": "gelu",
+        "layer_norm_eps": 1e-12,
+        "initializer_range": 0.02,
+        "loss_type": "CE",
+        "train_neg_sample_args": null
+      },
+      "n_layers": 2,
+      "reg_weight": 0.0001,
+      "require_pow": false,
+      "model": "LightGCN",
+      "device": "cpu"
+    }
+  },
+  "baby": {
+    "data": {
+      "item_stats.csv": "6b2fe5110333dfba5d0560bc41d3b49fc1e6b8cc49531a386d55c68920764b8a",
+      "meta.json": "d05183674883284db271b3aa03f4c7e445a268c3d3ac981f0f3b6b6c670211f5",
+      "test.csv": "95889809d4cb15770730eab45d22799b08aa190787b2f48281c8012d9983a412",
+      "train.csv": "c244b5533e99e2f7affee4855fec64a04ae4289ad768a95a968ece23b7e58495",
+      "valid.csv": "fbff65750fe195349ba519941d3f5fd7d18282fd4506ee741243b4c9a7a888c0"
+    },
+    "baseline_train": "c244b5533e99e2f7affee4855fec64a04ae4289ad768a95a968ece23b7e58495",
+    "source": {
+      "config/bpr.yaml": "6b4122ffd7b7cc6c74ac34e04427b694dc54b40aa3f77d42783f34e37293891d",
+      "config/lightgcn.yaml": "112c70590207f8f7bf0cd52d0f82a975dba8c1e2bd7e7db0219f89ca5776b9e1",
+      "config/sasrec.yaml": "c42db96cd254cae5a80c00c5d1dd28dee2da0c4410fd1d2b8dced0363e237e10",
+      "run_grid.py": "2b3cc8a29c0c8b7be8992c0c0ac50a1a4072dfbc15b47d0363123752efbd5391",
+      "src/_compat.py": "375fbab0d2f1e541be3c553e25fa35f2089a5696cd825bfc3ef47f25d1565b10",
+      "src/evaluate.py": "de457467ad23ad239e95208dbb2334b40c657d1d09a669a518a29833a268b407",
+      "src/intervene.py": "9053ca9f552eadd382b03cf1403b42f45c1c38d7be32170f0ae9fce58ddbcb92",
+      "src/interventions/__init__.py": "2d373dc89216a3b70f8b3be6efe41a8fd1009e69f6b27b00010e3d015117ba62",
+      "src/interventions/_template.py": "246be862eb8eb83fba5bf8a602bdb767836d8f519ae8ff5b7bc90b5cc4f0fb21",
+      "src/interventions/contract.py": "0af5b841bd7b772c1e2fce672dac45919cb324a109817bfe3fd465d3500bd729",
+      "src/interventions/coserec.py": "bf59a32c8adaa8bbc6991d36519cecd9d8f747409f90bd76c04bb1a1f384e8c4",
+      "src/interventions/coserec_insert.py": "f1fd6a9ac1e7b745de56f4f48b2bdd8f7573d7974d110dda35d1275ba839d9d4",
+      "src/metrics.py": "b495dc7441857e1e393cc4bb6b1e20f26201146b30d3b47952ce147d19e89362",
+      "src/prepare_data.py": "bed68c6e6105b3b2bc1a87cea019e7e6e6cf84ce2cab4bb2898d25261e383344",
+      "src/prepare_presplit.py": "eb949881c7a9b34d999c324edce6a1095893d8db32674a7a981fa09db3f85175",
+      "src/run_backbone.py": "246b6c64c6e8776ea76b25e9d1f22984c6e124ce62f0eb3aaeee2fcbb9011622",
+      "src/sequences.py": "48a80aac6413a2c38610ca921fbbcaa89cc457adfedede023b1891a77a8d6e71"
+    },
+    "seed1_metrics": "f7ff8e0506db9d2fa5d5a4ad87a157d219dcbf77114a8d09d53bdc384c07d051"
+  },
+  "baby_source_commit": "9cf11dda8828b9aabf1a92ebcd8284789b05da2e",
+  "packages": {
+    "torch": "2.15.0+cpu",
+    "recbole": "1.2.1",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1"
+  },
+  "authorization": "User requested KuaiRand total three seeds, then two additional seeds of original work; A assignment retained.",
+  "independent_review": "Pure numerical functions retain L-reviewed source; additional seed adapter self-tested, not independently reviewed by L."
+}

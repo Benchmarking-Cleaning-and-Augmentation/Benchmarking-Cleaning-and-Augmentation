@@ -1,0 +1,42 @@
+{
+  "kuairand_pure/baseline-BPR-s2": {
+    "status": "not_uploaded",
+    "checkpoint_sha256": "b552a9a4512321f1173eeb42b27a7d587802454b26d78d651900577233148474",
+    "archive_sha256": "dd6492e7771e93880673d3df6381d4fc5ede1493be40fac9d26877aaf53ca267",
+    "archive_bytes": 7314526,
+    "local_archive": "/workspace/Benchmarking-Cleaning-and-Augmentation/runs/seed_repeats/session_A/artifacts/kuairand_pure-baseline-BPR-s2.tar.gz",
+    "note": "local path is not a shared download link"
+  },
+  "kuairand_pure/baseline-LightGCN-s2": {
+    "status": "not_uploaded",
+    "checkpoint_sha256": "8728efb5c9150e2cbea986cb3b2ed6069cd0e11c897de9dd65359c594c465952",
+    "archive_sha256": "732b2e6a40643f38d777ce66757fdfe410c1495eef9681b295354dc9429bc7b3",
+    "archive_bytes": 7297893,
+    "local_archive": "/workspace/Benchmarking-Cleaning-and-Augmentation/runs/seed_repeats/session_A/artifacts/kuairand_pure-baseline-LightGCN-s2.tar.gz",
+    "note": "local path is not a shared download link"
+  },
+  "kuairand_pure/baseline-BPR-s3": {
+    "status": "not_uploaded",
+    "checkpoint_sha256": "9325c52fce8f406f692e8d15fb551be63b0d4874ee7c3f985f870fabcdbd901c",
+    "archive_sha256": "44ee24b846cf8b6e94d4991dca9618e5d7c7c054afb09ddb9dd8da730d91f074",
+    "archive_bytes": 7314568,
+    "local_archive": "/workspace/Benchmarking-Cleaning-and-Augmentation/runs/seed_repeats/session_A/artifacts/kuairand_pure-baseline-BPR-s3.tar.gz",
+    "note": "local path is not a shared download link"
+  },
+  "kuairand_pure/baseline-LightGCN-s3": {
+    "status": "not_uploaded",
+    "checkpoint_sha256": "f5dde97096928c39791be05d2add510a19bc558e8900ca952b99bef00e704021",
+    "archive_sha256": "015076962ef6b0bbde3211d9db6c2d261b8cbf88e501f6370f68d030661ca065",
+    "archive_bytes": 7248183,
+    "local_archive": "/workspace/Benchmarking-Cleaning-and-Augmentation/runs/seed_repeats/session_A/artifacts/kuairand_pure-baseline-LightGCN-s3.tar.gz",
+    "note": "local path is not a shared download link"
+  },
+  "baby_products/baseline-BPR-s2": {
+    "status": "not_uploaded",
+    "checkpoint_sha256": "ca583c1d324f4d5e70d8af1a58163372ad116a176cbe1682fc3ccca5452ef906",
+    "archive_sha256": "1d0fc8f1ecd17f70ce58511a265e823cb3966a79a84d905c1dde2c89d5e4d400",
+    "archive_bytes": 134408290,
+    "local_archive": "/workspace/Benchmarking-Cleaning-and-Augmentation/runs/seed_repeats/session_A/artifacts/baby_products-baseline-BPR-s2.tar.gz",
+    "note": "local path is not a shared download link"
+  }
+}

@@ -1,0 +1,948 @@
+{
+  "standard_valid": {
+    "pooled_auc": 0.6241419425594551,
+    "user_weighted_auc": 0.586168593248497,
+    "macro_user_auc": 0.5849868812076454,
+    "events": 81957,
+    "positives": 37153,
+    "negatives": 44804,
+    "users": 17859,
+    "auc_users": 9743,
+    "auc_events": 64141,
+    "auc_excluded_users": 8116,
+    "auc_excluded_events": 17816,
+    "tabs": {
+      "0": {
+        "pooled_auc": 0.526546715271318,
+        "user_weighted_auc": 0.4748334497642602,
+        "macro_user_auc": 0.5008664026404865,
+        "events": 9665,
+        "positives": 798,
+        "negatives": 8867,
+        "users": 4229,
+        "auc_users": 430,
+        "auc_events": 1977,
+        "auc_excluded_users": 3799,
+        "auc_excluded_events": 7688
+      },
+      "1": {
+        "pooled_auc": 0.5785602351375856,
+        "user_weighted_auc": 0.5440890730225602,
+        "macro_user_auc": 0.5433202878724201,
+        "events": 60711,
+        "positives": 31428,
+        "negatives": 29283,
+        "users": 15769,
+        "auc_users": 7766,
+        "auc_events": 45426,
+        "auc_excluded_users": 8003,
+        "auc_excluded_events": 15285
+      },
+      "2": {
+        "pooled_auc": 0.599269596304337,
+        "user_weighted_auc": 0.5648825344228932,
+        "macro_user_auc": 0.5684877887387012,
+        "events": 2245,
+        "positives": 1006,
+        "negatives": 1239,
+        "users": 818,
+        "auc_users": 274,
+        "auc_events": 1338,
+        "auc_excluded_users": 544,
+        "auc_excluded_events": 907
+      },
+      "3": {
+        "pooled_auc": 0.9423076923076923,
+        "user_weighted_auc": null,
+        "macro_user_auc": null,
+        "events": 106,
+        "positives": 2,
+        "negatives": 104,
+        "users": 102,
+        "auc_users": 0,
+        "auc_events": 0,
+        "auc_excluded_users": 102,
+        "auc_excluded_events": 106
+      },
+      "4": {
+        "pooled_auc": 0.5528937980426208,
+        "user_weighted_auc": 0.5128745635639993,
+        "macro_user_auc": 0.5222318080289637,
+        "events": 5551,
+        "positives": 3300,
+        "negatives": 2251,
+        "users": 3042,
+        "auc_users": 668,
+        "auc_events": 2357,
+        "auc_excluded_users": 2374,
+        "auc_excluded_events": 3194
+      },
+      "5": {
+        "pooled_auc": 0.6038095238095238,
+        "user_weighted_auc": 0.6363636363636364,
+        "macro_user_auc": 0.6666666666666666,
+        "events": 185,
+        "positives": 45,
+        "negatives": 140,
+        "users": 85,
+        "auc_users": 3,
+        "auc_events": 11,
+        "auc_excluded_users": 82,
+        "auc_excluded_events": 174
+      },
+      "6": {
+        "pooled_auc": 0.6487834462734536,
+        "user_weighted_auc": 0.5702479338842975,
+        "macro_user_auc": 0.5714285714285714,
+        "events": 2824,
+        "positives": 439,
+        "negatives": 2385,
+        "users": 1289,
+        "auc_users": 28,
+        "auc_events": 121,
+        "auc_excluded_users": 1261,
+        "auc_excluded_events": 2703
+      },
+      "7": {
+        "pooled_auc": 0.639080459770115,
+        "user_weighted_auc": 0.5,
+        "macro_user_auc": 0.5,
+        "events": 44,
+        "positives": 15,
+        "negatives": 29,
+        "users": 24,
+        "auc_users": 2,
+        "auc_events": 4,
+        "auc_excluded_users": 22,
+        "auc_excluded_events": 40
+      },
+      "8": {
+        "pooled_auc": 0.41886151231945623,
+        "user_weighted_auc": 0.8333333333333334,
+        "macro_user_auc": 0.8,
+        "events": 332,
+        "positives": 11,
+        "negatives": 321,
+        "users": 239,
+        "auc_users": 5,
+        "auc_events": 12,
+        "auc_excluded_users": 234,
+        "auc_excluded_events": 320
+      },
+      "9": {
+        "pooled_auc": null,
+        "user_weighted_auc": null,
+        "macro_user_auc": null,
+        "events": 54,
+        "positives": 54,
+        "negatives": 0,
+        "users": 21,
+        "auc_users": 0,
+        "auc_events": 0,
+        "auc_excluded_users": 21,
+        "auc_excluded_events": 54
+      },
+      "10": {
+        "pooled_auc": null,
+        "user_weighted_auc": null,
+        "macro_user_auc": null,
+        "events": 13,
+        "positives": 13,
+        "negatives": 0,
+        "users": 9,
+        "auc_users": 0,
+        "auc_events": 0,
+        "auc_excluded_users": 9,
+        "auc_excluded_events": 13
+      },
+      "11": {
+        "pooled_auc": null,
+        "user_weighted_auc": null,
+        "macro_user_auc": null,
+        "events": 42,
+        "positives": 0,
+        "negatives": 42,
+        "users": 20,
+        "auc_users": 0,
+        "auc_events": 0,
+        "auc_excluded_users": 20,
+        "auc_excluded_events": 42
+      },
+      "12": {
+        "pooled_auc": 0.5167142857142857,
+        "user_weighted_auc": 0.44468390804597696,
+        "macro_user_auc": 0.4503205128205128,
+        "events": 153,
+        "positives": 28,
+        "negatives": 125,
+        "users": 80,
+        "auc_users": 13,
+        "auc_events": 58,
+        "auc_excluded_users": 67,
+        "auc_excluded_events": 95
+      },
+      "13": {
+        "pooled_auc": 0.5580357142857143,
+        "user_weighted_auc": 0.5298181818181819,
+        "macro_user_auc": 0.596969696969697,
+        "events": 30,
+        "positives": 14,
+        "negatives": 16,
+        "users": 8,
+        "auc_users": 3,
+        "auc_events": 25,
+        "auc_excluded_users": 5,
+        "auc_excluded_events": 5
+      },
+      "14": {
+        "pooled_auc": null,
+        "user_weighted_auc": null,
+        "macro_user_auc": null,
+        "events": 2,
+        "positives": 0,
+        "negatives": 2,
+        "users": 2,
+        "auc_users": 0,
+        "auc_events": 0,
+        "auc_excluded_users": 2,
+        "auc_excluded_events": 2
+      }
+    },
+    "exposed_candidate_ranking": {
+      "users": 17859,
+      "positive_users": 13706,
+      "excluded_no_positive_users": 4153,
+      "unique_pairs": 79972,
+      "candidate_count_quantiles": {
+        "0": 1.0,
+        "0.25": 2.0,
+        "0.5": 3.0,
+        "0.75": 6.0,
+        "1": 73.0
+      },
+      "at_k": {
+        "10": {
+          "Recall": 0.9751098595661286,
+          "NDCG": 0.8455456385497064,
+          "support": 13706
+        },
+        "20": {
+          "Recall": 0.997860148449637,
+          "NDCG": 0.8554160230613911,
+          "support": 13706
+        },
+        "50": {
+          "Recall": 0.9999647356388929,
+          "NDCG": 0.8563883863902741,
+          "support": 13706
+        }
+      }
+    }
+  },
+  "standard_test": {
+    "pooled_auc": 0.6119184045244803,
+    "user_weighted_auc": 0.5759758251208534,
+    "macro_user_auc": 0.5771546664510592,
+    "events": 270957,
+    "positives": 121504,
+    "negatives": 149453,
+    "users": 22878,
+    "auc_users": 18940,
+    "auc_events": 257169,
+    "auc_excluded_users": 3938,
+    "auc_excluded_events": 13788,
+    "tabs": {
+      "0": {
+        "pooled_auc": 0.5203302600513456,
+        "user_weighted_auc": 0.47215362636430974,
+        "macro_user_auc": 0.4886848789339317,
+        "events": 24923,
+        "positives": 2162,
+        "negatives": 22761,
+        "users": 7548,
+        "auc_users": 1249,
+        "auc_events": 7950,
+        "auc_excluded_users": 6299,
+        "auc_excluded_events": 16973
+      },
+      "1": {
+        "pooled_auc": 0.5739663128286013,
+        "user_weighted_auc": 0.5369201467351867,
+        "macro_user_auc": 0.5345101847749704,
+        "events": 206570,
+        "positives": 103099,
+        "negatives": 103471,
+        "users": 21881,
+        "auc_users": 16772,
+        "auc_events": 192241,
+        "auc_excluded_users": 5109,
+        "auc_excluded_events": 14329
+      },
+      "2": {
+        "pooled_auc": 0.5876446361911002,
+        "user_weighted_auc": 0.5481954952242815,
+        "macro_user_auc": 0.533722752703994,
+        "events": 8067,
+        "positives": 3860,
+        "negatives": 4207,
+        "users": 1515,
+        "auc_users": 775,
+        "auc_events": 6618,
+        "auc_excluded_users": 740,
+        "auc_excluded_events": 1449
+      },
+      "3": {
+        "pooled_auc": 0.682497127537342,
+        "user_weighted_auc": 0.0,
+        "macro_user_auc": 0.0,
+        "events": 380,
+        "positives": 7,
+        "negatives": 373,
+        "users": 327,
+        "auc_users": 1,
+        "auc_events": 2,
+        "auc_excluded_users": 326,
+        "auc_excluded_events": 378
+      },
+      "4": {
+        "pooled_auc": 0.5609153821494011,
+        "user_weighted_auc": 0.51909755281069,
+        "macro_user_auc": 0.5150508382803012,
+        "events": 16381,
+        "positives": 9766,
+        "negatives": 6615,
+        "users": 6472,
+        "auc_users": 2064,
+        "auc_events": 9677,
+        "auc_excluded_users": 4408,
+        "auc_excluded_events": 6704
+      },
+      "5": {
+        "pooled_auc": 0.6398566839634297,
+        "user_weighted_auc": 0.49659863945578236,
+        "macro_user_auc": 0.46241830065359474,
+        "events": 655,
+        "positives": 142,
+        "negatives": 513,
+        "users": 240,
+        "auc_users": 17,
+        "auc_events": 98,
+        "auc_excluded_users": 223,
+        "auc_excluded_events": 557
+      },
+      "6": {
+        "pooled_auc": 0.6307890525531743,
+        "user_weighted_auc": 0.6382096254872056,
+        "macro_user_auc": 0.6462643225060444,
+        "events": 11493,
+        "positives": 1952,
+        "negatives": 9541,
+        "users": 4144,
+        "auc_users": 302,
+        "auc_events": 1686,
+        "auc_excluded_users": 3842,
+        "auc_excluded_events": 9807
+      },
+      "7": {
+        "pooled_auc": 0.5177195685670262,
+        "user_weighted_auc": 0.5064935064935066,
+        "macro_user_auc": 0.5,
+        "events": 147,
+        "positives": 59,
+        "negatives": 88,
+        "users": 68,
+        "auc_users": 8,
+        "auc_events": 33,
+        "auc_excluded_users": 60,
+        "auc_excluded_events": 114
+      },
+      "8": {
+        "pooled_auc": 0.5245900178253119,
+        "user_weighted_auc": 0.47312383480266695,
+        "macro_user_auc": 0.49448379902925355,
+        "events": 1151,
+        "positives": 51,
+        "negatives": 1100,
+        "users": 637,
+        "auc_users": 33,
+        "auc_events": 137,
+        "auc_excluded_users": 604,
+        "auc_excluded_events": 1014
+      },
+      "9": {
+        "pooled_auc": 0.8191489361702128,
+        "user_weighted_auc": null,
+        "macro_user_auc": null,
+        "events": 189,
+        "positives": 188,
+        "negatives": 1,
+        "users": 73,
+        "auc_users": 0,
+        "auc_events": 0,
+        "auc_excluded_users": 73,
+        "auc_excluded_events": 189
+      },
+      "10": {
+        "pooled_auc": null,
+        "user_weighted_auc": null,
+        "macro_user_auc": null,
+        "events": 66,
+        "positives": 66,
+        "negatives": 0,
+        "users": 43,
+        "auc_users": 0,
+        "auc_events": 0,
+        "auc_excluded_users": 43,
+        "auc_excluded_events": 66
+      },
+      "11": {
+        "pooled_auc": null,
+        "user_weighted_auc": null,
+        "macro_user_auc": null,
+        "events": 211,
+        "positives": 0,
+        "negatives": 211,
+        "users": 99,
+        "auc_users": 0,
+        "auc_events": 0,
+        "auc_excluded_users": 99,
+        "auc_excluded_events": 211
+      },
+      "12": {
+        "pooled_auc": 0.5730706075533661,
+        "user_weighted_auc": 0.46426131058484,
+        "macro_user_auc": 0.44259761480349713,
+        "events": 599,
+        "positives": 77,
+        "negatives": 522,
+        "users": 229,
+        "auc_users": 40,
+        "auc_events": 288,
+        "auc_excluded_users": 189,
+        "auc_excluded_events": 311
+      },
+      "13": {
+        "pooled_auc": 0.45235772357723575,
+        "user_weighted_auc": 0.5234020319303339,
+        "macro_user_auc": 0.7552743105950653,
+        "events": 116,
+        "positives": 75,
+        "negatives": 41,
+        "users": 18,
+        "auc_users": 10,
+        "auc_events": 100,
+        "auc_excluded_users": 8,
+        "auc_excluded_events": 16
+      },
+      "14": {
+        "pooled_auc": null,
+        "user_weighted_auc": null,
+        "macro_user_auc": null,
+        "events": 9,
+        "positives": 0,
+        "negatives": 9,
+        "users": 8,
+        "auc_users": 0,
+        "auc_events": 0,
+        "auc_excluded_users": 8,
+        "auc_excluded_events": 9
+      }
+    },
+    "exposed_candidate_ranking": {
+      "users": 22878,
+      "positive_users": 20967,
+      "excluded_no_positive_users": 1911,
+      "unique_pairs": 262906,
+      "candidate_count_quantiles": {
+        "0": 1.0,
+        "0.25": 4.0,
+        "0.5": 9.0,
+        "0.75": 15.0,
+        "1": 160.0
+      },
+      "at_k": {
+        "10": {
+          "Recall": 0.8350970830770793,
+          "NDCG": 0.7307177010976628,
+          "support": 20967
+        },
+        "20": {
+          "Recall": 0.9603479066047049,
+          "NDCG": 0.7796814946177558,
+          "support": 20967
+        },
+        "50": {
+          "Recall": 0.998198397151629,
+          "NDCG": 0.797053534879453,
+          "support": 20967
+        }
+      }
+    }
+  },
+  "random_test": {
+    "pooled_auc": 0.5886610221947417,
+    "user_weighted_auc": 0.622157066095199,
+    "macro_user_auc": 0.6227317603257977,
+    "events": 1001763,
+    "positives": 179952,
+    "negatives": 821811,
+    "users": 23655,
+    "auc_users": 19800,
+    "auc_events": 935934,
+    "auc_excluded_users": 3855,
+    "auc_excluded_events": 65829,
+    "tabs": {
+      "1": {
+        "pooled_auc": 0.589047312595674,
+        "user_weighted_auc": 0.6221436166499879,
+        "macro_user_auc": 0.6228231497128222,
+        "events": 996600,
+        "positives": 179871,
+        "negatives": 816729,
+        "users": 23451,
+        "auc_users": 19761,
+        "auc_events": 935108,
+        "auc_excluded_users": 3690,
+        "auc_excluded_events": 61492
+      },
+      "2": {
+        "pooled_auc": 0.5899087493290391,
+        "user_weighted_auc": 0.6141555363155363,
+        "macro_user_auc": 0.6069741290455576,
+        "events": 656,
+        "positives": 81,
+        "negatives": 575,
+        "users": 169,
+        "auc_users": 35,
+        "auc_events": 375,
+        "auc_excluded_users": 134,
+        "auc_excluded_events": 281
+      },
+      "11": {
+        "pooled_auc": null,
+        "user_weighted_auc": null,
+        "macro_user_auc": null,
+        "events": 4144,
+        "positives": 0,
+        "negatives": 4144,
+        "users": 219,
+        "auc_users": 0,
+        "auc_events": 0,
+        "auc_excluded_users": 219,
+        "auc_excluded_events": 4144
+      },
+      "14": {
+        "pooled_auc": null,
+        "user_weighted_auc": null,
+        "macro_user_auc": null,
+        "events": 363,
+        "positives": 0,
+        "negatives": 363,
+        "users": 25,
+        "auc_users": 0,
+        "auc_events": 0,
+        "auc_excluded_users": 25,
+        "auc_excluded_events": 363
+      }
+    },
+    "exposed_candidate_ranking": {
+      "users": 23655,
+      "positive_users": 19806,
+      "excluded_no_positive_users": 3849,
+      "unique_pairs": 1001739,
+      "candidate_count_quantiles": {
+        "0": 6.0,
+        "0.25": 13.0,
+        "0.5": 21.0,
+        "0.75": 45.0,
+        "1": 1478.0
+      },
+      "at_k": {
+        "10": {
+          "Recall": 0.5648787960751832,
+          "NDCG": 0.4738175061350917,
+          "support": 19806
+        },
+        "20": {
+          "Recall": 0.7587871947483513,
+          "NDCG": 0.5352545123680045,
+          "support": 19806
+        },
+        "50": {
+          "Recall": 0.9140781874068883,
+          "NDCG": 0.5904732918590994,
+          "support": 19806
+        }
+      }
+    }
+  },
+  "standard_test_shared_users": {
+    "pooled_auc": 0.6119184045244803,
+    "user_weighted_auc": 0.5759758251208534,
+    "macro_user_auc": 0.5771546664510592,
+    "events": 270957,
+    "positives": 121504,
+    "negatives": 149453,
+    "users": 22878,
+    "auc_users": 18940,
+    "auc_events": 257169,
+    "auc_excluded_users": 3938,
+    "auc_excluded_events": 13788,
+    "tabs": {
+      "0": {
+        "pooled_auc": 0.5203302600513456,
+        "user_weighted_auc": 0.47215362636430974,
+        "macro_user_auc": 0.4886848789339317,
+        "events": 24923,
+        "positives": 2162,
+        "negatives": 22761,
+        "users": 7548,
+        "auc_users": 1249,
+        "auc_events": 7950,
+        "auc_excluded_users": 6299,
+        "auc_excluded_events": 16973
+      },
+      "1": {
+        "pooled_auc": 0.5739663128286013,
+        "user_weighted_auc": 0.5369201467351867,
+        "macro_user_auc": 0.5345101847749704,
+        "events": 206570,
+        "positives": 103099,
+        "negatives": 103471,
+        "users": 21881,
+        "auc_users": 16772,
+        "auc_events": 192241,
+        "auc_excluded_users": 5109,
+        "auc_excluded_events": 14329
+      },
+      "2": {
+        "pooled_auc": 0.5876446361911002,
+        "user_weighted_auc": 0.5481954952242815,
+        "macro_user_auc": 0.533722752703994,
+        "events": 8067,
+        "positives": 3860,
+        "negatives": 4207,
+        "users": 1515,
+        "auc_users": 775,
+        "auc_events": 6618,
+        "auc_excluded_users": 740,
+        "auc_excluded_events": 1449
+      },
+      "3": {
+        "pooled_auc": 0.682497127537342,
+        "user_weighted_auc": 0.0,
+        "macro_user_auc": 0.0,
+        "events": 380,
+        "positives": 7,
+        "negatives": 373,
+        "users": 327,
+        "auc_users": 1,
+        "auc_events": 2,
+        "auc_excluded_users": 326,
+        "auc_excluded_events": 378
+      },
+      "4": {
+        "pooled_auc": 0.5609153821494011,
+        "user_weighted_auc": 0.51909755281069,
+        "macro_user_auc": 0.5150508382803012,
+        "events": 16381,
+        "positives": 9766,
+        "negatives": 6615,
+        "users": 6472,
+        "auc_users": 2064,
+        "auc_events": 9677,
+        "auc_excluded_users": 4408,
+        "auc_excluded_events": 6704
+      },
+      "5": {
+        "pooled_auc": 0.6398566839634297,
+        "user_weighted_auc": 0.49659863945578236,
+        "macro_user_auc": 0.46241830065359474,
+        "events": 655,
+        "positives": 142,
+        "negatives": 513,
+        "users": 240,
+        "auc_users": 17,
+        "auc_events": 98,
+        "auc_excluded_users": 223,
+        "auc_excluded_events": 557
+      },
+      "6": {
+        "pooled_auc": 0.6307890525531743,
+        "user_weighted_auc": 0.6382096254872056,
+        "macro_user_auc": 0.6462643225060444,
+        "events": 11493,
+        "positives": 1952,
+        "negatives": 9541,
+        "users": 4144,
+        "auc_users": 302,
+        "auc_events": 1686,
+        "auc_excluded_users": 3842,
+        "auc_excluded_events": 9807
+      },
+      "7": {
+        "pooled_auc": 0.5177195685670262,
+        "user_weighted_auc": 0.5064935064935066,
+        "macro_user_auc": 0.5,
+        "events": 147,
+        "positives": 59,
+        "negatives": 88,
+        "users": 68,
+        "auc_users": 8,
+        "auc_events": 33,
+        "auc_excluded_users": 60,
+        "auc_excluded_events": 114
+      },
+      "8": {
+        "pooled_auc": 0.5245900178253119,
+        "user_weighted_auc": 0.47312383480266695,
+        "macro_user_auc": 0.49448379902925355,
+        "events": 1151,
+        "positives": 51,
+        "negatives": 1100,
+        "users": 637,
+        "auc_users": 33,
+        "auc_events": 137,
+        "auc_excluded_users": 604,
+        "auc_excluded_events": 1014
+      },
+      "9": {
+        "pooled_auc": 0.8191489361702128,
+        "user_weighted_auc": null,
+        "macro_user_auc": null,
+        "events": 189,
+        "positives": 188,
+        "negatives": 1,
+        "users": 73,
+        "auc_users": 0,
+        "auc_events": 0,
+        "auc_excluded_users": 73,
+        "auc_excluded_events": 189
+      },
+      "10": {
+        "pooled_auc": null,
+        "user_weighted_auc": null,
+        "macro_user_auc": null,
+        "events": 66,
+        "positives": 66,
+        "negatives": 0,
+        "users": 43,
+        "auc_users": 0,
+        "auc_events": 0,
+        "auc_excluded_users": 43,
+        "auc_excluded_events": 66
+      },
+      "11": {
+        "pooled_auc": null,
+        "user_weighted_auc": null,
+        "macro_user_auc": null,
+        "events": 211,
+        "positives": 0,
+        "negatives": 211,
+        "users": 99,
+        "auc_users": 0,
+        "auc_events": 0,
+        "auc_excluded_users": 99,
+        "auc_excluded_events": 211
+      },
+      "12": {
+        "pooled_auc": 0.5730706075533661,
+        "user_weighted_auc": 0.46426131058484,
+        "macro_user_auc": 0.44259761480349713,
+        "events": 599,
+        "positives": 77,
+        "negatives": 522,
+        "users": 229,
+        "auc_users": 40,
+        "auc_events": 288,
+        "auc_excluded_users": 189,
+        "auc_excluded_events": 311
+      },
+      "13": {
+        "pooled_auc": 0.45235772357723575,
+        "user_weighted_auc": 0.5234020319303339,
+        "macro_user_auc": 0.7552743105950653,
+        "events": 116,
+        "positives": 75,
+        "negatives": 41,
+        "users": 18,
+        "auc_users": 10,
+        "auc_events": 100,
+        "auc_excluded_users": 8,
+        "auc_excluded_events": 16
+      },
+      "14": {
+        "pooled_auc": null,
+        "user_weighted_auc": null,
+        "macro_user_auc": null,
+        "events": 9,
+        "positives": 0,
+        "negatives": 9,
+        "users": 8,
+        "auc_users": 0,
+        "auc_events": 0,
+        "auc_excluded_users": 8,
+        "auc_excluded_events": 9
+      }
+    },
+    "exposed_candidate_ranking": {
+      "users": 22878,
+      "positive_users": 20967,
+      "excluded_no_positive_users": 1911,
+      "unique_pairs": 262906,
+      "candidate_count_quantiles": {
+        "0": 1.0,
+        "0.25": 4.0,
+        "0.5": 9.0,
+        "0.75": 15.0,
+        "1": 160.0
+      },
+      "at_k": {
+        "10": {
+          "Recall": 0.8350970830770793,
+          "NDCG": 0.7307177010976628,
+          "support": 20967
+        },
+        "20": {
+          "Recall": 0.9603479066047049,
+          "NDCG": 0.7796814946177558,
+          "support": 20967
+        },
+        "50": {
+          "Recall": 0.998198397151629,
+          "NDCG": 0.797053534879453,
+          "support": 20967
+        }
+      }
+    }
+  },
+  "random_test_shared_users": {
+    "pooled_auc": 0.5886508464316633,
+    "user_weighted_auc": 0.6227605902711771,
+    "macro_user_auc": 0.6233826973027856,
+    "events": 979087,
+    "positives": 174579,
+    "negatives": 804508,
+    "users": 22878,
+    "auc_users": 19123,
+    "auc_events": 914772,
+    "auc_excluded_users": 3755,
+    "auc_excluded_events": 64315,
+    "tabs": {
+      "1": {
+        "pooled_auc": 0.5890083618798609,
+        "user_weighted_auc": 0.6227442918076984,
+        "macro_user_auc": 0.6234644202050067,
+        "events": 974104,
+        "positives": 174501,
+        "negatives": 799603,
+        "users": 22685,
+        "auc_users": 19085,
+        "auc_events": 913973,
+        "auc_excluded_users": 3600,
+        "auc_excluded_events": 60131
+      },
+      "2": {
+        "pooled_auc": 0.5854397230951405,
+        "user_weighted_auc": 0.6205446638597324,
+        "macro_user_auc": 0.6136218275188865,
+        "events": 641,
+        "positives": 78,
+        "negatives": 563,
+        "users": 165,
+        "auc_users": 34,
+        "auc_events": 365,
+        "auc_excluded_users": 131,
+        "auc_excluded_events": 276
+      },
+      "11": {
+        "pooled_auc": null,
+        "user_weighted_auc": null,
+        "macro_user_auc": null,
+        "events": 4002,
+        "positives": 0,
+        "negatives": 4002,
+        "users": 207,
+        "auc_users": 0,
+        "auc_events": 0,
+        "auc_excluded_users": 207,
+        "auc_excluded_events": 4002
+      },
+      "14": {
+        "pooled_auc": null,
+        "user_weighted_auc": null,
+        "macro_user_auc": null,
+        "events": 340,
+        "positives": 0,
+        "negatives": 340,
+        "users": 23,
+        "auc_users": 0,
+        "auc_events": 0,
+        "auc_excluded_users": 23,
+        "auc_excluded_events": 340
+      }
+    },
+    "exposed_candidate_ranking": {
+      "users": 22878,
+      "positive_users": 19125,
+      "excluded_no_positive_users": 3753,
+      "unique_pairs": 979063,
+      "candidate_count_quantiles": {
+        "0": 6.0,
+        "0.25": 13.0,
+        "0.5": 21.0,
+        "0.75": 45.0,
+        "1": 1478.0
+      },
+      "at_k": {
+        "10": {
+          "Recall": 0.5635653718951869,
+          "NDCG": 0.4725211611318577,
+          "support": 19125
+        },
+        "20": {
+          "Recall": 0.7569088351997904,
+          "NDCG": 0.5334088622594919,
+          "support": 19125
+        },
+        "50": {
+          "Recall": 0.9123868660996767,
+          "NDCG": 0.5885804954990344,
+          "support": 19125
+        }
+      }
+    }
+  },
+  "full_vocabulary": {
+    "10": {
+      "ARP": 1126.5566307334602,
+      "APLT": 0.11161699429296132,
+      "Gini": 0.8809734144525969,
+      "Coverage": 0.7856840321897501,
+      "users": 23655,
+      "items": 7083,
+      "slots": 236550,
+      "effective_k": 10
+    },
+    "20": {
+      "ARP": 969.1407398013105,
+      "APLT": 0.11789685056013528,
+      "Gini": 0.8678095563630239,
+      "Coverage": 0.8949597628123677,
+      "users": 23655,
+      "items": 7083,
+      "slots": 473100,
+      "effective_k": 20
+    },
+    "50": {
+      "ARP": 761.7964481082223,
+      "APLT": 0.13528979074191502,
+      "Gini": 0.8451663773621425,
+      "Coverage": 0.975434138077086,
+      "users": 23655,
+      "items": 7083,
+      "slots": 1182750,
+      "effective_k": 50
+    }
+  }
+}

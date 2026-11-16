@@ -13,8 +13,9 @@ written (resolved_config seed, manifest seed, metrics.csv seed column).
 to `train.py --smoke` apart from nothing at all, because seed 1 is unchanged.
 
 Results go to runs/kuairand_pure/pure-v1/extension/ and, for the small files,
-experiments/kuairand_pure/results/extension_L/ (not session_*, so the 18-run
-audit never picks them up).
+experiments/kuairand_pure/results/extension_L_seed<N>/ - the extension_<session>_seed<N>
+name every session uses for seed repeats, never session_*, so the 18-run audit
+never picks them up.
 
     python experiments/kuairand_pure/extension_L/run_seed.py --seed 2
 """
@@ -63,7 +64,7 @@ def main():
         lock = protocol_lock.verify(lock_path)       # ready=true, same code/inputs/packages/review as the locked runs
         name = f"baseline-SASRec-s{a.seed}"
         run = RUNTIME / ("extension_smoke" if a.smoke else "extension") / name
-        result_dir = PURE / "results" / "extension_L"
+        result_dir = PURE / "results" / f"extension_L_seed{a.seed}"
         seed = a.seed
         note = ("L extension run: not one of the 18 locked pure-v1 runs. Same locked code, inputs and config except "
                 "the training seed; relabelled from train.execute()'s literal seed=1.")
@@ -104,6 +105,8 @@ def main():
         if not a.smoke:
             for filename in ["manifest.json", "metrics.json", "metrics.csv", "epochs.csv", "resolved_config.json"]:
                 shutil.copyfile(run / filename, result_dir / f"{name}.{filename}")
+            save_json(result_dir / "status.json", {"session": "L", "seed": seed, "extension": note, "state": manifest["state"],
+                                                    "runs": {name: manifest}})
         print("COMPLETED", name, "seed=" + str(manifest["seed"]), "best_epoch=" + str(manifest["best_epoch"]), flush=True)
 
 
