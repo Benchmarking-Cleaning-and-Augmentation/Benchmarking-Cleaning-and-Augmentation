@@ -6,7 +6,7 @@ copies it to runs/kuairand_pure/seed_ext/seed<N>/ and changes only what a differ
   * plan.json / config.json seed -> N (queue seed, model init, negative sampling)
   * apply_methods.py: coserec edit sampled with seed N (synthetic event ids already carry s<N>), coserec only
   * common.py: seed-specific runtime (edits/runs) while reading the SAME prepared data of pure-v1
-  * run_experiments.py: run names -s<N>, results under results/session_<shard>_seed<N>, no lock gate,
+  * run_experiments.py: run names -s<N>, results under results/extension_<shard>_seed<N> (never session_*, like L's extension_L), no lock gate,
     base lock recorded as provenance, and the SAME machine flock as the official queue
   * train.py: manifest seed from the config
 
@@ -67,7 +67,7 @@ def build(seed):
          "with (ROOT/'runs/kuairand_pure/pure-v1/.machine-queue.lock').open('w') as handle:"),
         ('-s1"; run=', '-s{job[\'seed\']}"; run='),
         ("result_dir=HERE/'results'/('smoke_A' if a.smoke else 'session_'+a.shard)",
-         "result_dir=ROOT/'experiments/kuairand_pure/results'/('smoke_A' if a.smoke else 'session_'+a.shard+'_seed'+str(jobs[0]['seed']))"),
+         "result_dir=ROOT/'experiments/kuairand_pure/results'/('smoke_A' if a.smoke else 'extension_'+a.shard+'_seed'+str(jobs[0]['seed']))"),
         ("'inputs_signature':lock['inputs_signature']}",
          f"'inputs_signature':lock['inputs_signature'],'seed_extension':True,'seed_extension_note':{note!r}}}"),
     ])
