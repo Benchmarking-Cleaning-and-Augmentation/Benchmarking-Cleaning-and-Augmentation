@@ -9,12 +9,14 @@
   "self_checks": "137 passed; includes 19 Pure checks",
   "smoke": "baseline BPR and LightGCN each 2 full-data epochs; checkpoint restore, score export, evaluation completed; not final results",
   "final_runs": {
-    "baseline-BPR-s1": "running",
-    "baseline-LightGCN-s1": "queued"
+    "baseline-BPR-s1": "completed",
+    "baseline-LightGCN-s1": "running"
   },
   "required_next_artifact": null,
   "previous_work": "Baby Products runner/results untouched; prior uncommitted CoSeRec insights preserved in git stash",
   "weights": "smoke checkpoints locally retained; not_uploaded",
   "lock_sha256": "4e48c34271ac73b6314d5e84aa71adb37489d0a3e404ca457a85596e250cdc68",
-  "execution_state": "running_sequential_queue"
+  "execution_state": "running_sequential_queue",
+  "completed_final_runs": 1,
+  "postprocessing": "background finalizer validates artifacts, archives weights locally, commits and pushes session A after both runs complete"
 }
