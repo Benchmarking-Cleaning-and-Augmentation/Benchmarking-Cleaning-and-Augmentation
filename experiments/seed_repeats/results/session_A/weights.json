@@ -38,5 +38,13 @@
     "archive_bytes": 134408290,
     "local_archive": "/workspace/Benchmarking-Cleaning-and-Augmentation/runs/seed_repeats/session_A/artifacts/baby_products-baseline-BPR-s2.tar.gz",
     "note": "local path is not a shared download link"
+  },
+  "baby_products/baseline-LightGCN-s2": {
+    "status": "not_uploaded",
+    "checkpoint_sha256": "48c8ab8b28903e7357f39f2bf728931b5dc3795d9fabc1ea5f1e9b645638aa00",
+    "archive_sha256": "7ee5793cda19ab3d2ee24c6ecd18bac982d77c6ef28a2f41da844f94dc5009e8",
+    "archive_bytes": 177101244,
+    "local_archive": "/workspace/Benchmarking-Cleaning-and-Augmentation/runs/seed_repeats/session_A/artifacts/baby_products-baseline-LightGCN-s2.tar.gz",
+    "note": "local path is not a shared download link"
   }
 }
