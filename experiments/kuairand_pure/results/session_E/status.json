@@ -1,0 +1,11 @@
+{
+  "session": "E",
+  "smoke": false,
+  "runs": {
+    "uniform_prune-BPR-s1": {
+      "state": "running",
+      "started": 1794802218.974589,
+      "run": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/kuairand_pure/pure-v1/runs/uniform_prune-BPR-s1"
+    }
+  }
+}

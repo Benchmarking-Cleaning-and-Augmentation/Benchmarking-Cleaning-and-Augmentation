@@ -23,6 +23,7 @@ def main():
     parser.add_argument('--backbones', nargs='+', choices=MODELS, default=None)
     parser.add_argument('--shard', choices=[*SHARDS,'all'], default='A')
     parser.add_argument('--device', default='cpu')
+    parser.add_argument('--seed', type=int, default=1, help='edit and backbone seed; 1 reproduces the original runs')
     parser.add_argument('--dry-run', action='store_true')
     args=parser.parse_args()
     shard_methods,shard_backbones=(METHODS,MODELS) if args.shard=='all' else SHARDS[args.shard]
@@ -30,7 +31,7 @@ def main():
     if args.backbones is None: args.backbones=shard_backbones
     if args.dry_run:
         for model in args.backbones:
-            for method in selected: print(method, model, 'seed=1 budget=5% device='+args.device)
+            for method in selected: print(method, model, f'seed={args.seed} budget=5% device='+args.device)
         return
     BASE.mkdir(parents=True,exist_ok=True)
     (BASE/'logs').mkdir(exist_ok=True)
@@ -39,17 +40,17 @@ def main():
     status.update(shard=args.shard, planned_training_runs=len(selected)*len(args.backbones), selected_methods=selected, selected_backbones=args.backbones)
     for model in args.backbones:
         for method in selected:
-            name=f'{method}-'+('0' if method=='baseline' else '5pct')+f'-{model}-s1'
+            name=f'{method}-'+('0' if method=='baseline' else '5pct')+f'-{model}-s{args.seed}'
             run=BASE/'runs'/name; run.mkdir(parents=True,exist_ok=True)
             result=BASE/'results'/(name+'.csv'); result.parent.mkdir(exist_ok=True)
-            source=BASE/'interventions'/f'{method}-s1'
+            source=BASE/'interventions'/f'{method}-s{args.seed}'
             entry=status['runs'].setdefault(name,{})
             # Successful evaluation is the completion marker, not just a PID or a checkpoint.
             if result.exists() and (run/'topk.csv').exists() and entry.get('state')=='completed': continue
             if not (run/'train_edited.csv').exists(): os.link(source/'train_edited.csv',run/'train_edited.csv')
             if not (run/'manifest.json').exists(): (run/'manifest.json').write_text((source/'manifest.json').read_text())
             log=BASE/'logs'/(name+'.log')
-            cmd=[PY,str(CODE/'src/run_backbone.py'),'--data',str(DATA),'--run',str(run),'--backbone',model,'--seed','1','--topk','50','--config',str(CODE/'config'/f'{model.lower()}.yaml'),'--device',args.device,'--eval_step','5','--stopping_step','4']
+            cmd=[PY,str(CODE/'src/run_backbone.py'),'--data',str(DATA),'--run',str(run),'--backbone',model,'--seed',str(args.seed),'--topk','50','--config',str(CODE/'config'/f'{model.lower()}.yaml'),'--device',args.device,'--eval_step','5','--stopping_step','4']
             entry.update(state='running',started=time.time(),command=cmd,log=str(log)); save(status)
             print('START',name,flush=True)
             with log.open('a') as f:
