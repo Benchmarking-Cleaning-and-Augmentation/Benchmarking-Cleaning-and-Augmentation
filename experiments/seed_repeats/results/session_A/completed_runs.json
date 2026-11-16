@@ -54,5 +54,13 @@
     "seed": 3,
     "best_epoch": 9,
     "elapsed_seconds": 1451.4632449150085
+  },
+  {
+    "dataset": "baby_products",
+    "method": "baseline",
+    "model": "LightGCN",
+    "seed": 3,
+    "best_epoch": 54,
+    "elapsed_seconds": 26302.37805199623
   }
 ]

@@ -90,8 +90,12 @@
       "method": "baseline",
       "model": "LightGCN",
       "seed": 3,
-      "state": "queued"
+      "state": "completed",
+      "started": 1794839302.8821611,
+      "exit_code": 0,
+      "elapsed_seconds": 26302.37805199623,
+      "finished": 1794865605.2608964
     }
   },
-  "current": "baby_products/baseline-BPR-s3"
+  "current": "baby_products/baseline-LightGCN-s3"
 }
