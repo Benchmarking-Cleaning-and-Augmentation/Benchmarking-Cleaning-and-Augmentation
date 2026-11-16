@@ -1,0 +1,11 @@
+{
+  "session": "I",
+  "smoke": false,
+  "runs": {
+    "random_add-SASRec-s1": {
+      "state": "running",
+      "started": 1794802213.3939862,
+      "run": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/kuairand_pure/pure-v1/runs/random_add-SASRec-s1"
+    }
+  }
+}
