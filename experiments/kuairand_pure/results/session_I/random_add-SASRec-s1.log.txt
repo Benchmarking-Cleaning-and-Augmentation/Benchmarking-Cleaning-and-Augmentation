@@ -11,3 +11,6 @@
 {"epoch": 10, "train_seconds": 543.3601205959994, "loss": 6.738225094444684, "valid_gauc": 0.5891235743927169, "validation_seconds": 8.950882135000029, "consecutive_nonimprovements": 0}
 {"epoch": 11, "train_seconds": 520.4692093069998, "loss": 6.7213616271818175}
 === restart 2026-11-16T10:16:12Z after machine reboot (previous attempt reached epoch 11, last validation epoch 10 GAUC 0.5891); training restarts from epoch 1 ===
+{"epoch": 1, "train_seconds": 503.191132786, "loss": 7.799560342573805}
+{"epoch": 2, "train_seconds": 530.087335136, "loss": 7.309545274591114}
+{"epoch": 3, "train_seconds": 524.028302193, "loss": 7.03659633454253}
