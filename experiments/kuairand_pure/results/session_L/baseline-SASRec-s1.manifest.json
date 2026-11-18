@@ -8,7 +8,7 @@
   "model": "SASRec",
   "seed": 1,
   "smoke": false,
-  "state": "running",
+  "state": "training_done",
   "started": 1794979626.8489726,
   "code_commit": "6d86d9d038ccd3f2c71f76bbb5dbfb3da87ed325",
   "config_sha256": "abd633112c95d43d81aa366bd73738099e0c198863d1f9b0759d7268571e54d3",
@@ -29,7 +29,7 @@
     "audit_results.py": "fdef8dab564fe3bbfddcd4d9a4193798fed120f822c2ed55ac261c71a1cfa2f8",
     "train.py": "b6e8ae79480c8ac03e4d23cd8d5962c957c1fbe0a37b0ecc39cccaab2aab60b4"
   },
-  "training_completed": false,
+  "training_completed": true,
   "evaluation_completed": false,
   "edit_manifest": {
     "method": "baseline",
@@ -62,5 +62,8 @@
     "users.csv": "488d615350737d8a7b9d9645c5aa784db7879bba2a813d15fc001d0a5e05b537",
     "items.csv": "8d7092dfa535a658a74c760594d2967ec49254574de470ceeadf2864fe69e4ce",
     "popularity.csv": "d064296e617db1d0a36fa480464d609e16129a87164302b78cf02010ca331bcd"
-  }
+  },
+  "best_epoch": 35,
+  "best_valid_gauc": 0.5907248696154919,
+  "epochs_trained": 60
 }
