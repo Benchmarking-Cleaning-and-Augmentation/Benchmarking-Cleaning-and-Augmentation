@@ -101,7 +101,7 @@
     },
     "coserec-LightGCN-s1": {
       "state": "running",
-      "started": 1794802565.4864123,
+      "started": 1794979665.5985167,
       "run": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/kuairand_pure/pure-v1/runs/coserec-LightGCN-s1"
     }
   }
