@@ -1,10 +1,50 @@
 # KuaiRand-Pure · Session H · repeat_add × SASRec (pure-v1)
 
-**상태: 학습 전 대기(`waiting_for_protocol_lock`). 학습·점수 생성·평가는 하나도 실행하지 않았습니다.**
+**상태: 완료(`completed`) · pure-v1 잠금 run, seed 1 한 건.** 학습, 점수 생성, 평가가 모두 성공했습니다(`training_completed`, `evaluation_completed` true). 단일 seed 결과라 seed 간 유의성은 주장하지 않습니다.
 
-- `youngmin` `3c15350` 기준으로 A의 공통 실행기와 draft `protocol-lock.json`이 올라와 있지만 `ready=false`입니다. `reviews/session_L.json`(L의 독립 검증)이 아직 없습니다.
-- 그래서 환경 확인, 원본 다운로드, 담당 기법 검토, A의 준비 스크립트로 해시 재현만 했습니다. 개인별 분할, 평가기, 학습 입력은 만들지 않았습니다.
-- torch 버전 불일치는 **해결했습니다.** 환경에서 `download.pytorch.org`가 허용되어 `torch 2.15.0+cpu`를 별도 가상환경 `.venv-pure`에 설치했고, 이제 lock의 코드·입력·패키지가 모두 일치합니다. 남은 장애물은 L의 독립 검증과 `ready=true` 발행입니다.
+## 결과 (repeat_add × SASRec, seed 1)
+
+lock `4e48c342…`, 잠금 코드 커밋 `86fe0d8f…`, 입력 서명 `b7b1778d…`, 편집 train `ff311551…`(예산 24,446건 전부 추가)로 실행했습니다. 전체 지표는 [repeat_add-SASRec-s1.metrics.csv](repeat_add-SASRec-s1.metrics.csv)(57행), 실행 정보는 [repeat_add-SASRec-s1.manifest.json](repeat_add-SASRec-s1.manifest.json)에 있습니다.
+
+- **학습:** 최적 epoch 30(valid GAUC 0.59120), epoch 55에서 조기 종료(비개선 5회 연속, pure-v1의 엄격한 개선 규칙). epoch당 약 460~510초입니다.
+- **이벤트 반응 예측 (노출 이벤트의 is_click 예측):**
+
+| 평가 소스 | pooled AUC | 사용자 가중 AUC (GAUC) | macro AUC | 지원 이벤트 / 사용자 |
+|---|---:|---:|---:|---|
+| standard_valid (모델 선택용) | 0.6082 | 0.5912 | 0.5900 | 81,957 / 64,141 |
+| standard_test | 0.5981 | 0.5799 | 0.5813 | 270,957 / 257,169 |
+| random_test | 0.5983 | 0.6274 | 0.6280 | 1,001,763 / 935,934 |
+
+- **노출 후보 안 순위 (unique 노출 후보, any-positive):**
+
+| 평가 소스 | Recall@10 / @20 / @50 | NDCG@10 / @20 / @50 | 사용자 수 |
+|---|---|---|---:|
+| standard_test | 0.836 / 0.961 / 0.998 | 0.735 / 0.784 / 0.801 | 20,967 |
+| random_test | 0.569 / 0.761 / 0.915 | 0.481 / 0.542 / 0.596 | 19,806 |
+
+  이 값은 사용자마다 실제로 노출된 소수의 후보 안에서 매긴 순위이므로 전체 상품 검색 성능이 아닙니다(PROTOCOL 6절).
+- **전체 vocabulary top-50 추천의 인기 집중도 (ARP / APLT / Gini / Coverage):** @10 831.9 / 0.099 / 0.916 / 0.585, @20 780.1 / 0.104 / 0.908 / 0.645, @50 669.7 / 0.127 / 0.884 / 0.741. 이 지표 개선만으로 선호 예측이 좋아졌다고 보지 않습니다.
+- **해석 주의:**
+  - 이 숫자는 같은 시드의 baseline SASRec(세션 L)이나 다른 기법과의 비교 없이 단독으로는 repeat_add의 효과를 말해 주지 않습니다. 비교는 B의 감사에서 같은 백본·같은 평가 소스끼리 합니다.
+  - standard_test와 random_test는 사용자·시점·시나리오가 달라 한 숫자로 합치지 않았고, 두 값의 차이를 인과 효과로 읽지 않습니다. AUC는 모두 0.5보다 약간 높은 수준입니다.
+  - 아래 "해석상 한계"의 연속 복제 효과(쉬운 다음 아이템 예측, 이력 창 축소)를 함께 읽어야 합니다.
+- **가중치:** 최적 체크포인트 `best.pth`는 이 컨테이너의 runtime에만 있고 `not_uploaded`입니다. 점수 원본도 같습니다.
+
+## 실행 이력 (3번 시도)
+
+| 시도 | 기간 (UTC) | 결과 |
+|---|---|---|
+| 1 | 2026-11-16 04:10 ~ 10:16 | 컨테이너 재시작으로 epoch 12에서 중단 ([interrupted-attempt1.epochs.csv](interrupted-attempt1.epochs.csv)) |
+| 2 | 2026-11-16 10:17 ~ 14:22 | 컨테이너 재시작으로 epoch 30 직후 중단 ([interrupted-attempt2.epochs.csv](interrupted-attempt2.epochs.csv)) |
+| 3 | 2026-11-18 05:27 ~ 12:31 | 완료. 위 결과가 이 시도의 것 |
+
+- 러너는 끝나지 않은 run을 처음부터 다시 시작하며, 세 시도 모두 같은 lock, 코드, 입력으로 실행했습니다. 중단된 두 시도의 검증 점수와 epoch 0~30의 loss는 세 번째 시도와 **소수점까지 같아서** 이 run은 재현됩니다.
+- 끊긴 시도의 기록은 결과가 아니라 참고용으로만 보관합니다.
+- 실행 환경: `.venv-pure`(torch 2.15.0+cpu), jemalloc(`LD_PRELOAD`와 `MALLOC_CONF`는 [environment.json](environment.json)에 기록). 사전 점검 시점의 환경 기록은 [prelock-environment.json](prelock-environment.json)입니다.
+
+## 사전 점검 기록 (lock 발행 전에 한 일)
+
+학습 전 대기 중에 한 환경 확인, 원본 다운로드 검증, lock 재현, torch 버전 문제 해결, 담당 기법 검토를 아래에 그대로 둡니다.
 
 ## 실행 환경
 
