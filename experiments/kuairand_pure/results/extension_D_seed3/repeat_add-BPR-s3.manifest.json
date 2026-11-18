@@ -10,7 +10,7 @@
   "model": "BPR",
   "seed": 3,
   "smoke": false,
-  "state": "running",
+  "state": "completed",
   "started": 1794981729.2357597,
   "code_commit": "e3c1d8dd5a53c00157075aeefbff88a9277650fe",
   "config_sha256": "abd633112c95d43d81aa366bd73738099e0c198863d1f9b0759d7268571e54d3",
@@ -31,8 +31,8 @@
     "audit_results.py": "fdef8dab564fe3bbfddcd4d9a4193798fed120f822c2ed55ac261c71a1cfa2f8",
     "train.py": "d8b3d7c8cd9da28623dd26a34c99506a87cb17feabb2b39a3102de3a3c6308af"
   },
-  "training_completed": false,
-  "evaluation_completed": false,
+  "training_completed": true,
+  "evaluation_completed": true,
   "edit_manifest": {
     "method": "repeat_add",
     "seed": 3,
@@ -64,5 +64,31 @@
     "users.csv": "488d615350737d8a7b9d9645c5aa784db7879bba2a813d15fc001d0a5e05b537",
     "items.csv": "8d7092dfa535a658a74c760594d2967ec49254574de470ceeadf2864fe69e4ce",
     "popularity.csv": "d064296e617db1d0a36fa480464d609e16129a87164302b78cf02010ca331bcd"
+  },
+  "best_epoch": 70,
+  "best_valid_gauc": 0.5873828974739247,
+  "epochs_trained": 95,
+  "exit_code": 0,
+  "finished": 1794982103.74236,
+  "elapsed_seconds": 374.5066006183624,
+  "timings": {
+    "standard_valid": 0.9626918550002301,
+    "standard_test": 2.626649498000006,
+    "random_test": 9.869895883000027,
+    "full_vocabulary": 15.12263868800028
+  },
+  "empty_history_users": 0,
+  "peak_rss_kib": 1335284,
+  "checkpoint_sha256": "ac39ad79368f57d1987b256d9d6e6ef02df8360b1a71f10ee8417ef735a7448a",
+  "outputs": {
+    "epochs.csv": "f09093fd61f3c6ac01885ca2a3cd8521bfc8f7f66ca7f67ef42759bf5c1206c5",
+    "metrics.json": "35d5ef442388560f91c0ae669c235c88267c833c2d4059b9b5f0698527461b18",
+    "random_test-scores.csv.gz": "ba7bb8ecf1d18908724ff2954b4171011ed67bbf7e85f3938e5d8e639b87d7a9",
+    "resolved_config.json": "9acee73d7d056b8c402c3650e67ab9bd630c41aa9e0f2ebdebe43e5232a3307b",
+    "standard_valid-scores.csv.gz": "c346d973e1ecb540028136deef7321228f6daa2c0255889ebe31ba0303463f90",
+    "standard_test-scores.csv.gz": "6bbb809ff20f276860a6f65371eafd06f9b5db4870394e3bb4d232b941cbe926",
+    "metrics.csv": "b59b88ca6c218ab6a3f58e59f8c3a419b332ec5ce4b68597c191f95331de1d70",
+    "top50.csv.gz": "7fc68e988275c148b38b110e4fea11279769fcba88e740a6e8e2647cc93a6c03",
+    "best.pth": "ac39ad79368f57d1987b256d9d6e6ef02df8360b1a71f10ee8417ef735a7448a"
   }
 }
