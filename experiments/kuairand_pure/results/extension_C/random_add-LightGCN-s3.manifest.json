@@ -9,7 +9,7 @@
   "model": "LightGCN",
   "seed": 3,
   "smoke": false,
-  "state": "running",
+  "state": "completed",
   "started": 1794984332.5087059,
   "code_commit": "c748f8ece0a510f5f269218a51c9f54397be341a",
   "config_sha256": "abd633112c95d43d81aa366bd73738099e0c198863d1f9b0759d7268571e54d3",
@@ -30,8 +30,8 @@
     "audit_results.py": "fdef8dab564fe3bbfddcd4d9a4193798fed120f822c2ed55ac261c71a1cfa2f8",
     "train.py": "b6e8ae79480c8ac03e4d23cd8d5962c957c1fbe0a37b0ecc39cccaab2aab60b4"
   },
-  "training_completed": false,
-  "evaluation_completed": false,
+  "training_completed": true,
+  "evaluation_completed": true,
   "edit_manifest": {
     "method": "random_add",
     "seed": 1,
@@ -63,6 +63,32 @@
     "users.csv": "488d615350737d8a7b9d9645c5aa784db7879bba2a813d15fc001d0a5e05b537",
     "items.csv": "8d7092dfa535a658a74c760594d2967ec49254574de470ceeadf2864fe69e4ce",
     "popularity.csv": "d064296e617db1d0a36fa480464d609e16129a87164302b78cf02010ca331bcd"
+  },
+  "best_epoch": 185,
+  "best_valid_gauc": 0.583519797531293,
+  "epochs_trained": 210,
+  "exit_code": 0,
+  "finished": 1794995071.2587926,
+  "elapsed_seconds": 10738.750087022781,
+  "timings": {
+    "standard_valid": 1.013765362000413,
+    "standard_test": 2.7813448929991864,
+    "random_test": 9.064625765000528,
+    "full_vocabulary": 15.511992437999652
+  },
+  "empty_history_users": 0,
+  "peak_rss_kib": 1305544,
+  "checkpoint_sha256": "9f2f3741b9a520cc97bb0c28378dd590a7c54569c4fc05627c4b55b06a02c3e8",
+  "outputs": {
+    "epochs.csv": "b76272ae8182f0095585be31e776cd8bdcc4082a81529e0c7eb9e13d4b91f21f",
+    "metrics.json": "26c45bef31cd3da9caf46cc06e0f0d3a2e56f0a5ac76eab53f180ed0343204bd",
+    "random_test-scores.csv.gz": "b8574df18f330866a763c1a2158fe5ea811eec81a26c5caa9ba47f25e93c54e6",
+    "resolved_config.json": "bda03da57f71debc03edd307fd74f8c7c5c08dbe31cbacb0411e89c5e96bee88",
+    "standard_valid-scores.csv.gz": "c8df45f8b8620fe975435a289cb352411a2bbab6cf1b8f3fd708269ff2015f35",
+    "standard_test-scores.csv.gz": "6a0ad88a7995c23bb9cb85bcdd62e09425ec1805621f4f10b22a1cc721fa4a2d",
+    "metrics.csv": "719e1ebb8d58853e9286003eaa8acfd4152c5cdfd55e8d2d8d4ba483cabdca3e",
+    "top50.csv.gz": "cd588149aac69d6a342aae8b8a2e9cd165be87c70b7bf58a44bdd130b55ccd6e",
+    "best.pth": "9f2f3741b9a520cc97bb0c28378dd590a7c54569c4fc05627c4b55b06a02c3e8"
   },
   "extension": "C extension run: not one of the 18 locked pure-v1 runs. Same locked code, inputs and config except the training seed; relabelled from train.execute()'s literal seed=1."
 }
