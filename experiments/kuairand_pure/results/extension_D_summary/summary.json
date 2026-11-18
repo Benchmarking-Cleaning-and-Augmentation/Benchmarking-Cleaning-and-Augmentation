@@ -1,0 +1,346 @@
+{
+ "scope": "repeat_add x BPR/LightGCN, seeds 1-3. Seed 1 is covered by protocol-lock.json (L-reviewed); seeds 2 and 3 are a seed extension outside the lock, run through seed_extension/run_seed_extension.py (seed-1 output verified identical to the locked run), NOT L-reviewed.",
+ "weights": "not_uploaded (kept on the machine only)",
+ "runs": [
+  {
+   "seed": 1,
+   "model": "BPR",
+   "locked_lock_covered": true,
+   "best_epoch": 65,
+   "epochs_trained": 90,
+   "valid_gauc": 0.5844337392958555,
+   "edited_train_sha256": "ff31155135e36345bc0242f3e116e6e4f75dcba324fc02b65fb8d180f621e0bc",
+   "budget": 24446,
+   "added": 24446,
+   "events": 513373,
+   "unique_pairs": 483563,
+   "standard_valid_pooled_auc": 0.6285187579006976,
+   "standard_valid_user_weighted_auc": 0.5844337392958555,
+   "standard_test_pooled_auc": 0.615827790955139,
+   "standard_test_user_weighted_auc": 0.5759113469936167,
+   "random_test_pooled_auc": 0.5936179620307923,
+   "random_test_user_weighted_auc": 0.6242945611357528,
+   "support": {
+    "standard_valid": {
+     "events": 81957,
+     "positives": 37153
+    },
+    "standard_test": {
+     "events": 270957,
+     "positives": 121504
+    },
+    "random_test": {
+     "events": 1001763,
+     "positives": 179952
+    }
+   },
+   "source": "session_D"
+  },
+  {
+   "seed": 1,
+   "model": "LightGCN",
+   "locked_lock_covered": true,
+   "best_epoch": 155,
+   "epochs_trained": 180,
+   "valid_gauc": 0.5865806224881368,
+   "edited_train_sha256": "ff31155135e36345bc0242f3e116e6e4f75dcba324fc02b65fb8d180f621e0bc",
+   "budget": 24446,
+   "added": 24446,
+   "events": 513373,
+   "unique_pairs": 483563,
+   "standard_valid_pooled_auc": 0.6275032560135726,
+   "standard_valid_user_weighted_auc": 0.5865806224881368,
+   "standard_test_pooled_auc": 0.6140490720135373,
+   "standard_test_user_weighted_auc": 0.5745314293498941,
+   "random_test_pooled_auc": 0.6017993881678898,
+   "random_test_user_weighted_auc": 0.6192940472111673,
+   "support": {
+    "standard_valid": {
+     "events": 81957,
+     "positives": 37153
+    },
+    "standard_test": {
+     "events": 270957,
+     "positives": 121504
+    },
+    "random_test": {
+     "events": 1001763,
+     "positives": 179952
+    }
+   },
+   "source": "session_D"
+  },
+  {
+   "seed": 2,
+   "model": "BPR",
+   "locked_lock_covered": false,
+   "best_epoch": 80,
+   "epochs_trained": 105,
+   "valid_gauc": 0.5878410911724044,
+   "edited_train_sha256": "4e282671157bffabeb42c6b21141211d2243de11fa7801b822a36211be3a6ba9",
+   "budget": 24446,
+   "added": 24446,
+   "events": 513373,
+   "unique_pairs": 483563,
+   "standard_valid_pooled_auc": 0.6289642458006077,
+   "standard_valid_user_weighted_auc": 0.5878410911724044,
+   "standard_test_pooled_auc": 0.615551810030831,
+   "standard_test_user_weighted_auc": 0.5757364914778665,
+   "random_test_pooled_auc": 0.5924803367040961,
+   "random_test_user_weighted_auc": 0.6244802569083209,
+   "support": {
+    "standard_valid": {
+     "events": 81957,
+     "positives": 37153
+    },
+    "standard_test": {
+     "events": 270957,
+     "positives": 121504
+    },
+    "random_test": {
+     "events": 1001763,
+     "positives": 179952
+    }
+   },
+   "source": "extension_D_seed2"
+  },
+  {
+   "seed": 2,
+   "model": "LightGCN",
+   "locked_lock_covered": false,
+   "best_epoch": 10,
+   "epochs_trained": 35,
+   "valid_gauc": 0.5783560306948954,
+   "edited_train_sha256": "4e282671157bffabeb42c6b21141211d2243de11fa7801b822a36211be3a6ba9",
+   "budget": 24446,
+   "added": 24446,
+   "events": 513373,
+   "unique_pairs": 483563,
+   "standard_valid_pooled_auc": 0.6243370854840193,
+   "standard_valid_user_weighted_auc": 0.5783560306948954,
+   "standard_test_pooled_auc": 0.612950829092778,
+   "standard_test_user_weighted_auc": 0.5725021534223919,
+   "random_test_pooled_auc": 0.5962063894423243,
+   "random_test_user_weighted_auc": 0.6096016892582025,
+   "support": {
+    "standard_valid": {
+     "events": 81957,
+     "positives": 37153
+    },
+    "standard_test": {
+     "events": 270957,
+     "positives": 121504
+    },
+    "random_test": {
+     "events": 1001763,
+     "positives": 179952
+    }
+   },
+   "source": "extension_D_seed2"
+  },
+  {
+   "seed": 3,
+   "model": "BPR",
+   "locked_lock_covered": false,
+   "best_epoch": 70,
+   "epochs_trained": 95,
+   "valid_gauc": 0.5873828974739247,
+   "edited_train_sha256": "7eb2f9493506e65c38416d01b40666156184d30f5465b0ce472cb188e183231a",
+   "budget": 24446,
+   "added": 24446,
+   "events": 513373,
+   "unique_pairs": 483563,
+   "standard_valid_pooled_auc": 0.6297224175634256,
+   "standard_valid_user_weighted_auc": 0.5873828974739247,
+   "standard_test_pooled_auc": 0.6152377760047636,
+   "standard_test_user_weighted_auc": 0.5760318933981079,
+   "random_test_pooled_auc": 0.5935645401381027,
+   "random_test_user_weighted_auc": 0.6248843055307463,
+   "support": {
+    "standard_valid": {
+     "events": 81957,
+     "positives": 37153
+    },
+    "standard_test": {
+     "events": 270957,
+     "positives": 121504
+    },
+    "random_test": {
+     "events": 1001763,
+     "positives": 179952
+    }
+   },
+   "source": "extension_D_seed3"
+  },
+  {
+   "seed": 3,
+   "model": "LightGCN",
+   "locked_lock_covered": false,
+   "best_epoch": 15,
+   "epochs_trained": 40,
+   "valid_gauc": 0.5787368264122622,
+   "edited_train_sha256": "7eb2f9493506e65c38416d01b40666156184d30f5465b0ce472cb188e183231a",
+   "budget": 24446,
+   "added": 24446,
+   "events": 513373,
+   "unique_pairs": 483563,
+   "standard_valid_pooled_auc": 0.6233503231820416,
+   "standard_valid_user_weighted_auc": 0.5787368264122622,
+   "standard_test_pooled_auc": 0.6115869589058592,
+   "standard_test_user_weighted_auc": 0.5724246294377359,
+   "random_test_pooled_auc": 0.5999749113044783,
+   "random_test_user_weighted_auc": 0.614944299727254,
+   "support": {
+    "standard_valid": {
+     "events": 81957,
+     "positives": 37153
+    },
+    "standard_test": {
+     "events": 270957,
+     "positives": 121504
+    },
+    "random_test": {
+     "events": 1001763,
+     "positives": 179952
+    }
+   },
+   "source": "extension_D_seed3"
+  }
+ ],
+ "summary": {
+  "BPR": {
+   "valid_gauc": {
+    "values": [
+     0.5844,
+     0.5878,
+     0.5874
+    ],
+    "min": 0.5844,
+    "max": 0.5878,
+    "mean": 0.5866
+   },
+   "standard_test_user_weighted_auc": {
+    "values": [
+     0.5759,
+     0.5757,
+     0.576
+    ],
+    "min": 0.5757,
+    "max": 0.576,
+    "mean": 0.5759
+   },
+   "random_test_user_weighted_auc": {
+    "values": [
+     0.6243,
+     0.6245,
+     0.6249
+    ],
+    "min": 0.6243,
+    "max": 0.6249,
+    "mean": 0.6246
+   },
+   "standard_test_pooled_auc": {
+    "values": [
+     0.6158,
+     0.6156,
+     0.6152
+    ],
+    "min": 0.6152,
+    "max": 0.6158,
+    "mean": 0.6155
+   },
+   "random_test_pooled_auc": {
+    "values": [
+     0.5936,
+     0.5925,
+     0.5936
+    ],
+    "min": 0.5925,
+    "max": 0.5936,
+    "mean": 0.5932
+   },
+   "best_epoch": [
+    65,
+    80,
+    70
+   ],
+   "epochs_trained": [
+    90,
+    105,
+    95
+   ],
+   "edited_train_sha256_by_seed": [
+    "ff31155135e3",
+    "4e282671157b",
+    "7eb2f9493506"
+   ]
+  },
+  "LightGCN": {
+   "valid_gauc": {
+    "values": [
+     0.5866,
+     0.5784,
+     0.5787
+    ],
+    "min": 0.5784,
+    "max": 0.5866,
+    "mean": 0.5812
+   },
+   "standard_test_user_weighted_auc": {
+    "values": [
+     0.5745,
+     0.5725,
+     0.5724
+    ],
+    "min": 0.5724,
+    "max": 0.5745,
+    "mean": 0.5732
+   },
+   "random_test_user_weighted_auc": {
+    "values": [
+     0.6193,
+     0.6096,
+     0.6149
+    ],
+    "min": 0.6096,
+    "max": 0.6193,
+    "mean": 0.6146
+   },
+   "standard_test_pooled_auc": {
+    "values": [
+     0.614,
+     0.613,
+     0.6116
+    ],
+    "min": 0.6116,
+    "max": 0.614,
+    "mean": 0.6129
+   },
+   "random_test_pooled_auc": {
+    "values": [
+     0.6018,
+     0.5962,
+     0.6
+    ],
+    "min": 0.5962,
+    "max": 0.6018,
+    "mean": 0.5993
+   },
+   "best_epoch": [
+    155,
+    10,
+    15
+   ],
+   "epochs_trained": [
+    180,
+    35,
+    40
+   ],
+   "edited_train_sha256_by_seed": [
+    "ff31155135e3",
+    "4e282671157b",
+    "7eb2f9493506"
+   ]
+  }
+ }
+}
