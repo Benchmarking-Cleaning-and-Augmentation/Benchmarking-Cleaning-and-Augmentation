@@ -1,6 +1,31 @@
-# Pure 세션 I · random_add × SASRec 사전 준비와 점검
+# Pure 세션 I · random_add × SASRec 결과와 사전 점검
 
-상태: **L의 독립 검증과 `ready=true` protocol-lock 대기.** random_add × SASRec 1회는 **시작하지 않았다.** 이 폴더에는 최종 지표가 없다. 기존 Baby Products 작업·결과는 변경하지 않았다.
+상태: **completed** (seed 1, locked run). 학습·최적 체크포인트 복원·점수 생성·평가가 모두 성공했고 종료 코드는 0이다. `random_add-SASRec-s1`, lock `4e48c34271ac…`, 코드 커밋 `86fe0d8ff6`. 기존 Baby Products 작업·결과는 변경하지 않았다. 아래 "사전 준비와 점검" 절은 학습 전에 남긴 기록이다.
+
+## 결과 (seed 1, pure-v1)
+
+- 최적 epoch **25**(valid GAUC **0.59088**). 5회 연속 비개선(epoch 30–50)으로 epoch 50에서 조기 종료, 학습한 epoch 50개.
+- 편집 train sha256 `7c05caf8f39f37a3…`(lock과 일치), 합성 24,446건, 빈 이력 사용자 0명.
+- 소요 시간 7.7시간(마지막 시도만, 이전 시도 시간은 포함하지 않음), 최대 메모리 3.4GiB. jemalloc 사용([environment.json](environment.json)의 `allocator_env`).
+- 공통 감사 함수(`audit_results.audit`)를 제 폴더만 담은 임시 루트로 실행하면 완료 1건, 이 run에 대한 오류 없음.
+
+| 평가 소스 | 이벤트 | 양성 | 사용자 | pooled AUC | GAUC | macro AUC |
+|---|---:|---:|---:|---:|---:|---:|
+| standard_valid | 81,957 | 37,153 | 17,859 | 0.61717 | 0.59088 | 0.58951 |
+| standard_test | 270,957 | 121,504 | 22,878 | 0.60597 | 0.58068 | 0.58224 |
+| random_test | 1,001,763 | 179,952 | 23,655 | 0.58179 | 0.61742 | 0.61828 |
+
+GAUC(사용자 가중 AUC)가 모델 선택 지표이며 valid 값이 위 최적 점수와 같다. 전체 지표와 보조 지표는 [random_add-SASRec-s1.metrics.csv](random_add-SASRec-s1.metrics.csv)(57행)와 [metrics.json](random_add-SASRec-s1.metrics.json)에 있다. 이 지표는 노출 반응 예측이며 standard_test와 random_test는 양성률·사용자·시점·시나리오가 달라 한 숫자로 섞거나 인과 효과로 해석하지 않는다. seed 1 단일 실행이라 통계적 유의성을 주장하지 않는다.
+
+### 재시작 기록
+
+처음 시도는 머신 재부팅으로 두 번 끝까지 가지 못했다(epoch 11, epoch 28에서 중단). 모두 epoch 1부터 다시 시작했고 같은 lock·코드·설정이다. 겹치는 검증 지점의 점수가 소수점 아래까지 같았다(첫 시도 epoch 5·10, 둘째 시도 epoch 5–25와 마지막 시도 비교). 같은 seed에서 결과가 재현됨을 보여주지만, 첫 두 시도는 끝까지 가지 못해 전체 경로를 비교한 것은 아니다. 로그에 재시작 표시(`=== restart … ===`)가 있다. 완료된 run은 마지막 시도(2026-11-18 05:26–13:07 UTC)다.
+
+### 가중치 보관
+
+**`not_uploaded`.** 가중치와 점수·top-50 내보내기는 이 컨테이너의 런타임에만 있고 외부로 올리지 않았다. 컨테이너가 재부팅·회수되면 사라진다. 크기와 SHA-256은 [weights.json](weights.json)에 있다(체크포인트 2.2MB, 아카이브 2.1MB). 로컬 경로는 공유 링크가 아니다.
+
+## 사전 준비와 점검 (학습 전 기록)
 
 - 독립 머신: CPU 4코어(Intel Xeon 2.30GHz), 메모리 15.7GiB, 디스크 여유 약 18GiB, GPU 없음. 점검 당시 학습 프로세스 없음. 자세한 값은 [preflight-environment.json](preflight-environment.json), 패키지 목록은 [preflight-environment.txt](preflight-environment.txt).
 - 공식 archive MD5(`0820331067a3784d9691136f772b35a7`)와 SHA-256(`c814bf6f…20cbf0`)이 lock과 일치. 원본은 `data/raw/kuairand_pure/`에 있고 Git에는 올리지 않았다.
