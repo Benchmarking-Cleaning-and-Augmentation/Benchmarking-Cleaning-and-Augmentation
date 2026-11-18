@@ -4,7 +4,7 @@
   "runs": {
     "random_add-SASRec-s1": {
       "state": "running",
-      "started": 1794824193.9759274,
+      "started": 1794979613.6864743,
       "run": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/kuairand_pure/pure-v1/runs/random_add-SASRec-s1"
     }
   }
