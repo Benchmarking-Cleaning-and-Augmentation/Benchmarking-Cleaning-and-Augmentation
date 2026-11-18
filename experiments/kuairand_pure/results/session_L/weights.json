@@ -1,0 +1,41 @@
+{
+  "run": "baseline-SASRec-s1",
+  "note": "Checkpoint and score exports stay in the container runtime; nothing was uploaded. The container can be reclaimed (it was twice during this run).",
+  "files": [
+    {
+      "file": "best.pth",
+      "bytes": 2240057,
+      "sha256": "f22b43b50fe0bb4f3e9e195d3f6617b3b553fe7bdcd641d2ee52fc08838a4d73",
+      "local_path": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/kuairand_pure/pure-v1/runs/baseline-SASRec-s1/best.pth",
+      "external_upload_status": "not_uploaded"
+    },
+    {
+      "file": "standard_valid-scores.csv.gz",
+      "bytes": 1270267,
+      "sha256": "aa163667a4531cb41fb3777c0a343e1213da0cb64e4f2b8beda0615f61d42c92",
+      "local_path": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/kuairand_pure/pure-v1/runs/baseline-SASRec-s1/standard_valid-scores.csv.gz",
+      "external_upload_status": "not_uploaded"
+    },
+    {
+      "file": "standard_test-scores.csv.gz",
+      "bytes": 4131060,
+      "sha256": "691f5ff00a5977ff9429063ad2a2f3228558219a80c839ca28735316b8d12c7a",
+      "local_path": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/kuairand_pure/pure-v1/runs/baseline-SASRec-s1/standard_test-scores.csv.gz",
+      "external_upload_status": "not_uploaded"
+    },
+    {
+      "file": "random_test-scores.csv.gz",
+      "bytes": 15324562,
+      "sha256": "3ba59283971110c53099976c7352327d68eae8918487f99b0a90363a8f7f0c2d",
+      "local_path": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/kuairand_pure/pure-v1/runs/baseline-SASRec-s1/random_test-scores.csv.gz",
+      "external_upload_status": "not_uploaded"
+    },
+    {
+      "file": "top50.csv.gz",
+      "bytes": 5174085,
+      "sha256": "c710ff8819dfea9a48bcf13fe8ec84a2adccb3537df6ce74f67c33fa437255da",
+      "local_path": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/kuairand_pure/pure-v1/runs/baseline-SASRec-s1/top50.csv.gz",
+      "external_upload_status": "not_uploaded"
+    }
+  ]
+}
