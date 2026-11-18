@@ -1,0 +1,11 @@
+{
+  "session": "L",
+  "smoke": false,
+  "runs": {
+    "baseline-SASRec-s1": {
+      "state": "running",
+      "started": 1794824263.1926749,
+      "run": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/kuairand_pure/pure-v1/runs/baseline-SASRec-s1"
+    }
+  }
+}

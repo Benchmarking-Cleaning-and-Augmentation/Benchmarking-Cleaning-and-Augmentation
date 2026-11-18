@@ -1,0 +1,66 @@
+[
+  {
+    "dataset": "kuairand_pure",
+    "method": "baseline",
+    "model": "BPR",
+    "seed": 2,
+    "best_epoch": 135,
+    "elapsed_seconds": 477.9337809085846
+  },
+  {
+    "dataset": "kuairand_pure",
+    "method": "baseline",
+    "model": "LightGCN",
+    "seed": 2,
+    "best_epoch": 190,
+    "elapsed_seconds": 7617.673668146133
+  },
+  {
+    "dataset": "kuairand_pure",
+    "method": "baseline",
+    "model": "BPR",
+    "seed": 3,
+    "best_epoch": 95,
+    "elapsed_seconds": 365.95110273361206
+  },
+  {
+    "dataset": "kuairand_pure",
+    "method": "baseline",
+    "model": "LightGCN",
+    "seed": 3,
+    "best_epoch": 10,
+    "elapsed_seconds": 1297.8131837844849
+  },
+  {
+    "dataset": "baby_products",
+    "method": "baseline",
+    "model": "BPR",
+    "seed": 2,
+    "best_epoch": 14,
+    "elapsed_seconds": 1538.3139381408691
+  },
+  {
+    "dataset": "baby_products",
+    "method": "baseline",
+    "model": "LightGCN",
+    "seed": 2,
+    "best_epoch": 49,
+    "elapsed_seconds": 23606.407043218613
+  },
+  {
+    "dataset": "baby_products",
+    "method": "baseline",
+    "model": "BPR",
+    "seed": 3,
+    "best_epoch": 9,
+    "elapsed_seconds": 1451.4632449150085
+  },
+  {
+    "dataset": "baby_products",
+    "method": "baseline",
+    "model": "LightGCN",
+    "seed": 3,
+    "best_epoch": 54,
+    "elapsed_seconds": 26302.37805199623
+  }
+]

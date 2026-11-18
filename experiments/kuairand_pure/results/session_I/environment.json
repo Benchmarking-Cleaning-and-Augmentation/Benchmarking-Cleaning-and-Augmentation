@@ -1,38 +1,20 @@
 {
-  "session": "I",
   "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
   "platform": "Linux-6.18.44-fc-v470-x86_64-with-glibc2.39",
-  "cpu_model": "Intel(R) Xeon(R) Processor @ 2.30GHz",
-  "cpu_threads_visible": 4,
-  "cgroup_cpu_max": "unavailable: [Errno 2] No such file or directory: '/sys/fs/cgroup/cpu.max'",
-  "memory_max": "unavailable: [Errno 2] No such file or directory: '/sys/fs/cgroup/memory.max'",
-  "mem_total_gib": 15.7,
-  "gpu": "none (nvidia-smi absent; torch.cuda.is_available() is False)",
-  "device_planned": "cpu",
-  "disk_free_at_check": "/dev/vda        252G   21G   18G  55% /",
-  "venv": ".venv-pure (Pure only; Baby .venv untouched)",
-  "packages": {
-    "torch": "2.15.0+cpu",
-    "recbole": "1.2.1",
-    "numpy": "2.5.4",
-    "pandas": "3.1.1",
-    "scipy": "1.18.1",
-    "scikit-learn": "1.9.1",
-    "pytest": "9.2.0"
-  },
-  "lock_packages": {
-    "torch": "2.15.0+cpu",
-    "recbole": "1.2.1",
-    "numpy": "2.5.4",
-    "pandas": "3.1.1",
-    "scipy": "1.18.1"
-  },
-  "packages_match_lock": true,
-  "torch_source": "download.pytorch.org CPU wheel (2.15.0+cpu), allowed in this environment",
+  "cpu_max": "unavailable",
+  "cpu_cfs_quota_period_v1": [
+    "-1",
+    "100000"
+  ],
+  "cpu_affinity": 4,
+  "memory_max": "9223372036854771712",
+  "device": "cpu",
+  "threads": 4,
   "allocator_env": {
-    "LD_PRELOAD": null,
-    "MALLOC_CONF": null
-  },
-  "allocator_note": "No jemalloc set during preflight; no training was run. Decide before the final run and record it in the run environment.json.",
-  "git_head": "2c829e7d8b2cfc8935821a4c307c14fb691dd3fc"
+    "LD_PRELOAD": "/usr/lib/x86_64-linux-gnu/libjemalloc.so.2",
+    "MALLOC_CONF": "oversize_threshold:0,background_thread:true,dirty_decay_ms:-1,muzzy_decay_ms:-1",
+    "OMP_NUM_THREADS": "4",
+    "MKL_NUM_THREADS": "4",
+    "OPENBLAS_NUM_THREADS": "4"
+  }
 }

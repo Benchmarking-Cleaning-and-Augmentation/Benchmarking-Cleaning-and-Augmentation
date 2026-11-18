@@ -1,24 +1,20 @@
 {
-  "checked_utc": "2026-11-15T09:40Z",
-  "machine": "separate cloud container (Claude Code remote); no other training process running at check time",
-  "cpu": "Intel Xeon @ 2.10GHz, 4 cores (1 thread per core)",
-  "ram_gib": 15,
-  "gpu": null,
-  "disk_free_gb_at_check": 20,
-  "python": "3.12.3",
-  "torch": "2.15.0+cu132",
-  "cuda_available": false,
-  "recbole": "1.2.1",
-  "numpy": "2.5.4",
-  "pandas": "3.1.1",
-  "scipy": "1.18.1",
-  "jemalloc": "/usr/lib/x86_64-linux-gnu/libjemalloc.so.2 available (used for Baby Products H; Pure use to be decided by the lock)",
-  "existing_outputs_on_machine": "runs/baby_products (Baby Products shard H, completed) left untouched; Pure runtime output will go to runs/kuairand_pure/pure-v1",
-  "network": {
-    "zenodo.org": "reachable",
-    "download.pytorch.org": "allowed in the environment settings; torch 2.15.0+cpu installed"
-  },
-  "pure_runtime_outputs": "runs/kuairand_pure/pure-v1 (data, edits from A prepare.py/apply_methods.py; no runs); not committed",
-  "torch_metadata_version": ".venv-pure: 2.15.0+cpu (matches the lock). The older .venv used for Baby Products has 2.15.0 and is not used for Pure.",
-  "python_venv_for_pure": ".venv-pure (Python 3.12)"
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "platform": "Linux-6.18.44-fc-v470-x86_64-with-glibc2.39",
+  "cpu_max": "unavailable",
+  "cpu_cfs_quota_period_v1": [
+    "-1",
+    "100000"
+  ],
+  "cpu_affinity": 4,
+  "memory_max": "9223372036854771712",
+  "device": "cpu",
+  "threads": 4,
+  "allocator_env": {
+    "LD_PRELOAD": "/usr/lib/x86_64-linux-gnu/libjemalloc.so.2",
+    "MALLOC_CONF": "oversize_threshold:0,background_thread:true,dirty_decay_ms:-1,muzzy_decay_ms:-1",
+    "OMP_NUM_THREADS": "4",
+    "MKL_NUM_THREADS": "4",
+    "OPENBLAS_NUM_THREADS": "4"
+  }
 }

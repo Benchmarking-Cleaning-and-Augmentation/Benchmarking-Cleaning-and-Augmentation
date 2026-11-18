@@ -8,7 +8,7 @@
 
 ## 실행 환경
 
-[environment.json](environment.json)에 정리했습니다.
+[prelock-environment.json](prelock-environment.json)에 정리했습니다.
 
 - CPU 4코어(Intel Xeon @ 2.10GHz), RAM 15GiB, GPU 없음, 여유 디스크 약 20GB
 - 다른 학습 프로세스는 실행 중이 아니었습니다.

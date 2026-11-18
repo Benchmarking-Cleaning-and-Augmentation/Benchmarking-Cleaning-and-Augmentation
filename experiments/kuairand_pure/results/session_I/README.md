@@ -2,7 +2,7 @@
 
 상태: **L의 독립 검증과 `ready=true` protocol-lock 대기.** random_add × SASRec 1회는 **시작하지 않았다.** 이 폴더에는 최종 지표가 없다. 기존 Baby Products 작업·결과는 변경하지 않았다.
 
-- 독립 머신: CPU 4코어(Intel Xeon 2.30GHz), 메모리 15.7GiB, 디스크 여유 약 18GiB, GPU 없음. 점검 당시 학습 프로세스 없음. 자세한 값은 [environment.json](environment.json), 패키지 목록은 [environment.txt](environment.txt).
+- 독립 머신: CPU 4코어(Intel Xeon 2.30GHz), 메모리 15.7GiB, 디스크 여유 약 18GiB, GPU 없음. 점검 당시 학습 프로세스 없음. 자세한 값은 [preflight-environment.json](preflight-environment.json), 패키지 목록은 [preflight-environment.txt](preflight-environment.txt).
 - 공식 archive MD5(`0820331067a3784d9691136f772b35a7`)와 SHA-256(`c814bf6f…20cbf0`)이 lock과 일치. 원본은 `data/raw/kuairand_pure/`에 있고 Git에는 올리지 않았다.
 - A의 `prepare.py`(21초)와 `apply_methods.py`(24초)를 실행해 draft lock과 비교했다. **원본·분할·ID mapping·6종 편집 train 등 26개 입력 해시가 모두 일치**(불일치 0). 실행 코드는 lock의 코드 커밋(`667d3ea`) 이후 바뀌지 않았다.
 - Pure 전용 `.venv-pure`를 새로 만들었다(`torch 2.15.0+cpu`, recbole 1.2.1, numpy 2.5.4, pandas 3.1.1, scipy 1.18.1). lock의 packages와 일치하고 Pure 자체 점검 19개가 통과한다. 기존 Baby용 `.venv`는 그대로다.
@@ -47,3 +47,13 @@
 2. cgroup 문제(위 2번)가 해결된 코드 커밋.
 3. `--shard I --dry-run`이 1개이고 같은 머신에 다른 큐가 없는지. 시작 시 minflt/sys로 할당기 필요 여부를 재고 `allocator_env`에 기록한다([proposals.md](proposals.md) 2번).
 4. 완료 보고는 학습·점수 생성·평가가 모두 성공하고 `completed`일 때만 한다. 가중치는 업로드 확인 전까지 `not_uploaded`다.
+
+## 추가 seed (pure-v1 lock 밖의 확장)
+
+사용자 요청으로 seed 1 이후 같은 shard를 seed 2, 3으로 더 실행한다. **이 결과는 18개 locked run이 아니며 seed 1 결과와 한 표에 섞지 않는다.**
+
+- **Pure:** [extension_I/run_seed.py](../../extension_I/run_seed.py)는 같은 ready lock을 검증한 뒤 `train.execute()`를 그대로 호출하고 **학습 seed만** 바꾼다. 편집은 locked seed-1 random_add 편집 그대로다(합성 이벤트 동일, 해시 `7c05caf8…`). 세션 C·H와 같은 규칙이다. 결과는 `results/extension_I_seed<N>/`에 쓴다.
+- **Baby Products:** 공유 실행기의 `--seed`를 쓴다. 이 `--seed`는 편집 추출과 학습을 함께 바꾸므로 Pure와 규칙이 다르다(세션 C의 Baby 확장과 같다). 두 규칙의 결과를 한 표에 합치지 않는다.
+- 순서: 이 세션의 locked seed 1 → Pure seed 2, 3 → Baby seed 2, 3. 한 머신에서 한 번에 하나만 돌리며 [extension_I/run_chain.sh](../../extension_I/run_chain.sh)가 앞 단계가 `COMPLETED`일 때만 다음으로 간다.
+- 속도: 이 머신(CPU 4코어)에서 SASRec 한 epoch이 약 11분(첫 epoch 674초)이라 run 하나가 수 시간에서 하루 가까이 걸릴 수 있다. 조기 종료(최고 점수 갱신 없이 검증 5회)까지의 epoch 수는 실행 전에는 알 수 없다.
+- seed 1 run은 jemalloc을 쓴다(`LD_PRELOAD`, `MALLOC_CONF`가 `environment.json`의 `allocator_env`에 기록됨). 처음 2분 안에 한 번 재시작했고(epoch 완료 전), page fault가 10초당 약 286만 회에서 약 850회로, sys 시간이 6초에서 0초로 줄었다. 학습 설정과 코드는 같다.
