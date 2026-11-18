@@ -1,0 +1,12 @@
+[
+  {
+    "run": "uniform_prune-SASRec-s1",
+    "checkpoint": "best.pth",
+    "bytes": 2240057,
+    "sha256": "42b1dbcf4ec874bc298de773c2cf9f1563b268fd5774eb0342587ea5f04a74bd",
+    "best_epoch": 30,
+    "local_path": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/kuairand_pure/pure-v1/runs/uniform_prune-SASRec-s1/best.pth",
+    "status": "not_uploaded",
+    "note": "Local container path only; not a shared link. Raw score CSVs (random_test 15MB, standard_test 4MB, standard_valid 1MB, top50 5MB) are also runtime-only."
+  }
+]
