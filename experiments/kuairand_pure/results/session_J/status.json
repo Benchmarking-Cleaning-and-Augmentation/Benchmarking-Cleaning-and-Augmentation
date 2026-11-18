@@ -4,7 +4,7 @@
   "runs": {
     "coserec-SASRec-s1": {
       "state": "running",
-      "started": 1794824175.318576,
+      "started": 1794979688.4784505,
       "run": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/kuairand_pure/pure-v1/runs/coserec-SASRec-s1"
     }
   }

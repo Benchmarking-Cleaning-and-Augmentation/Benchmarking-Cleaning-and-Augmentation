@@ -40,3 +40,10 @@
 {"epoch": 27, "train_seconds": 516.9666392409999, "loss": 6.589465799932592}
 {"epoch": 28, "train_seconds": 490.57378733599944, "loss": 6.585318431378149}
 === restart 2026-11-18T05:26:30Z after second machine reboot (previous attempt reached epoch 28, best validation epoch 25 GAUC 0.5909); training restarts from epoch 1 ===
+{"epoch": 1, "train_seconds": 492.497114323, "loss": 7.799560342573805}
+{"epoch": 2, "train_seconds": 492.496526604, "loss": 7.309545274591114}
+{"epoch": 3, "train_seconds": 506.9674750190002, "loss": 7.03659633454253}
+{"epoch": 4, "train_seconds": 505.4115709910002, "loss": 6.926964837601716}
+{"epoch": 5, "train_seconds": 487.45154720100027, "loss": 6.863959210703163, "valid_gauc": 0.5844926137091574, "validation_seconds": 10.004703765999693, "consecutive_nonimprovements": 0}
+{"epoch": 6, "train_seconds": 493.82375236200005, "loss": 6.82483686489885}
+{"epoch": 7, "train_seconds": 511.0608514280002, "loss": 6.79711386989565}

@@ -94,7 +94,7 @@
     },
     "uniform_prune-LightGCN-s2": {
       "state": "running",
-      "started": 1794824511.7383165,
+      "started": 1794979648.5649283,
       "run": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/kuairand_pure/extra_seeds/s2/runs/uniform_prune-LightGCN-s2"
     }
   }
