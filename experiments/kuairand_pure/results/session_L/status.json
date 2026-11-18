@@ -4,7 +4,7 @@
   "runs": {
     "baseline-SASRec-s1": {
       "state": "running",
-      "started": 1794824263.1926749,
+      "started": 1794979626.848039,
       "run": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/kuairand_pure/pure-v1/runs/baseline-SASRec-s1"
     }
   }
