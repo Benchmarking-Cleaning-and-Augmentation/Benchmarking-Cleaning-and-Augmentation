@@ -3,9 +3,97 @@
   "smoke": false,
   "runs": {
     "random_add-SASRec-s1": {
-      "state": "running",
-      "started": 1794979613.6864743,
-      "run": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/kuairand_pure/pure-v1/runs/random_add-SASRec-s1"
+      "lock_sha256": "4e48c34271ac73b6314d5e84aa71adb37489d0a3e404ca457a85596e250cdc68",
+      "locked_code_commit": "86fe0d8ff6bb2a8f3350d7bfcb521f537315a59a",
+      "inputs_signature": "b7b1778dfd2c5e4c1411184af792dd1f6f41ca994a980ef1f5235f3e120f6875",
+      "dataset": "KuaiRand-Pure",
+      "protocol": "pure-v1",
+      "method": "random_add",
+      "model": "SASRec",
+      "seed": 1,
+      "smoke": false,
+      "state": "completed",
+      "started": 1794979613.6881943,
+      "code_commit": "b68e3336496b4db74d86aff47592e9d316f9621a",
+      "config_sha256": "abd633112c95d43d81aa366bd73738099e0c198863d1f9b0759d7268571e54d3",
+      "data_manifest_sha256": "76ae81c354cb5cd9900059da7f07ea05a661f97ae8b46a3b18c337a6eaaa6b90",
+      "edited_train_sha256": "7c05caf8f39f37a3092f8db5bee46e04da8cbccfc0b89657123380e40bebc5ed",
+      "weights": {
+        "status": "not_uploaded"
+      },
+      "implementation_hashes": {
+        "common.py": "7b293beba1d99527f535c67711a341761f3ba071156b6da726528b9454e6693e",
+        "evaluation.py": "b4ded4503885a81917a188841d55844ffc369771097cb9ce043eb4aa85cc8227",
+        "run_experiments.py": "d6fde598e5d62f722a9ee8de15bf6e824dc77c953d6e84cb1efb3e961e868526",
+        "apply_methods.py": "aaf66a4b19ea847a2aca39b93df453f6afa42a4e8c0f08a4a759685b367193e9",
+        "protocol_lock.py": "cf53b84646fd25dba1a74e1bfa6f85e2e2fea18476401d8781dd130263f3bac9",
+        "prepare.py": "87a14144707d50a054e900b59dbb1b81623007cc2e0218316b256f3ddc4cadae",
+        "models.py": "79853e41593798ab7791d40556588956eb6d233baad88f05b3f1087a52dc3426",
+        "validate_data.py": "987f7b819beb34b2b91c9070ace857c397f5c57faf491123195d21d6aa08f3ee",
+        "audit_results.py": "fdef8dab564fe3bbfddcd4d9a4193798fed120f822c2ed55ac261c71a1cfa2f8",
+        "train.py": "b6e8ae79480c8ac03e4d23cd8d5962c957c1fbe0a37b0ecc39cccaab2aab60b4"
+      },
+      "training_completed": true,
+      "evaluation_completed": true,
+      "edit_manifest": {
+        "method": "random_add",
+        "seed": 1,
+        "input_sha256": "549f8a3fcfdef35146371ea4ab5a9d83f0e0dec0582705d783f17974be429cdc",
+        "forbidden_pairs_sha256": "891df5673e7142aaaf3f4607a0f70a74bac4202b1352bba76a11d5af80695da5",
+        "edited_sha256": "7c05caf8f39f37a3092f8db5bee46e04da8cbccfc0b89657123380e40bebc5ed",
+        "budget": 24446,
+        "removed": 0,
+        "added": 24446,
+        "events": 513373,
+        "unique_pairs": 508009,
+        "empty_history_users": 0,
+        "active_items": 7083,
+        "timestamp_range": [
+          1649476421916,
+          1650210725783
+        ],
+        "operator": "random_add",
+        "coserec": null,
+        "timestamp_rule": "uniform inside user train span",
+        "future_inputs_read": []
+      },
+      "evaluation_input_hashes": {
+        "standard_valid": "a948c53c3f48d4dd0a1dd4bc7b3c50238176ada3d3ee93e972d8afb86b7bbda0",
+        "standard_test": "5db43bcc398d266a482603e6b49aa7b9bc56e379f2016c8b8a2eacde7bbae6eb",
+        "random_test": "7a4c3ee517b749f820476b400792f58c523bd9734284f557409ae11207914711"
+      },
+      "mapping_hashes": {
+        "users.csv": "488d615350737d8a7b9d9645c5aa784db7879bba2a813d15fc001d0a5e05b537",
+        "items.csv": "8d7092dfa535a658a74c760594d2967ec49254574de470ceeadf2864fe69e4ce",
+        "popularity.csv": "d064296e617db1d0a36fa480464d609e16129a87164302b78cf02010ca331bcd"
+      },
+      "best_epoch": 25,
+      "best_valid_gauc": 0.5908821587961883,
+      "epochs_trained": 50,
+      "exit_code": 0,
+      "finished": 1795007257.8366067,
+      "elapsed_seconds": 27644.148412942886,
+      "timings": {
+        "standard_valid": 2.0134103000018513,
+        "standard_test": 3.185605321999901,
+        "random_test": 11.371606033000717,
+        "full_vocabulary": 17.191758106000634
+      },
+      "empty_history_users": 0,
+      "peak_rss_kib": 3515640,
+      "checkpoint_sha256": "babd4cbe8d531b8c76d81c537021a3613b23972bc4f4f7002c3b5e0e793f4e41",
+      "outputs": {
+        "epochs.csv": "4caa8bc2192d1a229c39cf548a7a83973ba7b071da9b02c3aafeb6ab245620e1",
+        "metrics.json": "bf5376b400ae41968ddaeead1b565d1656263c63ac2029f0543b1a61f0348301",
+        "random_test-scores.csv.gz": "f73748c6775d8a936085628a966e67f2cd58106227155a510c4ab193d5a3ab3c",
+        "resolved_config.json": "cfe6eaba9aa8b9eb7fee015649a8c2aa0591de5ce07037c3c50e8614f0a5bf7b",
+        "standard_valid-scores.csv.gz": "0f8ab8247991692c208ccaf01db2d9cb62840b7e5561b152e22c76d7b74468ea",
+        "standard_test-scores.csv.gz": "c6b580f45424c343113bbc713a72193a77fe3838a6cfa1e9edfcc87004acd276",
+        "metrics.csv": "4a53a0c5ba496044eeba1971d883cde2e4c206baaae070e4df4d37d2c874789e",
+        "top50.csv.gz": "c8a273c7d646a15153bf49497d2acaed0c4cfbd25226841629c17bdeeabff9c1",
+        "best.pth": "babd4cbe8d531b8c76d81c537021a3613b23972bc4f4f7002c3b5e0e793f4e41"
+      }
     }
-  }
+  },
+  "state": "completed"
 }
