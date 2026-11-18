@@ -102,6 +102,10 @@ def main():
                 "allocator_env": {k: os.environ.get(k) for k in ["LD_PRELOAD", "MALLOC_CONF", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"]}})
         for backbone in a.backbones:
             name = f"random_add-{backbone}-s{a.seed}"
+            done = result_dir / f"{name}.manifest.json"
+            if not a.smoke and done.exists() and json.loads(done.read_text()).get("state") == "completed":
+                print("SKIP already completed", name, flush=True)   # resume after a machine restart
+                continue
             run = RUNTIME / ("extension_smoke" if a.smoke else "extension") / name
             logpath = (result_dir / f"{name}.log.txt") if not a.smoke else (RUNTIME / f"{name}.smoke.log.txt")
             logpath.parent.mkdir(parents=True, exist_ok=True)

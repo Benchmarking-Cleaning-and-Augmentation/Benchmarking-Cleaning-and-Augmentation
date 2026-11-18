@@ -40,3 +40,6 @@
 {"epoch": 27, "train_seconds": 516.9666392409999, "loss": 6.589465799932592}
 {"epoch": 28, "train_seconds": 490.57378733599944, "loss": 6.585318431378149}
 === restart 2026-11-18T05:26:30Z after second machine reboot (previous attempt reached epoch 28, best validation epoch 25 GAUC 0.5909); training restarts from epoch 1 ===
+{"epoch": 1, "train_seconds": 492.497114323, "loss": 7.799560342573805}
+{"epoch": 2, "train_seconds": 492.496526604, "loss": 7.309545274591114}
+{"epoch": 3, "train_seconds": 506.9674750190002, "loss": 7.03659633454253}

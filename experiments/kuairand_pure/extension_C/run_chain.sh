@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Session C seed extension, strictly one training at a time on this machine:
 #   wait for the locked Pure seed 1 queue -> Pure random_add BPR/LightGCN seeds 2, 3 -> Baby random_add BPR/LightGCN seeds 2, 3.
-# Stops at the first failure. Usage: run_chain.sh <pid of the running locked Pure shard C queue>
+# Stops at the first failure. Resumable: completed runs are skipped, so after a machine restart just run it again.
+# Usage: run_chain.sh <pid of the running locked Pure shard C queue | 0 when no queue is running>
 set -u
 cd "$(dirname "$0")/../../.."
 QUEUE_PID="${1:?pid of the running Pure shard C queue}"
@@ -10,7 +11,7 @@ LOG=runs/kuairand_pure/pure-v1/chain-C.log
 mkdir -p "$(dirname "$LOG")"
 log() { echo "$(date -u +%FT%TZ) $*" | tee -a "$LOG"; }
 log "chain start; waiting for Pure queue pid $QUEUE_PID"
-while kill -0 "$QUEUE_PID" 2>/dev/null; do sleep 60; done
+[ "$QUEUE_PID" != 0 ] && while kill -0 "$QUEUE_PID" 2>/dev/null; do sleep 60; done
 for m in BPR LightGCN; do
   grep -q "^COMPLETED random_add-$m-s1" runs/kuairand_pure/queue-C.log || { log "Pure seed 1 $m did not complete; chain stops"; exit 1; }
 done
