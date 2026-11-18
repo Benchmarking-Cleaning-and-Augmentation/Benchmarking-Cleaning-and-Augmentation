@@ -8,7 +8,7 @@
   "model": "SASRec",
   "seed": 1,
   "smoke": false,
-  "state": "scored",
+  "state": "completed",
   "started": 1794979639.5443418,
   "code_commit": "6d86d9d038ccd3f2c71f76bbb5dbfb3da87ed325",
   "config_sha256": "abd633112c95d43d81aa366bd73738099e0c198863d1f9b0759d7268571e54d3",
@@ -30,7 +30,7 @@
     "train.py": "b6e8ae79480c8ac03e4d23cd8d5962c957c1fbe0a37b0ecc39cccaab2aab60b4"
   },
   "training_completed": true,
-  "evaluation_completed": false,
+  "evaluation_completed": true,
   "edit_manifest": {
     "method": "uniform_prune",
     "seed": 1,
@@ -65,5 +65,28 @@
   },
   "best_epoch": 30,
   "best_valid_gauc": 0.5905761259014015,
-  "epochs_trained": 55
+  "epochs_trained": 55,
+  "exit_code": 0,
+  "finished": 1795003353.3851337,
+  "elapsed_seconds": 23713.840792417526,
+  "timings": {
+    "standard_valid": 1.9203927720009233,
+    "standard_test": 2.228350486999261,
+    "random_test": 8.510727019001934,
+    "full_vocabulary": 12.964382780999586
+  },
+  "empty_history_users": 2,
+  "peak_rss_kib": 3484592,
+  "checkpoint_sha256": "42b1dbcf4ec874bc298de773c2cf9f1563b268fd5774eb0342587ea5f04a74bd",
+  "outputs": {
+    "epochs.csv": "bcfbddef8708ebba752b4d3051b5aa7c146d79516e75ae4b1c4bc559e497dbf0",
+    "metrics.json": "4fa3076c1de3860aa467ba8e373b7c9721c96282871fea2c9dedee502ee249b2",
+    "random_test-scores.csv.gz": "7c4eb0290e5f26a800f304bdf3b83e2a45fd744375b2d2b70e522a4673f968bb",
+    "resolved_config.json": "cfe6eaba9aa8b9eb7fee015649a8c2aa0591de5ce07037c3c50e8614f0a5bf7b",
+    "standard_valid-scores.csv.gz": "2ed0690a1b8a3790e21f06c9205b30c763133509e086d525369e142d0652aba1",
+    "standard_test-scores.csv.gz": "94f0d45cd92a9e494fe78dcb54168f6659c372fa89d1320bf1b387289991cdbe",
+    "metrics.csv": "10996f81c340b6f0f27e8f198304e7acb9695708ddcc4986e92903dda0646894",
+    "top50.csv.gz": "fa5186010b8f621545ea948d504271ad97423eaf8a86342a56e9f4a328e99e64",
+    "best.pth": "42b1dbcf4ec874bc298de773c2cf9f1563b268fd5774eb0342587ea5f04a74bd"
+  }
 }
