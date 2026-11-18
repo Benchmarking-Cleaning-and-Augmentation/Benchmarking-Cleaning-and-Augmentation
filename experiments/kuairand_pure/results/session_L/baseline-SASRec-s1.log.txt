@@ -36,3 +36,5 @@
 {"epoch": 36, "train_seconds": 487.716034254001, "loss": 6.309999566173374}
 {"epoch": 37, "train_seconds": 510.1327415279993, "loss": 6.310176554345865}
 {"epoch": 38, "train_seconds": 515.7233731889974, "loss": 6.308054315803832}
+{"epoch": 39, "train_seconds": 480.4544250370018, "loss": 6.303253214871589}
+{"epoch": 40, "train_seconds": 491.8507967459991, "loss": 6.305113418461497, "valid_gauc": 0.5904507248112965, "validation_seconds": 8.573376496999117, "consecutive_nonimprovements": 1}
