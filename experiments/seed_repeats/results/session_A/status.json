@@ -1,5 +1,5 @@
 {
-  "state": "running",
+  "state": "completed",
   "scope": "A baseline BPR/LightGCN",
   "additional_planned": 8,
   "reused_seed1": 4,
@@ -68,22 +68,35 @@
       "method": "baseline",
       "model": "LightGCN",
       "seed": 2,
-      "state": "queued"
+      "state": "completed",
+      "started": 1794814214.0278485,
+      "exit_code": 0,
+      "elapsed_seconds": 23606.407043218613,
+      "finished": 1794837820.4352684
     },
     "baby_products/baseline-BPR-s3": {
       "dataset": "baby_products",
       "method": "baseline",
       "model": "BPR",
       "seed": 3,
-      "state": "queued"
+      "state": "completed",
+      "started": 1794837837.9751132,
+      "exit_code": 0,
+      "elapsed_seconds": 1451.4632449150085,
+      "finished": 1794839289.4390178
     },
     "baby_products/baseline-LightGCN-s3": {
       "dataset": "baby_products",
       "method": "baseline",
       "model": "LightGCN",
       "seed": 3,
-      "state": "queued"
+      "state": "completed",
+      "started": 1794839302.8821611,
+      "exit_code": 0,
+      "elapsed_seconds": 26302.37805199623,
+      "finished": 1794865605.2608964
     }
   },
-  "current": "baby_products/baseline-BPR-s2"
+  "current": null,
+  "additional_completed": 8
 }
