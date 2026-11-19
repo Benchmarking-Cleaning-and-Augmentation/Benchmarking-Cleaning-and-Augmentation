@@ -21,3 +21,18 @@ seed 3개는 uniform_prune 편집 표본과 모델 초기화·음성 샘플링�
 ## 다른 세션의 확장 도구와의 관계
 
 C·G·H 등 다른 세션도 같은 이유로 seed 확장 도구를 올렸다(`experiments/kuairand_pure/extension_*/`, `seed_extension/make_seed_copy.py`). 도구마다 구현이 달라, 같은 seed라도 편집 표본·초기화가 다른 세션과 같다고 가정하지 않는다. 표로 합치기 전에 편집 train 해시와 seed가 모델 초기화·음성 샘플링에 쓰이는 방식이 일치하는지 대조해야 한다. 이 디렉터리는 E의 uniform_prune 전용으로만 쓴다.
+
+## 결과 (session E, uniform_prune, 3 seed)
+
+seed 1은 locked 큐(`../kuairand_pure/results/session_E/`)의 결과이고, seed 2·3만 이 폴더의 결과입니다. 최적 epoch는 valid GAUC 기준입니다.
+
+| 백본 | seed | 최적 epoch | 학습 epoch 수 | 최적 valid GAUC |
+|---|---:|---:|---:|---:|
+| BPR | 1 | 95 | 120 | 0.5870 |
+| BPR | 2 | 65 | 90 | 0.5842 |
+| BPR | 3 | 70 | 95 | 0.5874 |
+| LightGCN | 1 | 85 | 110 | 0.5817 |
+| LightGCN | 2 | 200 | 225 | 0.5849 |
+| LightGCN | 3 | 20 | 45 | 0.5781 |
+
+LightGCN은 seed마다 최적 epoch가 크게 다릅니다. seed 2·3은 protocol-lock 밖의 결과이므로 pure-v1 18-run 표에 합치지 않습니다.
