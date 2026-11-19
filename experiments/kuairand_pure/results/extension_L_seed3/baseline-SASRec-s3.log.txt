@@ -89,3 +89,4 @@
 {"epoch": 89, "train_seconds": 446.7403664529993, "loss": 6.2448803359023}
 {"epoch": 90, "train_seconds": 435.45980081599555, "loss": 6.243840467048668, "valid_gauc": 0.5915907975368342, "validation_seconds": 7.831982118994347, "consecutive_nonimprovements": 1}
 {"epoch": 91, "train_seconds": 444.6679137409956, "loss": 6.245619562572076}
+{"epoch": 92, "train_seconds": 439.5697765619989, "loss": 6.242698255375061}
