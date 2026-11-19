@@ -9,7 +9,7 @@
   "model": "SASRec",
   "seed": 3,
   "smoke": false,
-  "state": "scored",
+  "state": "completed",
   "started": 1795049128.942301,
   "code_commit": "9ec79c9f3bab6e32898d2c93b38d3ecb59c4d2da",
   "config_sha256": "abd633112c95d43d81aa366bd73738099e0c198863d1f9b0759d7268571e54d3",
@@ -31,7 +31,7 @@
     "train.py": "b6e8ae79480c8ac03e4d23cd8d5962c957c1fbe0a37b0ecc39cccaab2aab60b4"
   },
   "training_completed": true,
-  "evaluation_completed": false,
+  "evaluation_completed": true,
   "edit_manifest": {
     "method": "uniform_prune",
     "seed": 1,
@@ -67,5 +67,28 @@
   "best_epoch": 70,
   "best_valid_gauc": 0.5918741619173467,
   "epochs_trained": 95,
+  "exit_code": 0,
+  "finished": 1795092125.7219517,
+  "elapsed_seconds": 42996.77965116501,
+  "timings": {
+    "standard_valid": 0.9999698350002291,
+    "standard_test": 2.8140592409981764,
+    "random_test": 9.891494201001478,
+    "full_vocabulary": 15.145903099000861
+  },
+  "empty_history_users": 2,
+  "peak_rss_kib": 3513412,
+  "checkpoint_sha256": "e0e9559a8b0a0dc73799fca12f0e8ca36c19ae79e5e277fe4c674a7a5e009201",
+  "outputs": {
+    "epochs.csv": "bacbbaaf5a0fce12bb9d8444a6129ab33d2ffe13d10305cdc05424d5577b327e",
+    "metrics.json": "0f1f0d0e76875d3ce70e77f24f96577996ffdfbd3272180dbc07f57a6e0bcaf0",
+    "random_test-scores.csv.gz": "bc68a2a8cadf0bedfc68073f93aa778624144237b6c637c25689e5e5ae3f8634",
+    "resolved_config.json": "426c37c871bde4a65aa2643cf0ba594e5d3d5ab5fa620b353290836a0ff31f40",
+    "standard_valid-scores.csv.gz": "cbfacaf5c3fa220e994b385908dc3eb61138c32f9c785e625179601f8432f137",
+    "standard_test-scores.csv.gz": "ffd708633371a462d63ff893d8a14517e94766bc3375693c1e3aeec44313d94d",
+    "metrics.csv": "df120046d4a341e81397daf0ede573fb5d816702f413ebf371e4b2df47a51682",
+    "top50.csv.gz": "599408839a3a2e42e204af4315d59e85170ac4a5d359d362e190e621fc4dc8b8",
+    "best.pth": "e0e9559a8b0a0dc73799fca12f0e8ca36c19ae79e5e277fe4c674a7a5e009201"
+  },
   "extension": "G extension run: not one of the 18 locked pure-v1 runs. Same locked code, inputs and config except the training seed; relabelled from train.execute()'s literal seed=1."
 }
