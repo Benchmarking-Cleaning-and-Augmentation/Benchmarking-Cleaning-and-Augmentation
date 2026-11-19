@@ -66,6 +66,6 @@ lock `4e48c342…`, 잠금 코드 커밋 `86fe0d8f…`, 입력 서명 `b7b1778d�
 - 공통 `prepare.py`와 `apply_methods.py`를 돌려 lock의 입력 해시 26개를 모두 재현했습니다(불일치 0).
 - 시간 경계: 원본 `date`는 UTC+8 기준 `time_ms`와 99.2%만 일치하고, train과 valid 경계에서 `time_ms`가 겹칩니다(A의 lock 문서에 기록된 사항). `date`를 기준으로 그대로 따랐습니다.
 
-## 이 결과와 별도로 진행 중인 것 (락 밖)
+## 이 결과와 별도로 끝난 것 (락 밖)
 
-같은 머신에서 학습 seed 2, 3 확장(`seed_extension/run_seed_extension.py --session K --seeds 2 3`)이 이어서 진행됩니다. 이는 protocol-lock과 L 검증 밖이고 `extension_K_seed*` 폴더에 따로 저장되며, **이 18개 표나 위 결과에 합치지 않습니다.**
+같은 머신에서 학습 seed 2, 3 확장(`seed_extension/run_seed_extension.py --session K`)을 마쳤습니다. 결과는 [../extension_K_seed2/](../extension_K_seed2/README.md), [../extension_K_seed3/](../extension_K_seed3/README.md)에 있고 둘 다 `completed`입니다. 이는 protocol-lock과 L 검증 밖이며, **이 18개 표나 위 결과에 합치지 않습니다.**
