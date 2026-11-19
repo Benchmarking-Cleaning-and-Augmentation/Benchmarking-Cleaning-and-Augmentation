@@ -23,3 +23,6 @@
 {"epoch": 23, "train_seconds": 458.70714460199815, "loss": 6.365193216006098}
 {"epoch": 24, "train_seconds": 456.34147450999444, "loss": 6.359927161548018}
 {"epoch": 25, "train_seconds": 463.01759247299924, "loss": 6.353930168953376, "valid_gauc": 0.5887760300203352, "validation_seconds": 7.824634516997321, "consecutive_nonimprovements": 0}
+{"epoch": 26, "train_seconds": 451.57631621199835, "loss": 6.351151940861915}
+{"epoch": 27, "train_seconds": 464.8349892150072, "loss": 6.344476738027563}
+{"epoch": 28, "train_seconds": 473.4453708700021, "loss": 6.341725788565096}
