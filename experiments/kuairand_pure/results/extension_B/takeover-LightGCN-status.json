@@ -1,0 +1,25 @@
+{
+  "scope": "KuaiRand-Pure only; random_drop x LightGCN x training seeds 1,2,3",
+  "owner": "session A takeover from B, requested by user",
+  "edit_seed": 1,
+  "planned_runs": 3,
+  "completed_runs": 0,
+  "state": "running",
+  "runs": {
+    "random_drop-LightGCN-s1": {
+      "state": "running",
+      "started": 1795126236.6872177,
+      "seed": 1
+    },
+    "random_drop-LightGCN-s2": {
+      "state": "queued",
+      "seed": 2
+    },
+    "random_drop-LightGCN-s3": {
+      "state": "queued",
+      "seed": 3
+    }
+  },
+  "base_lock_sha256": "4e48c34271ac73b6314d5e84aa71adb37489d0a3e404ca457a85596e250cdc68",
+  "current": "random_drop-LightGCN-s1"
+}

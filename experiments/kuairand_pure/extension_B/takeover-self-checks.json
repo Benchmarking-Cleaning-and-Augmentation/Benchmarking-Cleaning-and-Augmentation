@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "tests": "2 passed in 5.95s",
+  "checks": [
+    "LightGCN effective seeds 1/2/3 and manifest/CSV labels",
+    "same seed 2 reproduces weights",
+    "different training seeds yield different weights",
+    "fixed evaluation inputs and support",
+    "adapter restores original functions",
+    "Pure/LightGCN-only runtime paths"
+  ],
+  "original_full_lock_verify": "passed with all canonical data/edit inputs; ready=true"
+}
