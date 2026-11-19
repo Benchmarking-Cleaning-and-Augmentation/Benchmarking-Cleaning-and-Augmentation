@@ -42,7 +42,7 @@ for s in 2 3; do
   log "pure seed $s completed"
 done
 
-for s in 2 3; do
+for s in 2  ; do
   if ! grep -qs "^COMPLETED coserec-5pct-SASRec-s$s" "runs/baby_products/queue-J-s$s.log"; then
     log "START baby coserec SASRec seed $s"
     $PY experiments/baby_products/apply_methods.py --seed "$s" --methods coserec >> "$LOG" 2>&1 || { log "FAILED baby intervention seed $s"; exit 1; }
