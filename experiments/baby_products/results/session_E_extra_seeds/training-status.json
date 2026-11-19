@@ -10,5 +10,17 @@
     "exit_code": 0,
     "started": 1794991378.3506882,
     "finished": 1795018098.144509
+  },
+  "uniform_prune-5pct-BPR-s3": {
+    "state": "completed",
+    "exit_code": 0,
+    "started": 1795018098.313319,
+    "finished": 1795020556.001086
+  },
+  "uniform_prune-5pct-LightGCN-s3": {
+    "state": "completed",
+    "exit_code": 0,
+    "started": 1795020556.0024726,
+    "finished": 1795046869.5970325
   }
 }
