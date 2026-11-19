@@ -1,6 +1,6 @@
-# B · Pure 3 training seeds → Baby 추가 2 training seeds
+# B · KuaiRand-Pure만 3 training seeds
 
-2026-11-16 사용자 요청 순서: 세션 B의 random_drop × BPR·LightGCN만 Pure seed 1·2·3을 마친 뒤 Baby Products seed 2·3을 실행한다. Baby seed 1 완료 결과는 재실행하지 않는다. 총 새 학습은 Pure 6회 + Baby 4회다.
+현재 사용자 지시: 이 세션은 **KuaiRand-Pure의 random_drop × BPR·LightGCN, 학습 seed 1·2·3 총 6회만** 담당한다. Baby Products 추가 seed 2·3은 다른 세션에 이관했다. B의 배치 큐는 Baby 실행·게시 단계를 포함하지 않는다.
 
 ## seed 범위와 provenance
 
@@ -9,7 +9,7 @@
 - Pure seed 1: 원래 `run_experiments.py --shard B`를 사용하고 `results/session_B/`에 저장.
 - Pure seed 2·3: L 확장과 같은 세 가지 교체(resolved_config RNG seed, 저장 manifest seed, metrics CSV seed)를 적용하되 원래 `train.execute`·모델·평가 함수를 그대로 호출. `results/extension_B/`와 별도 runtime 경로를 사용한다. base lock은 코드·패키지·L 검증·전체 입력까지 원래 verify로 검사한다. 확장 wrapper는 원래 L 리뷰의 서명 대상이라고 주장하지 않는다.
 - effective resolved_config와 seed_requested/edit_seed/adapter SHA를 저장해 template config의 원래 seed=1과 실제 학습 seed를 구분한다.
-- Baby seed 2·3: 완료된 seed-1 random_drop 입력 해시를 확인하고 고정 학습·평가 스크립트를 새 run 디렉터리에서 호출한다. seed-1 원본 manifest/결과는 수정하지 않는다. 출력 manifest와 지표의 seed는 학습 seed, edit_seed는 1이다.
+- `run_baby_seed.py`는 다른 세션에 전달한 기존 독립 실행기라 보존한다. 현재 B Pure 큐에서는 호출하지 않는다.
 - `equivalence.json`은 BPR의 동일 seed-1 2-epoch smoke에서 원래 실행과 확장을 비교한 증거다. 최종 학습 결과나 독립 L 리뷰는 아니다.
 
 ## 입력 재현 장애물
@@ -31,6 +31,6 @@ B의 AMD EPYC 환경에서 공통 prepare/apply_methods 실행 후 **모든 데�
 .venv/bin/python experiments/kuairand_pure/extension_B/run_batch.py --wait-for-inputs
 ```
 
-두 번째 명령은 전체 Pure lock verify가 통과할 때까지 대기한 뒤에만 학습한다. 그 후 Pure s1 → s2 → s3 → Baby s2 → s3 순서로 진행하며 각 seed 안에서는 BPR → LightGCN이다. 학습·평가 실패 시 후속 단계는 실행하지 않는다. 이 머신에서 동시에 다른 학습을 실행하지 않는다. 대기 상태와 최종 상태는 `runs/kuairand_pure/session_B_batch/status.json`에 기록한다. 대기는 학습 시작이 아니다.
+두 번째 명령은 전체 Pure lock verify가 통과할 때까지 대기한 뒤에만 학습한다. 그 후 Pure s1 → s2 → s3 순서로만 진행하며 각 seed 안에서는 BPR → LightGCN이다. 학습·평가 실패 시 후속 단계는 실행하지 않는다. 이 머신에서 동시에 다른 학습을 실행하지 않는다. 대기 상태와 최종 상태는 `runs/kuairand_pure/session_B_batch/status.json`에 기록한다. 대기는 학습 시작이 아니다.
 
-전 단계 성공 후 작은 결과·manifest·상태·텍스트 로그를 지정된 세 결과 디렉터리에서만 커밋·푸시한다. 푸시 실패는 학습 실패와 구분해 publication=needs_attention으로 기록한다.
+전 단계 성공 후 작은 결과·manifest·상태·텍스트 로그를 Pure의 session_B·extension_B 두 결과 디렉터리에서만 커밋·푸시한다. 푸시 실패는 학습 실패와 구분해 publication=needs_attention으로 기록한다.
