@@ -75,3 +75,4 @@
 {"epoch": 75, "train_seconds": 509.8011746310076, "loss": 6.499647932724581, "valid_gauc": 0.5886085878091957, "validation_seconds": 10.056038298003841, "consecutive_nonimprovements": 4}
 {"epoch": 76, "train_seconds": 478.5774591609952, "loss": 6.499997674339267}
 {"epoch": 77, "train_seconds": 461.6603742449952, "loss": 6.498904175204308}
+=== restart 2026-11-19T01:10:01Z after container restart (attempt 1 reached epoch 77, best epoch 55 GAUC 0.5917, no resume state); attempt 2 uses the resumable trainer (extension_I/resume_fit.py) and restarts from epoch 1; attempt-1 epochs kept in random_add-SASRec-s2.attempt1-container-restart.epochs.csv ===
