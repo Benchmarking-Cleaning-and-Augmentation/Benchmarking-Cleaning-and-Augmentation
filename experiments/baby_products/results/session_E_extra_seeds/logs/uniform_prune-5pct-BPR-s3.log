@@ -1,0 +1,107 @@
+RecBole 1.2.1 shims applied -> numpy 2.5.4: restored 22 removed alias(es) | scipy 1.18.1: restored dok_matrix._update
+pandas 3.1.1: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+command line args [--data /home/user/Benchmarking-Cleaning-and-Augmentation/data/amazon_baby_products --run /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/uniform_prune-5pct-BPR-s3 --backbone BPR --seed 3 --topk 50 --config /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/code/method_coserec/config/bpr.yaml --device cpu --eval_step 5 --stopping_step 4] will not be used in RecBole
+/home/user/Benchmarking-Cleaning-and-Augmentation/.venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:648: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/docs/dev/user_guide/migration.html#copy-on-write-cow
+  feat[field].fillna(value=0, inplace=True)
+/home/user/Benchmarking-Cleaning-and-Augmentation/.venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:650: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/docs/dev/user_guide/migration.html#copy-on-write-cow
+  feat[field].fillna(value=feat[field].mean(), inplace=True)
+/home/user/Benchmarking-Cleaning-and-Augmentation/.venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:2202: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:208.)
+  new_data[k] = torch.LongTensor(value)
+18 Nov 16:08    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'uniform', 'sample_num': 1, 'alpha': 1.0, 'dynamic': False, 'candidate_num': 0}]
+18 Nov 16:08    INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+/home/user/Benchmarking-Cleaning-and-Augmentation/.venv/lib/python3.12/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler(enabled=self.enable_scaler)
+18 Nov 16:08    INFO  epoch 0 training [time: 21.41s, train loss: 301.1013]
+18 Nov 16:09    INFO  epoch 1 training [time: 21.69s, train loss: 245.5980]
+18 Nov 16:09    INFO  epoch 2 training [time: 19.96s, train loss: 165.9045]
+18 Nov 16:09    INFO  epoch 3 training [time: 19.06s, train loss: 135.9577]
+18 Nov 16:10    INFO  epoch 4 training [time: 19.82s, train loss: 122.5414]
+18 Nov 16:13    INFO  epoch 4 evaluating [time: 170.78s, valid_score: 0.014100]
+18 Nov 16:13    INFO  valid result: 
+ndcg@20 : 0.0141
+18 Nov 16:13    INFO  Saving current: /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/uniform_prune-5pct-BPR-s3/recbole_ckpt/BPR-Nov-18-2026_16-08-34.pth
+18 Nov 16:13    INFO  epoch 5 training [time: 20.90s, train loss: 112.9953]
+18 Nov 16:13    INFO  epoch 6 training [time: 18.71s, train loss: 105.1239]
+18 Nov 16:14    INFO  epoch 7 training [time: 18.65s, train loss: 97.5803]
+18 Nov 16:14    INFO  epoch 8 training [time: 20.06s, train loss: 90.1279]
+18 Nov 16:14    INFO  epoch 9 training [time: 21.52s, train loss: 83.4097]
+18 Nov 16:17    INFO  epoch 9 evaluating [time: 171.07s, valid_score: 0.014700]
+18 Nov 16:17    INFO  valid result: 
+ndcg@20 : 0.0147
+18 Nov 16:17    INFO  Saving current: /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/uniform_prune-5pct-BPR-s3/recbole_ckpt/BPR-Nov-18-2026_16-08-34.pth
+18 Nov 16:17    INFO  epoch 10 training [time: 17.17s, train loss: 76.7746]
+18 Nov 16:18    INFO  epoch 11 training [time: 18.56s, train loss: 70.4236]
+18 Nov 16:18    INFO  epoch 12 training [time: 19.59s, train loss: 64.2463]
+18 Nov 16:18    INFO  epoch 13 training [time: 18.91s, train loss: 58.4059]
+18 Nov 16:19    INFO  epoch 14 training [time: 20.23s, train loss: 53.3013]
+18 Nov 16:22    INFO  epoch 14 evaluating [time: 174.72s, valid_score: 0.015000]
+18 Nov 16:22    INFO  valid result: 
+ndcg@20 : 0.015
+18 Nov 16:22    INFO  Saving current: /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/uniform_prune-5pct-BPR-s3/recbole_ckpt/BPR-Nov-18-2026_16-08-34.pth
+18 Nov 16:22    INFO  epoch 15 training [time: 19.14s, train loss: 48.3567]
+18 Nov 16:22    INFO  epoch 16 training [time: 20.58s, train loss: 43.9187]
+18 Nov 16:23    INFO  epoch 17 training [time: 19.73s, train loss: 39.8538]
+18 Nov 16:23    INFO  epoch 18 training [time: 20.69s, train loss: 36.2362]
+18 Nov 16:23    INFO  epoch 19 training [time: 18.99s, train loss: 32.8779]
+18 Nov 16:26    INFO  epoch 19 evaluating [time: 169.22s, valid_score: 0.015300]
+18 Nov 16:26    INFO  valid result: 
+ndcg@20 : 0.0153
+18 Nov 16:26    INFO  Saving current: /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/uniform_prune-5pct-BPR-s3/recbole_ckpt/BPR-Nov-18-2026_16-08-34.pth
+18 Nov 16:26    INFO  epoch 20 training [time: 18.83s, train loss: 30.0234]
+18 Nov 16:27    INFO  epoch 21 training [time: 18.35s, train loss: 27.4139]
+18 Nov 16:27    INFO  epoch 22 training [time: 18.36s, train loss: 25.0142]
+18 Nov 16:27    INFO  epoch 23 training [time: 17.82s, train loss: 23.1129]
+18 Nov 16:28    INFO  epoch 24 training [time: 20.02s, train loss: 21.1078]
+18 Nov 16:31    INFO  epoch 24 evaluating [time: 174.63s, valid_score: 0.015200]
+18 Nov 16:31    INFO  valid result: 
+ndcg@20 : 0.0152
+18 Nov 16:31    INFO  epoch 25 training [time: 18.09s, train loss: 19.5463]
+18 Nov 16:31    INFO  epoch 26 training [time: 19.88s, train loss: 17.9934]
+18 Nov 16:32    INFO  epoch 27 training [time: 20.16s, train loss: 16.8480]
+18 Nov 16:32    INFO  epoch 28 training [time: 19.62s, train loss: 15.4648]
+18 Nov 16:32    INFO  epoch 29 training [time: 19.78s, train loss: 14.4893]
+18 Nov 16:35    INFO  epoch 29 evaluating [time: 160.82s, valid_score: 0.014900]
+18 Nov 16:35    INFO  valid result: 
+ndcg@20 : 0.0149
+18 Nov 16:35    INFO  epoch 30 training [time: 18.53s, train loss: 13.4316]
+18 Nov 16:36    INFO  epoch 31 training [time: 19.53s, train loss: 12.6162]
+18 Nov 16:36    INFO  epoch 32 training [time: 18.94s, train loss: 11.8050]
+18 Nov 16:36    INFO  epoch 33 training [time: 19.90s, train loss: 11.0801]
+18 Nov 16:37    INFO  epoch 34 training [time: 20.12s, train loss: 10.4003]
+18 Nov 16:39    INFO  epoch 34 evaluating [time: 166.05s, valid_score: 0.014800]
+18 Nov 16:39    INFO  valid result: 
+ndcg@20 : 0.0148
+18 Nov 16:40    INFO  epoch 35 training [time: 20.59s, train loss: 9.8009]
+18 Nov 16:40    INFO  epoch 36 training [time: 18.75s, train loss: 9.3179]
+18 Nov 16:40    INFO  epoch 37 training [time: 17.10s, train loss: 8.8357]
+18 Nov 16:41    INFO  epoch 38 training [time: 18.98s, train loss: 8.3372]
+18 Nov 16:41    INFO  epoch 39 training [time: 19.17s, train loss: 8.0398]
+18 Nov 16:44    INFO  epoch 39 evaluating [time: 185.01s, valid_score: 0.014700]
+18 Nov 16:44    INFO  valid result: 
+ndcg@20 : 0.0147
+18 Nov 16:44    INFO  epoch 40 training [time: 18.55s, train loss: 7.5790]
+18 Nov 16:45    INFO  epoch 41 training [time: 18.21s, train loss: 7.1073]
+18 Nov 16:45    INFO  epoch 42 training [time: 18.97s, train loss: 6.9123]
+18 Nov 16:45    INFO  epoch 43 training [time: 19.86s, train loss: 6.5519]
+18 Nov 16:45    INFO  epoch 44 training [time: 17.07s, train loss: 6.2828]
+18 Nov 16:48    INFO  epoch 44 evaluating [time: 159.37s, valid_score: 0.014400]
+18 Nov 16:48    INFO  valid result: 
+ndcg@20 : 0.0144
+18 Nov 16:48    INFO  Finished training, best eval result in epoch 19
+restored the best validation epoch (19) from BPR-Nov-18-2026_16-08-34.pth
+top-50 lists for 150777 users -> /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/uniform_prune-5pct-BPR-s3/topk.csv
+best validation NDCG@20: 0.0153
+                 run_name backbone        method  seed  recall@10  ndcg@10    arp@10  gini@10  coverage@10  tail_recall@10  recall@20  ndcg@20    arp@20  gini@20  coverage@20  tail_recall@20  recall@50  ndcg@50   arp@50  gini@50  coverage@50  tail_recall@50
+uniform_prune-5pct-BPR-s3      BPR uniform_prune     3     0.0192   0.0097 1443.8274   0.9937       0.2577          0.0004     0.0315   0.0128 1235.9914   0.9910       0.3713          0.0008     0.0607   0.0185 969.0886   0.9855       0.5644          0.0020
+
+appended to /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/results/uniform_prune-5pct-BPR-s3.csv (1 rows total)
