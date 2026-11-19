@@ -3,13 +3,16 @@
   "owner": "session A takeover from B, requested by user",
   "edit_seed": 1,
   "planned_runs": 3,
-  "completed_runs": 0,
+  "completed_runs": 1,
   "state": "running",
   "runs": {
     "random_drop-LightGCN-s1": {
-      "state": "running",
-      "started": 1795126236.6872177,
-      "seed": 1
+      "state": "completed",
+      "seed": 1,
+      "exit_code": 0,
+      "best_epoch": 130,
+      "epochs_trained": 155,
+      "elapsed_seconds": 5190.173569440842
     },
     "random_drop-LightGCN-s2": {
       "state": "queued",

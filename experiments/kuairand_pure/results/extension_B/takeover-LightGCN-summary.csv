@@ -1,0 +1,2 @@
+seed,best_epoch,epochs_trained,standard_test_GAUC,random_test_GAUC,elapsed_seconds
+1,130,155,0.5726831696085113,0.6216407655051343,5190.173569440842
