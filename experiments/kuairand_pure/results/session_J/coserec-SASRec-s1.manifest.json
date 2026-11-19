@@ -8,9 +8,9 @@
   "model": "SASRec",
   "seed": 1,
   "smoke": false,
-  "state": "running",
-  "started": 1794802094.716106,
-  "code_commit": "6587313301d4c9895b78305e6d3c51d0026a9d69",
+  "state": "completed",
+  "started": 1794979688.4797804,
+  "code_commit": "c3798a19c17e6384107f3268cfe40003017044c3",
   "config_sha256": "abd633112c95d43d81aa366bd73738099e0c198863d1f9b0759d7268571e54d3",
   "data_manifest_sha256": "76ae81c354cb5cd9900059da7f07ea05a661f97ae8b46a3b18c337a6eaaa6b90",
   "edited_train_sha256": "407fefd66947261367216719fa3c1039f6bd1e20af04094cc1f0252a391f01d5",
@@ -29,8 +29,8 @@
     "audit_results.py": "fdef8dab564fe3bbfddcd4d9a4193798fed120f822c2ed55ac261c71a1cfa2f8",
     "train.py": "b6e8ae79480c8ac03e4d23cd8d5962c957c1fbe0a37b0ecc39cccaab2aab60b4"
   },
-  "training_completed": false,
-  "evaluation_completed": false,
+  "training_completed": true,
+  "evaluation_completed": true,
   "edit_manifest": {
     "method": "coserec",
     "seed": 1,
@@ -67,5 +67,31 @@
     "users.csv": "488d615350737d8a7b9d9645c5aa784db7879bba2a813d15fc001d0a5e05b537",
     "items.csv": "8d7092dfa535a658a74c760594d2967ec49254574de470ceeadf2864fe69e4ce",
     "popularity.csv": "d064296e617db1d0a36fa480464d609e16129a87164302b78cf02010ca331bcd"
+  },
+  "best_epoch": 40,
+  "best_valid_gauc": 0.5920788390975291,
+  "epochs_trained": 65,
+  "exit_code": 0,
+  "finished": 1795017082.176466,
+  "elapsed_seconds": 37393.696686029434,
+  "timings": {
+    "standard_valid": 1.766746809000324,
+    "standard_test": 3.821213096001884,
+    "random_test": 12.619036416996096,
+    "full_vocabulary": 18.42062014900148
+  },
+  "empty_history_users": 0,
+  "peak_rss_kib": 3588852,
+  "checkpoint_sha256": "59aa4d861e5cbac59da4aa5f9ea091e7dc0a8384cfc86b9f6dcba88aaf734263",
+  "outputs": {
+    "epochs.csv": "f37abb119363bcd3a60ae813485444180063fb7760f7713838d9681197e6b0bd",
+    "metrics.json": "63bfe39b25ab8998df2ef4657ce0e465e5525d418ed45622e5861da7d7eb69da",
+    "random_test-scores.csv.gz": "9105284a60835bb475287e1fd2532982322a10dafe4f8c2dd903a152a4b731f2",
+    "resolved_config.json": "cfe6eaba9aa8b9eb7fee015649a8c2aa0591de5ce07037c3c50e8614f0a5bf7b",
+    "standard_valid-scores.csv.gz": "cc8d6da1030391673e45f02f5f461ed0434752771802cee95e5003f33e46b0e7",
+    "standard_test-scores.csv.gz": "af70b2b84459d3bbb22202fdccec765f66405b40b8d2a6bd89bca091cea03a09",
+    "metrics.csv": "5caa94750749024f910b872b0a99cbe84ddc589b5f4251c4bcd2e10aea7a7cbb",
+    "top50.csv.gz": "e44fbda540650b5eb5dd017ba80de6a763b269f4f748a83ee0f8c1b3aa82b790",
+    "best.pth": "59aa4d861e5cbac59da4aa5f9ea091e7dc0a8384cfc86b9f6dcba88aaf734263"
   }
 }

@@ -1,0 +1,36 @@
+{
+  "SASRec": {
+    "status": "not_uploaded",
+    "checkpoint_sha256": "babd4cbe8d531b8c76d81c537021a3613b23972bc4f4f7002c3b5e0e793f4e41",
+    "checkpoint_bytes": 2240057,
+    "best_epoch": 25,
+    "archive_sha256": "98d59b04069a084b9a5ace2e78b25a52038d379bef7df76445596c936b901561",
+    "archive_bytes": 2077515,
+    "local_archive": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/kuairand_pure/pure-v1/artifacts/kuairand-pure-random_add-SASRec-s1.tar.gz",
+    "archive_contents": [
+      "best.pth",
+      "manifest.json",
+      "resolved_config.json",
+      "epochs.csv"
+    ],
+    "score_and_top50_exports": {
+      "standard_valid-scores.csv.gz": {
+        "bytes": 1269922,
+        "sha256": "0f8ab8247991692c208ccaf01db2d9cb62840b7e5561b152e22c76d7b74468ea"
+      },
+      "standard_test-scores.csv.gz": {
+        "bytes": 4130376,
+        "sha256": "c6b580f45424c343113bbc713a72193a77fe3838a6cfa1e9edfcc87004acd276"
+      },
+      "random_test-scores.csv.gz": {
+        "bytes": 15294675,
+        "sha256": "f73748c6775d8a936085628a966e67f2cd58106227155a510c4ab193d5a3ab3c"
+      },
+      "top50.csv.gz": {
+        "bytes": 5161645,
+        "sha256": "c8a273c7d646a15153bf49497d2acaed0c4cfbd25226841629c17bdeeabff9c1"
+      }
+    },
+    "note": "local retention only on the session I machine; this path is not a shared download URL. Not uploaded anywhere. A container reboot or reclaim deletes these files."
+  }
+}

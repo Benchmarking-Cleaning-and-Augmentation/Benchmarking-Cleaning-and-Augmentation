@@ -1,0 +1,25 @@
+{
+  "session": "J",
+  "seed": 2,
+  "scope": "pure-v1 seed extension, outside protocol-lock, not L-reviewed",
+  "runs": {
+    "coserec-SASRec-s2": {
+      "state": "running",
+      "started": 1795049526.147761,
+      "run": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/kuairand_pure/seed-extension/seed2/runs/coserec-SASRec-s2"
+    }
+  },
+  "fork_code_sha256": {
+    "apply_methods.py": "ac29dcc5dc827bb588bee16f53d725de3305641b0be8c21e2c67c4c61a7a541a",
+    "audit_results.py": "fdef8dab564fe3bbfddcd4d9a4193798fed120f822c2ed55ac261c71a1cfa2f8",
+    "common.py": "4b50e321c460107e2147251763c0130a5e9945ad96600e94721bf88111ed254f",
+    "evaluation.py": "b4ded4503885a81917a188841d55844ffc369771097cb9ce043eb4aa85cc8227",
+    "models.py": "38ef371f87fb9be5e5edb0c7a49c9c4f58566c68f458b665a10d2e885a456737",
+    "prepare.py": "87a14144707d50a054e900b59dbb1b81623007cc2e0218316b256f3ddc4cadae",
+    "protocol_lock.py": "cf53b84646fd25dba1a74e1bfa6f85e2e2fea18476401d8781dd130263f3bac9",
+    "run_experiments.py": "d6fde598e5d62f722a9ee8de15bf6e824dc77c953d6e84cb1efb3e961e868526",
+    "train.py": "d8b3d7c8cd9da28623dd26a34c99506a87cb17feabb2b39a3102de3a3c6308af",
+    "validate_data.py": "987f7b819beb34b2b91c9070ace857c397f5c57faf491123195d21d6aa08f3ee"
+  },
+  "patch_script_sha256": "3a44493de5a69f87f83c09af2cf485325e9e15162e3199aa78164d3e16fcca3b"
+}

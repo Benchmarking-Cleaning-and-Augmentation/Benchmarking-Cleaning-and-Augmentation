@@ -1,0 +1,18 @@
+{
+  "scope": "B adapter smoke-equivalence and seed labels; not an L review or full-run lock bypass",
+  "passed": true,
+  "checks": {
+    "loss_and_valid_identical": true,
+    "all_metrics_identical": true,
+    "resolved_config_identical": true,
+    "standard_valid-scores.csv.gz": true,
+    "standard_test-scores.csv.gz": true,
+    "random_test-scores.csv.gz": true,
+    "top50.csv.gz": true,
+    "checkpoint_identical": true,
+    "seed2_effective_config": true,
+    "seed2_manifest_label": true,
+    "seed2_metric_labels": true,
+    "context_restored": true
+  }
+}

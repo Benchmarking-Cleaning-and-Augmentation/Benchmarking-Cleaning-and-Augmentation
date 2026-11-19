@@ -9,12 +9,15 @@ calls A's train.execute() unchanged with only the training seed replaced.
 execute() writes the literal seed=1 into the manifest and metric rows, so the
 three places that label a seed are relabelled in memory before they are
 written (resolved_config seed, manifest seed, metrics.csv seed column).
+Training uses resume_fit.fit_resumable, a bit-identical twin of A's fit that saves
+its state after every epoch, so a restarted run continues instead of starting over.
 `--seed 1 --smoke` is the equivalence test: its outputs must be bit-identical
 to `train.py --smoke` apart from nothing at all, because seed 1 is unchanged.
 
 Results go to runs/kuairand_pure/pure-v1/extension/ and, for the small files,
-experiments/kuairand_pure/results/extension_L/ (not session_*, so the 18-run
-audit never picks them up).
+experiments/kuairand_pure/results/extension_L_seed<N>/ - the extension_<session>_seed<N>
+name every session uses for seed repeats, never session_*, so the 18-run audit
+never picks them up.
 
     python experiments/kuairand_pure/extension_L/run_seed.py --seed 2
 """
@@ -36,6 +39,7 @@ PURE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PURE))
 
 import protocol_lock  # noqa: E402
+import resume_fit  # noqa: E402  (extension_L/resume_fit.py, next to this file)
 import train  # noqa: E402
 from common import DATA, RUNTIME, save_json, sha  # noqa: E402
 from run_experiments import cgroup_value  # noqa: E402
@@ -63,7 +67,7 @@ def main():
         lock = protocol_lock.verify(lock_path)       # ready=true, same code/inputs/packages/review as the locked runs
         name = f"baseline-SASRec-s{a.seed}"
         run = RUNTIME / ("extension_smoke" if a.smoke else "extension") / name
-        result_dir = PURE / "results" / "extension_L"
+        result_dir = PURE / "results" / f"extension_L_seed{a.seed}"
         seed = a.seed
         note = ("L extension run: not one of the 18 locked pure-v1 runs. Same locked code, inputs and config except "
                 "the training seed; relabelled from train.execute()'s literal seed=1.")
@@ -82,6 +86,9 @@ def main():
             return frame
 
         train.save_json, train.flatten_metrics = save_json_labelled, flatten_labelled
+        # Resumable training: bit-identical to A's fit (verification/session_L/resume_equivalence.json), but a container
+        # restart now costs at most the epoch in progress. If run/resume.pt exists the run continues from it.
+        train.fit = resume_fit.fit_resumable
 
         identity = {"lock_sha256": sha(lock_path), "locked_code_commit": lock["code_commit"], "inputs_signature": lock["inputs_signature"],
                     "seed_requested": seed}
@@ -104,6 +111,11 @@ def main():
         if not a.smoke:
             for filename in ["manifest.json", "metrics.json", "metrics.csv", "epochs.csv", "resolved_config.json"]:
                 shutil.copyfile(run / filename, result_dir / f"{name}.{filename}")
+            events = run / "resume_events.jsonl"
+            if events.exists():
+                shutil.copyfile(events, result_dir / f"{name}.resume_events.jsonl")
+            save_json(result_dir / "status.json", {"session": "L", "seed": seed, "extension": note, "state": manifest["state"],
+                                                    "runs": {name: manifest}})
         print("COMPLETED", name, "seed=" + str(manifest["seed"]), "best_epoch=" + str(manifest["best_epoch"]), flush=True)
 
 

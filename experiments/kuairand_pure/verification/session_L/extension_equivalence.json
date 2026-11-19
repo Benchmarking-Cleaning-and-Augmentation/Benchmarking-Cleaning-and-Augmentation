@@ -1,0 +1,75 @@
+{
+  "passed": true,
+  "n_checks": 10,
+  "checks": [
+    {
+      "check": "per-epoch loss and validation GAUC identical",
+      "pass": true,
+      "evidence": {
+        "reference": [
+          0.5748284873788305,
+          0.5812784709590111
+        ],
+        "extension": [
+          0.5748284873788305,
+          0.5812784709590111
+        ]
+      }
+    },
+    {
+      "check": "standard_valid-scores.csv.gz identical",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "check": "standard_test-scores.csv.gz identical",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "check": "random_test-scores.csv.gz identical",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "check": "top50.csv.gz identical",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "check": "checkpoint SHA-256 identical",
+      "pass": true,
+      "evidence": [
+        "2cd1b20dbe4fbeb77823f3a74ac8bbbb09b9e2f8fb30862fe20f66287efc25d8",
+        "2cd1b20dbe4fbeb77823f3a74ac8bbbb09b9e2f8fb30862fe20f66287efc25d8"
+      ]
+    },
+    {
+      "check": "metrics.json identical",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "check": "metrics.csv value columns identical (lock columns excluded)",
+      "pass": true,
+      "evidence": {
+        "rows": [
+          57,
+          57
+        ]
+      }
+    },
+    {
+      "check": "seed label is 1 in manifest, metrics.csv and resolved_config",
+      "pass": true,
+      "evidence": 1
+    },
+    {
+      "check": "extension note present in the manifest",
+      "pass": true,
+      "evidence": "L extension run: not one of the 18 locked pure-v1 runs. Same locked code, inputs and config except the training seed; relabelled from train.execute()'s literal seed=1."
+    }
+  ],
+  "reference": "runs/kuairand_pure/verification_L/smoke_SASRec_current",
+  "extension": "runs/kuairand_pure/pure-v1/extension_smoke/baseline-SASRec-s1"
+}

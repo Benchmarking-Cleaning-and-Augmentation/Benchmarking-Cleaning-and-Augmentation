@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "completed_final_runs": 2,
+  "smoke_included": false,
+  "locked_code_commit": "86fe0d8ff6bb2a8f3350d7bfcb521f537315a59a",
+  "lock_sha256": "4e48c34271ac73b6314d5e84aa71adb37489d0a3e404ca457a85596e250cdc68",
+  "inputs_signature": "b7b1778dfd2c5e4c1411184af792dd1f6f41ca994a980ef1f5235f3e120f6875",
+  "checks": [
+    "all output hashes",
+    "checkpoint retention",
+    "public artifact equality",
+    "fixed exposure supports",
+    "fixed vocabulary denominator",
+    "metric ranges",
+    "epochs and final state",
+    "lock/code/config/edited-train identity"
+  ]
+}
