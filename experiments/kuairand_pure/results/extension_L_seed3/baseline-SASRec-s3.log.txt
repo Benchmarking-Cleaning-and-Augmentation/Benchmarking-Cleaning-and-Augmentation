@@ -98,3 +98,8 @@
 {"epoch": 98, "train_seconds": 427.3239764739992, "loss": 6.238910825858551}
 {"epoch": 99, "train_seconds": 420.686422165003, "loss": 6.2384958168415725}
 {"epoch": 100, "train_seconds": 434.03817665801034, "loss": 6.238641634430001, "valid_gauc": 0.5900914581054716, "validation_seconds": 7.281016412001918, "consecutive_nonimprovements": 3}
+{"epoch": 101, "train_seconds": 440.22483214800013, "loss": 6.2376479667343885}
+{"epoch": 102, "train_seconds": 419.9785987089999, "loss": 6.237220451980586}
+{"epoch": 103, "train_seconds": 427.4414267039974, "loss": 6.236975406735014}
+{"epoch": 104, "train_seconds": 433.78867056799936, "loss": 6.238649770636701}
+{"epoch": 105, "train_seconds": 422.6206078570103, "loss": 6.236418681671982, "valid_gauc": 0.5904142394732458, "validation_seconds": 7.776727071002824, "consecutive_nonimprovements": 4}
