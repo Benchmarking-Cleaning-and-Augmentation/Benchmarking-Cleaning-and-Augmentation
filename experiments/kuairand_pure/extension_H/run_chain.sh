@@ -4,7 +4,8 @@
 #   -> Baby repeat_add SASRec seeds 2, 3.
 # Resumable: a stage whose result is already completed is skipped, so the chain can simply be started
 # again after a container restart (an unfinished run restarts from epoch 1; there is no mid-run resume).
-# Stops at the first failure. Usage: run_chain.sh [pid of a running locked Pure shard H queue]
+# Stops at the first failure. PURE_ONLY=1 skips the Baby stages.
+# Usage: [PURE_ONLY=1] run_chain.sh [pid of a running locked Pure shard H queue]
 set -u
 cd "$(dirname "$0")/../../.."
 QUEUE_PID="${1:-0}"
@@ -27,6 +28,7 @@ for s in 2 3; do
   .venv-pure/bin/python -u experiments/kuairand_pure/extension_H/run_seed.py --seed "$s" >> "$LOG" 2>&1 || { log "FAILED pure seed $s"; exit 1; }
   log "COMPLETED pure seed $s"
 done
+if [ "${PURE_ONLY:-0}" = "1" ]; then log "Baby stages skipped (PURE_ONLY=1); they run on another session"; log "chain finished"; exit 0; fi
 for s in 2 3; do
   if baby_done "$s"; then log "SKIP baby seed $s (already completed)"; continue; fi
   log "START baby repeat_add SASRec seed $s"
