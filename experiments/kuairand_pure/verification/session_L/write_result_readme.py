@@ -91,6 +91,11 @@ def main() -> None:
     resume_txt = ("이 시도는 중단 없이 끝났고 이어서 하기는 쓰이지 않았다." if not resumed else
                   "이어서 하기로 재개한 기록: " + ", ".join(f"epoch {e['resumed_after_epoch']} 뒤" for e in resumed) + ".")
     h = m["elapsed_seconds"] / 3600
+    import csv as _csv
+    _rows = list(_csv.DictReader((R / f"{name}.epochs.csv").open()))
+    _train_h = (sum(float(r["train_seconds"]) for r in _rows) + sum(float(r["validation_seconds"]) for r in _rows if r["validation_seconds"])) / 3600
+    time_txt = (f"전체 소요 {h:.1f}시간." if not resumed else
+                f"학습·검증 시간의 합은 {_train_h:.1f}시간(epoch 기록의 합)이다. 이 run은 재개했기 때문에 manifest의 `elapsed_seconds`({h:.2f}시간)는 마지막 프로세스, 즉 재개 이후 구간만 센 값이다.")
     (R / "README.md").write_text(f"""# Pure 세션 L · 확장 실행 · baseline × SASRec (seed {s})
 
 > **이 결과는 protocol-lock 밖의 확장 실행이다.** pure-v1과 lock은 seed 1만 허용한다. 이 run은 lock이 고정한 코드·입력·설정을 그대로 쓰고 학습 seed만 {s}로 바꿨다. 18개 run 집계(`results/session_*`)에 넣지 않으며 A의 `audit_results.py` 대상도 아니다. 확장 실행기(`extension_L/run_seed.py`)와 이어서 하기 학습(`extension_L/resume_fit.py`)은 L이 만들었고, 잠긴 파일이 아니라서 L의 독립 검증 리뷰가 덮지 않는다. 대신 이 run의 산출물은 [final_run_review.json](final_run_review.json)으로 따로 재검증했다.
@@ -99,7 +104,7 @@ def main() -> None:
 
 ## 결과
 
-최적 epoch **{m['best_epoch']}**(검증 GAUC {f(m['best_valid_gauc'], 6)}), 총 {m['epochs_trained']} epoch에서 비개선 검증이 5회 연속이라 조기 종료했다. 전체 소요 {h:.1f}시간, 최대 RSS {m['peak_rss_kib'] / 1048576:.1f}GiB.
+최적 epoch **{m['best_epoch']}**(검증 GAUC {f(m['best_valid_gauc'], 6)}), 총 {m['epochs_trained']} epoch에서 비개선 검증이 5회 연속이라 조기 종료했다. {time_txt} 최대 RSS {m['peak_rss_kib'] / 1048576:.1f}GiB.
 
 ### 노출 반응 예측 (warm 평가 집합)
 
