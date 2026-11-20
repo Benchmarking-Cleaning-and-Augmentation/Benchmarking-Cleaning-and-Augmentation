@@ -49,3 +49,12 @@ See the documentation for a more detailed explanation: https://pandas.pydata.org
   SparseL = torch.sparse.FloatTensor(i, data, torch.Size(L.shape))
 /home/user/Benchmarking-Cleaning-and-Augmentation/.venv-pure/lib/python3.12/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
   scaler = amp.GradScaler(enabled=self.enable_scaler)
+20 Nov 00:41    INFO  epoch 0 training [time: 296.99s, train loss: 194.7523]
+20 Nov 00:46    INFO  epoch 1 training [time: 286.56s, train loss: 137.2840]
+20 Nov 00:51    INFO  epoch 2 training [time: 286.13s, train loss: 128.8553]
+20 Nov 00:56    INFO  epoch 3 training [time: 287.56s, train loss: 120.4770]
+20 Nov 01:01    INFO  epoch 4 training [time: 298.08s, train loss: 113.2872]
+20 Nov 01:03    INFO  epoch 4 evaluating [time: 150.73s, valid_score: 0.014800]
+20 Nov 01:03    INFO  valid result: 
+ndcg@20 : 0.0148
+20 Nov 01:03    INFO  Saving current: /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/extension_B/random_drop-5pct-LightGCN-s2/recbole_ckpt/LightGCN-Nov-20-2026_00-36-43.pth
