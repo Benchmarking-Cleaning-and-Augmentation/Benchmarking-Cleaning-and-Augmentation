@@ -1,0 +1,9 @@
+{
+  "1": {
+    "status": "not_uploaded",
+    "checkpoint_sha256": "e09b89419818bcfb82478868c5d94e0fc6d4a71b3141897f5599899ecaff2d4c",
+    "archive_sha256": "d134933ea8a7cb47668388d677f22b60dce684a1541734f690a3ee0c72231128",
+    "archive_bytes": 7305523,
+    "local_archive": "/workspace/Benchmarking-Cleaning-and-Augmentation/runs/kuairand_pure/pure-v1/takeover_B_LightGCN/random_drop-LightGCN-s1.tar.gz"
+  }
+}
