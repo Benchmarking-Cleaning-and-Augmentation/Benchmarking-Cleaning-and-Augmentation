@@ -3,7 +3,7 @@
   "owner": "session A takeover from B, requested by user",
   "edit_seed": 1,
   "planned_runs": 3,
-  "completed_runs": 2,
+  "completed_runs": 3,
   "state": "running",
   "runs": {
     "random_drop-LightGCN-s1": {
@@ -23,10 +23,14 @@
       "elapsed_seconds": 5319.962915182114
     },
     "random_drop-LightGCN-s3": {
-      "state": "queued",
-      "seed": 3
+      "state": "completed",
+      "seed": 3,
+      "exit_code": 0,
+      "best_epoch": 100,
+      "epochs_trained": 125,
+      "elapsed_seconds": 4073.8567111492157
     }
   },
   "base_lock_sha256": "4e48c34271ac73b6314d5e84aa71adb37489d0a3e404ca457a85596e250cdc68",
-  "current": "random_drop-LightGCN-s2"
+  "current": "random_drop-LightGCN-s3"
 }
