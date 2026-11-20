@@ -1,0 +1,41 @@
+{
+  "session": "J",
+  "seed": 3,
+  "seed_extension": true,
+  "scope": "outside the locked 18-run audit",
+  "runs": {
+    "coserec-5pct-SASRec-s3": {
+      "state": "completed",
+      "exit_code": 0,
+      "training_completed": true,
+      "score_generation_completed": true,
+      "evaluation_completed": true,
+      "best_epoch": 9,
+      "stopped_epoch": 34,
+      "epochs_trained": 35,
+      "best_valid_ndcg20": 0.0264,
+      "elapsed_seconds": 33434.5,
+      "edited_train_sha256": "1cf9b544def5f2d907d9e7e58f4102d83ebcdb322005383ab80a75bc606e541f",
+      "weights": {
+        "status": "not_uploaded"
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "container restart, stopped after epoch 9",
+          "log": "coserec-5pct-SASRec-s3.attempt1-container-restart.log.txt"
+        },
+        {
+          "attempt": 2,
+          "outcome": "container restart, stopped after epoch 14",
+          "log": "coserec-5pct-SASRec-s3.attempt2-container-restart.log.txt"
+        },
+        {
+          "attempt": 3,
+          "outcome": "completed (this result)",
+          "log": "coserec-5pct-SASRec-s3.log.txt"
+        }
+      ]
+    }
+  }
+}
