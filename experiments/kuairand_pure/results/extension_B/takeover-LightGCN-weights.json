@@ -5,5 +5,12 @@
     "archive_sha256": "d134933ea8a7cb47668388d677f22b60dce684a1541734f690a3ee0c72231128",
     "archive_bytes": 7305523,
     "local_archive": "/workspace/Benchmarking-Cleaning-and-Augmentation/runs/kuairand_pure/pure-v1/takeover_B_LightGCN/random_drop-LightGCN-s1.tar.gz"
+  },
+  "2": {
+    "status": "not_uploaded",
+    "checkpoint_sha256": "f8cbb6fe1c21a9b7ebf436fde853906e61126d022048bc2b0071dcbf8536e7b9",
+    "archive_sha256": "57e004c066dd8bdb45c6312ed52a2700479aeab8ec7242bbe1fffc4e331fef51",
+    "archive_bytes": 7302224,
+    "local_archive": "/workspace/Benchmarking-Cleaning-and-Augmentation/runs/kuairand_pure/pure-v1/takeover_B_LightGCN/random_drop-LightGCN-s2.tar.gz"
   }
 }
