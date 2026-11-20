@@ -17,3 +17,10 @@
 - 같은 seed라 epoch별 train loss가 첫 시도와 소수점 넷째 자리까지 같았습니다(예: epoch 3 3353.7445, epoch 7 3243.0092).
 - 중단된 run 디렉터리는 `runs/baby_products/runs/baseline-0-SASRec-s3.attempt3-interrupted/`에 보관했고, 로그는 이 폴더의 `*.attempt3-interrupted.log.txt`에 있습니다.
 - 네 번째 시도를 같은 명령으로 처음부터 시작했습니다(약 03:55 UTC).
+
+## 네 번째 시도도 중단 (2026-11-20 03:52 → 약 07:45 UTC)
+
+- 네 번째 시도(03:52:42 UTC 시작)는 컨테이너 재시작으로 epoch 16에서 죽었습니다. 그때까지 검증 NDCG@20은 epoch 4 0.0239, 9 0.0267, 14 0.0267입니다. 최종 결과에는 쓰지 않습니다.
+- 중단된 run 디렉터리는 `runs/baby_products/runs/baseline-0-SASRec-s3.attempt4-interrupted/`에 보관했고, 로그는 이 폴더의 `*.attempt4-interrupted.log.txt`에 있습니다.
+- 다섯 번째 시도를 같은 명령으로 처음부터 시작했습니다(약 07:50 UTC).
+- 지금까지 중단 지점은 epoch 28, 2, 11, 16입니다. seed 2는 이 설정으로 60 epoch(약 13시간)가 걸렸으므로, 컨테이너 재시작이 이 간격으로 계속되면 한 번에 끝까지 가지 못할 수 있습니다.
