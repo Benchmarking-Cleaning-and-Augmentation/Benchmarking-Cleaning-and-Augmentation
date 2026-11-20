@@ -106,3 +106,4 @@
 {"epoch": 106, "train_seconds": 410.1735144069971, "loss": 6.234415395590394}
 {"epoch": 107, "train_seconds": 374.4926660039928, "loss": 6.234067871784618}
 {"epoch": 108, "train_seconds": 356.2113754710008, "loss": 6.23506771208596}
+{"resumed_after_epoch": 108}
