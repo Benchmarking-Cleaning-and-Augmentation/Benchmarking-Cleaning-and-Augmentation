@@ -4,7 +4,7 @@
   "edit_seed": 1,
   "planned_runs": 3,
   "completed_runs": 3,
-  "state": "running",
+  "state": "completed",
   "runs": {
     "random_drop-LightGCN-s1": {
       "state": "completed",
@@ -32,5 +32,5 @@
     }
   },
   "base_lock_sha256": "4e48c34271ac73b6314d5e84aa71adb37489d0a3e404ca457a85596e250cdc68",
-  "current": "random_drop-LightGCN-s3"
+  "current": null
 }
