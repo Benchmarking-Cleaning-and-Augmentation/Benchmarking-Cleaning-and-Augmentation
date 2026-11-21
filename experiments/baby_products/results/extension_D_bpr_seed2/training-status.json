@@ -1,0 +1,37 @@
+{
+  "runs": {
+    "repeat_add-5pct-BPR-s2": {
+      "state": "completed",
+      "started": 1795249898.949881,
+      "command": [
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/.venv/bin/python",
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/code/method_coserec/src/run_backbone.py",
+        "--data",
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/data/amazon_baby_products",
+        "--run",
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/repeat_add-5pct-BPR-s2",
+        "--backbone",
+        "BPR",
+        "--seed",
+        "2",
+        "--topk",
+        "50",
+        "--config",
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/code/method_coserec/config/bpr.yaml",
+        "--device",
+        "cpu",
+        "--eval_step",
+        "5",
+        "--stopping_step",
+        "4"
+      ],
+      "log": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/logs/repeat_add-5pct-BPR-s2.log",
+      "exit_code": 0,
+      "finished": 1795252232.3847861,
+      "seed": 2,
+      "finished_utc": "2026-11-21T09:10:32Z",
+      "note": "Final attempt started 2026-11-21T08:31:38Z. An earlier attempt (08:26Z) was stopped by hand after ~5 minutes to hand the other runs to other sessions; its log is logs/*.attempt1-interrupted.log and is not a result.",
+      "completed_means": "training + best-checkpoint restore + top-50 generation + K=10/20/50 evaluation all exit 0"
+    }
+  }
+}
