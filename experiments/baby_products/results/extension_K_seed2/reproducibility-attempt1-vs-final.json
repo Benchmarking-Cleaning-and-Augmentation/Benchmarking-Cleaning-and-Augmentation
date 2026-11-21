@@ -1,0 +1,8 @@
+{
+  "epochs_compared_loss": 56,
+  "epochs_loss_identical": 56,
+  "evals_compared": 11,
+  "evals_identical": 11,
+  "attempt1_last_epoch": 55,
+  "final_last_epoch": 59
+}

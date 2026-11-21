@@ -1,0 +1,51 @@
+{
+ "seed1": {
+  "orig_validate": [],
+  "patched_validate": [],
+  "patched_rows": {
+   "train": 741776,
+   "valid": 150777,
+   "test": 150777
+  },
+  "orig_rows": {
+   "train": 741776,
+   "valid": 150777,
+   "test": 150777
+  },
+  "tables_identical": true
+ },
+ "seed2": {
+  "orig_validate": [
+   "8 user(s) have test interactions but no test sequence row, so they would be silently dropped from scoring"
+  ],
+  "patched_validate": [],
+  "patched_rows": {
+   "train": 741784,
+   "valid": 150769,
+   "test": 150777
+  },
+  "orig_rows": {
+   "train": 741784,
+   "valid": 150769,
+   "test": 150769
+  },
+  "tables_identical": false
+ },
+ "seed3": {
+  "orig_validate": [
+   "4 user(s) have test interactions but no test sequence row, so they would be silently dropped from scoring"
+  ],
+  "patched_validate": [],
+  "patched_rows": {
+   "train": 741780,
+   "valid": 150773,
+   "test": 150777
+  },
+  "orig_rows": {
+   "train": 741780,
+   "valid": 150773,
+   "test": 150773
+  },
+  "tables_identical": false
+ }
+}

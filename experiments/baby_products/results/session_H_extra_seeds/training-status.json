@@ -1,0 +1,77 @@
+{
+  "data": "/home/user/Benchmarking-Cleaning-and-Augmentation/data/amazon_baby_products",
+  "device": "cpu",
+  "epochs_max": 300,
+  "eval_step": 5,
+  "stopping_step": 4,
+  "budget_frac": 0.05,
+  "method": "repeat_add",
+  "seeds": [
+    2,
+    3
+  ],
+  "planned_training_runs": 2,
+  "runs": {
+    "repeat_add-5pct-SASRec-s2": {
+      "state": "completed",
+      "started": 1795073482.2634354,
+      "command": [
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/.venv/bin/python",
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/code/method_coserec/src/run_backbone.py",
+        "--data",
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/data/amazon_baby_products",
+        "--run",
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/repeat_add-5pct-SASRec-s2",
+        "--backbone",
+        "SASRec",
+        "--seed",
+        "2",
+        "--topk",
+        "50",
+        "--config",
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/code/method_coserec/config/sasrec.yaml",
+        "--device",
+        "cpu",
+        "--eval_step",
+        "5",
+        "--stopping_step",
+        "4"
+      ],
+      "log": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/logs/repeat_add-5pct-SASRec-s2.log",
+      "exit_code": 0,
+      "finished": 1795127469.8947334,
+      "seed": 2
+    },
+    "repeat_add-5pct-SASRec-s3": {
+      "state": "completed",
+      "started": 1795185619.752075,
+      "command": [
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/.venv/bin/python",
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/code/method_coserec/src/run_backbone.py",
+        "--data",
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/data/amazon_baby_products",
+        "--run",
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/repeat_add-5pct-SASRec-s3",
+        "--backbone",
+        "SASRec",
+        "--seed",
+        "3",
+        "--topk",
+        "50",
+        "--config",
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/code/method_coserec/config/sasrec.yaml",
+        "--device",
+        "cpu",
+        "--eval_step",
+        "5",
+        "--stopping_step",
+        "4"
+      ],
+      "log": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/logs/repeat_add-5pct-SASRec-s3.log",
+      "exit_code": 0,
+      "finished": 1795246746.423424,
+      "seed": 3,
+      "note": "\ucee8\ud14c\uc774\ub108 \uc7ac\uc2dc\uc791\uc73c\ub85c 2\ubc88 \uc911\ub2e8 \ud6c4 \uc138 \ubc88\uc9f8 \uc2dc\ub3c4\uc5d0\uc11c \uc644\ub8cc. started\ub294 \ub9c8\uc9c0\ub9c9(\uc644\ub8cc\ub41c) \uc2dc\ub3c4\uc758 \uc2dc\uc791 \uc2dc\uac01. README\uc758 \uc7ac\uc2dc\uc791 \uc774\ub825 \ucc38\uace0."
+    }
+  }
+}

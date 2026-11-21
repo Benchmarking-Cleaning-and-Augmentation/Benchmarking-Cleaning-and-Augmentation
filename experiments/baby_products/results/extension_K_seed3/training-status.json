@@ -1,0 +1,38 @@
+{
+  "runs": {
+    "random_drop-5pct-SASRec-s3": {
+      "state": "completed",
+      "started": 1795179230.271129,
+      "command": [
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/.venv/bin/python",
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/code/method_coserec/src/run_backbone.py",
+        "--data",
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/data/amazon_baby_products",
+        "--run",
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/random_drop-5pct-SASRec-s3",
+        "--backbone",
+        "SASRec",
+        "--seed",
+        "3",
+        "--topk",
+        "50",
+        "--config",
+        "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/code/method_coserec/config/sasrec.yaml",
+        "--device",
+        "cpu",
+        "--eval_step",
+        "5",
+        "--stopping_step",
+        "4"
+      ],
+      "log": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/logs/random_drop-5pct-SASRec-s3.log",
+      "exit_code": 0,
+      "finished": 1795243206.907575,
+      "seed": 3,
+      "finished_utc": "2026-11-21T06:40:06Z",
+      "note": "Single attempt, no restart. Started 2026-11-20T12:53:49Z right after seed 2 by the same chain.",
+      "sequences_patch": "sequences.py patched (sha256 prefix 01a3f269722254d2; original 48a80aac6413a2c3 = commit 9cf11dd)",
+      "completed_means": "training + best-checkpoint restore + top-50 generation + K=10/20/50 evaluation all exit 0"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "method": "random_drop",
+  "direction": "remove",
+  "budget_requested": 46976,
+  "n_edits_actual": 46976,
+  "n_train_before": 939529,
+  "n_train_after": 892553,
+  "seed": 2,
+  "data_dir": "/home/user/Benchmarking-Cleaning-and-Augmentation/data/amazon_baby_products",
+  "source_branch": "yunji",
+  "source_commit": "2749d9c41892b3c949f1f69b6b93e79577bf6ec0"
+}
