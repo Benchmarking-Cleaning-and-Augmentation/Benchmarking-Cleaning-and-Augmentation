@@ -24,3 +24,7 @@
 - 중단된 run 디렉터리는 `runs/baby_products/runs/baseline-0-SASRec-s3.attempt4-interrupted/`에 보관했고, 로그는 이 폴더의 `*.attempt4-interrupted.log.txt`에 있습니다.
 - 다섯 번째 시도를 같은 명령으로 처음부터 시작했습니다(약 07:50 UTC).
 - 지금까지 중단 지점은 epoch 28, 2, 11, 16입니다. seed 2는 이 설정으로 60 epoch(약 13시간)가 걸렸으므로, 컨테이너 재시작이 이 간격으로 계속되면 한 번에 끝까지 가지 못할 수 있습니다.
+
+## 결과: 다섯 번째 시도가 완료됨 (2026-11-20 07:45 → 2026-11-21 02:01 UTC)
+
+다섯 번째 시도가 학습, 최적 체크포인트 복원(epoch 54), 추천 생성, 평가를 모두 마치고 `completed`(exit 0)가 됐습니다. 80 epoch를 학습했고 약 18.3시간이 걸렸습니다. 최종 결과는 이 시도의 `baseline-0-SASRec-s3.csv`입니다. 앞선 네 번의 중단 시도(`status.json`의 `interrupted_attempts`)는 결과에 쓰지 않았습니다.
