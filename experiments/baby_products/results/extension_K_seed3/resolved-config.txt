@@ -1,0 +1,52 @@
+# Command line (the CLI overrides stopping_step: 10 in the yaml with 4)
+/home/user/Benchmarking-Cleaning-and-Augmentation/.venv/bin/python /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/code/method_coserec/src/run_backbone.py --data /home/user/Benchmarking-Cleaning-and-Augmentation/data/amazon_baby_products --run /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/random_drop-5pct-SASRec-s3 --backbone SASRec --seed 3 --topk 50 --config /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/code/method_coserec/config/sasrec.yaml --device cpu --eval_step 5 --stopping_step 4
+
+# Evaluation command
+evaluate.py --data data/amazon_baby_products --run runs/random_drop-5pct-SASRec-s3 --results results/random_drop-5pct-SASRec-s3.csv --ks 10 20 50
+
+# Frozen config/sasrec.yaml (method/coserec 9cf11dd)
+# Extra RecBole settings for SASRec.
+#
+# SASRec is the one sequential backbone in the study. It does not score a user
+# against an item the way BPR and LightGCN do; it reads a user's ordered history
+# and predicts what comes next. src/sequences.py reshapes the same fixed splits
+# into those histories, so nothing about the data itself changes.
+#
+# MAX_ITEM_LIST_LENGTH is the only setting here that two different parts of the
+# pipeline both have to agree on: the atomic files are truncated to it and the
+# positional embedding is sized by it. run_backbone.py reads this value and
+# hands the same number to both, so change it here and not on the command line.
+#
+# hidden_size doubles as the embedding size for a transformer backbone, so both
+# are pinned to 64 to keep the model capacity comparable with the other two.
+#
+#   python src/run_backbone.py ... --backbone SASRec --config config/sasrec.yaml
+
+embedding_size: 64
+hidden_size: 64
+inner_size: 256
+n_layers: 2
+n_heads: 2
+hidden_dropout_prob: 0.5
+attn_dropout_prob: 0.5
+hidden_act: gelu
+layer_norm_eps: 1e-12
+initializer_range: 0.02
+
+MAX_ITEM_LIST_LENGTH: 50
+
+# Full softmax over the catalogue rather than one sampled negative, and so no
+# negative sampling at all. The two settings belong together: a CE loss scores
+# every item and takes no negatives, while loss_type: BPR needs them. Change
+# both or neither.
+loss_type: CE
+train_neg_sample_args: ~
+
+learning_rate: 0.001
+train_batch_size: 2048
+eval_batch_size: 4096
+epochs: 300
+stopping_step: 10
+
+# Extra RecBole keys set in run_backbone.py
+valid_metric: NDCG@20, topk: [20], eval_args: {order: TO, group_by: user, mode: full}, seed: 3, reproducibility: true, epochs: 300, eval_step: 5, stopping_step: 4
