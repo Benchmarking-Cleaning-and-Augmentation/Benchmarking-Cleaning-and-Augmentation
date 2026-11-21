@@ -1,0 +1,20 @@
+[
+  {
+    "backbone": "SASRec",
+    "checkpoint": "SASRec-Nov-20-2026_00-13-36.pth",
+    "bytes": 28948631,
+    "sha256": "ab2859dd41faea4db26dee96f76c04fb32e4dbd77183583e470aef287098f76f",
+    "best_epoch": 34,
+    "committed": false,
+    "status": "not_uploaded",
+    "note": "checkpoint stays on the cloud machine that trained it"
+  },
+  {
+    "file": "topk.csv",
+    "bytes": 322819178,
+    "sha256": "b483f58529eb51136fe04edd059c6be668a493206ebeba9ac78ca27bd2ef3251",
+    "committed": false,
+    "status": "not_uploaded",
+    "note": "323 MB top-50 scores (150,777 users x 50); not committed"
+  }
+]

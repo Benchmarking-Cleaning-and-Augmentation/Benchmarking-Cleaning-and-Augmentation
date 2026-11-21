@@ -1,0 +1,3 @@
+START baseline-0-SASRec-s3
+COMPLETED baseline-0-SASRec-s3
+QUEUE FINISHED

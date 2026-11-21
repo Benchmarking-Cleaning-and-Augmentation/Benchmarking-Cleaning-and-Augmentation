@@ -1,0 +1,23 @@
+{
+  "1": {
+    "status": "not_uploaded",
+    "checkpoint_sha256": "e09b89419818bcfb82478868c5d94e0fc6d4a71b3141897f5599899ecaff2d4c",
+    "archive_sha256": "d134933ea8a7cb47668388d677f22b60dce684a1541734f690a3ee0c72231128",
+    "archive_bytes": 7305523,
+    "local_archive": "/workspace/Benchmarking-Cleaning-and-Augmentation/runs/kuairand_pure/pure-v1/takeover_B_LightGCN/random_drop-LightGCN-s1.tar.gz"
+  },
+  "2": {
+    "status": "not_uploaded",
+    "checkpoint_sha256": "f8cbb6fe1c21a9b7ebf436fde853906e61126d022048bc2b0071dcbf8536e7b9",
+    "archive_sha256": "57e004c066dd8bdb45c6312ed52a2700479aeab8ec7242bbe1fffc4e331fef51",
+    "archive_bytes": 7302224,
+    "local_archive": "/workspace/Benchmarking-Cleaning-and-Augmentation/runs/kuairand_pure/pure-v1/takeover_B_LightGCN/random_drop-LightGCN-s2.tar.gz"
+  },
+  "3": {
+    "status": "not_uploaded",
+    "checkpoint_sha256": "ff5a46212e90758476ce380ca858adb1efca749accfe9ed16560bd5f3ee7ed97",
+    "archive_sha256": "5827916d0279b628ed01e07e214dee5a375d09c1f8d333c403a53170138025ec",
+    "archive_bytes": 7311834,
+    "local_archive": "/workspace/Benchmarking-Cleaning-and-Augmentation/runs/kuairand_pure/pure-v1/takeover_B_LightGCN/random_drop-LightGCN-s3.tar.gz"
+  }
+}

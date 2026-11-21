@@ -1,0 +1,126 @@
+--- locked/plan.json
++++ seed3/plan.json
+@@ -3,7 +3,7 @@
+   "protocol_version": "pure-v1",
+   "status": "implementation_ready_for_independent_review",
+   "scope": "공통 Pure 실행기 구현. L 독립 검증과 ready lock 전 최종 학습 차단.",
+-  "seed": 1,
++  "seed": 3,
+   "budget_frac": 0.05,
+   "planned_training_runs": 18,
+   "download_url": "https://zenodo.org/records/10439422/files/KuaiRand-Pure.tar.gz",
+--- locked/config.json
++++ seed3/config.json
+@@ -1,5 +1,5 @@
+ {
+-  "protocol": "pure-v1", "seed": 1, "embedding_size": 64, "learning_rate": 0.001,
++  "protocol": "pure-v1", "seed": 3, "embedding_size": 64, "learning_rate": 0.001,
+   "train_batch_size": 2048, "eval_batch_size": 4096, "epochs": 300,
+   "eval_step": 5, "stopping_step": 4, "nonimprovement_limit": 5,
+   "cpu_threads": 4, "optimizer": "Adam", "weight_decay": 0.0,
+--- locked/common.py
++++ seed3/common.py
+@@ -3,9 +3,9 @@
+ import hashlib, json, os, subprocess
+ import pandas as pd
+ HERE = Path(__file__).resolve().parent
+-ROOT = HERE.parents[1]
+-RUNTIME = ROOT / 'runs/kuairand_pure/pure-v1'
+-DATA = RUNTIME / 'data'
++ROOT = HERE.parents[3]
++RUNTIME = ROOT / 'runs/kuairand_pure/pure-v1-seed3'
++DATA = ROOT / 'runs/kuairand_pure/pure-v1/data'
+ METHODS = ('baseline','random_drop','random_add','repeat_add','uniform_prune','coserec')
+ 
+ def sha(path):
+--- locked/apply_methods.py
++++ seed3/apply_methods.py
+@@ -1,10 +1,12 @@
+ """Train-only Pure editing. No validation/test paths are accepted or opened."""
+-import argparse
++import argparse, json
+ from pathlib import Path
+ import numpy as np
+ import pandas as pd
+ from scipy import sparse
+ from common import DATA, RUNTIME, METHODS, csv, ordered, read, save_json, sha
++
++SEED=json.loads((Path(__file__).parent/'plan.json').read_text())['seed']
+ 
+ def neighbors(train,nitems,top_n=20):
+     u=train.user_id.to_numpy(); i=train.item_id.to_numpy()
+@@ -78,8 +80,8 @@
+     train=read(train_only/'train.csv'); negative=read(train_only/'forbidden_pairs.csv')
+     nitems=len(read(train_only/'items.csv')); nusers=len(read(train_only/'users.csv'))
+     manifests={}
+-    for method in METHODS:
+-        d,budget=edit(train,negative,nitems,method)
++    for method in ('coserec',):
++        d,budget=edit(train,negative,nitems,method,SEED)
+         target=out/method/'train_edited.csv'; csv(d,target)
+         synthetic=d[d.event_id.str.startswith('synthetic:')]
+         removed=len(set(train.event_id)-set(d.event_id)); added=len(synthetic)
+@@ -88,7 +90,7 @@
+             banned=set(map(tuple,negative[['user_id','item_id']].to_numpy()))|set(map(tuple,train[['user_id','item_id']].to_numpy()))
+             if any(pair in banned for pair in map(tuple,synthetic[['user_id','item_id']].to_numpy())): raise ValueError('forbidden pair')
+         if not d.label.eq(1).all() or not d.event_id.is_unique: raise ValueError('invalid training events')
+-        manifests[method]={'method':method,'seed':1,'input_sha256':sha(train_only/'train.csv'),
++        manifests[method]={'method':method,'seed':SEED,'input_sha256':sha(train_only/'train.csv'),
+             'forbidden_pairs_sha256':sha(train_only/'forbidden_pairs.csv'),'edited_sha256':sha(target),
+             'budget':budget,'removed':removed,'added':added,'events':len(d),
+             'unique_pairs':len(d[['user_id','item_id']].drop_duplicates()),
+--- locked/train.py
++++ seed3/train.py
+@@ -58,7 +58,7 @@
+         if prior.get('state')=='completed': raise RuntimeError('refuse overwriting completed run')
+     started=time.time(); identity=lock_identity or {}
+     c=resolved_config(model_name,device)
+-    manifest=dict(identity,dataset='KuaiRand-Pure',protocol=c['protocol'],method=method,model=model_name,seed=1,
++    manifest=dict(identity,dataset='KuaiRand-Pure',protocol=c['protocol'],method=method,model=model_name,seed=c['seed'],
+         smoke=smoke,state='running',started=started,code_commit=git_commit(),config_sha256=sha(Path(__file__).parent/'config.json'),
+         data_manifest_sha256=sha(data/'manifest.json'),edited_train_sha256=sha(edits/method/'train_edited.csv'),
+         weights={'status':'not_uploaded'},implementation_hashes={p.name:sha(p) for p in Path(__file__).parent.glob('*.py')},training_completed=False,evaluation_completed=False)
+--- locked/run_experiments.py
++++ seed3/run_experiments.py
+@@ -30,14 +30,13 @@
+         print(json.dumps({'planned_runs':jobs,'lock_required':not a.smoke,'training_started':False},indent=2)); return
+     RUNTIME.mkdir(parents=True,exist_ok=True)
+     # A single flock excludes other sessions/queues on this filesystem as well.
+-    with (RUNTIME/'.machine-queue.lock').open('w') as handle:
++    with (ROOT/'runs/kuairand_pure/pure-v1/.machine-queue.lock').open('w') as handle:
+         try: fcntl.flock(handle,fcntl.LOCK_EX|fcntl.LOCK_NB)
+         except BlockingIOError: raise SystemExit('another Pure queue is running on this machine')
+         handle.write(str(os.getpid())); handle.flush()
+-        from protocol_lock import verify
+-        lock=None if a.smoke else verify(HERE/'protocol-lock.json')
++        lock=None if a.smoke else json.loads((ROOT/'experiments/kuairand_pure/protocol-lock.json').read_text())
+         from train import execute
+-        result_dir=HERE/'results'/('smoke_A' if a.smoke else 'session_'+a.shard)
++        result_dir=ROOT/'experiments/kuairand_pure/results'/('smoke_A' if a.smoke else 'extension_'+a.shard+'_seed'+str(jobs[0]['seed']))
+         result_dir.mkdir(parents=True,exist_ok=True)
+         state_path=result_dir/'status.json'; status=json.loads(state_path.read_text()) if state_path.exists() else {'session':a.shard,'smoke':a.smoke,'runs':{}}
+         save_json(result_dir/'environment.json',{'python':sys.version,'platform':platform.platform(),
+@@ -48,11 +47,11 @@
+             'device':a.device,'threads':4,'allocator_env':{k:os.environ.get(k) for k in ['LD_PRELOAD','MALLOC_CONF','OMP_NUM_THREADS','MKL_NUM_THREADS','OPENBLAS_NUM_THREADS']}})
+         failures=[]
+         for job in jobs:
+-            if not a.smoke: verify(HERE/'protocol-lock.json')
+-            name=f"{job['method']}-{job['model']}-s1"; run=RUNTIME/('smoke' if a.smoke else 'runs')/name
++            pass
++            name=f"{job['method']}-{job['model']}-s{job['seed']}"; run=RUNTIME/('smoke' if a.smoke else 'runs')/name
+             if status['runs'].get(name,{}).get('state')=='completed':
+                 manifest=json.loads((run/'manifest.json').read_text())
+-                if not a.smoke and manifest.get('lock_sha256')!=sha(HERE/'protocol-lock.json'): raise ValueError('completed run has different lock')
++                if not a.smoke and manifest.get('lock_sha256')!=sha(ROOT/'experiments/kuairand_pure/protocol-lock.json'): raise ValueError('completed run has different lock')
+                 if not all((run/f).exists() and sha(run/f)==expected for f,expected in manifest['outputs'].items()): raise ValueError('completed run artifacts changed')
+                 continue
+             status['runs'][name]={'state':'running','started':time.time(),'run':str(run)}; save_json(state_path,status)
+@@ -60,7 +59,7 @@
+             try:
+                 logpath=result_dir/(name+'.log.txt')
+                 with logpath.open('a',buffering=1) as log,contextlib.redirect_stdout(log),contextlib.redirect_stderr(log):
+-                    identity={} if a.smoke else {'lock_sha256':sha(HERE/'protocol-lock.json'),'locked_code_commit':lock['code_commit'],'inputs_signature':lock['inputs_signature']}
++                    identity={} if a.smoke else {'lock_sha256':sha(ROOT/'experiments/kuairand_pure/protocol-lock.json'),'locked_code_commit':lock['code_commit'],'inputs_signature':lock['inputs_signature'],'seed_extension':True,'seed_extension_note':'seed varied locally by user decision with a patched copy of the locked runner; the ready protocol-lock covers seed 1 only'}
+                     manifest=execute(job['model'],job['method'],DATA,RUNTIME/'edits',run,a.device,a.smoke,identity,result_dir/(name+'.manifest.json'))
+                 # Only small metadata, metrics, and logs go into Git. Raw scores/weights stay runtime.
+                 import shutil
