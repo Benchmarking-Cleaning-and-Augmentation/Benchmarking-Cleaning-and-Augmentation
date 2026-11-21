@@ -41,6 +41,9 @@ LLM_MODEL = "Qwen/Qwen3.6-35B-A3B-FP8"
 EMBED_MODEL = "Qwen/Qwen3-Embedding-8B"
 SERVED_NAME = "llard-gen"
 
+# Amazon Reviews 2023 item metadata (meta_<Category>.jsonl.gz: titles, categories, descriptions).
+AMAZON_META_DIR = Path(os.environ.get("LLARD_AMAZON_META_DIR", "/home/bonwoo/DS535_RecSys/dataset"))
+
 # Per dataset: the noun used in prompts and where the raw text comes from.
 DATASETS = {
     "ml1m": {
@@ -54,8 +57,19 @@ DATASETS = {
         "domain": "video game product",
         "domain_plural": "video game products",
         "verb": "purchased",
-        # Amazon Reviews 2023 item metadata (titles, categories, descriptions).
-        "meta": Path(os.environ.get("LLARD_VG_META", "/home/bonwoo/DS535_RecSys/dataset/meta_Video_Games.jsonl.gz")),
+        "meta": Path(os.environ.get("LLARD_VG_META", AMAZON_META_DIR / "meta_Video_Games.jsonl.gz")),
+    },
+    "amazon_cds_and_vinyl": {
+        "domain": "music album",
+        "domain_plural": "music albums",
+        "verb": "purchased",
+        "meta": AMAZON_META_DIR / "meta_CDs_and_Vinyl.jsonl.gz",
+    },
+    "amazon_baby_products": {
+        "domain": "baby product",
+        "domain_plural": "baby products",
+        "verb": "purchased",
+        "meta": AMAZON_META_DIR / "meta_Baby_Products.jsonl.gz",
     },
 }
 

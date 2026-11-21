@@ -63,6 +63,8 @@ def main() -> None:
     parser.add_argument("--max_gpus", type=int, default=4, help="hard cap on workers")
     parser.add_argument("--dry_run", action="store_true")
     parser.add_argument("--count", action="store_true", help="print the number of tasks and exit")
+    parser.add_argument("--todo_indices", action="store_true",
+                        help="print the indices of the unfinished tasks as a SLURM --array list and exit")
     parser.add_argument(
         "--task_index", type=int, default=None,
         help="run only the i-th task of the ordered list on the visible GPU "
@@ -73,6 +75,9 @@ def main() -> None:
     tasks = build_tasks(args)
     if args.count:
         print(len(tasks))
+        return
+    if args.todo_indices:
+        print(",".join(str(i) for i, t in enumerate(tasks) if not all(p.exists() for p in t[2])))
         return
 
     for ds in args.datasets:

@@ -72,6 +72,11 @@ llard/
   prompts/adapted/     실제로 쓴 프롬프트 + 원본과의 diffs/
   scripts/
     submit_all.sh      전체 실험 제출 (지식 생성 → 학습), 1-GPU 잡, 동시 최대 4개
+    submit_three_seeds.sh  4개 데이터셋 × 3 seed 실험 제출 (아래 "3-seed 실험" 참고)
+    llm_shard.sbatch   LLM 단계의 샤드 1개 (1 GPU, 자체 vLLM 서버, 실패율 검사 포함)
+    pref_export.sbatch profile과 keywords 캐시 → prf_k/*.pkl (CPU)
+    embed.sbatch       임베딩 (1 GPU)
+    finalize.sbatch    결과 수집과 LaTeX 표 생성 (CPU)
     env.sh             파이썬 경로, HF 캐시, vLLM 런타임 설정
     serve_llm.sh       GPU당 vLLM 서버 1개 띄우기/내리기
     knowledge.sbatch   Phase 5–8 (단독 실행용, submit_all.sh는 Phase 7까지만 씀)
@@ -83,6 +88,7 @@ llard/
     collect_results.py run별 결과 합치기, seed 평균
     edge_popularity.py 제거된 엣지의 인기도 (두 방법이 같은 인기도의 엣지를 지웠는지 확인)
     knowledge_summary.py 지식 생성 통계 (처리량, truncation, hallucination 비율)
+    make_tex_tables.py seed 평균과 표준편차로 LaTeX 표 생성 (results/tex/)
   docs/deviations.md   논문·공식 코드와 다르게 한 것과 이유
 ```
 
@@ -98,7 +104,7 @@ LLM, 임베딩 모델, 데이터셋, 생성된 지식(`data/<ds>/llard/`), 학�
 | 임베딩 | `Qwen/Qwen3-Embedding-8B` (commit `1d8ad4ca`), 4096-d |
 | GPU | H100 80GB. LLM은 GPU 1장에 서버 1개(TP=1) |
 
-`llard/scripts/env.sh`가 경로를 정합니다. 다른 서버에서는 `LLARD_ENVS=<venv 폴더> HF_HOME=<HF 캐시>`로 바꿔 쓰면 됩니다. Video Games 아이템 텍스트는 Amazon Reviews 2023 `meta_Video_Games.jsonl.gz`에서 읽으므로 `LLARD_VG_META=<파일 경로>`로 위치를 지정합니다. ML-1M 텍스트는 `data/raw/ml-1m/movies.dat`에서 읽습니다. 잡 안에서는 `HF_HUB_OFFLINE=1`이라서 모델을 미리 HF 캐시에 받아 두어야 합니다.
+`llard/scripts/env.sh`가 경로를 정합니다. 다른 서버에서는 `LLARD_ENVS=<venv 폴더> HF_HOME=<HF 캐시>`로 바꿔 쓰면 됩니다. Amazon 아이템 텍스트는 Amazon Reviews 2023 `meta_<카테고리>.jsonl.gz`에서 읽으므로 `LLARD_AMAZON_META_DIR=<폴더>`로 위치를 지정합니다. ML-1M 텍스트는 `data/raw/ml-1m/movies.dat`에서 읽습니다. 잡 안에서는 `HF_HUB_OFFLINE=1`이라서 모델을 미리 HF 캐시에 받아 두어야 합니다.
 
 ## 실행
 
@@ -134,6 +140,33 @@ Smoke test(처음 20명만, `data/<ds>/llard_smoke/`에 따로 씀):
 ```bash
 LLARD_KDIR=llard_smoke LIMIT=20 sbatch --gres=gpu:h100:1 --time=03:00:00 llard/scripts/knowledge.sbatch ml1m
 ```
+
+## 3-seed 실험 (데이터셋 4개)
+
+데이터셋 4개(ML-1M, Video Games, CDs and Vinyl, Baby Products)에서 baseline, `llard_head_drop`, `head_random_drop`을 BPR, LightGCN, SASRec과 seed 1, 2, 3으로 돌립니다. 모두 108 run이고 끝난 run은 건너뜁니다.
+
+```bash
+# 새 Amazon 데이터셋 준비 (CPU, 한 번만)
+python src/prepare_presplit.py --train <dir>/CDs_and_Vinyl.train.csv --valid <dir>/CDs_and_Vinyl.valid.csv \
+    --test <dir>/CDs_and_Vinyl.test.csv --out data/amazon_cds_and_vinyl
+$PY_REC llard/prepare.py --dataset amazon_cds_and_vinyl      # amazon_baby_products도 같은 방식
+
+# 전체 제출
+bash llard/scripts/submit_three_seeds.sh
+#   DRY_RUN=1 을 앞에 붙이면 sbatch 명령만 출력
+
+# 중간 결과 표 (언제든 실행 가능, CPU)
+bash llard/scripts/finalize.sbatch
+```
+
+모든 작업이 GPU 1장짜리라서 GPU가 한 장 비는 대로 시작합니다. 제출 순서가 곧 우선순위입니다.
+
+1. `edge_scores.csv`가 없는 데이터셋의 지식 생성. 이 데이터셋의 `llard_head_drop` 학습이 여기에 묶여 있어서 가장 먼저 둡니다. 아이템 단계(profile, keywords) → 유저 단계(profile, keywords) → 임베딩과 CoT(Step 1, 2) → export 순서이고, LLM 단계는 샤드 8개 배열입니다.
+2. 그 데이터셋의 `llard_head_drop` 학습 (export가 끝난 뒤).
+3. 지식이 필요 없는 run (baseline, `head_random_drop`)과 지식이 이미 있는 데이터셋의 run. 남는 GPU를 채웁니다.
+4. 모든 학습 배열이 끝나면 `finalize.sbatch`가 결과를 모아 `results/tex/`에 표를 씁니다. `STATUS.md`에 빠진 run이 나옵니다.
+
+새 두 데이터셋에서는 CoT Step 3, 4를 돌리지 않습니다. head drop은 Step 1, 2의 결과만 읽고, 같은 대화에서 뒤에 오는 Step 3, 4는 그 결과를 바꾸지 않기 때문입니다.
 
 ## 지식 생성 출력 (`data/<dataset>/llard/`)
 
