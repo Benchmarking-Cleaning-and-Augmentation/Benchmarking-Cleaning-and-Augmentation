@@ -32,7 +32,7 @@
   "config_sasrec_yaml_sha256": "c42db96cd254cae5a80c00c5d1dd28dee2da0c4410fd1d2b8dced0363e237e10",
   "execution_commit": "15fa7f42246c51a1518aa8c22e7a310f1ff90db4",
   "hardware": {
-    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
     "cores": 4,
     "ram_gib": 15,
     "gpu": null,
