@@ -1,5 +1,5 @@
 {
-  "state": "running",
+  "state": "completed",
   "training_seed": 3,
   "edit_seed": 1,
   "runs": {
@@ -32,7 +32,7 @@
       "finished": 1795162622.115589
     },
     "random_drop-5pct-LightGCN-s3": {
-      "state": "running",
+      "state": "completed",
       "started": 1795162622.5027783,
       "command": [
         "/home/user/Benchmarking-Cleaning-and-Augmentation/.venv-pure/bin/python",
@@ -55,7 +55,9 @@
         "5",
         "--stopping_step",
         "4"
-      ]
+      ],
+      "exit_code": 0,
+      "finished": 1795193028.392653
     }
   }
 }
