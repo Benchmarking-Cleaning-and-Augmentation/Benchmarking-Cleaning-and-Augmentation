@@ -1,0 +1,31 @@
+{
+  "state": "completed",
+  "started": 1795185619.752075,
+  "command": [
+    "/home/user/Benchmarking-Cleaning-and-Augmentation/.venv/bin/python",
+    "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/code/method_coserec/src/run_backbone.py",
+    "--data",
+    "/home/user/Benchmarking-Cleaning-and-Augmentation/data/amazon_baby_products",
+    "--run",
+    "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/repeat_add-5pct-SASRec-s3",
+    "--backbone",
+    "SASRec",
+    "--seed",
+    "3",
+    "--topk",
+    "50",
+    "--config",
+    "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/code/method_coserec/config/sasrec.yaml",
+    "--device",
+    "cpu",
+    "--eval_step",
+    "5",
+    "--stopping_step",
+    "4"
+  ],
+  "log": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/logs/repeat_add-5pct-SASRec-s3.log",
+  "exit_code": 0,
+  "finished": 1795246746.423424,
+  "seed": 3,
+  "note": "컨테이너 재시작으로 2번 중단 후 세 번째 시도에서 완료. started는 마지막(완료된) 시도의 시작 시각. README의 재시작 이력 참고."
+}

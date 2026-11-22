@@ -1,0 +1,12 @@
+[
+  {
+    "backbone": "SASRec",
+    "checkpoint": "SASRec-Nov-14-2026_12-34-16.pth",
+    "bytes": 28948631,
+    "sha256": "ec59f101a8c13b2efab2d250959ba00616af5da1810c059a3a0bddb512aa33b7",
+    "best_epoch": 24,
+    "local_path": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/repeat_add-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-14-2026_12-34-16.pth",
+    "packaged_checkpoint": "weights/repeat-add-sasrec.pth",
+    "archive": "repeat-add-sasrec.tar.gz"
+  }
+]

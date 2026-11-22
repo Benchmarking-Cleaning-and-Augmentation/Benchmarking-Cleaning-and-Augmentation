@@ -1,0 +1,150 @@
+RecBole 1.2.1 shims applied -> numpy 2.5.4: restored 22 removed alias(es) | scipy 1.18.1: restored dok_matrix._update
+pandas 3.1.1: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+sequence tables: train 835,728행  valid 150,777행  test 150,777행  (max_len=50)
+command line args [--data /home/user/Benchmarking-Cleaning-and-Augmentation/data/amazon_baby_products --run /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/repeat_add-5pct-SASRec-s2 --backbone SASRec --seed 2 --topk 50 --config /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/code/method_coserec/config/sasrec.yaml --device cpu --eval_step 5 --stopping_step 4] will not be used in RecBole
+/home/user/Benchmarking-Cleaning-and-Augmentation/.venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/docs/dev/user_guide/migration.html#copy-on-write-cow
+  df[field].fillna(value="", inplace=True)
+/home/user/Benchmarking-Cleaning-and-Augmentation/.venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/docs/dev/user_guide/migration.html#copy-on-write-cow
+  df[field].fillna(value="", inplace=True)
+/home/user/Benchmarking-Cleaning-and-Augmentation/.venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/docs/dev/user_guide/migration.html#copy-on-write-cow
+  df[field].fillna(value="", inplace=True)
+/home/user/Benchmarking-Cleaning-and-Augmentation/.venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:648: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/docs/dev/user_guide/migration.html#copy-on-write-cow
+  feat[field].fillna(value=0, inplace=True)
+/home/user/Benchmarking-Cleaning-and-Augmentation/.venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:2202: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:208.)
+  new_data[k] = torch.LongTensor(value)
+19 Nov 07:32    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'none', 'sample_num': 'none', 'alpha': 'none', 'dynamic': False, 'candidate_num': 0}]
+19 Nov 07:32    INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+/home/user/Benchmarking-Cleaning-and-Augmentation/.venv/lib/python3.12/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler(enabled=self.enable_scaler)
+19 Nov 07:46    INFO  epoch 0 training [time: 875.98s, train loss: 3811.9200]
+19 Nov 08:01    INFO  epoch 1 training [time: 868.21s, train loss: 3635.7199]
+19 Nov 08:15    INFO  epoch 2 training [time: 863.58s, train loss: 3544.4887]
+19 Nov 08:29    INFO  epoch 3 training [time: 840.10s, train loss: 3473.1280]
+19 Nov 08:44    INFO  epoch 4 training [time: 859.59s, train loss: 3416.6879]
+19 Nov 08:44    INFO  epoch 4 evaluating [time: 24.31s, valid_score: 0.023800]
+19 Nov 08:44    INFO  valid result: 
+ndcg@20 : 0.0238
+19 Nov 08:44    INFO  Saving current: /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/repeat_add-5pct-SASRec-s2/recbole_ckpt/SASRec-Nov-19-2026_07-32-18.pth
+19 Nov 08:58    INFO  epoch 5 training [time: 860.80s, train loss: 3371.6750]
+19 Nov 09:13    INFO  epoch 6 training [time: 895.63s, train loss: 3336.9165]
+19 Nov 09:28    INFO  epoch 7 training [time: 879.35s, train loss: 3307.2976]
+19 Nov 09:43    INFO  epoch 8 training [time: 902.53s, train loss: 3284.2682]
+19 Nov 09:58    INFO  epoch 9 training [time: 887.39s, train loss: 3267.3479]
+19 Nov 09:58    INFO  epoch 9 evaluating [time: 24.22s, valid_score: 0.024500]
+19 Nov 09:58    INFO  valid result: 
+ndcg@20 : 0.0245
+19 Nov 09:58    INFO  Saving current: /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/repeat_add-5pct-SASRec-s2/recbole_ckpt/SASRec-Nov-19-2026_07-32-18.pth
+19 Nov 10:13    INFO  epoch 10 training [time: 876.50s, train loss: 3253.1716]
+19 Nov 10:27    INFO  epoch 11 training [time: 878.76s, train loss: 3241.5265]
+19 Nov 10:42    INFO  epoch 12 training [time: 854.64s, train loss: 3230.9353]
+19 Nov 10:56    INFO  epoch 13 training [time: 856.89s, train loss: 3222.7537]
+19 Nov 11:10    INFO  epoch 14 training [time: 844.70s, train loss: 3215.2866]
+19 Nov 11:10    INFO  epoch 14 evaluating [time: 23.60s, valid_score: 0.024600]
+19 Nov 11:10    INFO  valid result: 
+ndcg@20 : 0.0246
+19 Nov 11:10    INFO  Saving current: /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/repeat_add-5pct-SASRec-s2/recbole_ckpt/SASRec-Nov-19-2026_07-32-18.pth
+19 Nov 11:24    INFO  epoch 15 training [time: 831.01s, train loss: 3208.9388]
+19 Nov 11:38    INFO  epoch 16 training [time: 844.86s, train loss: 3202.8078]
+19 Nov 11:52    INFO  epoch 17 training [time: 829.22s, train loss: 3198.0547]
+19 Nov 12:06    INFO  epoch 18 training [time: 852.13s, train loss: 3193.5798]
+19 Nov 12:21    INFO  epoch 19 training [time: 860.41s, train loss: 3189.7386]
+19 Nov 12:21    INFO  epoch 19 evaluating [time: 24.53s, valid_score: 0.024900]
+19 Nov 12:21    INFO  valid result: 
+ndcg@20 : 0.0249
+19 Nov 12:21    INFO  Saving current: /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/repeat_add-5pct-SASRec-s2/recbole_ckpt/SASRec-Nov-19-2026_07-32-18.pth
+19 Nov 12:36    INFO  epoch 20 training [time: 870.71s, train loss: 3186.3887]
+19 Nov 12:50    INFO  epoch 21 training [time: 857.88s, train loss: 3181.8844]
+19 Nov 13:05    INFO  epoch 22 training [time: 875.14s, train loss: 3179.3045]
+19 Nov 13:20    INFO  epoch 23 training [time: 929.41s, train loss: 3176.8116]
+19 Nov 13:35    INFO  epoch 24 training [time: 904.73s, train loss: 3173.9943]
+19 Nov 13:36    INFO  epoch 24 evaluating [time: 25.31s, valid_score: 0.024700]
+19 Nov 13:36    INFO  valid result: 
+ndcg@20 : 0.0247
+19 Nov 13:50    INFO  epoch 25 training [time: 891.82s, train loss: 3170.4778]
+19 Nov 14:05    INFO  epoch 26 training [time: 884.69s, train loss: 3168.8157]
+19 Nov 14:20    INFO  epoch 27 training [time: 880.70s, train loss: 3166.6725]
+19 Nov 14:34    INFO  epoch 28 training [time: 874.35s, train loss: 3164.8754]
+19 Nov 14:50    INFO  epoch 29 training [time: 929.60s, train loss: 3161.8043]
+19 Nov 14:50    INFO  epoch 29 evaluating [time: 25.45s, valid_score: 0.024900]
+19 Nov 14:50    INFO  valid result: 
+ndcg@20 : 0.0249
+19 Nov 14:50    INFO  Saving current: /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/repeat_add-5pct-SASRec-s2/recbole_ckpt/SASRec-Nov-19-2026_07-32-18.pth
+19 Nov 15:07    INFO  epoch 30 training [time: 989.82s, train loss: 3159.8275]
+19 Nov 15:23    INFO  epoch 31 training [time: 998.50s, train loss: 3158.0780]
+19 Nov 15:40    INFO  epoch 32 training [time: 982.24s, train loss: 3156.7694]
+19 Nov 15:56    INFO  epoch 33 training [time: 959.74s, train loss: 3154.1257]
+19 Nov 16:12    INFO  epoch 34 training [time: 961.02s, train loss: 3153.9431]
+19 Nov 16:12    INFO  epoch 34 evaluating [time: 27.14s, valid_score: 0.024900]
+19 Nov 16:12    INFO  valid result: 
+ndcg@20 : 0.0249
+19 Nov 16:12    INFO  Saving current: /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/repeat_add-5pct-SASRec-s2/recbole_ckpt/SASRec-Nov-19-2026_07-32-18.pth
+19 Nov 16:29    INFO  epoch 35 training [time: 976.85s, train loss: 3151.4081]
+19 Nov 16:44    INFO  epoch 36 training [time: 937.75s, train loss: 3150.1206]
+19 Nov 17:00    INFO  epoch 37 training [time: 922.13s, train loss: 3147.6638]
+19 Nov 17:15    INFO  epoch 38 training [time: 922.73s, train loss: 3147.4970]
+19 Nov 17:31    INFO  epoch 39 training [time: 961.44s, train loss: 3145.8079]
+19 Nov 17:31    INFO  epoch 39 evaluating [time: 27.02s, valid_score: 0.024700]
+19 Nov 17:31    INFO  valid result: 
+ndcg@20 : 0.0247
+19 Nov 17:48    INFO  epoch 40 training [time: 973.04s, train loss: 3144.2321]
+19 Nov 18:04    INFO  epoch 41 training [time: 954.93s, train loss: 3143.0194]
+19 Nov 18:19    INFO  epoch 42 training [time: 928.85s, train loss: 3142.1229]
+19 Nov 18:35    INFO  epoch 43 training [time: 929.70s, train loss: 3140.8373]
+19 Nov 18:50    INFO  epoch 44 training [time: 918.89s, train loss: 3139.5142]
+19 Nov 18:50    INFO  epoch 44 evaluating [time: 25.08s, valid_score: 0.024800]
+19 Nov 18:50    INFO  valid result: 
+ndcg@20 : 0.0248
+19 Nov 19:05    INFO  epoch 45 training [time: 888.54s, train loss: 3138.6520]
+19 Nov 19:20    INFO  epoch 46 training [time: 872.15s, train loss: 3138.0650]
+19 Nov 19:35    INFO  epoch 47 training [time: 899.18s, train loss: 3135.9367]
+19 Nov 19:49    INFO  epoch 48 training [time: 871.99s, train loss: 3135.2497]
+19 Nov 20:03    INFO  epoch 49 training [time: 852.88s, train loss: 3133.7864]
+19 Nov 20:04    INFO  epoch 49 evaluating [time: 24.10s, valid_score: 0.024600]
+19 Nov 20:04    INFO  valid result: 
+ndcg@20 : 0.0246
+19 Nov 20:18    INFO  epoch 50 training [time: 866.09s, train loss: 3133.6901]
+19 Nov 20:33    INFO  epoch 51 training [time: 868.86s, train loss: 3132.6650]
+19 Nov 20:47    INFO  epoch 52 training [time: 864.61s, train loss: 3131.7422]
+19 Nov 21:01    INFO  epoch 53 training [time: 845.32s, train loss: 3130.1452]
+19 Nov 21:16    INFO  epoch 54 training [time: 865.23s, train loss: 3130.3496]
+19 Nov 21:16    INFO  epoch 54 evaluating [time: 24.81s, valid_score: 0.024600]
+19 Nov 21:16    INFO  valid result: 
+ndcg@20 : 0.0246
+19 Nov 21:31    INFO  epoch 55 training [time: 882.31s, train loss: 3128.9735]
+19 Nov 21:45    INFO  epoch 56 training [time: 875.55s, train loss: 3127.5639]
+19 Nov 22:00    INFO  epoch 57 training [time: 871.36s, train loss: 3126.6819]
+19 Nov 22:14    INFO  epoch 58 training [time: 873.48s, train loss: 3126.6827]
+19 Nov 22:29    INFO  epoch 59 training [time: 875.58s, train loss: 3125.5705]
+19 Nov 22:29    INFO  epoch 59 evaluating [time: 24.60s, valid_score: 0.024800]
+19 Nov 22:29    INFO  valid result: 
+ndcg@20 : 0.0248
+19 Nov 22:29    INFO  Finished training, best eval result in epoch 34
+restored the best validation epoch (34) from SASRec-Nov-19-2026_07-32-18.pth
+top-50 lists for 150777 users -> /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/repeat_add-5pct-SASRec-s2/topk.csv
+best validation NDCG@20: 0.0249
+
+NOTE: the training file contains 46976 duplicate (user, item) pairs. That is expected for the repeat_add control, where duplication is the intervention, but it means those interactions are effectively upweighted rather than new.
+                 run_name backbone     method  seed  recall@10  ndcg@10   arp@10  gini@10  coverage@10  tail_recall@10  recall@20  ndcg@20   arp@20  gini@20  coverage@20  tail_recall@20  recall@50  ndcg@50   arp@50  gini@50  coverage@50  tail_recall@50
+repeat_add-5pct-SASRec-s2   SASRec repeat_add     2     0.0384   0.0217 677.8660   0.9205       0.7685          0.0063     0.0565   0.0262 632.4728   0.9214       0.8456          0.0091     0.0955   0.0339 557.4832   0.9176       0.9195          0.0161
+
+appended to /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/results/repeat_add-5pct-SASRec-s2.csv (1 rows total)

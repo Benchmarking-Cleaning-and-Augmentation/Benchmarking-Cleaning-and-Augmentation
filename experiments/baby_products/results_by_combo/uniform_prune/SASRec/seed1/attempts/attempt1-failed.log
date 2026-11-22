@@ -1,0 +1,4 @@
+RecBole 1.2.1 shims applied -> numpy 2.5.4: restored 22 removed alias(es) | scipy 1.18.1: restored dok_matrix._update
+pandas 3.1.1: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+the sequence tables are not usable:
+  4 user(s) have test interactions but no test sequence row, so they would be silently dropped from scoring

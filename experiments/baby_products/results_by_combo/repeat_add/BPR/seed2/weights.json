@@ -1,0 +1,12 @@
+[
+  {
+    "backbone": "BPR",
+    "checkpoint": "BPR-Nov-21-2026_08-31-52.pth",
+    "bytes": 143465659,
+    "sha256": "69238e5ef3ac32587259764f1fcaa9292ff6e0da635d85c49b37ef1e63556a57",
+    "best_epoch": 14,
+    "committed": false,
+    "status": "not_uploaded",
+    "note": "checkpoint stays on the cloud machine that trained it"
+  }
+]

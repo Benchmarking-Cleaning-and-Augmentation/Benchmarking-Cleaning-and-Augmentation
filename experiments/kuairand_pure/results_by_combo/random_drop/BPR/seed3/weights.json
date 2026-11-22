@@ -1,0 +1,11 @@
+[
+  {
+    "seed": 3,
+    "model": "BPR",
+    "method": "random_drop",
+    "local_path": "/workspace/Benchmarking-Cleaning-and-Augmentation/runs/kuairand_pure/pure-v1/extension/random_drop-BPR-s3/best.pth",
+    "bytes": 7872397,
+    "sha256": "902012692662bfa59594aabe680fad3dd86744b134d8e0093e80fa3457bc2896",
+    "external_upload_status": "not_uploaded"
+  }
+]

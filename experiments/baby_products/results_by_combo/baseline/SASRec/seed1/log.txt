@@ -1,0 +1,144 @@
+RecBole 1.2.1 shims applied -> numpy 2.5.4: restored 22 removed alias(es) | scipy 1.18.1: restored dok_matrix._update
+pandas 3.1.1: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+sequence tables: train 788,752행  valid 150,777행  test 150,777행  (max_len=50)
+command line args [--data /home/user/Benchmarking-Cleaning-and-Augmentation/data/amazon_baby_products --run /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/baseline-0-SASRec-s1 --backbone SASRec --seed 1 --topk 50 --config /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/code/method_coserec/config/sasrec.yaml --device cpu --eval_step 5 --stopping_step 4] will not be used in RecBole
+/home/user/Benchmarking-Cleaning-and-Augmentation/.venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/docs/dev/user_guide/migration.html#copy-on-write-cow
+  df[field].fillna(value="", inplace=True)
+/home/user/Benchmarking-Cleaning-and-Augmentation/.venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/docs/dev/user_guide/migration.html#copy-on-write-cow
+  df[field].fillna(value="", inplace=True)
+/home/user/Benchmarking-Cleaning-and-Augmentation/.venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/docs/dev/user_guide/migration.html#copy-on-write-cow
+  df[field].fillna(value="", inplace=True)
+/home/user/Benchmarking-Cleaning-and-Augmentation/.venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:648: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/docs/dev/user_guide/migration.html#copy-on-write-cow
+  feat[field].fillna(value=0, inplace=True)
+/home/user/Benchmarking-Cleaning-and-Augmentation/.venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:2202: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:208.)
+  new_data[k] = torch.LongTensor(value)
+14 Nov 11:43    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'none', 'sample_num': 'none', 'alpha': 'none', 'dynamic': False, 'candidate_num': 0}]
+14 Nov 11:43    INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+/home/user/Benchmarking-Cleaning-and-Augmentation/.venv/lib/python3.12/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler(enabled=self.enable_scaler)
+14 Nov 12:04    INFO  epoch 0 training [time: 1234.85s, train loss: 3618.5128]
+14 Nov 12:25    INFO  epoch 1 training [time: 1261.01s, train loss: 3467.1624]
+RecBole 1.2.1 shims applied -> numpy 2.5.4: restored 22 removed alias(es) | scipy 1.18.1: restored dok_matrix._update
+pandas 3.1.1: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+sequence tables: train 788,752행  valid 150,777행  test 150,777행  (max_len=50)
+command line args [--data /home/user/Benchmarking-Cleaning-and-Augmentation/data/amazon_baby_products --run /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/baseline-0-SASRec-s1 --backbone SASRec --seed 1 --topk 50 --config /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/code/method_coserec/config/sasrec.yaml --device cpu --eval_step 5 --stopping_step 4] will not be used in RecBole
+/home/user/Benchmarking-Cleaning-and-Augmentation/.venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/docs/dev/user_guide/migration.html#copy-on-write-cow
+  df[field].fillna(value="", inplace=True)
+/home/user/Benchmarking-Cleaning-and-Augmentation/.venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/docs/dev/user_guide/migration.html#copy-on-write-cow
+  df[field].fillna(value="", inplace=True)
+/home/user/Benchmarking-Cleaning-and-Augmentation/.venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/docs/dev/user_guide/migration.html#copy-on-write-cow
+  df[field].fillna(value="", inplace=True)
+/home/user/Benchmarking-Cleaning-and-Augmentation/.venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:648: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/docs/dev/user_guide/migration.html#copy-on-write-cow
+  feat[field].fillna(value=0, inplace=True)
+/home/user/Benchmarking-Cleaning-and-Augmentation/.venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:2202: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:208.)
+  new_data[k] = torch.LongTensor(value)
+14 Nov 12:33    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'none', 'sample_num': 'none', 'alpha': 'none', 'dynamic': False, 'candidate_num': 0}]
+14 Nov 12:33    INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+/home/user/Benchmarking-Cleaning-and-Augmentation/.venv/lib/python3.12/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler(enabled=self.enable_scaler)
+14 Nov 12:47    INFO  epoch 0 training [time: 809.37s, train loss: 3618.5128]
+14 Nov 13:01    INFO  epoch 1 training [time: 874.97s, train loss: 3467.1624]
+14 Nov 13:16    INFO  epoch 2 training [time: 845.62s, train loss: 3398.0354]
+14 Nov 13:30    INFO  epoch 3 training [time: 874.59s, train loss: 3353.7706]
+14 Nov 13:44    INFO  epoch 4 training [time: 850.42s, train loss: 3319.8591]
+14 Nov 13:45    INFO  epoch 4 evaluating [time: 28.55s, valid_score: 0.024100]
+14 Nov 13:45    INFO  valid result: 
+ndcg@20 : 0.0241
+14 Nov 13:45    INFO  Saving current: /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/baseline-0-SASRec-s1/recbole_ckpt/SASRec-Nov-14-2026_12-33-53.pth
+14 Nov 14:00    INFO  epoch 5 training [time: 893.56s, train loss: 3291.8000]
+14 Nov 14:14    INFO  epoch 6 training [time: 882.98s, train loss: 3267.1169]
+14 Nov 14:30    INFO  epoch 7 training [time: 914.71s, train loss: 3244.8957]
+14 Nov 14:44    INFO  epoch 8 training [time: 888.15s, train loss: 3225.3320]
+14 Nov 14:59    INFO  epoch 9 training [time: 885.91s, train loss: 3207.9066]
+14 Nov 15:00    INFO  epoch 9 evaluating [time: 24.73s, valid_score: 0.027200]
+14 Nov 15:00    INFO  valid result: 
+ndcg@20 : 0.0272
+14 Nov 15:00    INFO  Saving current: /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/baseline-0-SASRec-s1/recbole_ckpt/SASRec-Nov-14-2026_12-33-53.pth
+14 Nov 15:14    INFO  epoch 10 training [time: 885.96s, train loss: 3192.1728]
+14 Nov 15:29    INFO  epoch 11 training [time: 899.43s, train loss: 3177.7042]
+14 Nov 15:44    INFO  epoch 12 training [time: 864.22s, train loss: 3165.6102]
+14 Nov 15:59    INFO  epoch 13 training [time: 892.35s, train loss: 3155.4414]
+14 Nov 16:14    INFO  epoch 14 training [time: 904.99s, train loss: 3145.1662]
+14 Nov 16:14    INFO  epoch 14 evaluating [time: 26.19s, valid_score: 0.026800]
+14 Nov 16:14    INFO  valid result: 
+ndcg@20 : 0.0268
+14 Nov 16:29    INFO  epoch 15 training [time: 883.91s, train loss: 3137.0267]
+14 Nov 16:44    INFO  epoch 16 training [time: 934.01s, train loss: 3129.4196]
+14 Nov 16:59    INFO  epoch 17 training [time: 873.43s, train loss: 3122.5890]
+14 Nov 17:14    INFO  epoch 18 training [time: 868.52s, train loss: 3117.2571]
+14 Nov 17:27    INFO  epoch 19 training [time: 836.16s, train loss: 3111.8499]
+14 Nov 17:28    INFO  epoch 19 evaluating [time: 24.45s, valid_score: 0.026700]
+14 Nov 17:28    INFO  valid result: 
+ndcg@20 : 0.0267
+14 Nov 17:43    INFO  epoch 20 training [time: 879.48s, train loss: 3107.6883]
+14 Nov 17:57    INFO  epoch 21 training [time: 870.05s, train loss: 3101.9718]
+14 Nov 18:11    INFO  epoch 22 training [time: 852.43s, train loss: 3098.7074]
+14 Nov 18:26    INFO  epoch 23 training [time: 869.49s, train loss: 3095.0786]
+14 Nov 18:40    INFO  epoch 24 training [time: 836.44s, train loss: 3091.9304]
+14 Nov 18:40    INFO  epoch 24 evaluating [time: 26.26s, valid_score: 0.026900]
+14 Nov 18:40    INFO  valid result: 
+ndcg@20 : 0.0269
+14 Nov 18:54    INFO  epoch 25 training [time: 840.64s, train loss: 3088.5735]
+14 Nov 19:08    INFO  epoch 26 training [time: 821.53s, train loss: 3085.2980]
+14 Nov 19:22    INFO  epoch 27 training [time: 848.61s, train loss: 3083.5991]
+14 Nov 19:36    INFO  epoch 28 training [time: 841.30s, train loss: 3079.6333]
+14 Nov 19:50    INFO  epoch 29 training [time: 837.36s, train loss: 3078.6915]
+14 Nov 19:50    INFO  epoch 29 evaluating [time: 24.47s, valid_score: 0.026900]
+14 Nov 19:50    INFO  valid result: 
+ndcg@20 : 0.0269
+14 Nov 20:04    INFO  epoch 30 training [time: 844.46s, train loss: 3076.0963]
+14 Nov 20:17    INFO  epoch 31 training [time: 785.05s, train loss: 3074.1644]
+14 Nov 20:30    INFO  epoch 32 training [time: 770.17s, train loss: 3072.0309]
+14 Nov 20:43    INFO  epoch 33 training [time: 770.97s, train loss: 3069.7584]
+14 Nov 20:57    INFO  epoch 34 training [time: 815.93s, train loss: 3068.4006]
+14 Nov 20:57    INFO  epoch 34 evaluating [time: 25.08s, valid_score: 0.026500]
+14 Nov 20:57    INFO  valid result: 
+ndcg@20 : 0.0265
+14 Nov 20:57    INFO  Finished training, best eval result in epoch 9
+restored the best validation epoch (9) from SASRec-Nov-14-2026_12-33-53.pth
+top-50 lists for 150777 users -> /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/baseline-0-SASRec-s1/topk.csv
+best validation NDCG@20: 0.0272
+            run_name backbone   method  seed  recall@10  ndcg@10   arp@10  gini@10  coverage@10  tail_recall@10  recall@20  ndcg@20   arp@20  gini@20  coverage@20  tail_recall@20  recall@50  ndcg@50   arp@50  gini@50  coverage@50  tail_recall@50
+baseline-0-SASRec-s1   SASRec baseline     1     0.0386   0.0209 930.6069   0.9885       0.2163          0.0031     0.0596   0.0262 825.1092   0.9844       0.2924          0.0053     0.1014   0.0344 683.6832   0.9763       0.4119          0.0103
+
+appended to /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/results/baseline-0-SASRec-s1.csv (1 rows total)

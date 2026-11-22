@@ -1,0 +1,29 @@
+{
+  "state": "completed",
+  "started": 1795153703.7595623,
+  "command": [
+    ".venv/bin/python",
+    "runs/baby_products/code/method_coserec/src/run_backbone.py",
+    "--data",
+    "data/amazon_baby_products",
+    "--run",
+    "runs/baby_products/runs/random_add-5pct-SASRec-s2",
+    "--backbone",
+    "SASRec",
+    "--seed",
+    "2",
+    "--topk",
+    "50",
+    "--config",
+    "runs/baby_products/code/method_coserec/config/sasrec.yaml",
+    "--device",
+    "cpu",
+    "--eval_step",
+    "5",
+    "--stopping_step",
+    "4"
+  ],
+  "log": "runs/baby_products/logs/random_add-5pct-SASRec-s2.log",
+  "exit_code": 0,
+  "finished": 1795274189.6982963
+}

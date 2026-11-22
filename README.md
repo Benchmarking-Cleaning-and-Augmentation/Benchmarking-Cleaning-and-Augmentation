@@ -26,6 +26,15 @@
 
 **본인 방법을 추가하시려면 [CONTRIBUTING.md](CONTRIBUTING.md)를 보세요.** 템플릿 하나 복사해서 세 군데만 고치면 나머지는 자동으로 연결됩니다.
 
+## 실험 결과 위치 (조합별 폴더)
+
+Baby Products와 KuaiRand-Pure 모두 **방법 6개 × 백본 3개 × seed 3개 = 54 run**이 올라와 있습니다. 같은 조합의 seed 1·2·3은 한 폴더에 모아 두었습니다.
+
+- [`experiments/baby_products/results_by_combo/`](experiments/baby_products/results_by_combo/README.md)
+- [`experiments/kuairand_pure/results_by_combo/`](experiments/kuairand_pure/results_by_combo/README.md)
+
+구조는 `<method>/<backbone>/seed<k>/`이고 폴더마다 `metrics.csv`, `manifest.json`, `status.json`, `log.txt` 등이 같은 이름으로 들어 있습니다. 이 폴더는 원본 `results/session_*`·`results/extension_*`(그리고 Pure의 `experiments/kuairand_pure_extra_seeds/results/`)에서 `python experiments/build_results_by_combo.py`로 만든 사본입니다. 원본은 잠긴 감사와 실행 스크립트가 가리키므로 옮기거나 고치지 않았습니다. seed 1은 잠긴 18회 감사의 대상이고 seed 2·3은 그 밖의 추가 seed입니다.
+
 ## 파이프라인
 
 ```

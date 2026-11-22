@@ -1,0 +1,12 @@
+[
+  {
+    "status": "not_uploaded",
+    "checkpoint_sha256": "a3cbef99e6a08c6ffeef340d4b863212a57584e7f2bcd860e440542887b4cf21",
+    "checkpoint_bytes": 7872397,
+    "archive_sha256": "190eea74656709e6507d73aec8ef8ae04baffff022ee0a09c9f40575bf407ab4",
+    "archive_bytes": 7301929,
+    "local_archive": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/kuairand_pure/pure-v1/artifacts/kuairand-pure-random_add-BPR-s1.tar.gz",
+    "note": "local retention only on the session C machine; this path is not a shared download URL",
+    "backbone": "BPR"
+  }
+]

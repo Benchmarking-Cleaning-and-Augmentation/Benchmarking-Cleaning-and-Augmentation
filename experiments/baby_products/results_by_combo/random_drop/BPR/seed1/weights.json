@@ -1,0 +1,10 @@
+[
+  {
+    "backbone": "BPR",
+    "checkpoint": "BPR-Nov-14-2026_07-57-49.pth",
+    "bytes": 143465659,
+    "sha256": "823873f82704005caf3c97038f49633b07d02926acc13651f3a8776269fb44a5",
+    "local_path": "/workspace/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/random_drop-5pct-BPR-s1/recbole_ckpt/BPR-Nov-14-2026_07-57-49.pth",
+    "uploaded": false
+  }
+]

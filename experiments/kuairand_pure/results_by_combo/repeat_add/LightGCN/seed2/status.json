@@ -1,0 +1,94 @@
+{
+  "lock_sha256": "4e48c34271ac73b6314d5e84aa71adb37489d0a3e404ca457a85596e250cdc68",
+  "locked_code_commit": "86fe0d8ff6bb2a8f3350d7bfcb521f537315a59a",
+  "inputs_signature": "b7b1778dfd2c5e4c1411184af792dd1f6f41ca994a980ef1f5235f3e120f6875",
+  "seed_extension": true,
+  "fork_code_sha256_signature": "e1e7097e68cebdd85ab35c5376a02492ea61e8f6332c2485cd4c14ef6549fe58",
+  "dataset": "KuaiRand-Pure",
+  "protocol": "pure-v1",
+  "method": "repeat_add",
+  "model": "LightGCN",
+  "seed": 2,
+  "smoke": false,
+  "state": "completed",
+  "started": 1794980053.0897436,
+  "code_commit": "8ebcc1a93c9b52d57591ccd45ac08b399a2fa7ab",
+  "config_sha256": "abd633112c95d43d81aa366bd73738099e0c198863d1f9b0759d7268571e54d3",
+  "data_manifest_sha256": "76ae81c354cb5cd9900059da7f07ea05a661f97ae8b46a3b18c337a6eaaa6b90",
+  "edited_train_sha256": "4e282671157bffabeb42c6b21141211d2243de11fa7801b822a36211be3a6ba9",
+  "weights": {
+    "status": "not_uploaded"
+  },
+  "implementation_hashes": {
+    "common.py": "4b50e321c460107e2147251763c0130a5e9945ad96600e94721bf88111ed254f",
+    "evaluation.py": "b4ded4503885a81917a188841d55844ffc369771097cb9ce043eb4aa85cc8227",
+    "run_experiments.py": "d6fde598e5d62f722a9ee8de15bf6e824dc77c953d6e84cb1efb3e961e868526",
+    "apply_methods.py": "ac29dcc5dc827bb588bee16f53d725de3305641b0be8c21e2c67c4c61a7a541a",
+    "protocol_lock.py": "cf53b84646fd25dba1a74e1bfa6f85e2e2fea18476401d8781dd130263f3bac9",
+    "prepare.py": "87a14144707d50a054e900b59dbb1b81623007cc2e0218316b256f3ddc4cadae",
+    "models.py": "38ef371f87fb9be5e5edb0c7a49c9c4f58566c68f458b665a10d2e885a456737",
+    "validate_data.py": "987f7b819beb34b2b91c9070ace857c397f5c57faf491123195d21d6aa08f3ee",
+    "audit_results.py": "fdef8dab564fe3bbfddcd4d9a4193798fed120f822c2ed55ac261c71a1cfa2f8",
+    "train.py": "d8b3d7c8cd9da28623dd26a34c99506a87cb17feabb2b39a3102de3a3c6308af"
+  },
+  "training_completed": true,
+  "evaluation_completed": true,
+  "edit_manifest": {
+    "method": "repeat_add",
+    "seed": 2,
+    "input_sha256": "549f8a3fcfdef35146371ea4ab5a9d83f0e0dec0582705d783f17974be429cdc",
+    "forbidden_pairs_sha256": "891df5673e7142aaaf3f4607a0f70a74bac4202b1352bba76a11d5af80695da5",
+    "edited_sha256": "4e282671157bffabeb42c6b21141211d2243de11fa7801b822a36211be3a6ba9",
+    "budget": 24446,
+    "removed": 0,
+    "added": 24446,
+    "events": 513373,
+    "unique_pairs": 483563,
+    "empty_history_users": 0,
+    "active_items": 7083,
+    "timestamp_range": [
+      1649476421916,
+      1650210725783
+    ],
+    "operator": "repeat_add",
+    "coserec": null,
+    "timestamp_rule": "retain original timestamp",
+    "future_inputs_read": []
+  },
+  "evaluation_input_hashes": {
+    "standard_valid": "a948c53c3f48d4dd0a1dd4bc7b3c50238176ada3d3ee93e972d8afb86b7bbda0",
+    "standard_test": "5db43bcc398d266a482603e6b49aa7b9bc56e379f2016c8b8a2eacde7bbae6eb",
+    "random_test": "7a4c3ee517b749f820476b400792f58c523bd9734284f557409ae11207914711"
+  },
+  "mapping_hashes": {
+    "users.csv": "488d615350737d8a7b9d9645c5aa784db7879bba2a813d15fc001d0a5e05b537",
+    "items.csv": "8d7092dfa535a658a74c760594d2967ec49254574de470ceeadf2864fe69e4ce",
+    "popularity.csv": "d064296e617db1d0a36fa480464d609e16129a87164302b78cf02010ca331bcd"
+  },
+  "best_epoch": 10,
+  "best_valid_gauc": 0.5783560306948954,
+  "epochs_trained": 35,
+  "exit_code": 0,
+  "finished": 1794981702.2258506,
+  "elapsed_seconds": 1649.1361072063446,
+  "timings": {
+    "standard_valid": 0.9064298160001272,
+    "standard_test": 2.6142524849997244,
+    "random_test": 9.895710947000225,
+    "full_vocabulary": 14.180688508000003
+  },
+  "empty_history_users": 0,
+  "peak_rss_kib": 1332444,
+  "checkpoint_sha256": "0d768a4b629c152c68fd4d41a86dc4cb8181d4decefc04ef7a6465aa49baa0ee",
+  "outputs": {
+    "epochs.csv": "796c732ccb6de22c1bee9d49926e4e7aef9074684c02a2b2a8a645b2e9d4ca7d",
+    "metrics.json": "b4951a99341d1cdacb6f8e9078470e27e1c718f6a83b9aa6b4976b9af677849b",
+    "random_test-scores.csv.gz": "7c0e2d191e4ad48c64931b005f4897c67c7bf3431e9c382df177a1a591a6cc7a",
+    "resolved_config.json": "d28e4741912ee61fa9e479dfe9ad779369df58183001ef29dafd0bd7c13a57c4",
+    "standard_valid-scores.csv.gz": "718307f4eb250ec2b56f8b8fef949391ce6adb0b71c0e1ba24b51a59cb2d18e8",
+    "standard_test-scores.csv.gz": "a54288737a001c176ea1909375c36fd1f7e0b2f23bcfc5c4a9797c964090cbb7",
+    "metrics.csv": "c6b2366fa56e9ec5fbc4e232cdf63a91f78ce08361fa0bf30cbf3ab705f8c360",
+    "top50.csv.gz": "1a9ec7b0df0b461ba77aa3a927d6124689ea5175a7322d2983f84f78e1363277",
+    "best.pth": "0d768a4b629c152c68fd4d41a86dc4cb8181d4decefc04ef7a6465aa49baa0ee"
+  }
+}

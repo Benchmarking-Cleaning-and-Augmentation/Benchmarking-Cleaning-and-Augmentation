@@ -1,0 +1,14 @@
+[
+  {
+    "run": "random_add-5pct-BPR-s2",
+    "backbone": "BPR",
+    "seed": 2,
+    "checkpoint": "BPR-Nov-18-2026_09-45-02.pth",
+    "bytes": 143465659,
+    "sha256": "498d75570344b7eabbf06d3740c30ced8a826bb9a4bc86517f488363b745260c",
+    "best_epoch": 14,
+    "local_path": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/random_add-5pct-BPR-s2/recbole_ckpt/BPR-Nov-18-2026_09-45-02.pth",
+    "external_upload_status": "not_uploaded",
+    "in_git": false
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "status": "not_uploaded",
+    "checkpoint_sha256": "3b330cbc9096eeed20cb3bdfc6874db698d26125b89c17496e37c183816afa5b",
+    "checkpoint_bytes": 7872461,
+    "archive_sha256": "e5d685cda3ce1fe10d9a252002f4a6cc18d1e2df1f23f3a6cd9377c4d16f0624",
+    "archive_bytes": 7300505,
+    "local_archive": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/kuairand_pure/pure-v1/artifacts/kuairand-pure-random_add-LightGCN-s1.tar.gz",
+    "note": "local retention only on the session C machine; this path is not a shared download URL",
+    "backbone": "LightGCN"
+  }
+]

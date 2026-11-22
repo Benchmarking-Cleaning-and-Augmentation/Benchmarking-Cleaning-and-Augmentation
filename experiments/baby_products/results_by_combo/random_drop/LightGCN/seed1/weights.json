@@ -1,0 +1,10 @@
+[
+  {
+    "backbone": "LightGCN",
+    "checkpoint": "LightGCN-Nov-14-2026_08-45-27.pth",
+    "bytes": 191284947,
+    "sha256": "96dba58faae4b37db8e9cb3a6fe8d6b1030e5190188553bb8220e89a5bd9124c",
+    "local_path": "/workspace/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/random_drop-5pct-LightGCN-s1/recbole_ckpt/LightGCN-Nov-14-2026_08-45-27.pth",
+    "uploaded": false
+  }
+]

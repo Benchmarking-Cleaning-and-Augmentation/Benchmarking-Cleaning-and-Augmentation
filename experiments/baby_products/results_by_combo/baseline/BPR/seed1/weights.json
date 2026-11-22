@@ -1,0 +1,11 @@
+[
+  {
+    "backbone": "BPR",
+    "checkpoint": "BPR-Nov-14-2026_07-26-56.pth",
+    "bytes": 143465531,
+    "sha256": "dfb33ec0fe6594c3d365bb337ee43962ac7d14fe4d98c61a086ab6639143c4ff",
+    "local_path": "/workspace/experiments/baby_products/runs/baseline-0-BPR-s1/recbole_ckpt/BPR-Nov-14-2026_07-26-56.pth",
+    "packaged_checkpoint": "weights/baseline-bpr.pth",
+    "archive": "baseline-bpr.tar.gz"
+  }
+]

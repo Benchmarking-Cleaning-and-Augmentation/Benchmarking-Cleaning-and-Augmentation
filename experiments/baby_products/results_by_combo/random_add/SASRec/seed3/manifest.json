@@ -1,0 +1,164 @@
+{
+  "method": "random_add",
+  "direction": "add",
+  "budget_requested": 46976,
+  "n_edits_actual": 46976,
+  "n_train_before": 939529,
+  "n_train_after": 986505,
+  "seed": 3,
+  "data_dir": "data/amazon_baby_products",
+  "run_name": "random_add-5pct-SASRec-s3",
+  "backbone": "SASRec",
+  "backbone_seed": 3,
+  "topk_exported": 50,
+  "epochs_configured": 300,
+  "eval_step": 5,
+  "stopping_step": 4,
+  "best_epoch": 34,
+  "best_valid_score": 0.0263,
+  "best_valid_result": {
+    "ndcg@20": 0.0263
+  },
+  "n_duplicate_pairs_in_train": 0,
+  "embedding_size": 64,
+  "learning_rate": 0.001,
+  "max_item_list_length": 50,
+  "state": "completed",
+  "training_completed": true,
+  "score_generation_completed": true,
+  "evaluation_completed": true,
+  "exit_code": 0,
+  "seed_extension": true,
+  "scope": "Baby Products seed-3 extension outside the locked 18-run audit; not merged into the seed-1 table",
+  "epochs_trained": 60,
+  "stopped_epoch": 59,
+  "best_valid_ndcg20": 0.0263,
+  "started_unix": 1795250448.0,
+  "finished_unix": 1795313403.5865204,
+  "elapsed_seconds": 62955.6,
+  "train_seconds_mean": 1040.6,
+  "train_seconds_min": 938.06,
+  "train_seconds_max": 1134.28,
+  "validations": [
+    {
+      "epoch": 4,
+      "seconds": 31.56,
+      "valid_ndcg@20": 0.0238
+    },
+    {
+      "epoch": 9,
+      "seconds": 30.34,
+      "valid_ndcg@20": 0.0259
+    },
+    {
+      "epoch": 14,
+      "seconds": 29.33,
+      "valid_ndcg@20": 0.026
+    },
+    {
+      "epoch": 19,
+      "seconds": 28.69,
+      "valid_ndcg@20": 0.0259
+    },
+    {
+      "epoch": 24,
+      "seconds": 31.64,
+      "valid_ndcg@20": 0.0259
+    },
+    {
+      "epoch": 29,
+      "seconds": 27.93,
+      "valid_ndcg@20": 0.026
+    },
+    {
+      "epoch": 34,
+      "seconds": 28.14,
+      "valid_ndcg@20": 0.0263
+    },
+    {
+      "epoch": 39,
+      "seconds": 28.07,
+      "valid_ndcg@20": 0.0261
+    },
+    {
+      "epoch": 44,
+      "seconds": 26.25,
+      "valid_ndcg@20": 0.026
+    },
+    {
+      "epoch": 49,
+      "seconds": 28.42,
+      "valid_ndcg@20": 0.0259
+    },
+    {
+      "epoch": 54,
+      "seconds": 27.71,
+      "valid_ndcg@20": 0.026
+    },
+    {
+      "epoch": 59,
+      "seconds": 27.77,
+      "valid_ndcg@20": 0.0261
+    }
+  ],
+  "edited_train_sha256": "51935b53c4e8da66e6e96d9da30a818208eccfbf31a2ed0041dc95bebb5d57cc",
+  "edit_manifest_sha256": "1480a16eb39f5fb7ffc0c1c358a5faadc3dadf044ca2ed9622fd09eebf9d7600",
+  "topk_rows": 7538850,
+  "topk_csv_sha256": "6b30314eb401c1f41f4e202e3a91511986ae949189f9c83cbad2e3907933602c",
+  "checkpoint_file": "SASRec-Nov-21-2026_08-42-01.pth",
+  "checkpoint_sha256": "2d857e179dcd6eca93b1ac198ea27dbaaf37772817af58fb4254676d08d5c8db",
+  "weights": {
+    "status": "not_uploaded"
+  },
+  "input_train_sha256": "c244b5533e99e2f7affee4855fec64a04ae4289ad768a95a968ece23b7e58495",
+  "data_sha256": {
+    "item_stats.csv": "6b2fe5110333dfba5d0560bc41d3b49fc1e6b8cc49531a386d55c68920764b8a",
+    "meta.json": "d181b710e4a8ce110af3e488e7d6cd16bb52ec1b480f98e255f8b979907d27d7",
+    "test.csv": "95889809d4cb15770730eab45d22799b08aa190787b2f48281c8012d9983a412",
+    "train.csv": "c244b5533e99e2f7affee4855fec64a04ae4289ad768a95a968ece23b7e58495",
+    "valid.csv": "fbff65750fe195349ba519941d3f5fd7d18282fd4506ee741243b4c9a7a888c0"
+  },
+  "source_commit": "9cf11dda8828b9aabf1a92ebcd8284789b05da2e",
+  "source_hashes": {
+    "config/sasrec.yaml": "c42db96cd254cae5a80c00c5d1dd28dee2da0c4410fd1d2b8dced0363e237e10",
+    "src/run_backbone.py": "246b6c64c6e8776ea76b25e9d1f22984c6e124ce62f0eb3aaeee2fcbb9011622",
+    "src/evaluate.py": "de457467ad23ad239e95208dbb2334b40c657d1d09a669a518a29833a268b407",
+    "src/sequences.py": "48a80aac6413a2c38610ca921fbbcaa89cc457adfedede023b1891a77a8d6e71"
+  },
+  "edit_code_hashes": {
+    "experiments/baby_products/apply_methods.py": "47c060cdece7617d294ddc5b59276f57449082ecc1d8273fb2ba826a6ef9b227",
+    "experiments/baby_products/run_experiments.py": "ea279cddba1048dcc8c165f6f676fe5593ca5aad1159f523c3b72dd76a470016"
+  },
+  "repo_commit": "0f3f141b84ba824b9e96f47802da6901790ed058",
+  "environment": {
+    "python": "3.12.3",
+    "torch": "2.15.0+cpu",
+    "recbole": "1.2.1",
+    "device": "cpu",
+    "threads": 4,
+    "cpu": "Intel Xeon @ 2.10GHz, 4 cores",
+    "ram_gib": 15,
+    "gpu": null,
+    "allocator": "jemalloc (LD_PRELOAD, no-purge MALLOC_CONF)"
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "outcome": "completed (this result); no container restart",
+      "log": "random_add-5pct-SASRec-s3.log.txt"
+    }
+  ],
+  "run_dir": "runs/baby_products/runs/random_add-5pct-SASRec-s3",
+  "edit_provenance": {
+    "method": "random_add",
+    "direction": "add",
+    "budget_requested": 46976,
+    "n_edits_actual": 46976,
+    "n_train_before": 939529,
+    "n_train_after": 986505,
+    "seed": 3,
+    "data_dir": "/home/user/Benchmarking-Cleaning-and-Augmentation/data/amazon_baby_products",
+    "source_branch": "yunji",
+    "source_commit": "2749d9c41892b3c949f1f69b6b93e79577bf6ec0"
+  }
+}

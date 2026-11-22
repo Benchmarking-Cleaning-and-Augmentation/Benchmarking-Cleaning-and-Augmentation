@@ -1,0 +1,72 @@
+RecBole 1.2.1 shims applied -> numpy 2.5.4: restored 22 removed alias(es) | scipy 1.18.1: restored dok_matrix._update
+pandas 3.1.1: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+sequence tables: train 741,780행  valid 150,773행  test 150,777행  (max_len=50)
+command line args [--data /home/user/Benchmarking-Cleaning-and-Augmentation/data/amazon_baby_products --run /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/uniform_prune-5pct-SASRec-s2 --backbone SASRec --seed 2 --topk 50 --config /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/code/method_coserec/config/sasrec.yaml --device cpu --eval_step 5 --stopping_step 4] will not be used in RecBole
+/home/user/Benchmarking-Cleaning-and-Augmentation/.venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:2202: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:208.)
+19 Nov 12:45    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'none', 'sample_num': 'none', 'alpha': 'none', 'dynamic': False, 'candidate_num': 0}]
+19 Nov 12:45    INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+/home/user/Benchmarking-Cleaning-and-Augmentation/.venv/lib/python3.12/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+19 Nov 13:00    INFO  epoch 0 training [time: 872.16s, train loss: 3406.6871]
+19 Nov 13:14    INFO  epoch 1 training [time: 863.57s, train loss: 3265.1309]
+19 Nov 13:29    INFO  epoch 2 training [time: 873.66s, train loss: 3205.3357]
+19 Nov 13:43    INFO  epoch 3 training [time: 877.32s, train loss: 3161.8886]
+19 Nov 13:58    INFO  epoch 4 training [time: 906.39s, train loss: 3127.9363]
+19 Nov 13:59    INFO  epoch 4 evaluating [time: 27.00s, valid_score: 0.023000]
+19 Nov 13:59    INFO  valid result: 
+ndcg@20 : 0.023
+19 Nov 13:59    INFO  Saving current: /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/uniform_prune-5pct-SASRec-s2/recbole_ckpt/SASRec-Nov-19-2026_12-45-21.pth
+19 Nov 14:13    INFO  epoch 5 training [time: 864.81s, train loss: 3099.8815]
+19 Nov 14:28    INFO  epoch 6 training [time: 867.18s, train loss: 3075.3689]
+19 Nov 14:42    INFO  epoch 7 training [time: 892.98s, train loss: 3053.8550]
+19 Nov 14:58    INFO  epoch 8 training [time: 906.19s, train loss: 3033.7128]
+19 Nov 15:12    INFO  epoch 9 training [time: 878.41s, train loss: 3016.1542]
+19 Nov 15:13    INFO  epoch 9 evaluating [time: 28.19s, valid_score: 0.026000]
+19 Nov 15:13    INFO  valid result: 
+ndcg@20 : 0.026
+19 Nov 15:13    INFO  Saving current: /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/uniform_prune-5pct-SASRec-s2/recbole_ckpt/SASRec-Nov-19-2026_12-45-21.pth
+19 Nov 15:27    INFO  epoch 10 training [time: 875.81s, train loss: 2999.9173]
+19 Nov 15:42    INFO  epoch 11 training [time: 903.39s, train loss: 2985.8662]
+19 Nov 15:58    INFO  epoch 12 training [time: 915.37s, train loss: 2973.3062]
+19 Nov 16:13    INFO  epoch 13 training [time: 911.33s, train loss: 2962.2384]
+19 Nov 16:28    INFO  epoch 14 training [time: 911.28s, train loss: 2953.8467]
+19 Nov 16:28    INFO  epoch 14 evaluating [time: 29.33s, valid_score: 0.025500]
+19 Nov 16:28    INFO  valid result: 
+ndcg@20 : 0.0255
+19 Nov 16:43    INFO  epoch 15 training [time: 894.78s, train loss: 2944.9089]
+19 Nov 16:58    INFO  epoch 16 training [time: 881.71s, train loss: 2937.4953]
+19 Nov 17:13    INFO  epoch 17 training [time: 908.27s, train loss: 2931.4023]
+19 Nov 17:28    INFO  epoch 18 training [time: 884.96s, train loss: 2924.9914]
+19 Nov 17:43    INFO  epoch 19 training [time: 903.60s, train loss: 2920.0856]
+19 Nov 17:44    INFO  epoch 19 evaluating [time: 30.14s, valid_score: 0.025400]
+19 Nov 17:44    INFO  valid result: 
+ndcg@20 : 0.0254
+19 Nov 17:58    INFO  epoch 20 training [time: 878.47s, train loss: 2915.8138]
+19 Nov 18:13    INFO  epoch 21 training [time: 871.43s, train loss: 2911.3031]
+19 Nov 18:27    INFO  epoch 22 training [time: 859.86s, train loss: 2907.0026]
+19 Nov 18:42    INFO  epoch 23 training [time: 874.02s, train loss: 2903.3654]
+19 Nov 18:56    INFO  epoch 24 training [time: 887.96s, train loss: 2900.1355]
+19 Nov 18:57    INFO  epoch 24 evaluating [time: 27.01s, valid_score: 0.025200]
+19 Nov 18:57    INFO  valid result: 
+ndcg@20 : 0.0252
+19 Nov 19:12    INFO  epoch 25 training [time: 905.26s, train loss: 2897.5382]
+19 Nov 19:27    INFO  epoch 26 training [time: 884.84s, train loss: 2894.1893]
+19 Nov 19:41    INFO  epoch 27 training [time: 863.91s, train loss: 2892.2828]
+19 Nov 19:55    INFO  epoch 28 training [time: 827.49s, train loss: 2888.7719]
+19 Nov 20:09    INFO  epoch 29 training [time: 838.85s, train loss: 2886.6275]
+19 Nov 20:09    INFO  epoch 29 evaluating [time: 25.30s, valid_score: 0.025600]
+19 Nov 20:09    INFO  valid result: 
+ndcg@20 : 0.0256
+19 Nov 20:23    INFO  epoch 30 training [time: 831.07s, train loss: 2884.6890]
+19 Nov 20:37    INFO  epoch 31 training [time: 836.09s, train loss: 2883.4211]
+19 Nov 20:51    INFO  epoch 32 training [time: 827.73s, train loss: 2880.7714]
+19 Nov 21:04    INFO  epoch 33 training [time: 805.94s, train loss: 2879.2553]
+19 Nov 21:18    INFO  epoch 34 training [time: 835.33s, train loss: 2877.3824]
+19 Nov 21:19    INFO  epoch 34 evaluating [time: 24.49s, valid_score: 0.025800]
+19 Nov 21:19    INFO  valid result: 
+ndcg@20 : 0.0258
+19 Nov 21:19    INFO  Finished training, best eval result in epoch 9
+restored the best validation epoch (9) from SASRec-Nov-19-2026_12-45-21.pth
+top-50 lists for 150777 users -> /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/uniform_prune-5pct-SASRec-s2/topk.csv
+best validation NDCG@20: 0.0260
+uniform_prune-5pct-SASRec-s2   SASRec uniform_prune     2     0.0384   0.0207 916.7449   0.9882       0.2239          0.0034     0.0587   0.0258 822.3827   0.9842       0.3005          0.0053     0.1007   0.0341 680.9373   0.9760       0.4245          0.0100
+appended to /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/results/uniform_prune-5pct-SASRec-s2.csv (1 rows total)

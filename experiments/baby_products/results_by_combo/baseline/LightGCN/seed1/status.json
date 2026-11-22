@@ -1,0 +1,29 @@
+{
+  "state": "completed",
+  "started": 1794643221.8260407,
+  "command": [
+    "/workspace/venvs/recsys/bin/python",
+    "/workspace/experiments/baby_products/code/method_coserec/src/run_backbone.py",
+    "--data",
+    "/workspace/Benchmarking-Cleaning-and-Augmentation/data/amazon_baby_products",
+    "--run",
+    "/workspace/experiments/baby_products/runs/baseline-0-LightGCN-s1",
+    "--backbone",
+    "LightGCN",
+    "--seed",
+    "1",
+    "--topk",
+    "50",
+    "--config",
+    "/workspace/experiments/baby_products/code/method_coserec/config/lightgcn.yaml",
+    "--device",
+    "cpu",
+    "--eval_step",
+    "5",
+    "--stopping_step",
+    "4"
+  ],
+  "log": "/workspace/experiments/baby_products/logs/baseline-0-LightGCN-s1.log",
+  "exit_code": 0,
+  "finished": 1794665752.6037645
+}
