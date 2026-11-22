@@ -1,0 +1,8 @@
+{
+  "file": "top50.csv.gz",
+  "sha256": "e8f53e189182ec4a450f734af3f822d6ca888511fde0e1f331322f94e58fe563",
+  "bytes": 5208089,
+  "rows_without_header": 1182750,
+  "source_run": "coserec-LightGCN-s3",
+  "note": "copied unchanged from the run folder top50.csv.gz; not split (under 100 MB)"
+}

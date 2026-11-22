@@ -1,0 +1,8 @@
+{
+  "file": "top50.csv.gz",
+  "sha256": "5a6fbfb66b33020a98b4d29a902ef48b19265f72e73328d1097995e72c771884",
+  "bytes": 5157054,
+  "rows_without_header": 1182750,
+  "source_run": "coserec-BPR-s1",
+  "note": "copied unchanged from the run folder top50.csv.gz; not split (under 100 MB)"
+}

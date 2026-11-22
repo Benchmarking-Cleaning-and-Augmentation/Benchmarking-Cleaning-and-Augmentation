@@ -1,0 +1,11 @@
+{
+  "file": "top50.csv.gz",
+  "sha256": "7ed0f667ec8b3257a0a0c5a35b4cb667adabe0514c0a4b94029492837bdc5037",
+  "bytes": 42435387,
+  "rows_without_header": 7538850,
+  "source_run": "coserec-5pct-BPR-s2",
+  "source_file": "topk.csv",
+  "source_file_sha256": "c240df5cf4b6cd2126f61c246ed575fd0e1a75b1ab9c419e37746b572c417f1e",
+  "source_file_bytes": 322819178,
+  "note": "gzip -n -9 of the original topk.csv (323 MB); decompressed content equals the original byte for byte; compressed file is under 100 MB so it is not split"
+}
