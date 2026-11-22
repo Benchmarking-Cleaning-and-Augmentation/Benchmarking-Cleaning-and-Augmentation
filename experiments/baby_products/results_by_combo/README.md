@@ -2,9 +2,9 @@
 
 `<method>/<backbone>/seed<k>/`에 같은 조합의 seed가 모여 있습니다. 원본(provenance)은 `../results/`의 session_*/extension_* 폴더이며 그대로 두었습니다. 이 폴더는 `experiments/build_results_by_combo.py`가 원본에서 복사해 만든 것이라 직접 고치지 말고 스크립트를 다시 실행하세요.
 
-각 seed 폴더: `metrics.csv` · `manifest.json` · `status.json` · `log.txt` · `resolved_config.json` · `env/`(환경·데이터 해시) · `edit/`(편집 manifest·provenance·train SHA-256) · `attempts/`(재시작·중단 로그) · `weights.json`(가중치 위치, 업로드 상태) · `SOURCE.md`. 원본에 해당 파일이 없으면 그 칸은 비어 있으며(만들어 내지 않음) 목록은 [missing_files.csv](missing_files.csv)에 있습니다. KuaiRand-Pure는 편집 정보가 `manifest.json` 안에 있어 `edit/`가 없습니다.
+각 seed 폴더: `metrics.csv` · `manifest.json` · `status.json` · `log.txt` · `resolved_config.json` · `env/`(환경·데이터 해시) · `edit/`(편집 manifest·provenance·train SHA-256) · `attempts/`(재시작·중단 로그) · `weights.json`(가중치 위치, 업로드 상태) · `top50.csv.xz`(Baby)/`top50.csv.gz`(Pure)(사용자별 top-50 추천 목록, `user_id,rank,item_id`) · `SOURCE.md`. 원본에 해당 파일이 없으면 그 칸은 비어 있으며(만들어 내지 않음) 목록은 [missing_files.csv](missing_files.csv)에 있습니다. KuaiRand-Pure는 편집 정보가 `manifest.json` 안에 있어 `edit/`가 없습니다.
 
-seed 1은 잠긴 18회 감사의 대상이고 seed 2·3은 그 밖의 추가 seed입니다. 큰 파일(top-k 보관본 등)은 복사하지 않고 원본 폴더에 있습니다.
+top-50 추천 목록은 `<dataset>/top50/`에 올라온 파일과 학습한 머신이 seed 폴더에 직접 넣은 파일을 모두 쓰며, 재생성해도 유지됩니다. 100MB를 넘는 파일은 `top50.csv.*.part-NN`으로 쪼개고 `cat top50.csv.xz.part-* > top50.csv.xz`로 합칩니다(체크섬은 `top50.sha256`). 가중치·이벤트 점수 파일은 올리지 않습니다. seed 1은 원래 18회 실험이고 seed 2·3은 추가 seed입니다.
 
 `test_ndcg@20`는 조합별 seed 간 비교용 대표 지표이며, 전체 지표는 각 폴더의 `metrics.csv`에 있습니다.
 

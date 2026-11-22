@@ -2,6 +2,7 @@
 
 Raw result folders this run was collected from (immutable provenance):
 
+- `baby_products/results/session_C/archives/random_add-5pct-BPR-s1.topk.csv.xz (top-50)/`
 - `results/session_C/`
 - `results/session_C_extra_seeds/`
 

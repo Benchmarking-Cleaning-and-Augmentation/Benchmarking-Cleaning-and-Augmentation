@@ -1,55 +1,55 @@
-method,backbone,seed,metrics.csv,manifest.json,log.txt,status.json
-baseline,BPR,1,ok,ok,ok,ok
-baseline,BPR,2,ok,ok,ok,ok
-baseline,BPR,3,ok,ok,ok,ok
-baseline,LightGCN,1,ok,ok,ok,ok
-baseline,LightGCN,2,ok,ok,ok,ok
-baseline,LightGCN,3,ok,ok,ok,ok
-baseline,SASRec,1,ok,ok,ok,ok
-baseline,SASRec,2,ok,ok,ok,ok
-baseline,SASRec,3,ok,ok,ok,ok
-random_drop,BPR,1,ok,ok,ok,MISSING in raw
-random_drop,BPR,2,ok,ok,ok,MISSING in raw
-random_drop,BPR,3,ok,ok,ok,MISSING in raw
-random_drop,LightGCN,1,ok,ok,ok,MISSING in raw
-random_drop,LightGCN,2,ok,ok,ok,MISSING in raw
-random_drop,LightGCN,3,ok,ok,ok,MISSING in raw
-random_drop,SASRec,1,ok,ok,ok,ok
-random_drop,SASRec,2,ok,ok,ok,ok
-random_drop,SASRec,3,ok,ok,ok,ok
-random_add,BPR,1,ok,ok,ok,ok
-random_add,BPR,2,ok,ok,ok,MISSING in raw
-random_add,BPR,3,ok,ok,ok,MISSING in raw
-random_add,LightGCN,1,ok,ok,ok,ok
-random_add,LightGCN,2,ok,ok,ok,MISSING in raw
-random_add,LightGCN,3,ok,ok,ok,MISSING in raw
-random_add,SASRec,1,ok,ok,ok,ok
-random_add,SASRec,2,ok,ok,ok,ok
-random_add,SASRec,3,ok,ok,ok,ok
-repeat_add,BPR,1,ok,ok,ok,ok
-repeat_add,BPR,2,ok,ok,ok,ok
-repeat_add,BPR,3,ok,ok,ok,ok
-repeat_add,LightGCN,1,ok,ok,ok,ok
-repeat_add,LightGCN,2,ok,ok,ok,ok
-repeat_add,LightGCN,3,ok,ok,ok,ok
-repeat_add,SASRec,1,ok,ok,ok,ok
-repeat_add,SASRec,2,ok,ok,ok,MISSING in raw
-repeat_add,SASRec,3,ok,ok,ok,MISSING in raw
-uniform_prune,BPR,1,ok,ok,ok,ok
-uniform_prune,BPR,2,ok,ok,ok,ok
-uniform_prune,BPR,3,ok,ok,ok,ok
-uniform_prune,LightGCN,1,ok,ok,ok,ok
-uniform_prune,LightGCN,2,ok,ok,ok,ok
-uniform_prune,LightGCN,3,ok,ok,ok,ok
-uniform_prune,SASRec,1,ok,ok,ok,ok
-uniform_prune,SASRec,2,ok,ok,ok,MISSING in raw
-uniform_prune,SASRec,3,ok,ok,ok,MISSING in raw
-coserec,BPR,1,ok,ok,ok,ok
-coserec,BPR,2,ok,ok,ok,ok
-coserec,BPR,3,ok,ok,ok,ok
-coserec,LightGCN,1,ok,ok,ok,ok
-coserec,LightGCN,2,ok,ok,ok,ok
-coserec,LightGCN,3,ok,ok,ok,ok
-coserec,SASRec,1,ok,ok,ok,ok
-coserec,SASRec,2,ok,ok,ok,ok
-coserec,SASRec,3,ok,ok,ok,ok
+method,backbone,seed,metrics.csv,manifest.json,log.txt,status.json,top50
+baseline,BPR,1,ok,ok,ok,ok,not uploaded yet
+baseline,BPR,2,ok,ok,ok,ok,not uploaded yet
+baseline,BPR,3,ok,ok,ok,ok,not uploaded yet
+baseline,LightGCN,1,ok,ok,ok,ok,not uploaded yet
+baseline,LightGCN,2,ok,ok,ok,ok,not uploaded yet
+baseline,LightGCN,3,ok,ok,ok,ok,not uploaded yet
+baseline,SASRec,1,ok,ok,ok,ok,ok
+baseline,SASRec,2,ok,ok,ok,ok,ok
+baseline,SASRec,3,ok,ok,ok,ok,ok
+random_drop,BPR,1,ok,ok,ok,MISSING in raw,not uploaded yet
+random_drop,BPR,2,ok,ok,ok,MISSING in raw,not uploaded yet
+random_drop,BPR,3,ok,ok,ok,MISSING in raw,not uploaded yet
+random_drop,LightGCN,1,ok,ok,ok,MISSING in raw,not uploaded yet
+random_drop,LightGCN,2,ok,ok,ok,MISSING in raw,not uploaded yet
+random_drop,LightGCN,3,ok,ok,ok,MISSING in raw,not uploaded yet
+random_drop,SASRec,1,ok,ok,ok,ok,ok
+random_drop,SASRec,2,ok,ok,ok,ok,ok
+random_drop,SASRec,3,ok,ok,ok,ok,ok
+random_add,BPR,1,ok,ok,ok,ok,ok
+random_add,BPR,2,ok,ok,ok,MISSING in raw,ok
+random_add,BPR,3,ok,ok,ok,MISSING in raw,ok
+random_add,LightGCN,1,ok,ok,ok,ok,ok
+random_add,LightGCN,2,ok,ok,ok,MISSING in raw,ok
+random_add,LightGCN,3,ok,ok,ok,MISSING in raw,ok
+random_add,SASRec,1,ok,ok,ok,ok,ok
+random_add,SASRec,2,ok,ok,ok,ok,ok
+random_add,SASRec,3,ok,ok,ok,ok,ok
+repeat_add,BPR,1,ok,ok,ok,ok,ok
+repeat_add,BPR,2,ok,ok,ok,ok,ok
+repeat_add,BPR,3,ok,ok,ok,ok,ok
+repeat_add,LightGCN,1,ok,ok,ok,ok,ok
+repeat_add,LightGCN,2,ok,ok,ok,ok,ok
+repeat_add,LightGCN,3,ok,ok,ok,ok,ok
+repeat_add,SASRec,1,ok,ok,ok,ok,ok
+repeat_add,SASRec,2,ok,ok,ok,MISSING in raw,ok
+repeat_add,SASRec,3,ok,ok,ok,MISSING in raw,ok
+uniform_prune,BPR,1,ok,ok,ok,ok,ok
+uniform_prune,BPR,2,ok,ok,ok,ok,ok
+uniform_prune,BPR,3,ok,ok,ok,ok,ok
+uniform_prune,LightGCN,1,ok,ok,ok,ok,ok
+uniform_prune,LightGCN,2,ok,ok,ok,ok,ok
+uniform_prune,LightGCN,3,ok,ok,ok,ok,ok
+uniform_prune,SASRec,1,ok,ok,ok,ok,ok
+uniform_prune,SASRec,2,ok,ok,ok,MISSING in raw,ok
+uniform_prune,SASRec,3,ok,ok,ok,MISSING in raw,ok
+coserec,BPR,1,ok,ok,ok,ok,not uploaded yet
+coserec,BPR,2,ok,ok,ok,ok,not uploaded yet
+coserec,BPR,3,ok,ok,ok,ok,not uploaded yet
+coserec,LightGCN,1,ok,ok,ok,ok,not uploaded yet
+coserec,LightGCN,2,ok,ok,ok,ok,not uploaded yet
+coserec,LightGCN,3,ok,ok,ok,ok,not uploaded yet
+coserec,SASRec,1,ok,ok,ok,ok,ok
+coserec,SASRec,2,ok,ok,ok,ok,ok
+coserec,SASRec,3,ok,ok,ok,ok,ok
