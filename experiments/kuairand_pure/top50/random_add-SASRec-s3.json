@@ -1,0 +1,18 @@
+{
+  "run": "random_add-SASRec-s3",
+  "session": "I",
+  "kind": "extension seed (outside the 18 locked runs)",
+  "file": "random_add-SASRec-s3.top50.csv.gz",
+  "local_file": "runs/kuairand_pure/pure-v1/extension/random_add-SASRec-s3/top50.csv.gz",
+  "drive_folder": "kuairand-pure-top50 (id 12_KDqJ4EHRkTZoMxPkm8pb83v6BqhD2N)",
+  "drive_file_id": null,
+  "bytes": 5176593,
+  "sha256": "9f56a3ddbc04a2b6e17580a93686251fdf9a3b81b782cc38c9d07a1b65b2c94c",
+  "rows": 1182750,
+  "users": 23655,
+  "top_k": 50,
+  "gzip_test": "ok",
+  "upload_status": "failed",
+  "reason": "Drive connector rejected the upload: the request is over the 4.2 MB per-call limit of this session (about 3.1 MB of file data fits). The file is about 5.2 MB. Nothing was sent. Not split, recompressed or put in Git, per instruction.",
+  "weights_and_scores_uploaded": false
+}
