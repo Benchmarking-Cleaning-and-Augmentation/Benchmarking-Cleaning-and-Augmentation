@@ -4,13 +4,13 @@
   "provenance": "lock-external extension (results/extension_L_seed3)",
   "local_file": "runs/kuairand_pure/pure-v1/extension/baseline-SASRec-s3/top50.csv.gz",
   "file": "baseline-SASRec-s3.top50.csv.gz",
-  "drive_folder": "kuairand-pure-top50",
-  "drive_folder_id": "12_KDqJ4EHRkTZoMxPkm8pb83v6BqhD2N",
   "drive_file_id": null,
   "bytes": 5179547,
   "sha256": "37b98e2e7379814af2032d6e376dd267c8587d2700dd517b6c4c5653d5aa6e1b",
   "rows": 1182750,
   "rows_note": "23,655 users x 50; header user_id,rank,item_id; gzip -t ok",
-  "upload_status": "failed",
-  "reason": "Drive connector rejected the upload: each connector call from this session is limited to 4.2 MB (about 3.1 MB of file content) and the file is 5.17 MB. Nothing was sent. The file was not recompressed or split, and it was not put in Git."
+  "upload_status": "not_uploaded",
+  "reason": "Per the user's instruction the file is kept in the repository (repo_path) and nothing is uploaded to Google Drive. An earlier Drive attempt was refused by the connector (4.2 MB per call) before any data was sent; the empty folder kuairand-pure-top50 was created and is unused.",
+  "repo_path": "experiments/kuairand_pure/results_by_combo/baseline/SASRec/seed3/top50.csv.gz",
+  "repo_file_size_limit_note": "5.2 MB, under the 100 MB split threshold; committed as one file"
 }
