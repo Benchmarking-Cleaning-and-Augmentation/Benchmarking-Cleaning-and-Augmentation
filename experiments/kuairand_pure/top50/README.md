@@ -5,3 +5,5 @@ One JSON per run, named `<method>-<backbone>-s<seed>.json`. This README describe
 - Seed 1 is the locked pure-v1 run; seeds 2 and 3 are extension runs outside the 18 locked runs.
 - Only the top-50 files were uploaded. The model weights (`best.pth`) and the event score files (`*-scores.csv.gz`) were not uploaded and stay on the machine that trained them (not committed either).
 - The interrupted attempts of seeds 1 and 2 have no `top50.csv.gz` (they stopped before scoring), so there is nothing to upload for them.
+
+Git copies: `coserec-SASRec-s1/s2/s3.top50.csv.gz` (session J) are stored in this folder next to their `.json` records (`upload_status: in_git`); the Drive records above are for the other runs.

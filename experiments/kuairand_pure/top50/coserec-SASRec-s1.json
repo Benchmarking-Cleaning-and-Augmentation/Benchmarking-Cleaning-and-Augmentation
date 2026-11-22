@@ -1,0 +1,19 @@
+{
+  "run": "coserec-SASRec-s1",
+  "dataset": "KuaiRand-Pure",
+  "protocol": "pure-v1",
+  "method": "coserec",
+  "backbone": "SASRec",
+  "seed": 1,
+  "provenance": "locked pure-v1 run",
+  "file": "coserec-SASRec-s1.top50.csv.gz",
+  "storage": "git (this folder)",
+  "format": "gzip CSV: user_id,rank,item_id",
+  "users": 23655,
+  "topk": 50,
+  "rows": 1182750,
+  "bytes": 5162901,
+  "sha256_gz": "e44fbda540650b5eb5dd017ba80de6a763b269f4f748a83ee0f8c1b3aa82b790",
+  "upload_status": "in_git",
+  "weights_included": false
+}
