@@ -26,14 +26,14 @@
 
 **본인 방법을 추가하시려면 [CONTRIBUTING.md](CONTRIBUTING.md)를 보세요.** 템플릿 하나 복사해서 세 군데만 고치면 나머지는 자동으로 연결됩니다.
 
-## 실험 결과 위치 (조합별 폴더)
+## 실험 결과 위치 (공유용 최종 결과)
 
-Baby Products와 KuaiRand-Pure 모두 **방법 6개 × 백본 3개 × seed 3개 = 54 run**이 올라와 있습니다. 같은 조합의 seed 1·2·3은 한 폴더에 모아 두었습니다.
+Baby Products와 KuaiRand-Pure 모두 **방법 6개 × 백본 3개 × seed 3개 = 54 run**의 결과가 있고, 같은 조합의 seed 1·2·3은 한 폴더에 있습니다.
 
 - [`experiments/baby_products/results_by_combo/`](experiments/baby_products/results_by_combo/README.md)
 - [`experiments/kuairand_pure/results_by_combo/`](experiments/kuairand_pure/results_by_combo/README.md)
 
-구조는 `<method>/<backbone>/seed<k>/`이고 폴더마다 `metrics.csv`, `manifest.json`, `status.json`, `log.txt` 등이 같은 이름으로 들어 있습니다. 이 폴더는 원본 `results/session_*`·`results/extension_*`(그리고 Pure의 `experiments/kuairand_pure_extra_seeds/results/`)에서 `python experiments/build_results_by_combo.py`로 만든 사본입니다. 원본은 잠긴 감사와 실행 스크립트가 가리키므로 옮기거나 고치지 않았습니다. seed 1은 잠긴 18회 감사의 대상이고 seed 2·3은 그 밖의 추가 seed입니다.
+구조는 `<method>/<backbone>/seed<k>/`이고, 폴더마다 `metrics.csv`, `manifest.json`, `status.json`, `log.txt`, 사용자별 top-50 추천 목록(`top50.csv.xz` 또는 `top50.csv.gz`, 체크섬 `top50.sha256`)이 같은 이름으로 들어 있습니다. 가중치는 포함하지 않습니다. 예전 세션별 원본 폴더는 정리했고 Git 기록(커밋 `5af2a85`)에 남아 있습니다.
 
 ## 파이프라인
 

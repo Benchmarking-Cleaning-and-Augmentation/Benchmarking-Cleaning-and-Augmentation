@@ -1,6 +1,6 @@
 # kuairand_pure · 조합별 결과 (seed 1·2·3)
 
-`<method>/<backbone>/seed<k>/`에 같은 조합의 seed가 모여 있습니다. 원본(provenance)은 `../results/`의 session_*/extension_* 폴더이며 그대로 두었습니다. 이 폴더는 `experiments/build_results_by_combo.py`가 원본에서 복사해 만든 것이라 직접 고치지 말고 스크립트를 다시 실행하세요.
+`<method>/<backbone>/seed<k>/`에 같은 조합의 seed가 모여 있습니다. 이 폴더가 공유용 최종 결과입니다. 예전 원본 폴더(`results/session_*`·`extension_*`, `top50/`)는 정리했으며 Git 기록(커밋 `5af2a85`)에 남아 있습니다.
 
 각 seed 폴더: `metrics.csv` · `manifest.json` · `status.json` · `log.txt` · `resolved_config.json` · `env/`(환경·데이터 해시) · `edit/`(편집 manifest·provenance·train SHA-256) · `attempts/`(재시작·중단 로그) · `weights.json`(가중치 위치, 업로드 상태) · `top50.csv.xz`(Baby)/`top50.csv.gz`(Pure)(사용자별 top-50 추천 목록, `user_id,rank,item_id`) · `SOURCE.md`. 원본에 해당 파일이 없으면 그 칸은 비어 있으며(만들어 내지 않음) 목록은 [missing_files.csv](missing_files.csv)에 있습니다. KuaiRand-Pure는 편집 정보가 `manifest.json` 안에 있어 `edit/`가 없습니다.
 

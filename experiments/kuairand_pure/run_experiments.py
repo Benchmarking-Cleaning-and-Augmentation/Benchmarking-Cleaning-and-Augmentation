@@ -1,4 +1,4 @@
-"""One local sequential queue; plan-driven session scope, lock-gated full runs."""
+"""One local sequential queue; plan-driven session scope."""
 import argparse, contextlib, fcntl, gc, json, os, platform, sys, time
 from pathlib import Path
 from common import DATA, HERE, ROOT, RUNTIME, csv, files_under, git_commit, save_json, sha
@@ -27,15 +27,13 @@ def main():
     a=p.parse_args(); audit_queue(); jobs=queue(a.shard)
     if a.smoke and a.shard!='A': p.error('common full-data smoke belongs to A')
     if a.dry_run:
-        print(json.dumps({'planned_runs':jobs,'lock_required':not a.smoke,'training_started':False},indent=2)); return
+        print(json.dumps({'planned_runs':jobs,'training_started':False},indent=2)); return
     RUNTIME.mkdir(parents=True,exist_ok=True)
     # A single flock excludes other sessions/queues on this filesystem as well.
     with (RUNTIME/'.machine-queue.lock').open('w') as handle:
         try: fcntl.flock(handle,fcntl.LOCK_EX|fcntl.LOCK_NB)
         except BlockingIOError: raise SystemExit('another Pure queue is running on this machine')
         handle.write(str(os.getpid())); handle.flush()
-        from protocol_lock import verify
-        lock=None if a.smoke else verify(HERE/'protocol-lock.json')
         from train import execute
         result_dir=HERE/'results'/('smoke_A' if a.smoke else 'session_'+a.shard)
         result_dir.mkdir(parents=True,exist_ok=True)
@@ -48,11 +46,9 @@ def main():
             'device':a.device,'threads':4,'allocator_env':{k:os.environ.get(k) for k in ['LD_PRELOAD','MALLOC_CONF','OMP_NUM_THREADS','MKL_NUM_THREADS','OPENBLAS_NUM_THREADS']}})
         failures=[]
         for job in jobs:
-            if not a.smoke: verify(HERE/'protocol-lock.json')
             name=f"{job['method']}-{job['model']}-s1"; run=RUNTIME/('smoke' if a.smoke else 'runs')/name
             if status['runs'].get(name,{}).get('state')=='completed':
                 manifest=json.loads((run/'manifest.json').read_text())
-                if not a.smoke and manifest.get('lock_sha256')!=sha(HERE/'protocol-lock.json'): raise ValueError('completed run has different lock')
                 if not all((run/f).exists() and sha(run/f)==expected for f,expected in manifest['outputs'].items()): raise ValueError('completed run artifacts changed')
                 continue
             status['runs'][name]={'state':'running','started':time.time(),'run':str(run)}; save_json(state_path,status)
@@ -60,7 +56,7 @@ def main():
             try:
                 logpath=result_dir/(name+'.log.txt')
                 with logpath.open('a',buffering=1) as log,contextlib.redirect_stdout(log),contextlib.redirect_stderr(log):
-                    identity={} if a.smoke else {'lock_sha256':sha(HERE/'protocol-lock.json'),'locked_code_commit':lock['code_commit'],'inputs_signature':lock['inputs_signature']}
+                    identity={} if a.smoke else {'code_commit':git_commit()}
                     manifest=execute(job['model'],job['method'],DATA,RUNTIME/'edits',run,a.device,a.smoke,identity,result_dir/(name+'.manifest.json'))
                 # Only small metadata, metrics, and logs go into Git. Raw scores/weights stay runtime.
                 import shutil

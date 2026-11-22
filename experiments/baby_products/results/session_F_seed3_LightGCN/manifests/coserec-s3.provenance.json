@@ -1,9 +1,0 @@
-{
-  "method": "coserec",
-  "operator": "insert",
-  "sub_frac": 0.0,
-  "seed": 3,
-  "edited_train_sha256": "1cf9b544def5f2d907d9e7e58f4102d83ebcdb322005383ab80a75bc606e541f",
-  "runner_commit": "49df29b08febf6bac8334498400b60b9e38d3034",
-  "method_commit": "9cf11dda8828b9aabf1a92ebcd8284789b05da2e"
-}

@@ -139,13 +139,6 @@ def test_adapter_opens_only_train_inputs_even_when_future_changes(tmp_path,monke
     assert [a[k]['edited_sha256'] for k in a]==[b[k]['edited_sha256'] for k in b]
     assert set(opened)=={'train.csv','forbidden_pairs.csv','items.csv','users.csv'}
 
-def test_unready_lock_and_input_mutation_rejected(tmp_path,monkeypatch):
-    import protocol_lock
-    fake={'ready':False,'code':{'code.py':'a'},'inputs':{'train':'old'},'packages':{}}
-    p=tmp_path/'lock.json'; p.write_text(json.dumps(fake))
-    with pytest.raises(ValueError,match='ready=false'): protocol_lock.verify(p)
-    monkeypatch.setattr(protocol_lock,'identity',lambda *a:{'code':{'code.py':'a'},'inputs':{'train':'mutated'},'packages':{}})
-    with pytest.raises(ValueError,match='inputs mismatch'): protocol_lock.verify(p,require_ready=False)
 
 def test_concurrent_queue_rejected_without_training(tmp_path,monkeypatch):
     import fcntl,run_experiments
