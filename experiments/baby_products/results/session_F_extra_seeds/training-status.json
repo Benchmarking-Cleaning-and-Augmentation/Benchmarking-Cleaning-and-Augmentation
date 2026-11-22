@@ -5,11 +5,13 @@
       "exit_code": 0,
       "started": 1795106930.895418,
       "finished": 1795109255.592853
+    },
+    "coserec-5pct-LightGCN-s2": {
+      "state": "completed",
+      "exit_code": 0,
+      "started": 1795302487.6377997,
+      "finished": 1795330828.478807
     }
   },
-  "not_completed": [
-    "coserec-5pct-LightGCN-s2",
-    "coserec-5pct-BPR-s3",
-    "coserec-5pct-LightGCN-s3"
-  ]
+  "not_completed": []
 }
