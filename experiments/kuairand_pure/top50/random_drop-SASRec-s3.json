@@ -1,0 +1,13 @@
+{
+  "run": "random_drop-SASRec-s3",
+  "file": "random_drop-SASRec-s3.top50.csv.gz",
+  "local_path": "runs/kuairand_pure/seed-extension/seed3/runs/random_drop-SASRec-s3/top50.csv.gz",
+  "drive_folder": "kuairand-pure-top50 (id 12_KDqJ4EHRkTZoMxPkm8pb83v6BqhD2N, pre-existing, empty)",
+  "drive_file_id": null,
+  "bytes": 5184779,
+  "sha256": "1a6b57e8544cb2322ff664b398484a2a50e902db6fa74ea1a59d8c360a930859",
+  "rows": 1182750,
+  "gzip_test": "ok",
+  "upload_status": "failed",
+  "failure_reason": "Google Drive connector refused the upload: each connector call from this session is limited to 4.2 MB (about 3.1 MB of file content) and the file is ~5.2 MB, so nothing was sent. Not re-compressed, split or uploaded another way; not committed to Git. Needs a different upload path or a higher limit."
+}
