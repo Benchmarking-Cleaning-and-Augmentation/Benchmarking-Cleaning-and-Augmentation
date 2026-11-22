@@ -1,0 +1,14 @@
+[
+  {
+    "run": "random_add-5pct-LightGCN-s3",
+    "backbone": "LightGCN",
+    "seed": 3,
+    "checkpoint": "LightGCN-Nov-18-2026_23-58-38.pth",
+    "bytes": 191284947,
+    "sha256": "f92c820993384701d05dd0dbd13e52f292db2e11e367a02fb725d8c7f5e0e188",
+    "best_epoch": 49,
+    "local_path": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/random_add-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-18-2026_23-58-38.pth",
+    "external_upload_status": "not_uploaded",
+    "in_git": false
+  }
+]

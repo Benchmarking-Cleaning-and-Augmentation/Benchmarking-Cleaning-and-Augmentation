@@ -1,0 +1,12 @@
+{
+  "method": "uniform_prune",
+  "direction": "remove",
+  "budget_requested": 46976,
+  "n_edits_actual": 46976,
+  "n_train_before": 939529,
+  "n_train_after": 892553,
+  "seed": 2,
+  "data_dir": "/home/user/Benchmarking-Cleaning-and-Augmentation/data/amazon_baby_products",
+  "source_branch": "yeji",
+  "source_commit": "9a6af506111f0dec3421f71347b54ed6cbe58610"
+}

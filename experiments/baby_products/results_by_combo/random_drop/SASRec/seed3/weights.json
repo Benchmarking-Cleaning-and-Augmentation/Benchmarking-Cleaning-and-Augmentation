@@ -1,0 +1,12 @@
+[
+  {
+    "backbone": "SASRec",
+    "checkpoint": "SASRec-Nov-20-2026_12-54-46.pth",
+    "bytes": 28948631,
+    "sha256": "0fe1913490f7f1d74ffa621af23070c390dbba73f6262864a9ecb162ee92a37e",
+    "best_epoch": 54,
+    "committed": false,
+    "status": "not_uploaded",
+    "note": "checkpoint stays on the cloud machine that trained it"
+  }
+]

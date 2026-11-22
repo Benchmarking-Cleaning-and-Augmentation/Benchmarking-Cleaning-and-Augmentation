@@ -1,0 +1,12 @@
+[
+  {
+    "backbone": "LightGCN",
+    "checkpoint": "LightGCN-Nov-21-2026_08-36-27.pth",
+    "bytes": 191284947,
+    "sha256": "e519742019e4623107e0233300888d6917615d52f2d8b0f25341dcf89bedf4ff",
+    "best_epoch": 49,
+    "committed": false,
+    "status": "not_uploaded",
+    "note": "checkpoint stays on the cloud machine that trained it"
+  }
+]

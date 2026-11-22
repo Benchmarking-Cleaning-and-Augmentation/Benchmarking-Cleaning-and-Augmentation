@@ -1,0 +1,9 @@
+[
+  {
+    "backbone": "BPR",
+    "checkpoint": "BPR-Nov-14-2026_11-44-17.pth",
+    "bytes": 143465659,
+    "sha256": "76bb12be2072440055a6239bfa20a559728a2562a87cf330856a72b940443a9e",
+    "local_path": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/coserec-5pct-BPR-s1/recbole_ckpt/BPR-Nov-14-2026_11-44-17.pth"
+  }
+]

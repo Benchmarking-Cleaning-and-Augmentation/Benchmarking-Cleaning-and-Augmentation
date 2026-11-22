@@ -1,0 +1,18 @@
+[
+  {
+    "backbone": "BPR",
+    "checkpoint": "BPR-Nov-14-2026_08-01-00.pth",
+    "bytes": 143465659,
+    "sha256": "1d793bba592591544edf2e5921e55596f076924bb54d274db90a2bb69f44a75c",
+    "best_epoch": 9,
+    "local_path": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/random_add-5pct-BPR-s1/recbole_ckpt/BPR-Nov-14-2026_08-01-00.pth",
+    "packaged_checkpoint": "weights/random-add-bpr.pth",
+    "archive": "random-add-bpr.tar.gz",
+    "topk_csv": {
+      "bytes": 322819178,
+      "sha256": "4610d7d7e292424cba5b7fefb6aaca5de31f545ec1e87765fbfdfaa572900ac9",
+      "rows": 7538850
+    },
+    "note": "BPR-Nov-14-2026_07-54-55.pth in the same folder is from the aborted pre-reassignment attempt and is not the evaluated model"
+  }
+]

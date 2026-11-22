@@ -1,0 +1,13 @@
+[
+  {
+    "run": "uniform_prune-5pct-SASRec-s3",
+    "checkpoint": "SASRec-Nov-20-2026_09-36-14.pth",
+    "bytes": 28948631,
+    "sha256": "ab27c70e501050e318b9f46d8964f65d705137a9aa563e5d218dc26497a769ee",
+    "best_epoch": 14,
+    "local_path": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/uniform_prune-5pct-SASRec-s3/recbole_ckpt/SASRec-Nov-20-2026_09-36-14.pth",
+    "status": "not_uploaded",
+    "edited_train_sha256": "9bfccce26c42b8752d491705284ded42743cc5d113ae34433228c2a07e0c033b",
+    "note": "Local container path only; top-50 topk.csv also runtime-only. The checkpoint directory also holds leftover files from the three interrupted attempts (not results): SASRec-Nov-19-2026_21-21-42.pth, SASRec-Nov-20-2026_01-07-46.pth, SASRec-Nov-20-2026_05-58-34.pth"
+  }
+]

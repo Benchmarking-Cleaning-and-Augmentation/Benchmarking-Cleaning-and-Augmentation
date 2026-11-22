@@ -1,0 +1,14 @@
+[
+  {
+    "run": "repeat_add-5pct-SASRec-s3",
+    "backbone": "SASRec",
+    "seed": 3,
+    "checkpoint": "SASRec-Nov-20-2026_14-42-03.pth",
+    "bytes": 28948631,
+    "sha256": "2d9bd50c8c3b67a1d681d75e0682163cf5914640084f5dfc1baf03fa4ef8e050",
+    "best_epoch": 39,
+    "local_path": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/repeat_add-5pct-SASRec-s3/recbole_ckpt/SASRec-Nov-20-2026_14-42-03.pth",
+    "external_upload_status": "not_uploaded",
+    "in_git": false
+  }
+]

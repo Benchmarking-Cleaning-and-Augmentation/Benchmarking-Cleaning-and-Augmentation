@@ -1,0 +1,80 @@
+RecBole 1.2.1 shims applied -> numpy 2.5.4: restored 22 removed alias(es) | scipy 1.18.1: restored dok_matrix._update
+pandas 3.1.1: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+command line args [--data /home/user/Benchmarking-Cleaning-and-Augmentation/data/amazon_baby_products --run /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/coserec-5pct-BPR-s3 --backbone BPR --seed 3 --topk 50 --config /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/code/method_coserec/config/bpr.yaml --device cpu --eval_step 5 --stopping_step 4] will not be used in RecBole
+/home/user/Benchmarking-Cleaning-and-Augmentation/.venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:2202: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:208.)
+21 Nov 08:37    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'uniform', 'sample_num': 1, 'alpha': 1.0, 'dynamic': False, 'candidate_num': 0}]
+21 Nov 08:37    INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+/home/user/Benchmarking-Cleaning-and-Augmentation/.venv/lib/python3.12/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+21 Nov 08:38    INFO  epoch 0 training [time: 20.99s, train loss: 332.3451]
+21 Nov 08:38    INFO  epoch 1 training [time: 19.67s, train loss: 265.3602]
+21 Nov 08:39    INFO  epoch 2 training [time: 19.35s, train loss: 184.8257]
+21 Nov 08:39    INFO  epoch 3 training [time: 20.26s, train loss: 156.7462]
+21 Nov 08:39    INFO  epoch 4 training [time: 18.67s, train loss: 142.3756]
+21 Nov 08:42    INFO  epoch 4 evaluating [time: 174.43s, valid_score: 0.014400]
+21 Nov 08:42    INFO  valid result: 
+ndcg@20 : 0.0144
+21 Nov 08:42    INFO  Saving current: /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/coserec-5pct-BPR-s3/recbole_ckpt/BPR-Nov-21-2026_08-37-51.pth
+21 Nov 08:42    INFO  epoch 5 training [time: 21.33s, train loss: 131.3407]
+21 Nov 08:43    INFO  epoch 6 training [time: 21.13s, train loss: 121.4075]
+21 Nov 08:43    INFO  epoch 7 training [time: 21.06s, train loss: 111.9605]
+21 Nov 08:43    INFO  epoch 8 training [time: 19.22s, train loss: 102.9116]
+21 Nov 08:44    INFO  epoch 9 training [time: 18.59s, train loss: 93.7813]
+21 Nov 08:47    INFO  epoch 9 evaluating [time: 171.92s, valid_score: 0.015300]
+21 Nov 08:47    INFO  valid result: 
+ndcg@20 : 0.0153
+21 Nov 08:47    INFO  Saving current: /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/coserec-5pct-BPR-s3/recbole_ckpt/BPR-Nov-21-2026_08-37-51.pth
+21 Nov 08:47    INFO  epoch 10 training [time: 17.97s, train loss: 85.3602]
+21 Nov 08:47    INFO  epoch 11 training [time: 20.47s, train loss: 77.2665]
+21 Nov 08:48    INFO  epoch 12 training [time: 19.80s, train loss: 70.0097]
+21 Nov 08:48    INFO  epoch 13 training [time: 19.94s, train loss: 63.1716]
+21 Nov 08:48    INFO  epoch 14 training [time: 19.99s, train loss: 56.8109]
+21 Nov 08:51    INFO  epoch 14 evaluating [time: 169.91s, valid_score: 0.015400]
+21 Nov 08:51    INFO  valid result: 
+ndcg@20 : 0.0154
+21 Nov 08:51    INFO  Saving current: /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/coserec-5pct-BPR-s3/recbole_ckpt/BPR-Nov-21-2026_08-37-51.pth
+21 Nov 08:51    INFO  epoch 15 training [time: 20.10s, train loss: 51.1235]
+21 Nov 08:52    INFO  epoch 16 training [time: 19.58s, train loss: 46.2423]
+21 Nov 08:52    INFO  epoch 17 training [time: 20.06s, train loss: 41.7076]
+21 Nov 08:52    INFO  epoch 18 training [time: 20.54s, train loss: 37.8588]
+21 Nov 08:53    INFO  epoch 19 training [time: 19.49s, train loss: 34.2751]
+21 Nov 08:56    INFO  epoch 19 evaluating [time: 165.40s, valid_score: 0.015300]
+21 Nov 08:56    INFO  valid result: 
+ndcg@20 : 0.0153
+21 Nov 08:56    INFO  epoch 20 training [time: 17.99s, train loss: 31.0330]
+21 Nov 08:56    INFO  epoch 21 training [time: 19.11s, train loss: 28.3012]
+21 Nov 08:56    INFO  epoch 22 training [time: 19.80s, train loss: 25.8010]
+21 Nov 08:57    INFO  epoch 23 training [time: 19.47s, train loss: 23.6602]
+21 Nov 08:57    INFO  epoch 24 training [time: 20.34s, train loss: 21.9030]
+21 Nov 09:00    INFO  epoch 24 evaluating [time: 175.27s, valid_score: 0.014900]
+21 Nov 09:00    INFO  valid result: 
+ndcg@20 : 0.0149
+21 Nov 09:00    INFO  epoch 25 training [time: 21.98s, train loss: 20.2321]
+21 Nov 09:01    INFO  epoch 26 training [time: 21.44s, train loss: 18.5529]
+21 Nov 09:01    INFO  epoch 27 training [time: 20.61s, train loss: 17.2422]
+21 Nov 09:01    INFO  epoch 28 training [time: 21.15s, train loss: 16.0515]
+21 Nov 09:02    INFO  epoch 29 training [time: 20.01s, train loss: 15.0022]
+21 Nov 09:05    INFO  epoch 29 evaluating [time: 166.95s, valid_score: 0.014800]
+21 Nov 09:05    INFO  valid result: 
+ndcg@20 : 0.0148
+21 Nov 09:05    INFO  epoch 30 training [time: 17.23s, train loss: 13.9139]
+21 Nov 09:05    INFO  epoch 31 training [time: 19.27s, train loss: 13.1072]
+21 Nov 09:06    INFO  epoch 32 training [time: 20.25s, train loss: 12.3669]
+21 Nov 09:06    INFO  epoch 33 training [time: 20.65s, train loss: 11.6253]
+21 Nov 09:06    INFO  epoch 34 training [time: 20.06s, train loss: 10.9258]
+21 Nov 09:09    INFO  epoch 34 evaluating [time: 175.68s, valid_score: 0.014400]
+21 Nov 09:09    INFO  valid result: 
+ndcg@20 : 0.0144
+21 Nov 09:09    INFO  epoch 35 training [time: 17.80s, train loss: 10.3626]
+21 Nov 09:10    INFO  epoch 36 training [time: 21.73s, train loss: 9.8737]
+21 Nov 09:10    INFO  epoch 37 training [time: 19.19s, train loss: 9.2873]
+21 Nov 09:10    INFO  epoch 38 training [time: 20.13s, train loss: 8.8860]
+21 Nov 09:11    INFO  epoch 39 training [time: 19.96s, train loss: 8.3954]
+21 Nov 09:14    INFO  epoch 39 evaluating [time: 174.76s, valid_score: 0.014300]
+21 Nov 09:14    INFO  valid result: 
+ndcg@20 : 0.0143
+21 Nov 09:14    INFO  Finished training, best eval result in epoch 14
+restored the best validation epoch (14) from BPR-Nov-21-2026_08-37-51.pth
+top-50 lists for 150777 users -> /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/coserec-5pct-BPR-s3/topk.csv
+best validation NDCG@20: 0.0154
+coserec-5pct-BPR-s3      BPR coserec     3     0.0193   0.0094 1501.0180   0.9960       0.1932          0.0006     0.0322   0.0126 1281.6375   0.9939       0.2922          0.0010     0.0606   0.0182 1006.2512   0.9895       0.4709          0.0017
+appended to /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/results/coserec-5pct-BPR-s3.csv (1 rows total)

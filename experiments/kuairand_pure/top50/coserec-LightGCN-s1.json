@@ -1,0 +1,18 @@
+{
+  "run": "coserec-LightGCN-s1",
+  "seed": 1,
+  "file": "coserec-LightGCN-s1.top50.csv.gz",
+  "local_path_relative_to_repo": "runs/kuairand_pure/pure-v1/runs/coserec-LightGCN-s1/top50.csv.gz",
+  "gzip_test": "ok",
+  "drive_folder": "kuairand-pure-top50",
+  "drive_folder_id": "12_KDqJ4EHRkTZoMxPkm8pb83v6BqhD2N",
+  "drive_file_id": null,
+  "bytes": 4867268,
+  "sha256": "b66daf8ce5ab204bbe8e5a9b29142a9aa0bf5984b606a985f63905a007c95edd",
+  "rows": 1182750,
+  "rows_note": "data rows without header: 23,655 users x top-50",
+  "upload_status": "failed",
+  "upload_failure_reason": "Drive connector limit: each call carries at most about 3.1 MB of file content (4.2 MB request limit); this file is larger, so nothing was sent. Not split, not recompressed. Direct Drive API access returns 401 (no usable credential).",
+  "scope": "top50.csv.gz only; best.pth and *-scores.csv.gz not uploaded",
+  "lock_scope": "seed 1 = locked pure-v1 run; seed 2/3 = extension runs outside the lock (see results/extension_F_seed*)"
+}

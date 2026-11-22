@@ -1,0 +1,28 @@
+{
+  "state": "completed",
+  "started": 1795160231.962319,
+  "command": [
+    "/home/user/Benchmarking-Cleaning-and-Augmentation/.venv-pure/bin/python",
+    "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/code/method_coserec/src/run_backbone.py",
+    "--data",
+    "/home/user/Benchmarking-Cleaning-and-Augmentation/data/amazon_baby_products",
+    "--run",
+    "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/extension_B/random_drop-5pct-BPR-s3",
+    "--backbone",
+    "BPR",
+    "--seed",
+    "3",
+    "--topk",
+    "50",
+    "--config",
+    "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/code/method_coserec/config/bpr.yaml",
+    "--device",
+    "cpu",
+    "--eval_step",
+    "5",
+    "--stopping_step",
+    "4"
+  ],
+  "exit_code": 0,
+  "finished": 1795162622.115589
+}

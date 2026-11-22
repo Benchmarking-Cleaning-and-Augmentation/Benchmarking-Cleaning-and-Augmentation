@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Session I seed extension, strictly one training at a time on this machine:
-#   wait for the locked Pure seed 1 queue -> Pure random_add SASRec seeds 2, 3 -> Baby random_add SASRec seeds 2, 3.
+#   wait for the locked Pure seed 1 queue -> Pure random_add SASRec seeds 2, 3 -> Baby random_add SASRec seed 2 (seed 3 runs on another machine).
 # Stops at the first failure. Usage: run_chain.sh <pid of the running locked Pure shard I queue | none>
 # "none" (after a container restart, with seed 1 already completed) skips the wait. Pure seeds use the resumable
 # trainer, so a restarted run continues from run/resume.pt; seeds that already completed are skipped.
@@ -28,7 +28,8 @@ for s in 2 3; do
   .venv-pure/bin/python -u experiments/kuairand_pure/extension_I/run_seed.py --seed "$s" >> "$LOG" 2>&1 || { log "FAILED pure seed $s"; exit 1; }
   log "COMPLETED pure seed $s"
 done
-for s in 2 3; do
+# Baby seed 3 is run by a separate machine (experiments/baby_products/TASK_I_SEED3.md); this machine only does seed 2.
+for s in 2; do
   log "START baby random_add SASRec seed $s"
   .venv/bin/python experiments/baby_products/apply_methods.py --seed "$s" --methods random_add >> "$LOG" 2>&1 || { log "FAILED baby intervention seed $s"; exit 1; }
   .venv/bin/python -u experiments/baby_products/run_experiments.py --shard I --seed "$s" --device cpu > "runs/baby_products/queue-I-s$s.log" 2>&1

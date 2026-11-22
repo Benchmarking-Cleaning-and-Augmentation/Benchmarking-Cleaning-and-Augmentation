@@ -1,0 +1,14 @@
+{
+  "run_name": "coserec-5pct-SASRec-s2",
+  "backbone": "SASRec",
+  "method": "coserec",
+  "seed": 2,
+  "budget_frac": 0.05,
+  "device": "cpu",
+  "epochs": 300,
+  "eval_step": 5,
+  "stopping_step": 4,
+  "topk": 50,
+  "config_file": "config/sasrec.yaml (method/coserec commit 9cf11dda8828b9aabf1a92ebcd8284789b05da2e)",
+  "note": "CLI overrides --eval_step 5 --stopping_step 4 take precedence over the yaml (stopping_step 10). Full yaml copied next to this file: coserec-5pct-SASRec-s2.sasrec.yaml"
+}

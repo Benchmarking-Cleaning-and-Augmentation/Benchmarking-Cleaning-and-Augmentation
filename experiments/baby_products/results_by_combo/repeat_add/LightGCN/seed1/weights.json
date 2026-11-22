@@ -1,0 +1,9 @@
+[
+  {
+    "backbone": "LightGCN",
+    "checkpoint": "LightGCN-Nov-14-2026_08-59-33.pth",
+    "bytes": 191284947,
+    "sha256": "669c7925bb096289742dfcd4d81df364121e1609c009531de958f58749137336",
+    "local_path": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/repeat_add-5pct-LightGCN-s1/recbole_ckpt/LightGCN-Nov-14-2026_08-59-33.pth"
+  }
+]

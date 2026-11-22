@@ -1,0 +1,30 @@
+{
+  "state": "completed",
+  "seed": 3,
+  "started": 1795046294.9295263,
+  "command": [
+    "/home/user/Benchmarking-Cleaning-and-Augmentation/.venv/bin/python",
+    "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/code/method_coserec/src/run_backbone.py",
+    "--data",
+    "/home/user/Benchmarking-Cleaning-and-Augmentation/data/amazon_baby_products",
+    "--run",
+    "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/random_add-5pct-LightGCN-s3",
+    "--backbone",
+    "LightGCN",
+    "--seed",
+    "3",
+    "--topk",
+    "50",
+    "--config",
+    "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/code/method_coserec/config/lightgcn.yaml",
+    "--device",
+    "cpu",
+    "--eval_step",
+    "5",
+    "--stopping_step",
+    "4"
+  ],
+  "log": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/logs/random_add-5pct-LightGCN-s3.log",
+  "exit_code": 0,
+  "finished": 1795072899.4852676
+}

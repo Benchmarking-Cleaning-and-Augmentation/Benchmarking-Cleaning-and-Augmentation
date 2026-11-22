@@ -1,0 +1,12 @@
+[
+  {
+    "status": "not_uploaded",
+    "checkpoint_sha256": "f4a11275de4c1e84adc67ce65a39f151e944ebcd3332dab09f196feb7b7d00b0",
+    "checkpoint_bytes": 7872397,
+    "archive_sha256": "bc5938a3407b844faa973d46ffc961f0667c2cc9caca935af3624194650e9ab8",
+    "archive_bytes": 7307535,
+    "local_archive": "/workspace/Benchmarking-Cleaning-and-Augmentation/runs/kuairand_pure/pure-v1/artifacts/kuairand-pure-baseline-BPR-s1.tar.gz",
+    "note": "local retention only; this path is not a shared download URL",
+    "backbone": "BPR"
+  }
+]

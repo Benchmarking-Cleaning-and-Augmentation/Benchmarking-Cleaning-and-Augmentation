@@ -1,0 +1,17 @@
+[
+  {
+    "backbone": "LightGCN",
+    "checkpoint": "LightGCN-Nov-14-2026_08-31-54.pth",
+    "bytes": 191284947,
+    "sha256": "6fd2cfb0d53ede84f8ddaf76964b04fa7a7cf6603f0f2347f3e7d30043da2e3c",
+    "best_epoch": 44,
+    "local_path": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/random_add-5pct-LightGCN-s1/recbole_ckpt/LightGCN-Nov-14-2026_08-31-54.pth",
+    "packaged_checkpoint": "weights/random-add-lightgcn.pth",
+    "archive": "random-add-lightgcn.tar.gz",
+    "topk_csv": {
+      "bytes": 322819178,
+      "sha256": "8b7d648e4350a0dd9d938923de57e2da75fe6501aabf05b3f1f58b937db6b154",
+      "rows": 7538850
+    }
+  }
+]

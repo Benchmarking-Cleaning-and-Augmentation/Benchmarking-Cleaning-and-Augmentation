@@ -1,0 +1,132 @@
+Fri 20 Nov 2026 00:36:39 INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'uniform', 'sample_num': 1, 'alpha': 1.0, 'dynamic': False, 'candidate_num': 0}]
+Fri 20 Nov 2026 00:36:39 INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+Fri 20 Nov 2026 00:41:43 INFO  epoch 0 training [time: 296.99s, train loss: 194.7523]
+Fri 20 Nov 2026 00:46:29 INFO  epoch 1 training [time: 286.56s, train loss: 137.2840]
+Fri 20 Nov 2026 00:51:16 INFO  epoch 2 training [time: 286.13s, train loss: 128.8553]
+Fri 20 Nov 2026 00:56:03 INFO  epoch 3 training [time: 287.56s, train loss: 120.4770]
+Fri 20 Nov 2026 01:01:01 INFO  epoch 4 training [time: 298.08s, train loss: 113.2872]
+Fri 20 Nov 2026 01:03:32 INFO  epoch 4 evaluating [time: 150.73s, valid_score: 0.014800]
+Fri 20 Nov 2026 01:03:32 INFO  valid result: 
+ndcg@20 : 0.0148
+Fri 20 Nov 2026 01:03:32 INFO  Saving current: /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/extension_B/random_drop-5pct-LightGCN-s2/recbole_ckpt/LightGCN-Nov-20-2026_00-36-43.pth
+Fri 20 Nov 2026 01:08:29 INFO  epoch 5 training [time: 296.58s, train loss: 106.9781]
+Fri 20 Nov 2026 01:13:21 INFO  epoch 6 training [time: 291.80s, train loss: 101.2964]
+Fri 20 Nov 2026 01:18:11 INFO  epoch 7 training [time: 290.25s, train loss: 96.7033]
+Fri 20 Nov 2026 01:23:04 INFO  epoch 8 training [time: 293.02s, train loss: 92.2411]
+Fri 20 Nov 2026 01:28:04 INFO  epoch 9 training [time: 299.78s, train loss: 88.6706]
+Fri 20 Nov 2026 01:30:32 INFO  epoch 9 evaluating [time: 148.15s, valid_score: 0.015500]
+Fri 20 Nov 2026 01:30:32 INFO  valid result: 
+ndcg@20 : 0.0155
+Fri 20 Nov 2026 01:30:32 INFO  Saving current: /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/extension_B/random_drop-5pct-LightGCN-s2/recbole_ckpt/LightGCN-Nov-20-2026_00-36-43.pth
+Fri 20 Nov 2026 01:35:46 INFO  epoch 10 training [time: 314.33s, train loss: 85.0733]
+Fri 20 Nov 2026 01:40:51 INFO  epoch 11 training [time: 304.58s, train loss: 82.7691]
+Fri 20 Nov 2026 01:45:38 INFO  epoch 12 training [time: 287.43s, train loss: 79.8325]
+Fri 20 Nov 2026 01:50:36 INFO  epoch 13 training [time: 297.78s, train loss: 77.7853]
+Fri 20 Nov 2026 01:55:37 INFO  epoch 14 training [time: 300.55s, train loss: 75.3431]
+Fri 20 Nov 2026 01:58:08 INFO  epoch 14 evaluating [time: 151.53s, valid_score: 0.015400]
+Fri 20 Nov 2026 01:58:08 INFO  valid result: 
+ndcg@20 : 0.0154
+Fri 20 Nov 2026 02:03:12 INFO  epoch 15 training [time: 304.00s, train loss: 72.5930]
+Fri 20 Nov 2026 02:08:09 INFO  epoch 16 training [time: 296.89s, train loss: 70.8037]
+Fri 20 Nov 2026 02:13:05 INFO  epoch 17 training [time: 295.71s, train loss: 68.5463]
+Fri 20 Nov 2026 02:17:59 INFO  epoch 18 training [time: 294.30s, train loss: 65.9162]
+Fri 20 Nov 2026 02:22:41 INFO  epoch 19 training [time: 281.43s, train loss: 64.1539]
+Fri 20 Nov 2026 02:25:08 INFO  epoch 19 evaluating [time: 146.89s, valid_score: 0.015800]
+Fri 20 Nov 2026 02:25:08 INFO  valid result: 
+ndcg@20 : 0.0158
+Fri 20 Nov 2026 02:25:08 INFO  Saving current: /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/extension_B/random_drop-5pct-LightGCN-s2/recbole_ckpt/LightGCN-Nov-20-2026_00-36-43.pth
+Fri 20 Nov 2026 02:30:01 INFO  epoch 20 training [time: 292.77s, train loss: 61.3338]
+Fri 20 Nov 2026 02:34:46 INFO  epoch 21 training [time: 285.64s, train loss: 58.6442]
+Fri 20 Nov 2026 02:39:45 INFO  epoch 22 training [time: 298.84s, train loss: 56.3164]
+Fri 20 Nov 2026 02:44:45 INFO  epoch 23 training [time: 300.08s, train loss: 53.7354]
+Fri 20 Nov 2026 02:49:46 INFO  epoch 24 training [time: 300.71s, train loss: 51.0426]
+Fri 20 Nov 2026 02:52:15 INFO  epoch 24 evaluating [time: 148.70s, valid_score: 0.016300]
+Fri 20 Nov 2026 02:52:15 INFO  valid result: 
+ndcg@20 : 0.0163
+Fri 20 Nov 2026 02:52:15 INFO  Saving current: /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/extension_B/random_drop-5pct-LightGCN-s2/recbole_ckpt/LightGCN-Nov-20-2026_00-36-43.pth
+Fri 20 Nov 2026 02:57:18 INFO  epoch 25 training [time: 303.44s, train loss: 48.7155]
+Fri 20 Nov 2026 03:02:18 INFO  epoch 26 training [time: 299.78s, train loss: 46.2552]
+Fri 20 Nov 2026 03:07:21 INFO  epoch 27 training [time: 302.95s, train loss: 43.9091]
+Fri 20 Nov 2026 03:12:32 INFO  epoch 28 training [time: 310.53s, train loss: 41.5922]
+Fri 20 Nov 2026 03:17:26 INFO  epoch 29 training [time: 294.55s, train loss: 38.9849]
+Fri 20 Nov 2026 03:19:58 INFO  epoch 29 evaluating [time: 151.28s, valid_score: 0.016800]
+Fri 20 Nov 2026 03:19:58 INFO  valid result: 
+ndcg@20 : 0.0168
+Fri 20 Nov 2026 03:19:58 INFO  Saving current: /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/extension_B/random_drop-5pct-LightGCN-s2/recbole_ckpt/LightGCN-Nov-20-2026_00-36-43.pth
+Fri 20 Nov 2026 03:24:53 INFO  epoch 30 training [time: 294.70s, train loss: 37.0009]
+Fri 20 Nov 2026 03:29:51 INFO  epoch 31 training [time: 298.05s, train loss: 34.5246]
+Fri 20 Nov 2026 03:34:55 INFO  epoch 32 training [time: 304.49s, train loss: 32.9407]
+Fri 20 Nov 2026 03:39:53 INFO  epoch 33 training [time: 297.70s, train loss: 30.7321]
+Fri 20 Nov 2026 03:44:47 INFO  epoch 34 training [time: 294.68s, train loss: 28.8795]
+Fri 20 Nov 2026 03:47:18 INFO  epoch 34 evaluating [time: 150.92s, valid_score: 0.017400]
+Fri 20 Nov 2026 03:47:18 INFO  valid result: 
+ndcg@20 : 0.0174
+Fri 20 Nov 2026 03:47:19 INFO  Saving current: /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/extension_B/random_drop-5pct-LightGCN-s2/recbole_ckpt/LightGCN-Nov-20-2026_00-36-43.pth
+Fri 20 Nov 2026 03:52:11 INFO  epoch 35 training [time: 292.14s, train loss: 27.0257]
+Fri 20 Nov 2026 03:57:13 INFO  epoch 36 training [time: 302.60s, train loss: 25.6460]
+Fri 20 Nov 2026 04:02:07 INFO  epoch 37 training [time: 293.27s, train loss: 24.0540]
+Fri 20 Nov 2026 04:07:13 INFO  epoch 38 training [time: 306.19s, train loss: 22.5952]
+Fri 20 Nov 2026 04:12:33 INFO  epoch 39 training [time: 320.07s, train loss: 21.3540]
+Fri 20 Nov 2026 04:15:08 INFO  epoch 39 evaluating [time: 154.71s, valid_score: 0.018000]
+Fri 20 Nov 2026 04:15:08 INFO  valid result: 
+ndcg@20 : 0.018
+Fri 20 Nov 2026 04:15:08 INFO  Saving current: /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/extension_B/random_drop-5pct-LightGCN-s2/recbole_ckpt/LightGCN-Nov-20-2026_00-36-43.pth
+Fri 20 Nov 2026 04:20:14 INFO  epoch 40 training [time: 305.59s, train loss: 20.2527]
+Fri 20 Nov 2026 04:25:07 INFO  epoch 41 training [time: 293.58s, train loss: 18.9677]
+Fri 20 Nov 2026 04:30:06 INFO  epoch 42 training [time: 298.35s, train loss: 17.9790]
+Fri 20 Nov 2026 04:35:19 INFO  epoch 43 training [time: 313.37s, train loss: 16.9365]
+Fri 20 Nov 2026 04:40:26 INFO  epoch 44 training [time: 307.02s, train loss: 16.0606]
+Fri 20 Nov 2026 04:43:00 INFO  epoch 44 evaluating [time: 153.88s, valid_score: 0.018500]
+Fri 20 Nov 2026 04:43:00 INFO  valid result: 
+ndcg@20 : 0.0185
+Fri 20 Nov 2026 04:43:00 INFO  Saving current: /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/extension_B/random_drop-5pct-LightGCN-s2/recbole_ckpt/LightGCN-Nov-20-2026_00-36-43.pth
+Fri 20 Nov 2026 04:48:12 INFO  epoch 45 training [time: 312.30s, train loss: 15.0911]
+Fri 20 Nov 2026 04:53:14 INFO  epoch 46 training [time: 301.15s, train loss: 14.3791]
+Fri 20 Nov 2026 04:58:24 INFO  epoch 47 training [time: 310.88s, train loss: 13.6417]
+Fri 20 Nov 2026 05:03:29 INFO  epoch 48 training [time: 304.93s, train loss: 13.0004]
+Fri 20 Nov 2026 05:08:25 INFO  epoch 49 training [time: 295.24s, train loss: 12.2884]
+Fri 20 Nov 2026 05:10:57 INFO  epoch 49 evaluating [time: 152.01s, valid_score: 0.018500]
+Fri 20 Nov 2026 05:10:57 INFO  valid result: 
+ndcg@20 : 0.0185
+Fri 20 Nov 2026 05:10:57 INFO  Saving current: /home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/extension_B/random_drop-5pct-LightGCN-s2/recbole_ckpt/LightGCN-Nov-20-2026_00-36-43.pth
+Fri 20 Nov 2026 05:15:58 INFO  epoch 50 training [time: 301.06s, train loss: 11.7128]
+Fri 20 Nov 2026 05:21:03 INFO  epoch 51 training [time: 304.79s, train loss: 11.1956]
+Fri 20 Nov 2026 05:26:21 INFO  epoch 52 training [time: 318.36s, train loss: 10.6955]
+Fri 20 Nov 2026 05:31:45 INFO  epoch 53 training [time: 323.97s, train loss: 10.1356]
+Fri 20 Nov 2026 05:37:05 INFO  epoch 54 training [time: 319.59s, train loss: 9.7842]
+Fri 20 Nov 2026 05:39:37 INFO  epoch 54 evaluating [time: 152.49s, valid_score: 0.018200]
+Fri 20 Nov 2026 05:39:37 INFO  valid result: 
+ndcg@20 : 0.0182
+Fri 20 Nov 2026 05:44:29 INFO  epoch 55 training [time: 291.78s, train loss: 9.2989]
+Fri 20 Nov 2026 05:49:36 INFO  epoch 56 training [time: 307.43s, train loss: 9.0148]
+Fri 20 Nov 2026 05:54:41 INFO  epoch 57 training [time: 304.27s, train loss: 8.6331]
+Fri 20 Nov 2026 05:59:44 INFO  epoch 58 training [time: 303.57s, train loss: 8.2276]
+Fri 20 Nov 2026 06:05:07 INFO  epoch 59 training [time: 322.35s, train loss: 7.8721]
+Fri 20 Nov 2026 06:07:47 INFO  epoch 59 evaluating [time: 160.07s, valid_score: 0.018100]
+Fri 20 Nov 2026 06:07:47 INFO  valid result: 
+ndcg@20 : 0.0181
+Fri 20 Nov 2026 06:12:57 INFO  epoch 60 training [time: 310.65s, train loss: 7.6681]
+Fri 20 Nov 2026 06:18:16 INFO  epoch 61 training [time: 318.92s, train loss: 7.3689]
+Fri 20 Nov 2026 06:23:31 INFO  epoch 62 training [time: 314.94s, train loss: 7.0815]
+Fri 20 Nov 2026 06:28:38 INFO  epoch 63 training [time: 306.55s, train loss: 6.7433]
+Fri 20 Nov 2026 06:33:49 INFO  epoch 64 training [time: 311.05s, train loss: 6.5875]
+Fri 20 Nov 2026 06:36:24 INFO  epoch 64 evaluating [time: 154.87s, valid_score: 0.018100]
+Fri 20 Nov 2026 06:36:24 INFO  valid result: 
+ndcg@20 : 0.0181
+Fri 20 Nov 2026 06:41:40 INFO  epoch 65 training [time: 315.92s, train loss: 6.3319]
+Fri 20 Nov 2026 06:47:02 INFO  epoch 66 training [time: 322.68s, train loss: 6.1155]
+Fri 20 Nov 2026 06:52:28 INFO  epoch 67 training [time: 326.19s, train loss: 5.8974]
+Fri 20 Nov 2026 06:57:44 INFO  epoch 68 training [time: 315.09s, train loss: 5.7981]
+Fri 20 Nov 2026 07:03:00 INFO  epoch 69 training [time: 316.38s, train loss: 5.5267]
+Fri 20 Nov 2026 07:05:39 INFO  epoch 69 evaluating [time: 159.13s, valid_score: 0.017800]
+Fri 20 Nov 2026 07:05:39 INFO  valid result: 
+ndcg@20 : 0.0178
+Fri 20 Nov 2026 07:11:19 INFO  epoch 70 training [time: 340.27s, train loss: 5.3448]
+Fri 20 Nov 2026 07:16:56 INFO  epoch 71 training [time: 336.51s, train loss: 5.1590]
+Fri 20 Nov 2026 07:22:32 INFO  epoch 72 training [time: 336.57s, train loss: 5.0502]
+Fri 20 Nov 2026 07:28:13 INFO  epoch 73 training [time: 340.67s, train loss: 4.8960]
+Fri 20 Nov 2026 07:33:47 INFO  epoch 74 training [time: 334.35s, train loss: 4.7008]
+Fri 20 Nov 2026 07:36:28 INFO  epoch 74 evaluating [time: 160.67s, valid_score: 0.017400]
+Fri 20 Nov 2026 07:36:28 INFO  valid result: 
+ndcg@20 : 0.0174
+Fri 20 Nov 2026 07:36:28 INFO  Finished training, best eval result in epoch 49

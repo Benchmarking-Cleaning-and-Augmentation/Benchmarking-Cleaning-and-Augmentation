@@ -1,0 +1,9 @@
+[
+  {
+    "backbone": "LightGCN",
+    "checkpoint": "LightGCN-Nov-14-2026_12-26-31.pth",
+    "bytes": 191284947,
+    "sha256": "1bbb0f369561ffaca348fcc364384d482de8a92a91147fcfd2ce77545f62f137",
+    "local_path": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/baby_products/runs/coserec-5pct-LightGCN-s1/recbole_ckpt/LightGCN-Nov-14-2026_12-26-31.pth"
+  }
+]

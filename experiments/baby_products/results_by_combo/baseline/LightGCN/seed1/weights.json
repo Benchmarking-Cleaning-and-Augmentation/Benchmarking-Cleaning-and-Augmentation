@@ -1,0 +1,11 @@
+[
+  {
+    "backbone": "LightGCN",
+    "checkpoint": "LightGCN-Nov-14-2026_08-00-41.pth",
+    "bytes": 191284883,
+    "sha256": "76782be64e2a232b66754c5d3b49fb7a706221a15ba983a37f2a224ec09d12ae",
+    "local_path": "/workspace/experiments/baby_products/runs/baseline-0-LightGCN-s1/recbole_ckpt/LightGCN-Nov-14-2026_08-00-41.pth",
+    "packaged_checkpoint": "weights/baseline-lightgcn.pth",
+    "archive": "baseline-lightgcn.tar.gz"
+  }
+]
