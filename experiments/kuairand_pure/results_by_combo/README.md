@@ -4,7 +4,7 @@
 
 각 seed 폴더: `metrics.csv` · `manifest.json` · `status.json` · `log.txt` · `resolved_config.json` · `env/`(환경·데이터 해시) · `edit/`(편집 manifest·provenance·train SHA-256) · `attempts/`(재시작·중단 로그) · `weights.json`(가중치 위치, 업로드 상태) · `SOURCE.md`. 원본에 해당 파일이 없으면 그 칸은 비어 있으며(만들어 내지 않음) 목록은 [missing_files.csv](missing_files.csv)에 있습니다. KuaiRand-Pure는 편집 정보가 `manifest.json` 안에 있어 `edit/`가 없습니다.
 
-seed 1은 잠긴 18회 감사의 대상이고 seed 2·3은 그 밖의 추가 seed입니다. 큰 파일(top-k 보관본 등)은 복사하지 않고 원본 폴더에 있습니다.
+seed 1은 잠긴 18회 감사의 대상이고 seed 2·3은 그 밖의 추가 seed입니다. 큰 파일(top-k 보관본 등)은 원본에서 복사하지 않습니다. 단, 학습한 머신에서 직접 넣은 `top50.csv.gz`(top-50 추천)는 seed 폴더에 두며 재생성해도 유지됩니다(100MB를 넘으면 `top50.csv.gz.part-NN`으로 쪼갬). 가중치·이벤트 점수 파일은 올리지 않습니다.
 
 `standard_test_user_weighted_auc`는 조합별 seed 간 비교용 대표 지표이며, 전체 지표는 각 폴더의 `metrics.csv`에 있습니다.
 
