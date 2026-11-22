@@ -1,0 +1,19 @@
+{
+  "run": "uniform_prune-SASRec-s3",
+  "method": "uniform_prune",
+  "backbone": "SASRec",
+  "seed": 3,
+  "file": "runs/kuairand_pure/pure-v1/extension/uniform_prune-SASRec-s3/top50.csv.gz (local to the training container, not a shared link)",
+  "intended_drive_name": "uniform_prune-SASRec-s3.top50.csv.gz",
+  "drive_folder": "kuairand-pure-top50",
+  "drive_folder_id": "12_KDqJ4EHRkTZoMxPkm8pb83v6BqhD2N",
+  "drive_file_id": null,
+  "bytes": 5171087,
+  "sha256": "599408839a3a2e42e204af4315d59e85170ac4a5d359d362e190e621fc4dc8b8",
+  "rows": 1182750,
+  "gzip_test": "ok",
+  "users": 23655,
+  "ranks_per_user": 50,
+  "upload_status": "failed",
+  "reason": "The Drive connector rejects any single call carrying more than about 3.1 MB of file data (error: \"over the 4.2 MB limit on each connector call from this session\"); this file is 5.17 MB. not attempted separately: same size class as seed 1, which the connector refused. The file was not recompressed or split, and it was not committed to Git."
+}
