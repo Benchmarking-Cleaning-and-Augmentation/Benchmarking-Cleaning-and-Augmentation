@@ -1,0 +1,19 @@
+{
+  "run": "coserec_insert-5pct-SASRec-s1",
+  "dataset": "Baby Products",
+  "method": "coserec",
+  "backbone": "SASRec",
+  "seed": 1,
+  "file": "coserec_insert-5pct-SASRec-s1.topk.csv.xz",
+  "storage": "git (this folder)",
+  "format": "xz-compressed CSV: user_id,rank,item_id",
+  "users": 150777,
+  "topk": 50,
+  "rows": 7538850,
+  "bytes": 24466064,
+  "sha256_xz": "dd2d147385d31cddbb26ce420a6dc0806aad2e78f72ff641044905b2500b76fd",
+  "sha256_csv": "a4728bc52085af95be82fa61b575938ad1b9e3a40f55a33abe6499d5ea4c62e2",
+  "restore": "xz -d -k coserec_insert-5pct-SASRec-s1.topk.csv.xz",
+  "upload_status": "in_git",
+  "weights_included": false
+}

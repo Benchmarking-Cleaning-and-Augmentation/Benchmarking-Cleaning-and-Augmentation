@@ -1,0 +1,61 @@
+{
+  "run": "repeat_add-SASRec-s3",
+  "method": "repeat_add",
+  "backbone": "SASRec",
+  "seed": 3,
+  "dataset": "KuaiRand-Pure",
+  "protocol": "pure-v1",
+  "locked_pure_v1_run": false,
+  "note_run_kind": "extension run outside the 18 locked runs (same lock, code, inputs and seed-1 edit; only the training seed differs)",
+  "file": "repeat_add-SASRec-s3.top50.csv.gz",
+  "local_path": "runs/kuairand_pure/pure-v1/extension/repeat_add-SASRec-s3/top50.csv.gz",
+  "bytes": 5177073,
+  "sha256": "582d0f6f182cb68022371b0c6a936c163aabef7435df4227391c1189c674b2ff",
+  "rows": 1182750,
+  "header": "user_id,rank,item_id",
+  "rows_note": "23,655 evaluated users x 50 ranks",
+  "gzip_test": "ok",
+  "sha256_matches_run_manifest": true,
+  "run_manifest": "experiments/kuairand_pure/results/extension_H_seed3/repeat_add-SASRec-s3.manifest.json",
+  "upload_status": "uploaded",
+  "upload_layout": "split_into_parts",
+  "upload_layout_note": "The Drive connector carries about 3 MB of file data per call and the file is about 5.2 MB, so the original gzip file (not recompressed) was split into 3,000,000-byte parts. drive_file_id lists the part ids in order; there is no single Drive file with the original name.",
+  "drive_file_id": [
+    "1tO95kM-6kzSmlgzYOI5Sb-buWCnMspcn",
+    "1DrbDCFUL9IYhjt9IceOq-9pbENcujMvV"
+  ],
+  "drive_parts": [
+    {
+      "name": "repeat_add-SASRec-s3.top50.csv.gz.part00",
+      "drive_file_id": "1tO95kM-6kzSmlgzYOI5Sb-buWCnMspcn",
+      "bytes": 3000000,
+      "sha256": "4d612fbef45a24922883fbbf74091d2d89954fa4fae6ab42c65ad5762849b138"
+    },
+    {
+      "name": "repeat_add-SASRec-s3.top50.csv.gz.part01",
+      "drive_file_id": "1DrbDCFUL9IYhjt9IceOq-9pbENcujMvV",
+      "bytes": 2177073,
+      "sha256": "9a26c8fbb72839008b2f8bd2c68ec1d68c285b3de0b36c973cac5c50c9a60789"
+    }
+  ],
+  "drive_sha256_file": {
+    "name": "repeat_add-SASRec-s3.top50.csv.gz.sha256",
+    "drive_file_id": "1ynifKb-neKq315bN7x3Yvmucc9FtdjYt"
+  },
+  "drive_folder": {
+    "name": "kuairand-pure-top50",
+    "drive_folder_id": "12_KDqJ4EHRkTZoMxPkm8pb83v6BqhD2N",
+    "url": "https://drive.google.com/drive/folders/12_KDqJ4EHRkTZoMxPkm8pb83v6BqhD2N"
+  },
+  "drive_restore_note": {
+    "name": "RESTORE-repeat_add-SASRec-split-top50.md",
+    "drive_file_id": "1moB5V2_hyumEYVgSbRyq3Cku19MQ9aFJ"
+  },
+  "restore": "cat repeat_add-SASRec-s3.top50.csv.gz.part[0-9][0-9] > repeat_add-SASRec-s3.top50.csv.gz && sha256sum -c repeat_add-SASRec-s3.top50.csv.gz.sha256 && gzip -t repeat_add-SASRec-s3.top50.csv.gz",
+  "uploaded_utc": "2026-11-22T08:01Z",
+  "not_uploaded": [
+    "best.pth",
+    "*-scores.csv.gz"
+  ],
+  "git_path": "experiments/kuairand_pure/results_by_combo/repeat_add/SASRec/seed3/top50.csv.gz"
+}

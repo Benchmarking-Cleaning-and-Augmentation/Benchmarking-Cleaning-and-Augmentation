@@ -1,0 +1,19 @@
+{
+  "run": "coserec-5pct-LightGCN-s3",
+  "dataset": "Baby Products",
+  "method": "coserec",
+  "backbone": "LightGCN",
+  "seed": 3,
+  "file": "coserec-5pct-LightGCN-s3.topk.csv.xz",
+  "storage": "git (this folder)",
+  "format": "xz-compressed CSV: user_id,rank,item_id",
+  "users": 150777,
+  "topk": 50,
+  "rows": 7538850,
+  "bytes": 25098564,
+  "sha256_xz": "79629d3c660270036a4b972a13419f3f338e81fb8ba98a8d67f07dbff4c789fa",
+  "sha256_csv": "470f07ac19c6bd754fa0d11498107b4e575e86da18552587a8555bc6daa07dd0",
+  "restore": "xz -d -k coserec-5pct-LightGCN-s3.topk.csv.xz",
+  "upload_status": "in_git",
+  "weights_included": false
+}
