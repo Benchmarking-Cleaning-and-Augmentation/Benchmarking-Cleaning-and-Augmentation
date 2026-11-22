@@ -2,13 +2,13 @@
   "run": "random_add-BPR-s1",
   "file": "random_add-BPR-s1.top50.csv.gz",
   "local_path": "/home/user/Benchmarking-Cleaning-and-Augmentation/runs/kuairand_pure/pure-v1/runs/random_add-BPR-s1/top50.csv.gz",
-  "drive_folder": "kuairand-pure-top50",
-  "drive_folder_id": "12_KDqJ4EHRkTZoMxPkm8pb83v6BqhD2N",
   "drive_file_id": null,
   "bytes": 5078506,
   "sha256": "17fd77a40fd54b3b6e1a668a45eab22e3fc559edc22fba62aa621e923761db6d",
   "rows": 1182750,
   "gzip_test": "ok",
-  "upload_status": "failed",
-  "reason": "Google Drive connector refused the upload: each connector call from this session is limited to about 3.1 MB of file content (request limit 4.2 MB), and this file is larger. Nothing was sent. Not uploaded anywhere else and not committed to Git."
+  "upload_status": "in_git",
+  "git_path": "experiments/kuairand_pure/results_by_combo/random_add/BPR/seed1/top50.csv.gz",
+  "parts": 1,
+  "note": "Stored in Git under results_by_combo (file is well under 100 MB, so not split). Not uploaded to Google Drive, by instruction."
 }
