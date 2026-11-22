@@ -56,5 +56,6 @@
   "not_uploaded": [
     "best.pth",
     "*-scores.csv.gz"
-  ]
+  ],
+  "git_path": "experiments/kuairand_pure/results_by_combo/repeat_add/SASRec/seed1/top50.csv.gz"
 }
