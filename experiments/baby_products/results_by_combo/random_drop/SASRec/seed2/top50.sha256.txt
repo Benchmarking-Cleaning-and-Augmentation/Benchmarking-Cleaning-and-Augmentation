@@ -1,0 +1,6 @@
+run: random_drop-5pct-SASRec-s2
+source: topk.csv (7,538,850 rows = 150,777 users x 50; header user_id,rank,item_id)
+csv_sha256: b483f58529eb51136fe04edd059c6be668a493206ebeba9ac78ca27bd2ef3251
+top50.csv.xz_sha256: c23241d7b9f74a209ec78fd05ce503415fe2cf183cd65af93087aea154caaf32
+top50.csv.xz_bytes: 25996200
+compress: xz -T4 -6 -c topk.csv > top50.csv.xz

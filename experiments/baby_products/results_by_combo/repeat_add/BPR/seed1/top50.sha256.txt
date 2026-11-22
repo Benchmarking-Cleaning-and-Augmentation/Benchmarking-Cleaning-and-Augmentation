@@ -1,0 +1,6 @@
+run: repeat_add-5pct-BPR-s1
+source: topk.csv (7,538,850 rows = 150,777 users x 50; header user_id,rank,item_id)
+csv_sha256: 3d74501c6516ff3b4d5da7623eb201a4fa58f4246fbd43f90cad5c57a5bb0939
+top50.csv.xz_sha256: 46ceac11d4ffe3f6f75a4057beba7b5420a36cb3c5bbab61bd2eb823892f8255
+top50.csv.xz_bytes: 22788932
+compress: xz -T4 -6 -c topk.csv > top50.csv.xz

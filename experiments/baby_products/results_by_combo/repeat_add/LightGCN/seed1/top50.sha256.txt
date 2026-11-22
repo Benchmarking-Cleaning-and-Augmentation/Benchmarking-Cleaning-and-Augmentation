@@ -1,0 +1,6 @@
+run: repeat_add-5pct-LightGCN-s1
+source: topk.csv (7,538,850 rows = 150,777 users x 50; header user_id,rank,item_id)
+csv_sha256: 3fadf747babc0b51047a7855b3aa3fd000465d1c9e7da57a7b72b949fbf5ddf6
+top50.csv.xz_sha256: 8c2a47feb40e4eb6845fcb1de34883c88efd4eaa472a2894a1506e779e881fb6
+top50.csv.xz_bytes: 25233116
+compress: xz -T4 -6 -c topk.csv > top50.csv.xz
