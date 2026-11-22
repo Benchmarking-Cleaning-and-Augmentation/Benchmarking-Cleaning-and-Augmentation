@@ -1,0 +1,19 @@
+{
+  "run": "repeat_add-BPR-s3",
+  "dataset": "KuaiRand-Pure",
+  "protocol": "pure-v1",
+  "source_file": "runs/kuairand_pure/seed-extension/seed3/runs/repeat_add-BPR-s3/top50.csv.gz",
+  "target_name": "repeat_add-BPR-s3.top50.csv.gz",
+  "drive_folder": "kuairand-pure-top50",
+  "drive_folder_id": "12_KDqJ4EHRkTZoMxPkm8pb83v6BqhD2N",
+  "drive_file_id": null,
+  "bytes": 5158164,
+  "sha256": "7fc68e988275c148b38b110e4fea11279769fcba88e740a6e8e2647cc93a6c03",
+  "rows": 1182750,
+  "rows_note": "data rows excluding the header (23,655 users x 50 ranks); header is user_id,rank,item_id",
+  "users": 23655,
+  "gzip_test": "ok",
+  "upload_status": "failed",
+  "upload_failure_reason": "Google Drive connector refused the upload: \"This request is over the 4.2 MB limit on each connector call from this session\" (about 3.1 MB of file content per call); this file is 5158164 bytes. Nothing was sent. Not split, re-compressed or uploaded by another route, and not committed to Git.",
+  "weights_and_event_scores_uploaded": false
+}
