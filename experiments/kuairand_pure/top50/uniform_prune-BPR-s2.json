@@ -1,0 +1,19 @@
+{
+  "run": "uniform_prune-BPR-s2",
+  "seed": 2,
+  "file": "uniform_prune-BPR-s2.top50.csv.gz",
+  "local_path_relative_to_repo": "runs/kuairand_pure/extra_seeds/s2/runs/uniform_prune-BPR-s2/top50.csv.gz",
+  "gzip_test": "ok",
+  "drive_folder": "kuairand-pure-top50",
+  "drive_folder_id": "12_KDqJ4EHRkTZoMxPkm8pb83v6BqhD2N",
+  "drive_file_id": null,
+  "bytes": 5130942,
+  "sha256": "e2993feb252551247c387741a508fd71ff787eabcffa94c8d6fa792726f69dd0",
+  "rows": 1182750,
+  "rows_note": "data rows without header: 23,655 users x top-50",
+  "header": "user_id,rank,item_id",
+  "upload_status": "failed",
+  "upload_failure_reason": "Drive connector limit: each call carries at most about 3.1 MB of file content (4.2 MB request limit); this file is larger, so nothing was sent. Not split, not recompressed, no other upload route tried, not put into Git.",
+  "scope": "top50.csv.gz only; best.pth and *-scores.csv.gz not uploaded",
+  "lock_scope": "seed 1 = locked pure-v1 run; seed 2/3 = extra seeds outside the lock (see experiments/kuairand_pure_extra_seeds/results/session_E)"
+}
