@@ -1,0 +1,37 @@
+[
+  {
+    "archive": "hsd_prepared_video_games.zip",
+    "entries": 2,
+    "result_related_entries": [
+      "manifest.json"
+    ]
+  },
+  {
+    "archive": "yunji_code_only.zip",
+    "entries": 3,
+    "result_related_entries": []
+  },
+  {
+    "archive": "Benchmarking-Cleaning-and-Augmentation-yeji-hsd (1).zip",
+    "entries": 47,
+    "result_related_entries": [
+      "Benchmarking-Cleaning-and-Augmentation-yeji/results/",
+      "Benchmarking-Cleaning-and-Augmentation-yeji/results/.gitkeep"
+    ]
+  },
+  {
+    "archive": "method-coserec_code_only.zip",
+    "entries": 16,
+    "result_related_entries": []
+  },
+  {
+    "archive": "CDs_and_Vinyl_benchmark_data.zip",
+    "entries": 7,
+    "result_related_entries": []
+  },
+  {
+    "archive": "youngmin_protocol_only.zip",
+    "entries": 4,
+    "result_related_entries": []
+  }
+]

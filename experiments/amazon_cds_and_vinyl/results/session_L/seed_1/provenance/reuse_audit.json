@@ -1,0 +1,17 @@
+{
+  "assigned_conditions": [
+    {
+      "method": "baseline",
+      "backbone": "SASRec"
+    }
+  ],
+  "new_runs": 1,
+  "reused_runs": 0,
+  "reason": "No CDS result CSV, topk or trained-model manifests in any of the six supplied archives. Baby Products README metrics describe a different dataset. hsd_prepared_video_games is another dataset and method.",
+  "source_commits_declared_by_protocol": {
+    "yunji": "2749d9c41892b3c949f1f69b6b93e79577bf6ec0",
+    "yeji": "9a6af506111f0dec3421f71347b54ed6cbe58610",
+    "method/coserec": "9cf11dda8828b9aabf1a92ebcd8284789b05da2e"
+  },
+  "commit_verification": "Code-only archives contain no git history or COMMIT file; record supplied source file SHA-256 as authoritative artifact identity."
+}

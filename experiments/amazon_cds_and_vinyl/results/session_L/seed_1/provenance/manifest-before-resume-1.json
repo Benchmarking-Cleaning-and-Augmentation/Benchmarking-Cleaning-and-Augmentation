@@ -1,0 +1,161 @@
+{
+  "execution": {
+    "condition": "baseline \u00d7 SASRec",
+    "new_runs": 1,
+    "reused_runs": 0,
+    "state": "interrupted",
+    "started_utc": "2026-11-15T22:11:31Z",
+    "seed": 1,
+    "device": "cpu",
+    "budget_frac_requested": 0.05,
+    "budget_requested": 65251,
+    "n_edits_actual": 0,
+    "epochs_max": 300,
+    "eval_step": 5,
+    "stopping_step": 4,
+    "valid_metric": "NDCG@20",
+    "topk": 50,
+    "ks": [
+      10,
+      20,
+      50
+    ],
+    "train_batch_size": 2048,
+    "eval_batch_size": 4096,
+    "max_item_list_length": 50,
+    "runtime_notes": "4 CPU threads; jemalloc allocator; no training/evaluation/data reductions",
+    "train_edited_sha256": "2df6c4204f2f70349ceb8533814aaed30243b4ebca585aec6d9e5600354cf602",
+    "training_command": [
+      "/workspace/experiment_L/venv/bin/python",
+      "/workspace/experiment_L/inputs/method-coserec_code_only/method_coserec/src/run_backbone.py",
+      "--data",
+      "/workspace/experiment_L/inputs/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl",
+      "--run",
+      "/workspace/experiment_L/runs/baseline-0-SASRec-s1",
+      "--backbone",
+      "SASRec",
+      "--seed",
+      "1",
+      "--topk",
+      "50",
+      "--config",
+      "/workspace/experiment_L/inputs/method-coserec_code_only/method_coserec/config/sasrec.yaml",
+      "--device",
+      "cpu",
+      "--epochs",
+      "300",
+      "--eval_step",
+      "5",
+      "--stopping_step",
+      "4"
+    ],
+    "evaluation_command": [
+      "/workspace/experiment_L/venv/bin/python",
+      "/workspace/experiment_L/inputs/method-coserec_code_only/method_coserec/src/evaluate.py",
+      "--data",
+      "/workspace/experiment_L/inputs/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl",
+      "--run",
+      "/workspace/experiment_L/runs/baseline-0-SASRec-s1",
+      "--results",
+      "/workspace/experiment_L/results/baseline-0-SASRec-s1-test.csv",
+      "--ks",
+      "10",
+      "20",
+      "50"
+    ],
+    "child_pid": 933,
+    "interruption_detected_utc": "2026-11-16T17:20:16.702623+00:00",
+    "last_completed_epoch_zero_based": 25,
+    "best_checkpoint_epoch_zero_based": 24,
+    "best_valid_ndcg_at_20": 0.0552,
+    "last_resource_record_utc": "2026-11-16T10:25:32Z",
+    "interruption_reason": "Training and driver processes no longer exist. Environment uptime at inspection was about 7 minutes, consistent with environment restart. No terminal exit code or exception was recorded. Exact termination cause unknown.",
+    "last_recorded_oom_kill": 0,
+    "final_test_completed": false,
+    "topk_export_completed": false,
+    "restarted": false,
+    "environment_uptime_at_inspection": "432.08 2149.78"
+  },
+  "intervention_and_model": {
+    "method": "baseline",
+    "direction": "none",
+    "budget_requested": 65251,
+    "n_edits_actual": 0,
+    "n_train_before": 1305012,
+    "n_train_after": 1305012,
+    "seed": 1,
+    "data_dir": "/workspace/experiment_L/inputs/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl"
+  },
+  "reuse_audit": {
+    "assigned_conditions": [
+      {
+        "method": "baseline",
+        "backbone": "SASRec"
+      }
+    ],
+    "new_runs": 1,
+    "reused_runs": 0,
+    "reason": "No CDS result CSV, topk or trained-model manifests in any of the six supplied archives. Baby Products README metrics describe a different dataset. hsd_prepared_video_games is another dataset and method.",
+    "source_commits_declared_by_protocol": {
+      "yunji": "2749d9c41892b3c949f1f69b6b93e79577bf6ec0",
+      "yeji": "9a6af506111f0dec3421f71347b54ed6cbe58610",
+      "method/coserec": "9cf11dda8828b9aabf1a92ebcd8284789b05da2e"
+    },
+    "commit_verification": "Code-only archives contain no git history or COMMIT file; record supplied source file SHA-256 as authoritative artifact identity."
+  },
+  "input_audit": {
+    "item_stats.csv": {
+      "sha256": "ddb624d1bab6c1e276609ff6868b4d3647442f57375813facffd629c9036cd66",
+      "bytes": 2170967,
+      "columns": [
+        "item_id",
+        "train_count",
+        "pop_rank",
+        "group"
+      ],
+      "rows": 89370
+    },
+    "meta.json": {
+      "sha256": "e8e8efb5831483283314c7bcc59f0593f460d29eec79e7f4dcb9f509a8abda17",
+      "bytes": 810
+    },
+    "temporal_signal.json": {
+      "sha256": "2ee23967474553246135e9cb054e890ef5135feefd988be0967b7388aba504ac",
+      "bytes": 272
+    },
+    "test.csv": {
+      "sha256": "bf067e07953a1aa9fa57b793e57e866e44a17fa16597c7ed793fdfcdf2bbece3",
+      "bytes": 7182293,
+      "columns": [
+        "user_id",
+        "item_id",
+        "rating",
+        "timestamp"
+      ],
+      "rows": 123876
+    },
+    "train.csv": {
+      "sha256": "2df6c4204f2f70349ceb8533814aaed30243b4ebca585aec6d9e5600354cf602",
+      "bytes": 75616420,
+      "columns": [
+        "user_id",
+        "item_id",
+        "rating",
+        "timestamp"
+      ],
+      "rows": 1305012
+    },
+    "valid.csv": {
+      "sha256": "c0809026e1f2a14d9c9adeb3377a88235bcb9e1e939ea86409c1be2aa002b8e9",
+      "bytes": 7181535,
+      "columns": [
+        "user_id",
+        "item_id",
+        "rating",
+        "timestamp"
+      ],
+      "rows": 123876
+    }
+  },
+  "snapshot_note": "INTERRUPTED; not completed. Checkpoint is retained. No final test CSV or topk. No settings reduced."
+}

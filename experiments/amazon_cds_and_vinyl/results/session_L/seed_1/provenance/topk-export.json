@@ -1,0 +1,17 @@
+{
+  "csv_path": "/workspace/experiment_L/runs/baseline-0-SASRec-s1/topk.csv",
+  "csv_sha256": "c3a3f622ba4971bd14337885cb53858ad6946afe1f6955f8fad7ffd9abc73251",
+  "csv_bytes": 265218737,
+  "rows": 6193800,
+  "users": 123876,
+  "k": 50,
+  "checkpoint_used": {
+    "backbone": "SASRec",
+    "checkpoint": "resumed-best.pth",
+    "bytes": 69923894,
+    "sha256": "2dcd4b38468566072d20f0cee933c90003462e014edc73cc919e942f7ef80b22",
+    "local_path": "/workspace/experiment_L/runs/baseline-0-SASRec-s1/recbole_ckpt/resumed-best.pth"
+  },
+  "compressed_path": "/workspace/downloads/session_L/SASRec-topk.csv.gz",
+  "compressed_sha256": "4c11ea2ca31339d7ccd2441848cc570e98ea7d07c989fac6125a5fb4c5e54fb7"
+}

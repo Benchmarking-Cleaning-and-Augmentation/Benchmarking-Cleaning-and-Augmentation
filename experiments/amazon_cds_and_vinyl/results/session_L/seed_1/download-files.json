@@ -1,0 +1,23 @@
+{
+  "release_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/cds-vinyl-session-l-sasrec-baseline-s1-2dcd4b384685",
+  "files": [
+    {
+      "path": "/workspace/github_upload_L/release-assets/seed_1/SASRec-seed1-best.pth",
+      "name": "SASRec-seed1-best.pth",
+      "sha256": "2dcd4b38468566072d20f0cee933c90003462e014edc73cc919e942f7ef80b22",
+      "bytes": 69923894,
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/cds-vinyl-session-l-sasrec-baseline-s1-2dcd4b384685/SASRec-seed1-best.pth"
+    },
+    {
+      "path": "/workspace/github_upload_L/release-assets/seed_1/SASRec-seed1-topk.csv.gz",
+      "name": "SASRec-seed1-topk.csv.gz",
+      "sha256": "4c11ea2ca31339d7ccd2441848cc570e98ea7d07c989fac6125a5fb4c5e54fb7",
+      "bytes": 50948707,
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/cds-vinyl-session-l-sasrec-baseline-s1-2dcd4b384685/SASRec-seed1-topk.csv.gz"
+    }
+  ],
+  "topk_csv_sha256": "c3a3f622ba4971bd14337885cb53858ad6946afe1f6955f8fad7ffd9abc73251",
+  "topk_csv_rows": 6193800,
+  "topk_users": 123876,
+  "k": 50
+}

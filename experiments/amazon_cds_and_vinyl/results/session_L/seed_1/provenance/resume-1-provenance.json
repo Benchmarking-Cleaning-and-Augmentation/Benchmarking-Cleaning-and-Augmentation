@@ -1,0 +1,26 @@
+{
+  "source_checkpoint": "/workspace/experiment_L/runs/baseline-0-SASRec-s1/recbole_ckpt/SASRec-Nov-16-2026_06-12-27.pth",
+  "source_sha256": "f60c4e91062422c552f16b926ece9d88b366bc2e8400721d1e4cd4605da4d41b",
+  "checkpoint_epoch_zero_based": 24,
+  "resume_epoch_zero_based": 25,
+  "restored_model": true,
+  "restored_optimizer": true,
+  "restored_early_stopping": true,
+  "rng_restored": false,
+  "rng_limitation": "Original checkpoint has no RNG state. Seed remains 1; this resumed trajectory is not bit-identical to uninterrupted training.",
+  "best_valid_score_restored": 0.0552,
+  "best_checkpoint": "/workspace/experiment_L/runs/baseline-0-SASRec-s1/recbole_ckpt/resumed-best.pth",
+  "fixed_runner_sha256": "246b6c64c6e8776ea76b25e9d1f22984c6e124ce62f0eb3aaeee2fcbb9011622",
+  "settings_verified": {
+    "epochs": 300,
+    "eval_step": 5,
+    "stopping_step": 4,
+    "train_batch_size": 2048,
+    "eval_batch_size": 4096,
+    "seed": 1,
+    "valid_metric": "NDCG@20",
+    "MAX_ITEM_LIST_LENGTH": 50,
+    "model": "SASRec"
+  },
+  "restored_at_utc": "2026-11-16T17:24:42Z"
+}

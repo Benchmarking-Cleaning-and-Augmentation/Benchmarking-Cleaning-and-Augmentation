@@ -1,0 +1,24 @@
+{
+  "archive": "youngmin_protocol_only.zip",
+  "files": {
+    "README.md": {
+      "sha256": "2dff465a0af58a172a378705f6b70505913e53ff50c3980ae4fa80c40695300a",
+      "bytes": 10739
+    },
+    "apply_methods.py": {
+      "sha256": "0308f8657988c4150ef89b89907cc3a3733cf60ad5072863c8cc5a80df30fbab",
+      "bytes": 1684
+    },
+    "run_experiments.py": {
+      "sha256": "c75b682661aceae520d6e8d334f697f017e6fb0675142228b185286d4018e496",
+      "bytes": 4595
+    },
+    "sources.json": {
+      "sha256": "e547cc006ff97956b72efcf36ff1e9ac521a7a9ff1ddf12193b2b4b9259d473b",
+      "bytes": 176
+    }
+  },
+  "experiment_assignment": "L = baseline × SASRec",
+  "format_basis": "User-requested session_L layout and weights array schema; supplied README/run_experiments.py/apply_methods.py/sources.json as protocol reference",
+  "completion_rule": "Final test evaluation succeeded and topk.csv exists; checkpoint/PID alone is not completion."
+}

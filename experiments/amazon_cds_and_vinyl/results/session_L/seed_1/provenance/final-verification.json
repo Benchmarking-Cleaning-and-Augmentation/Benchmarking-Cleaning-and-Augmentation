@@ -1,0 +1,20 @@
+{
+  "verified_at_utc": "2026-11-22T15:48:09.184783+00:00",
+  "state": "completed",
+  "metrics_byte_identical_to_original": true,
+  "required_metrics_K": [
+    10,
+    20,
+    50
+  ],
+  "weight_epoch_verified": 159,
+  "stop_epoch_verified": 184,
+  "weights_schema_verified": true,
+  "original_inputs_unchanged": true,
+  "topk_rows": 6193800,
+  "topk_users": 123876,
+  "separate_files_sha256_verified": true,
+  "split_restoration_sha256_verified": true,
+  "test_ndcg_at_20": "0.06971378542290754",
+  "test_recall_at_20": "0.13502211889308663"
+}

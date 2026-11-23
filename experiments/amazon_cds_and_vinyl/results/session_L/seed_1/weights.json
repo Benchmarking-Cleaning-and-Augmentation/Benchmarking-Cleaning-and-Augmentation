@@ -1,0 +1,11 @@
+[
+  {
+    "backbone": "SASRec",
+    "checkpoint": "resumed-best.pth",
+    "bytes": 69923894,
+    "sha256": "2dcd4b38468566072d20f0cee933c90003462e014edc73cc919e942f7ef80b22",
+    "local_path": "/workspace/experiment_L/runs/baseline-0-SASRec-s1/recbole_ckpt/resumed-best.pth",
+    "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/cds-vinyl-session-l-sasrec-baseline-s1-2dcd4b384685/SASRec-seed1-best.pth",
+    "release_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/cds-vinyl-session-l-sasrec-baseline-s1-2dcd4b384685"
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "source_checkpoint": "/workspace/experiment_L/runs/baseline-0-SASRec-s1/recbole_ckpt/resume-latest.pth",
+  "source_sha256": "fb3387da3d8b28d7790fd2bae25ed40a0b468baae06ac6c751bed2a875a50197",
+  "checkpoint_epoch_zero_based": 86,
+  "resume_epoch_zero_based": 87,
+  "restored_model": true,
+  "restored_optimizer": true,
+  "restored_early_stopping": true,
+  "rng_restored": true,
+  "rng_limitation": null,
+  "best_valid_score_restored": 0.0571,
+  "best_checkpoint": "/workspace/experiment_L/runs/baseline-0-SASRec-s1/recbole_ckpt/resumed-best.pth",
+  "fixed_runner_sha256": "246b6c64c6e8776ea76b25e9d1f22984c6e124ce62f0eb3aaeee2fcbb9011622",
+  "settings_verified": {
+    "epochs": 300,
+    "eval_step": 5,
+    "stopping_step": 4,
+    "train_batch_size": 2048,
+    "eval_batch_size": 4096,
+    "seed": 1,
+    "valid_metric": "NDCG@20",
+    "MAX_ITEM_LIST_LENGTH": 50,
+    "model": "SASRec"
+  },
+  "restored_at_utc": "2026-11-20T17:44:11Z"
+}

@@ -1,0 +1,29 @@
+{
+  "resume-latest.pth": {
+    "epoch": 184,
+    "best_valid_score": 0.0574,
+    "cur_step": 5,
+    "rng_available": true,
+    "bytes": 69947250,
+    "sha256": "d93aba3fc9632457489288b5d0f95f932e7ae64937935933e50e8ff3c84000d9",
+    "local_path": "/workspace/experiment_L/runs/baseline-0-SASRec-s1/recbole_ckpt/resume-latest.pth"
+  },
+  "SASRec-Nov-16-2026_06-12-27.pth": {
+    "epoch": 24,
+    "best_valid_score": 0.0552,
+    "cur_step": 0,
+    "rng_available": false,
+    "bytes": 69926178,
+    "sha256": "f60c4e91062422c552f16b926ece9d88b366bc2e8400721d1e4cd4605da4d41b",
+    "local_path": "/workspace/experiment_L/runs/baseline-0-SASRec-s1/recbole_ckpt/SASRec-Nov-16-2026_06-12-27.pth"
+  },
+  "resumed-best.pth": {
+    "epoch": 159,
+    "best_valid_score": 0.0574,
+    "cur_step": 0,
+    "rng_available": false,
+    "bytes": 69923894,
+    "sha256": "2dcd4b38468566072d20f0cee933c90003462e014edc73cc919e942f7ef80b22",
+    "local_path": "/workspace/experiment_L/runs/baseline-0-SASRec-s1/recbole_ckpt/resumed-best.pth"
+  }
+}

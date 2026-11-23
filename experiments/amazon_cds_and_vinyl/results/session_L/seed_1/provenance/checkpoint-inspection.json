@@ -1,0 +1,23 @@
+{
+  "resume-latest.pth": {
+    "epoch": 34,
+    "best_valid_score": 0.056,
+    "cur_step": 0,
+    "rng_available": true,
+    "bytes": 69947250
+  },
+  "SASRec-Nov-16-2026_06-12-27.pth": {
+    "epoch": 24,
+    "best_valid_score": 0.0552,
+    "cur_step": 0,
+    "rng_available": false,
+    "bytes": 69926178
+  },
+  "resumed-best.pth": {
+    "epoch": 34,
+    "best_valid_score": 0.056,
+    "cur_step": 0,
+    "rng_available": false,
+    "bytes": 69923894
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "seed": 1,
+  "source_state": "completed",
+  "seed_verified_in_test_csv_manifest_checkpoint": true,
+  "best_epoch": 159,
+  "best_valid_ndcg20": 0.0574,
+  "metrics_sha256": "fb30d942e8b9b70b83733de1ce422477832874735f4bcac0e6153194985225d3",
+  "weight_sha256": "2dcd4b38468566072d20f0cee933c90003462e014edc73cc919e942f7ef80b22",
+  "topk_raw_sha256": "c3a3f622ba4971bd14337885cb53858ad6946afe1f6955f8fad7ffd9abc73251",
+  "topk_gzip_sha256": "4c11ea2ca31339d7ccd2441848cc570e98ea7d07c989fac6125a5fb4c5e54fb7",
+  "topk_rows": 6193800,
+  "verified_at_utc": "2026-11-23T05:35:20.694300+00:00",
+  "fixed_source_commit": {
+    "yunji": "2749d9c41892b3c949f1f69b6b93e79577bf6ec0",
+    "method/coserec": "9cf11dda8828b9aabf1a92ebcd8284789b05da2e"
+  }
+}
