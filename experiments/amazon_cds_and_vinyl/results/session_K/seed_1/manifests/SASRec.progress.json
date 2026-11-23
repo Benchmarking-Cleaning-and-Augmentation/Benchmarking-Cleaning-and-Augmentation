@@ -1,0 +1,11 @@
+{
+  "state": "completed",
+  "epochs_completed": 155,
+  "best_epoch_zero_based_so_far": 129,
+  "best_epoch_one_based_so_far": 130,
+  "best_valid_ndcg20_so_far": 0.0551,
+  "final_model_selected": true,
+  "top50_generated": true,
+  "test_evaluated": true,
+  "note": "SASRec.json is the unmodified intervention manifest; this file records observed training progress."
+}

@@ -1,0 +1,458 @@
+
+START 2026-11-15T22:10:34.481283+00:00
+["/workspace/cds_k/venv/bin/python", "-u", "/workspace/cds_k/method-coserec_code_only/method_coserec/src/run_backbone.py", "--data", "/workspace/cds_k/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl", "--run", "/workspace/cds_k/run/random_drop-5pct-SASRec-s1", "--backbone", "SASRec", "--seed", "1", "--topk", "50", "--config", "/workspace/cds_k/method-coserec_code_only/method_coserec/config/sasrec.yaml", "--device", "cpu", "--epochs", "300", "--eval_step", "5", "--stopping_step", "4"]
+RecBole 1.2.1 shims applied -> numpy 2.3.5: restored 21 removed alias(es) | scipy 1.17.0: restored dok_matrix._update
+Traceback (most recent call last):
+  File "/workspace/cds_k/method-coserec_code_only/method_coserec/src/run_backbone.py", line 671, in <module>
+    main()
+  File "/workspace/cds_k/method-coserec_code_only/method_coserec/src/run_backbone.py", line 508, in main
+    print(_compat.patch_recbole())
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/cds_k/method-coserec_code_only/method_coserec/src/_compat.py", line 144, in patch_recbole
+    from recbole.data.dataset.dataset import Dataset
+  File "/workspace/cds_k/venv/lib/python3.12/site-packages/recbole/data/dataset/__init__.py", line 1, in <module>
+    from recbole.data.dataset.dataset import Dataset
+  File "/workspace/cds_k/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py", line 35, in <module>
+    from recbole.utils.url import (
+  File "/workspace/cds_k/venv/lib/python3.12/site-packages/recbole/utils/url.py", line 15, in <module>
+    from tqdm import tqdm
+ModuleNotFoundError: No module named 'tqdm'
+
+EXIT 1 2026-11-15T22:10:37.322296+00:00
+
+START 2026-11-15T22:10:59.115651+00:00
+["/workspace/cds_k/venv/bin/python", "-u", "/workspace/cds_k/method-coserec_code_only/method_coserec/src/run_backbone.py", "--data", "/workspace/cds_k/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl", "--run", "/workspace/cds_k/run/random_drop-5pct-SASRec-s1", "--backbone", "SASRec", "--seed", "1", "--topk", "50", "--config", "/workspace/cds_k/method-coserec_code_only/method_coserec/config/sasrec.yaml", "--device", "cpu", "--epochs", "300", "--eval_step", "5", "--stopping_step", "4"]
+RecBole 1.2.1 shims applied -> numpy 2.3.5: restored 21 removed alias(es) | scipy 1.17.0: restored dok_matrix._update
+pandas 2.2.3: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+the sequence tables are not usable:
+  5 user(s) have test interactions but no test sequence row, so they would be silently dropped from scoring
+
+EXIT 1 2026-11-15T22:11:25.735461+00:00
+
+START 2026-11-15T23:03:19.809223+00:00
+["/workspace/cds_k/venv/bin/python", "-u", "/workspace/cds_k/method-coserec_code_only/method_coserec/src/run_backbone.py", "--data", "/workspace/cds_k/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl", "--run", "/workspace/cds_k/run/random_drop-5pct-SASRec-s1", "--backbone", "SASRec", "--seed", "1", "--topk", "50", "--config", "/workspace/cds_k/method-coserec_code_only/method_coserec/config/sasrec.yaml", "--device", "cpu", "--epochs", "300", "--eval_step", "5", "--stopping_step", "4"]
+RecBole 1.2.1 shims applied -> numpy 2.3.5: restored 21 removed alias(es) | scipy 1.17.0: restored dok_matrix._update
+pandas 2.2.3: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+sequence tables: train 1,115,890행  valid 123,871행  test 123,876행  (max_len=50)
+command line args [--data /workspace/cds_k/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl --run /workspace/cds_k/run/random_drop-5pct-SASRec-s1 --backbone SASRec --seed 1 --topk 50 --config /workspace/cds_k/method-coserec_code_only/method_coserec/config/sasrec.yaml --device cpu --epochs 300 --eval_step 5 --stopping_step 4] will not be used in RecBole
+/workspace/cds_k/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  df[field].fillna(value="", inplace=True)
+/workspace/cds_k/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  df[field].fillna(value="", inplace=True)
+/workspace/cds_k/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  df[field].fillna(value="", inplace=True)
+/workspace/cds_k/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:648: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=0, inplace=True)
+16 Nov 07:04    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'none', 'sample_num': 'none', 'alpha': 'none', 'dynamic': False, 'candidate_num': 0}]
+16 Nov 07:04    INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+/workspace/cds_k/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler(enabled=self.enable_scaler)
+16 Nov 07:35    INFO  epoch 0 training [time: 1889.34s, train loss: 5891.2735]
+16 Nov 08:07    INFO  epoch 1 training [time: 1886.68s, train loss: 5530.5906]
+16 Nov 08:39    INFO  epoch 2 training [time: 1929.55s, train loss: 5226.9117]
+16 Nov 09:11    INFO  epoch 3 training [time: 1942.76s, train loss: 5008.8689]
+16 Nov 09:44    INFO  epoch 4 training [time: 1937.50s, train loss: 4864.7545]
+16 Nov 09:44    INFO  epoch 4 evaluating [time: 48.73s, valid_score: 0.039700]
+16 Nov 09:44    INFO  valid result: 
+ndcg@20 : 0.0397
+16 Nov 09:44    INFO  Saving current: /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-16-2026_07-04-17.pth
+16 Nov 10:16    INFO  epoch 5 training [time: 1908.13s, train loss: 4758.3836]
+16 Nov 10:48    INFO  epoch 6 training [time: 1936.10s, train loss: 4676.5755]
+16 Nov 11:20    INFO  epoch 7 training [time: 1915.42s, train loss: 4611.3297]
+16 Nov 11:53    INFO  epoch 8 training [time: 1928.40s, train loss: 4559.7662]
+16 Nov 12:24    INFO  epoch 9 training [time: 1912.27s, train loss: 4517.9953]
+16 Nov 12:25    INFO  epoch 9 evaluating [time: 49.26s, valid_score: 0.049100]
+16 Nov 12:25    INFO  valid result: 
+ndcg@20 : 0.0491
+16 Nov 12:25    INFO  Saving current: /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-16-2026_07-04-17.pth
+16 Nov 12:57    INFO  epoch 10 training [time: 1920.03s, train loss: 4482.7937]
+16 Nov 13:30    INFO  epoch 11 training [time: 1937.79s, train loss: 4454.8279]
+16 Nov 14:02    INFO  epoch 12 training [time: 1927.91s, train loss: 4430.2944]
+16 Nov 14:35    INFO  epoch 13 training [time: 1976.23s, train loss: 4409.3189]
+16 Nov 15:08    INFO  epoch 14 training [time: 1988.23s, train loss: 4389.8634]
+16 Nov 15:09    INFO  epoch 14 evaluating [time: 53.23s, valid_score: 0.052000]
+16 Nov 15:09    INFO  valid result: 
+ndcg@20 : 0.052
+16 Nov 15:09    INFO  Saving current: /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-16-2026_07-04-17.pth
+16 Nov 15:43    INFO  epoch 15 training [time: 2068.11s, train loss: 4375.5433]
+16 Nov 16:16    INFO  epoch 16 training [time: 1984.57s, train loss: 4360.6219]
+16 Nov 16:48    INFO  epoch 17 training [time: 1934.34s, train loss: 4347.5207]
+16 Nov 17:21    INFO  epoch 18 training [time: 1981.02s, train loss: 4336.2714]
+16 Nov 17:54    INFO  epoch 19 training [time: 1949.74s, train loss: 4324.9660]
+16 Nov 17:55    INFO  epoch 19 evaluating [time: 61.46s, valid_score: 0.052700]
+16 Nov 17:55    INFO  valid result: 
+ndcg@20 : 0.0527
+16 Nov 17:55    INFO  Saving current: /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-16-2026_07-04-17.pth
+
+START 2026-11-16T17:23:15.302827+00:00
+["/workspace/cds_k/venv/bin/python", "-u", "/workspace/cds_k/method-coserec_code_only/method_coserec/src/run_backbone.py", "--data", "/workspace/cds_k/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl", "--run", "/workspace/cds_k/run/random_drop-5pct-SASRec-s1", "--backbone", "SASRec", "--seed", "1", "--topk", "50", "--config", "/workspace/cds_k/method-coserec_code_only/method_coserec/config/sasrec.yaml", "--device", "cpu", "--epochs", "300", "--eval_step", "5", "--stopping_step", "4", "--resume_checkpoint", "/workspace/cds_k/attempts/04-before-resume/checkpoint-epoch19.pth"]
+RecBole 1.2.1 shims applied -> numpy 2.3.5: restored 21 removed alias(es) | scipy 1.17.0: restored dok_matrix._update
+pandas 2.2.3: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+sequence tables: train 1,115,890행  valid 123,871행  test 123,876행  (max_len=50)
+command line args [--data /workspace/cds_k/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl --run /workspace/cds_k/run/random_drop-5pct-SASRec-s1 --backbone SASRec --seed 1 --topk 50 --config /workspace/cds_k/method-coserec_code_only/method_coserec/config/sasrec.yaml --device cpu --epochs 300 --eval_step 5 --stopping_step 4 --resume_checkpoint /workspace/cds_k/attempts/04-before-resume/checkpoint-epoch19.pth] will not be used in RecBole
+/workspace/cds_k/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  df[field].fillna(value="", inplace=True)
+/workspace/cds_k/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  df[field].fillna(value="", inplace=True)
+/workspace/cds_k/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  df[field].fillna(value="", inplace=True)
+/workspace/cds_k/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:648: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=0, inplace=True)
+17 Nov 01:24    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'none', 'sample_num': 'none', 'alpha': 'none', 'dynamic': False, 'candidate_num': 0}]
+17 Nov 01:24    INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+RESUME: next epoch index=20; total epochs cap=300; cur_step=0; best_valid_score=0.0527; optimizer restored
+RESUME: prior checkpoint has no RNG state; seeded runtime RNG is used.
+/workspace/cds_k/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler(enabled=self.enable_scaler)
+17 Nov 02:01    INFO  epoch 20 training [time: 2224.39s, train loss: 4298.7805]
+17 Nov 02:38    INFO  epoch 21 training [time: 2223.52s, train loss: 4279.0439]
+17 Nov 03:16    INFO  epoch 22 training [time: 2254.63s, train loss: 4266.6299]
+17 Nov 03:53    INFO  epoch 23 training [time: 2258.95s, train loss: 4257.6867]
+17 Nov 04:31    INFO  epoch 24 training [time: 2249.81s, train loss: 4253.8509]
+17 Nov 04:32    INFO  epoch 24 evaluating [time: 59.11s, valid_score: 0.053400]
+17 Nov 04:32    INFO  valid result: 
+ndcg@20 : 0.0534
+17 Nov 04:32    INFO  Saving current: /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-17-2026_01-24-24.pth
+17 Nov 05:09    INFO  epoch 25 training [time: 2205.27s, train loss: 4250.3863]
+17 Nov 05:42    INFO  epoch 26 training [time: 2032.60s, train loss: 4246.4152]
+17 Nov 06:15    INFO  epoch 27 training [time: 1944.02s, train loss: 4242.4542]
+17 Nov 06:46    INFO  epoch 28 training [time: 1880.11s, train loss: 4239.1990]
+17 Nov 07:17    INFO  epoch 29 training [time: 1834.96s, train loss: 4235.2597]
+17 Nov 07:18    INFO  epoch 29 evaluating [time: 49.80s, valid_score: 0.053300]
+17 Nov 07:18    INFO  valid result: 
+ndcg@20 : 0.0533
+
+START 2026-11-17T08:03:57.869336+00:00
+["/workspace/cds_k/venv/bin/python", "-u", "/workspace/cds_k/method-coserec_code_only/method_coserec/src/run_backbone.py", "--data", "/workspace/cds_k/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl", "--run", "/workspace/cds_k/run/random_drop-5pct-SASRec-s1", "--backbone", "SASRec", "--seed", "1", "--topk", "50", "--config", "/workspace/cds_k/method-coserec_code_only/method_coserec/config/sasrec.yaml", "--device", "cpu", "--epochs", "300", "--eval_step", "5", "--stopping_step", "4", "--resume_checkpoint", "/workspace/cds_k/attempts/06-before-second-resume/checkpoint-epoch24.pth"]
+RecBole 1.2.1 shims applied -> numpy 2.3.5: restored 21 removed alias(es) | scipy 1.17.0: restored dok_matrix._update
+pandas 2.2.3: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+sequence tables: train 1,115,890행  valid 123,871행  test 123,876행  (max_len=50)
+command line args [--data /workspace/cds_k/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl --run /workspace/cds_k/run/random_drop-5pct-SASRec-s1 --backbone SASRec --seed 1 --topk 50 --config /workspace/cds_k/method-coserec_code_only/method_coserec/config/sasrec.yaml --device cpu --epochs 300 --eval_step 5 --stopping_step 4 --resume_checkpoint /workspace/cds_k/attempts/06-before-second-resume/checkpoint-epoch24.pth] will not be used in RecBole
+/workspace/cds_k/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  df[field].fillna(value="", inplace=True)
+/workspace/cds_k/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  df[field].fillna(value="", inplace=True)
+/workspace/cds_k/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  df[field].fillna(value="", inplace=True)
+/workspace/cds_k/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:648: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=0, inplace=True)
+17 Nov 16:04    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'none', 'sample_num': 'none', 'alpha': 'none', 'dynamic': False, 'candidate_num': 0}]
+17 Nov 16:04    INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+RESUME: next epoch index=25; total epochs cap=300; cur_step=0; best_valid_score=0.0534; optimizer restored
+RESUME: prior checkpoint has no RNG state; seeded runtime RNG is used.
+/workspace/cds_k/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler(enabled=self.enable_scaler)
+17 Nov 16:37    INFO  epoch 25 training [time: 1979.67s, train loss: 4185.2446]
+17 Nov 17:10    INFO  epoch 26 training [time: 1935.41s, train loss: 4178.4312]
+17 Nov 17:42    INFO  epoch 27 training [time: 1954.96s, train loss: 4174.9292]
+17 Nov 18:15    INFO  epoch 28 training [time: 1985.07s, train loss: 4172.6719]
+17 Nov 18:48    INFO  epoch 29 training [time: 1952.85s, train loss: 4174.1413]
+17 Nov 18:49    INFO  epoch 29 evaluating [time: 52.62s, valid_score: 0.053200]
+17 Nov 18:49    INFO  valid result: 
+ndcg@20 : 0.0532
+RECOVERY: saved validation epoch 29 -> /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recovery/latest.pth
+17 Nov 19:22    INFO  epoch 30 training [time: 1975.50s, train loss: 4253.4874]
+17 Nov 19:54    INFO  epoch 31 training [time: 1960.28s, train loss: 4242.7459]
+17 Nov 20:27    INFO  epoch 32 training [time: 1977.21s, train loss: 4235.4552]
+17 Nov 21:01    INFO  epoch 33 training [time: 2008.52s, train loss: 4230.6189]
+17 Nov 21:34    INFO  epoch 34 training [time: 2002.25s, train loss: 4225.4942]
+17 Nov 21:35    INFO  epoch 34 evaluating [time: 52.64s, valid_score: 0.053500]
+17 Nov 21:35    INFO  valid result: 
+ndcg@20 : 0.0535
+17 Nov 21:35    INFO  Saving current: /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-17-2026_16-04-52.pth
+RECOVERY: saved validation epoch 34 -> /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recovery/latest.pth
+17 Nov 22:09    INFO  epoch 35 training [time: 2058.07s, train loss: 4220.3758]
+17 Nov 22:43    INFO  epoch 36 training [time: 2035.26s, train loss: 4217.1648]
+17 Nov 23:17    INFO  epoch 37 training [time: 2048.72s, train loss: 4213.3035]
+17 Nov 23:51    INFO  epoch 38 training [time: 2045.56s, train loss: 4208.8323]
+18 Nov 00:25    INFO  epoch 39 training [time: 2023.54s, train loss: 4204.3606]
+18 Nov 00:26    INFO  epoch 39 evaluating [time: 50.73s, valid_score: 0.054000]
+18 Nov 00:26    INFO  valid result: 
+ndcg@20 : 0.054
+18 Nov 00:26    INFO  Saving current: /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-17-2026_16-04-52.pth
+RECOVERY: saved validation epoch 39 -> /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recovery/latest.pth
+18 Nov 01:00    INFO  epoch 40 training [time: 2037.21s, train loss: 4202.7499]
+18 Nov 01:34    INFO  epoch 41 training [time: 2044.60s, train loss: 4198.1619]
+18 Nov 02:09    INFO  epoch 42 training [time: 2087.97s, train loss: 4195.2381]
+18 Nov 02:44    INFO  epoch 43 training [time: 2086.73s, train loss: 4192.1885]
+18 Nov 03:18    INFO  epoch 44 training [time: 2082.14s, train loss: 4188.8961]
+18 Nov 03:19    INFO  epoch 44 evaluating [time: 52.68s, valid_score: 0.054000]
+18 Nov 03:19    INFO  valid result: 
+ndcg@20 : 0.054
+18 Nov 03:19    INFO  Saving current: /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-17-2026_16-04-52.pth
+RECOVERY: saved validation epoch 44 -> /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recovery/latest.pth
+18 Nov 03:53    INFO  epoch 45 training [time: 2053.08s, train loss: 4202.9605]
+18 Nov 04:28    INFO  epoch 46 training [time: 2044.91s, train loss: 4199.4156]
+18 Nov 05:01    INFO  epoch 47 training [time: 2035.80s, train loss: 4195.3792]
+18 Nov 05:35    INFO  epoch 48 training [time: 2012.36s, train loss: 4192.7822]
+18 Nov 06:09    INFO  epoch 49 training [time: 2008.76s, train loss: 4190.0818]
+18 Nov 06:09    INFO  epoch 49 evaluating [time: 52.51s, valid_score: 0.054100]
+18 Nov 06:09    INFO  valid result: 
+ndcg@20 : 0.0541
+18 Nov 06:09    INFO  Saving current: /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-17-2026_16-04-52.pth
+RECOVERY: saved validation epoch 49 -> /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recovery/latest.pth
+18 Nov 06:43    INFO  epoch 50 training [time: 2005.67s, train loss: 4186.5502]
+18 Nov 07:15    INFO  epoch 51 training [time: 1945.99s, train loss: 4184.3594]
+18 Nov 07:48    INFO  epoch 52 training [time: 1994.24s, train loss: 4181.6469]
+18 Nov 08:22    INFO  epoch 53 training [time: 2010.45s, train loss: 4179.1069]
+18 Nov 08:55    INFO  epoch 54 training [time: 1973.81s, train loss: 4177.0034]
+18 Nov 08:56    INFO  epoch 54 evaluating [time: 51.04s, valid_score: 0.054300]
+18 Nov 08:56    INFO  valid result: 
+ndcg@20 : 0.0543
+18 Nov 08:56    INFO  Saving current: /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-17-2026_16-04-52.pth
+RECOVERY: saved validation epoch 54 -> /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recovery/latest.pth
+18 Nov 09:29    INFO  epoch 55 training [time: 1976.96s, train loss: 4175.5832]
+18 Nov 10:02    INFO  epoch 56 training [time: 2017.91s, train loss: 4171.7359]
+18 Nov 10:36    INFO  epoch 57 training [time: 2022.03s, train loss: 4169.7512]
+18 Nov 11:10    INFO  epoch 58 training [time: 2018.12s, train loss: 4167.8445]
+18 Nov 11:42    INFO  epoch 59 training [time: 1957.05s, train loss: 4165.7753]
+18 Nov 11:43    INFO  epoch 59 evaluating [time: 51.75s, valid_score: 0.054600]
+18 Nov 11:43    INFO  valid result: 
+ndcg@20 : 0.0546
+18 Nov 11:43    INFO  Saving current: /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-17-2026_16-04-52.pth
+RECOVERY: saved validation epoch 59 -> /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recovery/latest.pth
+18 Nov 12:16    INFO  epoch 60 training [time: 1941.66s, train loss: 4162.0317]
+18 Nov 12:48    INFO  epoch 61 training [time: 1927.07s, train loss: 4160.8066]
+18 Nov 13:20    INFO  epoch 62 training [time: 1941.90s, train loss: 4158.9131]
+18 Nov 13:52    INFO  epoch 63 training [time: 1945.72s, train loss: 4155.8646]
+18 Nov 14:25    INFO  epoch 64 training [time: 1964.58s, train loss: 4154.2146]
+18 Nov 14:26    INFO  epoch 64 evaluating [time: 51.42s, valid_score: 0.054500]
+18 Nov 14:26    INFO  valid result: 
+ndcg@20 : 0.0545
+RECOVERY: saved validation epoch 64 -> /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recovery/latest.pth
+18 Nov 14:59    INFO  epoch 65 training [time: 1968.65s, train loss: 4154.1960]
+18 Nov 15:32    INFO  epoch 66 training [time: 2001.29s, train loss: 4152.2469]
+18 Nov 16:05    INFO  epoch 67 training [time: 1989.64s, train loss: 4149.3332]
+18 Nov 16:39    INFO  epoch 68 training [time: 2004.94s, train loss: 4149.4128]
+18 Nov 17:13    INFO  epoch 69 training [time: 2041.27s, train loss: 4147.3445]
+18 Nov 17:14    INFO  epoch 69 evaluating [time: 50.81s, valid_score: 0.054700]
+18 Nov 17:14    INFO  valid result: 
+ndcg@20 : 0.0547
+18 Nov 17:14    INFO  Saving current: /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-17-2026_16-04-52.pth
+RECOVERY: saved validation epoch 69 -> /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recovery/latest.pth
+18 Nov 17:47    INFO  epoch 70 training [time: 1976.88s, train loss: 4145.5304]
+18 Nov 18:19    INFO  epoch 71 training [time: 1958.61s, train loss: 4144.1983]
+18 Nov 18:52    INFO  epoch 72 training [time: 1947.04s, train loss: 4141.8431]
+18 Nov 19:24    INFO  epoch 73 training [time: 1961.98s, train loss: 4141.6197]
+18 Nov 19:57    INFO  epoch 74 training [time: 1980.65s, train loss: 4139.5108]
+18 Nov 19:58    INFO  epoch 74 evaluating [time: 50.38s, valid_score: 0.054700]
+18 Nov 19:58    INFO  valid result: 
+ndcg@20 : 0.0547
+18 Nov 19:58    INFO  Saving current: /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-17-2026_16-04-52.pth
+RECOVERY: saved validation epoch 74 -> /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recovery/latest.pth
+18 Nov 20:32    INFO  epoch 75 training [time: 2003.02s, train loss: 4138.4060]
+18 Nov 21:05    INFO  epoch 76 training [time: 2018.73s, train loss: 4137.3648]
+18 Nov 21:39    INFO  epoch 77 training [time: 2023.05s, train loss: 4134.6948]
+18 Nov 22:13    INFO  epoch 78 training [time: 2054.85s, train loss: 4134.0658]
+18 Nov 22:48    INFO  epoch 79 training [time: 2066.23s, train loss: 4132.6045]
+18 Nov 22:49    INFO  epoch 79 evaluating [time: 52.66s, valid_score: 0.054700]
+18 Nov 22:49    INFO  valid result: 
+ndcg@20 : 0.0547
+18 Nov 22:49    INFO  Saving current: /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-17-2026_16-04-52.pth
+RECOVERY: saved validation epoch 79 -> /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recovery/latest.pth
+18 Nov 23:23    INFO  epoch 80 training [time: 2041.01s, train loss: 4130.7584]
+18 Nov 23:57    INFO  epoch 81 training [time: 2096.19s, train loss: 4130.2472]
+19 Nov 00:32    INFO  epoch 82 training [time: 2071.11s, train loss: 4129.2052]
+19 Nov 01:06    INFO  epoch 83 training [time: 2047.00s, train loss: 4129.0068]
+19 Nov 01:40    INFO  epoch 84 training [time: 2036.98s, train loss: 4126.4282]
+19 Nov 01:41    INFO  epoch 84 evaluating [time: 52.20s, valid_score: 0.054700]
+19 Nov 01:41    INFO  valid result: 
+ndcg@20 : 0.0547
+19 Nov 01:41    INFO  Saving current: /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-17-2026_16-04-52.pth
+RECOVERY: saved validation epoch 84 -> /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recovery/latest.pth
+19 Nov 02:15    INFO  epoch 85 training [time: 2060.16s, train loss: 4125.8677]
+19 Nov 02:49    INFO  epoch 86 training [time: 2023.55s, train loss: 4123.5330]
+19 Nov 03:23    INFO  epoch 87 training [time: 2035.47s, train loss: 4123.2308]
+19 Nov 03:57    INFO  epoch 88 training [time: 2048.01s, train loss: 4120.8492]
+19 Nov 04:31    INFO  epoch 89 training [time: 2011.93s, train loss: 4120.2190]
+19 Nov 04:31    INFO  epoch 89 evaluating [time: 52.85s, valid_score: 0.054900]
+19 Nov 04:31    INFO  valid result: 
+ndcg@20 : 0.0549
+19 Nov 04:31    INFO  Saving current: /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-17-2026_16-04-52.pth
+RECOVERY: saved validation epoch 89 -> /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recovery/latest.pth
+19 Nov 05:05    INFO  epoch 90 training [time: 1989.95s, train loss: 4119.3037]
+19 Nov 05:38    INFO  epoch 91 training [time: 2029.57s, train loss: 4118.7637]
+19 Nov 06:12    INFO  epoch 92 training [time: 1993.38s, train loss: 4116.6958]
+19 Nov 06:45    INFO  epoch 93 training [time: 1980.16s, train loss: 4117.0492]
+19 Nov 07:18    INFO  epoch 94 training [time: 2008.45s, train loss: 4116.2594]
+19 Nov 07:19    INFO  epoch 94 evaluating [time: 52.94s, valid_score: 0.054700]
+19 Nov 07:19    INFO  valid result: 
+ndcg@20 : 0.0547
+RECOVERY: saved validation epoch 94 -> /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recovery/latest.pth
+19 Nov 07:52    INFO  epoch 95 training [time: 1962.80s, train loss: 4114.2932]
+19 Nov 08:27    INFO  epoch 96 training [time: 2138.59s, train loss: 4113.0329]
+19 Nov 09:02    INFO  epoch 97 training [time: 2100.99s, train loss: 4111.9729]
+19 Nov 09:36    INFO  epoch 98 training [time: 2027.52s, train loss: 4110.6539]
+19 Nov 10:10    INFO  epoch 99 training [time: 2016.89s, train loss: 4110.0839]
+19 Nov 10:11    INFO  epoch 99 evaluating [time: 53.24s, valid_score: 0.054800]
+19 Nov 10:11    INFO  valid result: 
+ndcg@20 : 0.0548
+RECOVERY: saved validation epoch 99 -> /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recovery/latest.pth
+19 Nov 10:44    INFO  epoch 100 training [time: 1968.99s, train loss: 4108.5560]
+19 Nov 11:15    INFO  epoch 101 training [time: 1884.93s, train loss: 4108.2093]
+19 Nov 11:45    INFO  epoch 102 training [time: 1824.16s, train loss: 4107.4840]
+19 Nov 12:16    INFO  epoch 103 training [time: 1813.17s, train loss: 4106.2165]
+19 Nov 12:46    INFO  epoch 104 training [time: 1797.25s, train loss: 4105.2916]
+19 Nov 12:46    INFO  epoch 104 evaluating [time: 49.18s, valid_score: 0.054800]
+19 Nov 12:46    INFO  valid result: 
+ndcg@20 : 0.0548
+RECOVERY: saved validation epoch 104 -> /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recovery/latest.pth
+19 Nov 13:16    INFO  epoch 105 training [time: 1798.06s, train loss: 4105.6740]
+19 Nov 13:46    INFO  epoch 106 training [time: 1798.04s, train loss: 4103.8526]
+19 Nov 14:16    INFO  epoch 107 training [time: 1782.60s, train loss: 4101.7974]
+19 Nov 14:46    INFO  epoch 108 training [time: 1779.08s, train loss: 4100.8236]
+19 Nov 15:15    INFO  epoch 109 training [time: 1774.79s, train loss: 4100.3092]
+19 Nov 15:16    INFO  epoch 109 evaluating [time: 48.26s, valid_score: 0.054500]
+19 Nov 15:16    INFO  valid result: 
+ndcg@20 : 0.0545
+RECOVERY: saved validation epoch 109 -> /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recovery/latest.pth
+19 Nov 15:46    INFO  epoch 110 training [time: 1790.20s, train loss: 4099.6788]
+19 Nov 16:15    INFO  epoch 111 training [time: 1777.16s, train loss: 4099.6267]
+19 Nov 16:45    INFO  epoch 112 training [time: 1782.58s, train loss: 4097.8837]
+19 Nov 17:15    INFO  epoch 113 training [time: 1770.19s, train loss: 4097.9053]
+19 Nov 17:44    INFO  epoch 114 training [time: 1779.83s, train loss: 4096.3464]
+19 Nov 17:45    INFO  epoch 114 evaluating [time: 47.09s, valid_score: 0.055000]
+19 Nov 17:45    INFO  valid result: 
+ndcg@20 : 0.055
+19 Nov 17:45    INFO  Saving current: /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-17-2026_16-04-52.pth
+RECOVERY: saved validation epoch 114 -> /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recovery/latest.pth
+19 Nov 18:15    INFO  epoch 115 training [time: 1773.74s, train loss: 4095.7120]
+19 Nov 18:44    INFO  epoch 116 training [time: 1777.72s, train loss: 4094.4952]
+19 Nov 19:14    INFO  epoch 117 training [time: 1766.94s, train loss: 4093.5894]
+19 Nov 19:43    INFO  epoch 118 training [time: 1769.80s, train loss: 4094.0436]
+19 Nov 20:13    INFO  epoch 119 training [time: 1763.50s, train loss: 4092.0673]
+19 Nov 20:13    INFO  epoch 119 evaluating [time: 47.43s, valid_score: 0.054900]
+19 Nov 20:13    INFO  valid result: 
+ndcg@20 : 0.0549
+RECOVERY: saved validation epoch 119 -> /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recovery/latest.pth
+19 Nov 20:43    INFO  epoch 120 training [time: 1780.37s, train loss: 4091.9498]
+19 Nov 21:13    INFO  epoch 121 training [time: 1779.60s, train loss: 4090.5490]
+19 Nov 21:42    INFO  epoch 122 training [time: 1767.79s, train loss: 4089.8659]
+19 Nov 22:12    INFO  epoch 123 training [time: 1783.35s, train loss: 4088.5104]
+19 Nov 22:42    INFO  epoch 124 training [time: 1779.00s, train loss: 4089.5214]
+19 Nov 22:42    INFO  epoch 124 evaluating [time: 48.04s, valid_score: 0.055000]
+19 Nov 22:42    INFO  valid result: 
+ndcg@20 : 0.055
+19 Nov 22:42    INFO  Saving current: /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-17-2026_16-04-52.pth
+RECOVERY: saved validation epoch 124 -> /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recovery/latest.pth
+19 Nov 23:12    INFO  epoch 125 training [time: 1767.79s, train loss: 4088.5626]
+19 Nov 23:41    INFO  epoch 126 training [time: 1765.18s, train loss: 4088.1172]
+20 Nov 00:11    INFO  epoch 127 training [time: 1765.63s, train loss: 4085.8721]
+20 Nov 00:40    INFO  epoch 128 training [time: 1769.06s, train loss: 4085.3106]
+20 Nov 01:10    INFO  epoch 129 training [time: 1764.26s, train loss: 4086.2933]
+20 Nov 01:10    INFO  epoch 129 evaluating [time: 47.74s, valid_score: 0.055100]
+20 Nov 01:10    INFO  valid result: 
+ndcg@20 : 0.0551
+20 Nov 01:10    INFO  Saving current: /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-17-2026_16-04-52.pth
+RECOVERY: saved validation epoch 129 -> /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recovery/latest.pth
+20 Nov 01:40    INFO  epoch 130 training [time: 1776.70s, train loss: 4084.5952]
+20 Nov 02:09    INFO  epoch 131 training [time: 1764.50s, train loss: 4083.5944]
+20 Nov 02:39    INFO  epoch 132 training [time: 1752.10s, train loss: 4083.9351]
+20 Nov 03:08    INFO  epoch 133 training [time: 1755.51s, train loss: 4082.4850]
+20 Nov 03:37    INFO  epoch 134 training [time: 1747.08s, train loss: 4081.1326]
+20 Nov 03:38    INFO  epoch 134 evaluating [time: 46.43s, valid_score: 0.054800]
+20 Nov 03:38    INFO  valid result: 
+ndcg@20 : 0.0548
+RECOVERY: saved validation epoch 134 -> /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recovery/latest.pth
+20 Nov 04:07    INFO  epoch 135 training [time: 1759.57s, train loss: 4080.8199]
+20 Nov 04:36    INFO  epoch 136 training [time: 1749.94s, train loss: 4080.5863]
+20 Nov 05:06    INFO  epoch 137 training [time: 1766.28s, train loss: 4081.0915]
+20 Nov 05:35    INFO  epoch 138 training [time: 1775.39s, train loss: 4079.4329]
+20 Nov 06:05    INFO  epoch 139 training [time: 1794.14s, train loss: 4078.1748]
+20 Nov 06:06    INFO  epoch 139 evaluating [time: 48.14s, valid_score: 0.054800]
+20 Nov 06:06    INFO  valid result: 
+ndcg@20 : 0.0548
+RECOVERY: saved validation epoch 139 -> /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recovery/latest.pth
+20 Nov 06:36    INFO  epoch 140 training [time: 1807.71s, train loss: 4078.6666]
+20 Nov 07:06    INFO  epoch 141 training [time: 1804.04s, train loss: 4077.4719]
+20 Nov 07:36    INFO  epoch 142 training [time: 1801.61s, train loss: 4076.4910]
+20 Nov 08:06    INFO  epoch 143 training [time: 1812.64s, train loss: 4076.3664]
+20 Nov 08:37    INFO  epoch 144 training [time: 1837.44s, train loss: 4074.7722]
+20 Nov 08:38    INFO  epoch 144 evaluating [time: 48.76s, valid_score: 0.055000]
+20 Nov 08:38    INFO  valid result: 
+ndcg@20 : 0.055
+RECOVERY: saved validation epoch 144 -> /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recovery/latest.pth
+20 Nov 09:08    INFO  epoch 145 training [time: 1829.50s, train loss: 4075.2335]
+20 Nov 09:40    INFO  epoch 146 training [time: 1889.47s, train loss: 4074.9762]
+20 Nov 10:11    INFO  epoch 147 training [time: 1872.16s, train loss: 4073.0942]
+20 Nov 10:42    INFO  epoch 148 training [time: 1855.79s, train loss: 4071.7988]
+20 Nov 11:13    INFO  epoch 149 training [time: 1852.14s, train loss: 4071.6834]
+20 Nov 11:14    INFO  epoch 149 evaluating [time: 49.08s, valid_score: 0.054600]
+20 Nov 11:14    INFO  valid result: 
+ndcg@20 : 0.0546
+RECOVERY: saved validation epoch 149 -> /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recovery/latest.pth
+20 Nov 11:45    INFO  epoch 150 training [time: 1870.15s, train loss: 4070.7202]
+20 Nov 12:16    INFO  epoch 151 training [time: 1847.84s, train loss: 4070.6426]
+20 Nov 12:46    INFO  epoch 152 training [time: 1840.66s, train loss: 4070.6672]
+20 Nov 13:17    INFO  epoch 153 training [time: 1833.59s, train loss: 4069.8850]
+20 Nov 13:48    INFO  epoch 154 training [time: 1842.83s, train loss: 4068.0133]
+20 Nov 13:48    INFO  epoch 154 evaluating [time: 48.17s, valid_score: 0.054700]
+20 Nov 13:48    INFO  valid result: 
+ndcg@20 : 0.0547
+RECOVERY: saved validation epoch 154 -> /workspace/cds_k/run/random_drop-5pct-SASRec-s1/recovery/latest.pth
+20 Nov 13:48    INFO  Finished training, best eval result in epoch 129
+restored the best validation epoch (129) from SASRec-Nov-17-2026_16-04-52.pth
+top-50 lists for 123876 users -> /workspace/cds_k/run/random_drop-5pct-SASRec-s1/topk.csv
+best validation NDCG@20: 0.0551
+
+EXIT 0 2026-11-20T05:49:55.228053+00:00

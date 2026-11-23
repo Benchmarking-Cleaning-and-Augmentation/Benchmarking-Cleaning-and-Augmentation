@@ -1,0 +1,10 @@
+{
+  "automation_id": "Automation_0f579fb3b86c81919197ecf3aedd0bc2",
+  "enabled_confirmed": true,
+  "timing_mode": "condition_watch",
+  "schedule": "RRULE:FREQ=HOURLY",
+  "timezone": "Asia/Seoul",
+  "policy": "Notify at first scheduled check detecting interruption/failure/completion or inability to verify; do not notify during normal progress. Immediate event delivery is unavailable; hourly checks only.",
+  "environment_selection": "inherited",
+  "local_monitor_seconds": 30
+}

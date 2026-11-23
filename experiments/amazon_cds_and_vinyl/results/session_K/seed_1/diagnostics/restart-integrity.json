@@ -1,0 +1,17 @@
+{
+  "utc": "2026-11-15T23:05:15.342360+00:00",
+  "original_inputs_unchanged": {
+    "train.csv": true,
+    "item_stats.csv": true,
+    "meta.json": true,
+    "temporal_signal.json": true,
+    "valid.csv": true,
+    "test.csv": true
+  },
+  "common_core_unchanged": {
+    "src/run_backbone.py": true,
+    "src/evaluate.py": true,
+    "config/sasrec.yaml": true
+  },
+  "only_authorized_sequence_module_replaced": true
+}

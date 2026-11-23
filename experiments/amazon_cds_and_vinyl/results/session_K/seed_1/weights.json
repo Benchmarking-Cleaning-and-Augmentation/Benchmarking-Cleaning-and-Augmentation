@@ -1,0 +1,11 @@
+[
+  {
+    "backbone": "SASRec",
+    "checkpoint": "SASRec-Nov-17-2026_16-04-52.pth",
+    "bytes": 69926679,
+    "sha256": "3e44bfa3222a0ef4de187b9afdad62a712f7b89b824b2a434ac6013f364eb95a",
+    "local_path": "/workspace/cds_k/run/random_drop-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-17-2026_16-04-52.pth",
+    "release_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/cds-session-K-random-drop-SASRec-seed1",
+    "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/cds-session-K-random-drop-SASRec-seed1/K_seed1_SASRec_best_epoch129.pth"
+  }
+]

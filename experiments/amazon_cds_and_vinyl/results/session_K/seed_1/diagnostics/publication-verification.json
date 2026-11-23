@@ -1,0 +1,27 @@
+{
+  "verified_utc": "2026-11-23T04:56:26.120102+00:00",
+  "seed": 1,
+  "manifest_and_metrics_seed": 1,
+  "checkpoint_seed": 1,
+  "best_epoch_zero_based": 129,
+  "best_valid_ndcg20": 0.0551,
+  "checkpoint_restoration_confirmed_in_log": true,
+  "original_test_csv_byte_copy": true,
+  "topk_gzip_matches_original": true,
+  "assets": [
+    {
+      "name": "K_seed1_SASRec_best_epoch129.pth",
+      "bytes": 69926679,
+      "sha256": "3e44bfa3222a0ef4de187b9afdad62a712f7b89b824b2a434ac6013f364eb95a"
+    },
+    {
+      "name": "K_seed1_SASRec_topk.csv.gz",
+      "bytes": 50981274,
+      "sha256": "3fb826c61de2c04c1ed945db7500e8dd5ed7bc7c0a0fb14fbb003d60405e08b0"
+    }
+  ],
+  "upload_status": "release_uploaded",
+  "gh_api_status": 200,
+  "repository_write_permission": true,
+  "release_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/cds-session-K-random-drop-SASRec-seed1"
+}

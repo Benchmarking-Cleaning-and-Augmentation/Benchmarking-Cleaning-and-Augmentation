@@ -1,0 +1,24 @@
+--- original/run_backbone.py
++++ resumed/run_backbone.py
+@@ -456,6 +456,8 @@
+     parser.add_argument("--seed", type=int, default=1)
+     parser.add_argument("--topk", type=int, default=50, help="how many items to export per user")
+     parser.add_argument("--config", default=None, help="optional extra RecBole yaml")
++    parser.add_argument("--resume_checkpoint", default=None,
++                        help="restore model, optimizer, epoch and validation state")
+     parser.add_argument(
+         "--export_only", default=None, metavar="CKPT",
+         help="skip training: load this checkpoint (.pth) and only export top-K. "
+@@ -580,6 +582,12 @@
+         if best_epoch is None:
+             raise SystemExit(f"checkpoint {args.export_only} could not be loaded")
+     else:
++        if args.resume_checkpoint:
++            from resume_training import restore_training
++            resume_info = restore_training(trainer, args.resume_checkpoint)
++            (run_dir / "resume-info.json").write_text(
++                json.dumps(resume_info, indent=2), encoding="utf-8"
++            )
+         best_valid_score, _ = trainer.fit(
+             train_data, valid_data, saved=True, show_progress=False
+         )

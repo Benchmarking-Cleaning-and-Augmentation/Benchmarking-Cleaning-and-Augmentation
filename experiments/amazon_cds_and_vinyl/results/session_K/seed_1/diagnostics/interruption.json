@@ -1,0 +1,12 @@
+{
+  "detected_utc": "2026-11-16T17:20:01.267370+00:00",
+  "reason": "Previous training/controller/monitor processes are absent after environment restart. Status had remained training. Exact termination cause/time is unavailable.",
+  "last_monitor_utc": "2026-11-16T10:02:13.867656+00:00",
+  "processes_absent": [
+    1197,
+    1199
+  ],
+  "container_pid_1_started_local_host": "2026-11-17 01:12:54 +0800",
+  "checkpoint_preserved": true,
+  "restart_performed": false
+}

@@ -1,0 +1,3 @@
+RESUME: next epoch index=20; total epochs cap=300; cur_step=0; best_valid_score=0.0527; optimizer restored
+RESUME: prior checkpoint has no RNG state; seeded runtime RNG is used.
+PASS: optimizer continuation matches uninterrupted deterministic next step; epoch cap and best checkpoint preserved; configuration mismatch rejected.

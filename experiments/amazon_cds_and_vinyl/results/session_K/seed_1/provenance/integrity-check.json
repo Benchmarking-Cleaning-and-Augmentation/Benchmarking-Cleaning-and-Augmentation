@@ -1,0 +1,12 @@
+{
+  "original_files_unchanged": {
+    "train.csv": true,
+    "item_stats.csv": true,
+    "meta.json": true,
+    "temporal_signal.json": true,
+    "valid.csv": true,
+    "test.csv": true
+  },
+  "edited_train_rows": 1239761,
+  "sha256": "556fa316cb1cad717ec0e920de4a39b866b914b06b7a2184253a2480c5f75b69"
+}

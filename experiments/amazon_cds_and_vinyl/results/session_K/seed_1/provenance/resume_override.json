@@ -1,0 +1,41 @@
+{
+  "authorized_request": "중단된거 다시 이어서 재개해. 또 중단되면 나한테 바로 알려",
+  "created_utc": "2026-11-17T08:03:33.429020+00:00",
+  "checkpoint": "/workspace/cds_k/attempts/06-before-second-resume/checkpoint-epoch24.pth",
+  "checkpoint_sha256": "515bcca1a386078552796e786293f129374c812a88d931dea59cd95b8df3daa4",
+  "resume_epoch_zero_based": 25,
+  "epochs_max_total": 300,
+  "restored": [
+    "model",
+    "optimizer",
+    "epoch",
+    "cur_step",
+    "best_valid_score"
+  ],
+  "rng_state_available": false,
+  "rng_note": "Original checkpoint has no RNG state; seeded runtime RNG continues from initialization. This is checkpoint resumption, not bitwise uninterrupted equivalence.",
+  "changes": [
+    "run_backbone.py: resume_checkpoint CLI and restore call only",
+    "resume_training.py: local checkpoint loader with configuration checks"
+  ],
+  "previous_provenance": "attempts/06-before-second-resume/provenance.json",
+  "previously_logged_epochs": 30,
+  "recomputed_epochs_zero_based": [
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "recovery_save_interval": "after each existing scheduled validation (every 5 epochs)",
+  "recovery_state": [
+    "model",
+    "optimizer",
+    "epoch",
+    "cur_step",
+    "best_valid_score",
+    "best_model_path",
+    "Python/NumPy/Torch RNG",
+    "available loader generators"
+  ]
+}

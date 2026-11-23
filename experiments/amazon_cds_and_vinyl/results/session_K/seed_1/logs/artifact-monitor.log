@@ -1,0 +1,12 @@
+/workspace/cds_k/K_random_drop_SASRec_current_artifacts.zip completed 69326475
+{
+  "session": "/workspace/experiments/amazon_cds_and_vinyl/results/session_K",
+  "zip": "/workspace/downloads/session_K/session_K_results.zip",
+  "state": "completed",
+  "best_epoch": 129,
+  "best_valid": 0.0551,
+  "checkpoint_bytes": 69926679,
+  "weights_entries": 1,
+  "metric_rows": 1,
+  "elapsed_seconds_logged": 311322.43
+}

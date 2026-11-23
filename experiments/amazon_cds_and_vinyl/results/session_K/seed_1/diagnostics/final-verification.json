@@ -1,0 +1,14 @@
+{
+  "state": "completed",
+  "verified_utc": "2026-11-20T06:29:13.058179+00:00",
+  "metrics_byte_identical": true,
+  "weights_used_for_top50_verified": true,
+  "checkpoint_parts_verified": true,
+  "topk_rows": 6193800,
+  "topk_users": 123876,
+  "topk_ranks_per_user": 50,
+  "test_users_exact_match": true,
+  "known_unique_items_per_user": true,
+  "gzip_verified": true,
+  "zip_integrity_verified": true
+}

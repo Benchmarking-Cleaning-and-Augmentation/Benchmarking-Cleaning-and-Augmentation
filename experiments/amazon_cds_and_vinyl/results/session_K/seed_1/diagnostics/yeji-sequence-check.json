@@ -1,0 +1,55 @@
+{
+  "module_path": "/workspace/cds_k/method-coserec_code_only/method_coserec/src/sequences.py",
+  "sequence_rows": {
+    "train": 1115890,
+    "valid": 123871,
+    "test": 123876
+  },
+  "test_users_expected": 123876,
+  "test_users_actual": 123876,
+  "problems": [],
+  "previously_missing_test_rows": [
+    {
+      "user_id": "AE54WED7BUTUNNGNWCWKI5VWPAUA",
+      "item_id_list": [
+        "B009XC8SCI"
+      ],
+      "item_id": "B00DOZNJTM"
+    },
+    {
+      "user_id": "AGDINLYTHE4XGJS2ZPUFOPFR2YRA",
+      "item_id_list": [
+        "B00000099Y"
+      ],
+      "item_id": "B0000AZJXQ"
+    },
+    {
+      "user_id": "AGOCOXTMWJPF4CVV5LOQIKMTUXLQ",
+      "item_id_list": [
+        "B07FHPK9KJ"
+      ],
+      "item_id": "B00009Y3OF"
+    },
+    {
+      "user_id": "AGPVIRFDVLYHKJOE3FECENWE3OKA",
+      "item_id_list": [
+        "B09JZNJQ6G"
+      ],
+      "item_id": "B09BGM1NXN"
+    },
+    {
+      "user_id": "AGV7GAS5QEPHVL5PXTEX2EIMXBDA",
+      "item_id_list": [
+        "B077JY3BH1"
+      ],
+      "item_id": "B07MFSSR9S"
+    }
+  ],
+  "validation_users_without_history": [
+    "AE54WED7BUTUNNGNWCWKI5VWPAUA",
+    "AGDINLYTHE4XGJS2ZPUFOPFR2YRA",
+    "AGOCOXTMWJPF4CVV5LOQIKMTUXLQ",
+    "AGPVIRFDVLYHKJOE3FECENWE3OKA",
+    "AGV7GAS5QEPHVL5PXTEX2EIMXBDA"
+  ]
+}

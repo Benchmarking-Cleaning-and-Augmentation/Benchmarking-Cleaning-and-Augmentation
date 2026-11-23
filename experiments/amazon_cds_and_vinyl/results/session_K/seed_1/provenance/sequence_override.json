@@ -1,0 +1,8 @@
+{
+  "user_authorization": "5명의 train 이력이 모두 제거되었다면 yeji 폴더의 sequential 파이썬 파일을 사용해.",
+  "overridden_module": "/workspace/cds_k/method-coserec_code_only/method_coserec/src/sequences.py",
+  "source": "/workspace/cds_k/Benchmarking-Cleaning-and-Augmentation-yeji-hsd (1)/Benchmarking-Cleaning-and-Augmentation-yeji/src/sequences.py",
+  "sha256": "01a3f269722254d23295a6ed49ff3775530c1eac07fc894a387fada5236354c2",
+  "change": "Use users in edited train OR valid when building sequences. The five users receive test histories from validation; valid rows with no preceding history remain absent.",
+  "other_core_files_unchanged": true
+}

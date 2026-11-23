@@ -1,0 +1,9 @@
+
+START 2026-11-20T05:49:55.232020+00:00
+["/workspace/cds_k/venv/bin/python", "-u", "/workspace/cds_k/method-coserec_code_only/method_coserec/src/evaluate.py", "--data", "/workspace/cds_k/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl", "--run", "/workspace/cds_k/run/random_drop-5pct-SASRec-s1", "--results", "/workspace/cds_k/results/random_drop-5pct-SASRec-s1.csv", "--ks", "10", "20", "50"]
+                  run_name backbone      method  seed  recall@10  ndcg@10  arp@10  gini@10  coverage@10  tail_recall@10  recall@20  ndcg@20  arp@20  gini@20  coverage@20  tail_recall@20  recall@50  ndcg@50  arp@50  gini@50  coverage@50  tail_recall@50
+random_drop-5pct-SASRec-s1   SASRec random_drop     1     0.0987   0.0589 73.8421   0.7597       0.8541          0.0442     0.1315   0.0671 72.4357   0.7506       0.9295          0.0591     0.1843   0.0776 68.7136   0.7319       0.9804          0.0863
+
+appended to /workspace/cds_k/results/random_drop-5pct-SASRec-s1.csv (1 rows total)
+
+EXIT 0 2026-11-20T05:50:14.963132+00:00

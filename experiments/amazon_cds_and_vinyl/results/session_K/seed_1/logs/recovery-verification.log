@@ -1,0 +1,4 @@
+RECOVERY: saved validation epoch 29 -> /workspace/cds_k/tmpbblhtsuj/recovery/latest.pth
+RESUME: next epoch index=30; total epochs cap=300; cur_step=1; best_valid_score=0.0534; optimizer restored
+RESUME: RNG restored
+PASS: recovery separates best and latest models; preserves optimizer, epoch, patience and RNG including loader generator.

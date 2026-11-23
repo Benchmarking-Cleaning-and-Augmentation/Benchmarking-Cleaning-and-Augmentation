@@ -1,0 +1,38 @@
+[
+  {
+    "backbone": "SASRec",
+    "checkpoint": "SASRec-Nov-16-2026_07-04-17.pth",
+    "bytes": 69926679,
+    "sha256": "6cbba5ca0f8ce1315bb9ab030b0154b542160b64edd664b62630778b3e94d87a",
+    "local_path": "/workspace/cds_k/run/random_drop-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-16-2026_07-04-17.pth",
+    "epoch_zero_based": 19,
+    "epoch_one_based": 20,
+    "best_valid_score": 0.0527,
+    "cur_step_at_checkpoint": 0,
+    "used_for_final_top50": false
+  },
+  {
+    "backbone": "SASRec",
+    "checkpoint": "SASRec-Nov-17-2026_01-24-24.pth",
+    "bytes": 69926679,
+    "sha256": "515bcca1a386078552796e786293f129374c812a88d931dea59cd95b8df3daa4",
+    "local_path": "/workspace/cds_k/run/random_drop-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-17-2026_01-24-24.pth",
+    "epoch_zero_based": 24,
+    "epoch_one_based": 25,
+    "best_valid_score": 0.0534,
+    "cur_step_at_checkpoint": 0,
+    "used_for_final_top50": false
+  },
+  {
+    "backbone": "SASRec",
+    "checkpoint": "SASRec-Nov-17-2026_16-04-52.pth",
+    "bytes": 69926679,
+    "sha256": "3e44bfa3222a0ef4de187b9afdad62a712f7b89b824b2a434ac6013f364eb95a",
+    "local_path": "/workspace/cds_k/run/random_drop-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-17-2026_16-04-52.pth",
+    "epoch_zero_based": 129,
+    "epoch_one_based": 130,
+    "best_valid_score": 0.0551,
+    "cur_step_at_checkpoint": 0,
+    "used_for_final_top50": true
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "train.csv": "2df6c4204f2f70349ceb8533814aaed30243b4ebca585aec6d9e5600354cf602",
+  "item_stats.csv": "ddb624d1bab6c1e276609ff6868b4d3647442f57375813facffd629c9036cd66",
+  "meta.json": "e8e8efb5831483283314c7bcc59f0593f460d29eec79e7f4dcb9f509a8abda17",
+  "temporal_signal.json": "2ee23967474553246135e9cb054e890ef5135feefd988be0967b7388aba504ac",
+  "valid.csv": "c0809026e1f2a14d9c9adeb3377a88235bcb9e1e939ea86409c1be2aa002b8e9",
+  "test.csv": "bf067e07953a1aa9fa57b793e57e866e44a17fa16597c7ed793fdfcdf2bbece3"
+}
