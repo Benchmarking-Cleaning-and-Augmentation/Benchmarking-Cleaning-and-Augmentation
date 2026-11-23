@@ -5,7 +5,7 @@
     "bytes": 163783803,
     "sha256": "f3846cd7e797d5e02b7976a5300f680f9e025b7ca31c016c6ba6c40f9d219d34",
     "local_path": "/workspace/results/random_drop_B_run/runs/random_drop-5pct-BPR-s1/recbole_ckpt/BPR-Nov-16-2026_05-53-40.pth",
-    "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/untagged-7542efad64a415482e33/random_drop-BPR-seed1-best-epoch239.pth"
+    "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/cds-vinyl-session-b-seed1-20261123/random_drop-BPR-seed1-best-epoch239.pth"
   },
   {
     "backbone": "LightGCN",
@@ -13,6 +13,6 @@
     "bytes": 218403986,
     "sha256": "a574f1a198adbd55bfbb88d692d1ea53047bf99ccb0254758d8483779a3fd1cf",
     "local_path": "/workspace/results/random_drop_B_run/runs/random_drop-5pct-LightGCN-s1/recbole_ckpt/LightGCN-best-resumed.pth",
-    "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/untagged-7542efad64a415482e33/random_drop-LightGCN-seed1-best-epoch239.pth"
+    "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/cds-vinyl-session-b-seed1-20261123/random_drop-LightGCN-seed1-best-epoch239.pth"
   }
 ]
