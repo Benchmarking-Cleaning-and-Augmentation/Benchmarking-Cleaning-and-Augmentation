@@ -1,0 +1,16 @@
+[
+  {
+    "backbone": "BPR",
+    "started_at_utc": "2026-11-15T21:53:24.947327+00:00",
+    "finished_at_utc": "2026-11-16T02:40:04.511870+00:00",
+    "elapsed_seconds_current_attempt": 17199.564543,
+    "attempt": 1
+  },
+  {
+    "backbone": "LightGCN",
+    "started_at_utc": "2026-11-20T17:44:08.123344+00:00",
+    "finished_at_utc": "2026-11-21T01:52:59.681891+00:00",
+    "elapsed_seconds_current_attempt": 29331.558547,
+    "attempt": 5
+  }
+]

@@ -1,0 +1,81 @@
+{
+  "BPR": {
+    "model": "BPR",
+    "device": "cpu",
+    "seed": 1,
+    "epochs": 300,
+    "eval_step": 5,
+    "stopping_step": 4,
+    "valid_metric": "NDCG@20",
+    "valid_metric_bigger": true,
+    "train_batch_size": 2048,
+    "eval_batch_size": 4096,
+    "embedding_size": 64,
+    "learning_rate": 0.001,
+    "reg_weight": 1e-05,
+    "topk": [
+      20
+    ],
+    "benchmark_filename": [
+      "train",
+      "valid",
+      "test"
+    ],
+    "reproducibility": true,
+    "eval_args": {
+      "split": {
+        "RS": [
+          0.8,
+          0.1,
+          0.1
+        ]
+      },
+      "order": "TO",
+      "group_by": "user",
+      "mode": {
+        "valid": "full",
+        "test": "full"
+      }
+    }
+  },
+  "LightGCN": {
+    "model": "LightGCN",
+    "device": "cpu",
+    "seed": 1,
+    "epochs": 300,
+    "eval_step": 5,
+    "stopping_step": 4,
+    "valid_metric": "NDCG@20",
+    "valid_metric_bigger": true,
+    "train_batch_size": 2048,
+    "eval_batch_size": 4096,
+    "embedding_size": 64,
+    "learning_rate": 0.001,
+    "reg_weight": 0.0001,
+    "topk": [
+      20
+    ],
+    "benchmark_filename": [
+      "train",
+      "valid",
+      "test"
+    ],
+    "reproducibility": true,
+    "eval_args": {
+      "split": {
+        "RS": [
+          0.8,
+          0.1,
+          0.1
+        ]
+      },
+      "order": "TO",
+      "group_by": "user",
+      "mode": {
+        "valid": "full",
+        "test": "full"
+      }
+    },
+    "n_layers": 2
+  }
+}

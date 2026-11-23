@@ -1,0 +1,93 @@
+{
+  "declared_commits": {
+    "yunji": "2749d9c41892b3c949f1f69b6b93e79577bf6ec0",
+    "yeji": "9a6af506111f0dec3421f71347b54ed6cbe58610",
+    "method/coserec": "9cf11dda8828b9aabf1a92ebcd8284789b05da2e"
+  },
+  "commit_provenance": "Commit IDs declared by attached sources.json; code-only archives contain no Git history. Executed attached code is recorded by SHA-256 below.",
+  "executed_source_sha256": {
+    "config/bpr.yaml": "6b4122ffd7b7cc6c74ac34e04427b694dc54b40aa3f77d42783f34e37293891d",
+    "config/lightgcn.yaml": "112c70590207f8f7bf0cd52d0f82a975dba8c1e2bd7e7db0219f89ca5776b9e1",
+    "config/sasrec.yaml": "c42db96cd254cae5a80c00c5d1dd28dee2da0c4410fd1d2b8dced0363e237e10",
+    "requirements-runtime.txt": "f2589aa28aa4ad56dd1b73a4158af33c879c51dc0f02f538fea0c5258c58bf8e",
+    "requirements.txt": "5124265577d6c521d9797018bfbbd2e33666d252db8dd1153f753a0d0cbdc4ab",
+    "run_grid.py": "2b3cc8a29c0c8b7be8992c0c0ac50a1a4072dfbc15b47d0363123752efbd5391",
+    "src/_compat.py": "375fbab0d2f1e541be3c553e25fa35f2089a5696cd825bfc3ef47f25d1565b10",
+    "src/evaluate.py": "de457467ad23ad239e95208dbb2334b40c657d1d09a669a518a29833a268b407",
+    "src/intervene.py": "9053ca9f552eadd382b03cf1403b42f45c1c38d7be32170f0ae9fce58ddbcb92",
+    "src/interventions/__init__.py": "2d373dc89216a3b70f8b3be6efe41a8fd1009e69f6b27b00010e3d015117ba62",
+    "src/interventions/contract.py": "0af5b841bd7b772c1e2fce672dac45919cb324a109817bfe3fd465d3500bd729",
+    "src/interventions/coserec.py": "bf59a32c8adaa8bbc6991d36519cecd9d8f747409f90bd76c04bb1a1f384e8c4",
+    "src/interventions/coserec_insert.py": "f1fd6a9ac1e7b745de56f4f48b2bdd8f7573d7974d110dda35d1275ba839d9d4",
+    "src/metrics.py": "b495dc7441857e1e393cc4bb6b1e20f26201146b30d3b47952ce147d19e89362",
+    "src/run_backbone.py": "246b6c64c6e8776ea76b25e9d1f22984c6e124ce62f0eb3aaeee2fcbb9011622",
+    "src/sequences.py": "48a80aac6413a2c38610ca921fbbcaa89cc457adfedede023b1891a77a8d6e71",
+    "yunji/src/intervene.py": "9053ca9f552eadd382b03cf1403b42f45c1c38d7be32170f0ae9fce58ddbcb92",
+    "yunji/src/interventions/__init__.py": "2d373dc89216a3b70f8b3be6efe41a8fd1009e69f6b27b00010e3d015117ba62",
+    "yunji/src/interventions/contract.py": "0af5b841bd7b772c1e2fce672dac45919cb324a109817bfe3fd465d3500bd729"
+  },
+  "code_modified": false,
+  "edited_train_sha256": "556fa316cb1cad717ec0e920de4a39b866b914b06b7a2184253a2480c5f75b69",
+  "reuse_audit": {
+    "reused_runs": 0,
+    "reason": "No existing CDS final test CSV and matching run settings are available in accessible attachments. Original large archives were inaccessible due to 32 MiB transfer limit; small replacements contain only protocol/code. No historical result equivalence is claimed."
+  },
+  "settings": {
+    "device": "cpu",
+    "seed": 1,
+    "max_epochs": 300,
+    "eval_step": 5,
+    "stopping_step": 4,
+    "valid_metric": "NDCG@20",
+    "topk_exported": 50,
+    "final_test_ks": [
+      10,
+      20,
+      50
+    ],
+    "train_batch_size": 2048,
+    "eval_batch_size": 4096,
+    "export_batch": 512,
+    "cpu_threads": 4,
+    "sequential": true
+  },
+  "edit": {
+    "method": "random_drop",
+    "direction": "remove",
+    "budget_requested": 65251,
+    "n_edits_actual": 65251,
+    "n_train_before": 1305012,
+    "n_train_after": 1239761,
+    "seed": 1,
+    "data_dir": "/workspace/inputs/data/amazon_cds_and_vinyl"
+  },
+  "input_sha256": {
+    "train.csv": "2df6c4204f2f70349ceb8533814aaed30243b4ebca585aec6d9e5600354cf602",
+    "valid.csv": "c0809026e1f2a14d9c9adeb3377a88235bcb9e1e939ea86409c1be2aa002b8e9",
+    "test.csv": "bf067e07953a1aa9fa57b793e57e866e44a17fa16597c7ed793fdfcdf2bbece3",
+    "item_stats.csv": "ddb624d1bab6c1e276609ff6868b4d3647442f57375813facffd629c9036cd66",
+    "meta.json": "e8e8efb5831483283314c7bcc59f0593f460d29eec79e7f4dcb9f509a8abda17",
+    "temporal_signal.json": "2ee23967474553246135e9cb054e890ef5135feefd988be0967b7388aba504ac"
+  },
+  "superseded_baseline_preparation": "A baseline intervention finished during correction; no baseline model was trained. This queue runs only random_drop BPR and LightGCN.",
+  "attached_code_archive_sha256": {
+    "youngmin_protocol_only.zip": "b683e80ecaf8de1356d5a7b58ae42f295a942f9acb943cf9bd5a10f54af94f10",
+    "method-coserec_code_only.zip": "f8ca421251dcaf7046d2bf44e6dd25b6344b9cad69acac066fa5d44442a02c5d",
+    "yunji_code_only.zip": "1279546447edef835e1228ee25bb85d59e9943b302bd83a8a8106073062a92ae"
+  },
+  "execution_history": {
+    "BPR": "completed training and final test evaluation; retained without rerun",
+    "LightGCN": "Attempt4 interrupted after epoch214; attempt5 continues epoch215 with model, optimizer, patience and global/loader RNG restored. Best observed validation NDCG20=0.0421 at epoch209.",
+    "interruption_details": "attempts/LightGCN-interrupted-at-epoch41/interruption.json",
+    "restart_script": "restart_lightgcn.py",
+    "updated_at_utc": "2026-11-16T17:24:56.250572+00:00"
+  },
+  "continuation": {
+    "original_common_code_modified": false,
+    "adapter": "/workspace/results/random_drop_B_run/resume_tools/resume_backbone.py",
+    "resume_mode": "checkpoint_continuation",
+    "original_rng_available": false,
+    "user_alert_automation": "Automation_d37123e0d08881919d7910e771f4c941; hourly condition watch enabled",
+    "current_resume_rng_available": true
+  }
+}
