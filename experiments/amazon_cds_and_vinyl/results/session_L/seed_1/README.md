@@ -48,3 +48,7 @@
 
 - 요청한 최종 산출물 누락 없음.
 - 프로토콜 근거는 제공된 `youngmin_protocol_only.zip`의 README.md, run_experiments.py, apply_methods.py, sources.json입니다. 네 파일과 해시는 `provenance/youngmin_protocol/` 및 `provenance/protocol-reference.json`에 포함했습니다. ZIP에는 session_D 실제 폴더가 없으므로 결과 디렉터리와 weights 배열은 사용자가 명시한 구조를 적용했습니다. 이 전달본은 로컬 결과 폴더이며 원격 브랜치 커밋/푸시는 수행하지 않았습니다.
+
+## GitHub 게시 검증
+
+`yeji` 브랜치에 저장하고 Release 첨부파일의 크기 및 SHA-256을 검증했습니다. 별도 QA 환경에서 저장소 테스트 115개 및 합성 데이터 smoke_pipeline을 통과했습니다. 이 합성 스모크 수치는 CDS 최종 실험 지표와 구분하며 최종 테스트 원본은 metrics.csv입니다. 인증 설정·토큰은 결과 또는 Git 이력에 포함하지 않았습니다. 검증 근거는 provenance/publication-checks.json에 있습니다.

@@ -1,0 +1,87 @@
+========================================================================
+1. prepare_data
+========================================================================
+parsing ratings.dat
+  separator            '::'
+  header row           no
+  column names from    the positional default (user, item, rating, timestamp)
+  columns found        ['user_id', 'item_id', 'rating', 'timestamp']
+
+  first rows as parsed:
+    user_id item_id rating timestamp
+          1       7      4   1000001
+          1       1      3   1000002
+          1     147      2   1000003
+
+  CHECK THIS: does user_id hold user ids and item_id hold item ids?
+  The Amazon 2018 ratings files are item,user,rating,timestamp, the
+  reverse of the default assumed for a headerless file. A swap cannot
+  be detected from the values and nothing downstream will fail.
+  If they are swapped, pass:
+    --columns item_id,user_id,rating,timestamp
+
+{
+  "source": "/tmp/tmpvyntd7vx/ratings.dat",
+  "sep": null,
+  "columns": null,
+  "header": "auto",
+  "min_rating": 0.0,
+  "k_core": 5,
+  "split": "temporal",
+  "partition": "two",
+  "seed": 0,
+  "n_interactions_raw": 10139,
+  "n_interactions_kept": 10139,
+  "n_users": 400,
+  "n_items": 300,
+  "density": 0.08449166666666667,
+  "n_train": 8100,
+  "n_valid": 1026,
+  "n_test": 1013,
+  "n_users_too_small_to_split": 0,
+  "n_items_head": 60,
+  "n_items_mid": 0,
+  "n_items_tail": 240,
+  "tail_share_of_train_interactions": 0.44222222222222224,
+  "n_test_interactions_on_tail": 506,
+  "n_users_with_tail_test_item": 309
+}
+
+written to /tmp/tmpvyntd7vx/data
+
+  checks passed: universe, partition sizes, popularity ordering
+
+========================================================================
+2. intervene  (baseline, random_drop, repeat_add, random_add)
+========================================================================
+  baseline     before=  8100 after=  8100 edits=    0 direction=none
+  random_drop  before=  8100 after=  7695 edits=  405 direction=remove
+  repeat_add   before=  8100 after=  8505 edits=  405 direction=add
+  random_add   before=  8100 after=  8505 edits=  405 direction=add
+  checks passed: matched budget honoured by all three arms
+
+========================================================================
+3. stand-in ranker + evaluate
+========================================================================
+        run_name          backbone   method  seed  recall@10  ndcg@10   arp@10  gini@10  coverage@10  tail_recall@10  recall@20  ndcg@20  arp@20  gini@20  coverage@20  tail_recall@20
+baseline_popular stand-in::popular baseline     1     0.2306   0.1619 129.1185   0.9479       0.0867          0.0000     0.3365   0.1973 99.2366   0.9108       0.1333          0.0000
+ baseline_random  stand-in::random baseline     1     0.0462   0.0244  23.0755   0.1701       0.9967          0.0485     0.0821   0.0358 23.6354   0.1198       1.0000          0.0806
+
+appended to /tmp/tmpvyntd7vx/results.csv (2 rows total)
+
+========================================================================
+4. directional checks on the stand-in rankers
+========================================================================
+  [ok] ARP is far higher for the popularity ranker
+  [ok] Gini is higher for the popularity ranker
+  [ok] Coverage is lower for the popularity ranker
+  [ok] APLT is lower for the popularity ranker
+  [ok] Recall is higher for the popularity ranker
+  [ok] every metric is finite
+
+  popular : arp=99.2 gini=0.911 cov=0.133 aplt=0.000 recall=0.3365
+  random  : arp=23.6 gini=0.120 cov=1.000 aplt=0.823 recall=0.0821
+
+  tail recall support @20: popular=309 users, random=309 users
+
+all stages passed

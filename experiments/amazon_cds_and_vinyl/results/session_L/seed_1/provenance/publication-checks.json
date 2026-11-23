@@ -1,0 +1,16 @@
+{
+  "repository": "Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation",
+  "branch": "yeji",
+  "authenticated_account": "joelcle",
+  "repository_push_permission_verified": true,
+  "gh_authentication": "OAuth device authorization; isolated configuration outside training directories",
+  "initial_results_commit": "974b40182f75c0e90b136b91c07a77e9973a0fb7",
+  "release_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/cds-vinyl-session-l-sasrec-baseline-s1-2dcd4b384685",
+  "release_assets_bytes_and_sha256_verified": true,
+  "repository_tests": "115 passed",
+  "smoke_pipeline": "all stages passed",
+  "qa_environment": "separate from live training environment",
+  "seed": 1,
+  "weight_epoch": 159,
+  "test_ndcg_at_20": "0.06971378542290754"
+}
