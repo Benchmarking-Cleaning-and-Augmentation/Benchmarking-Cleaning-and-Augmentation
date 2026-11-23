@@ -1,0 +1,50 @@
+{
+  "method": "coserec",
+  "direction": "add",
+  "budget_requested": 65251,
+  "n_edits_actual": 65251,
+  "n_train_before": 1305012,
+  "n_train_after": 1370263,
+  "seed": 1,
+  "data_dir": "/workspace/experiment_f/data_archive/amazon_cds_and_vinyl",
+  "operator": "insert",
+  "similarity": "cooccurrence_cosine",
+  "top_n": 20,
+  "sub_frac": 0.0,
+  "user_weighting": "history_length",
+  "stamp": "adjacent",
+  "edited_train_sha256": "8ac3f60c5bff1922e8e7e8bee3b84a3b5ee80e13f005a1a447319a2b3935243d",
+  "continuation": {
+    "source_checkpoint": "/workspace/experiment_f/interruptions/20261116T172425Z/LightGCN/recbole_ckpt/LightGCN-Nov-16-2026_08-32-15.pth",
+    "source_sha256": "aa11d055fa17cc014c180b42285b89c96f1e25e699641185f97f6a8eff9a94a7",
+    "resume_epoch_zero_based": 65,
+    "checkpoint_epoch_zero_based": 64,
+    "restored": [
+      "model",
+      "optimizer",
+      "epoch",
+      "cur_step",
+      "best_valid_score"
+    ],
+    "rng_state_available_in_original_checkpoint": false,
+    "note": "Seed 1 is retained. The old checkpoint has no RNG states; this is a resumed run, not a claim of bitwise equivalence to uninterrupted training."
+  },
+  "source_commit_declared": "9cf11dda8828b9aabf1a92ebcd8284789b05da2e",
+  "source_commit_authenticated": false,
+  "run_name": "LightGCN",
+  "backbone": "LightGCN",
+  "backbone_seed": 1,
+  "topk_exported": 50,
+  "epochs_configured": 300,
+  "eval_step": 5,
+  "stopping_step": 4,
+  "best_epoch": 254,
+  "best_valid_score": 0.0433,
+  "best_valid_result": {
+    "ndcg@20": 0.0433
+  },
+  "n_duplicate_pairs_in_train": 0,
+  "embedding_size": 64,
+  "learning_rate": 0.001,
+  "max_item_list_length": null
+}

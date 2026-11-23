@@ -1,0 +1,13 @@
+{
+  "original_rows_preserved_in_order_with_ratings_and_timestamps": true,
+  "n_train_before": 1305012,
+  "n_train_after": 1370263,
+  "requested_budget": 65251,
+  "actual_added_rows": 65251,
+  "actual_removed_rows": 0,
+  "new_pairs_unique": true,
+  "new_pairs_already_in_train": 0,
+  "new_pairs_in_valid_or_test": 0,
+  "timestamps_within_user_train_span": true,
+  "edited_train_sha256": "8ac3f60c5bff1922e8e7e8bee3b84a3b5ee80e13f005a1a447319a2b3935243d"
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "backbone": "BPR",
+    "kind": "checkpoint",
+    "file": "CDS_coserec_insert_F_BPR_seed1_best.pth",
+    "bytes": 163783675,
+    "sha256": "61248eb49bc075c6ebaffdf81a88b94bed48121c2d1f57acaf770ca16746a4f5",
+    "url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/cds-coserec-insert-session-F-seed-1/CDS_coserec_insert_F_BPR_seed1_best.pth",
+    "source_local_path": "/workspace/experiment_f/runs/BPR/recbole_ckpt/BPR-Nov-16-2026_06-03-31.pth",
+    "upload_local_path": "/workspace/github-upload-session-F/assets/seed_1/CDS_coserec_insert_F_BPR_seed1_best.pth"
+  },
+  {
+    "backbone": "BPR",
+    "kind": "topk_gzip",
+    "file": "CDS_coserec_insert_F_BPR_seed1_topk.csv.gz",
+    "bytes": 57361905,
+    "sha256": "de4dfd2780100c6f7d54d04a6c50a4508824d1c8381f95e427cef23af7f9af9d",
+    "url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/cds-coserec-insert-session-F-seed-1/CDS_coserec_insert_F_BPR_seed1_topk.csv.gz",
+    "source_local_path": "/workspace/experiment_f/deliverables/session_F_downloads/BPR_topk.csv.gz",
+    "upload_local_path": "/workspace/github-upload-session-F/assets/seed_1/CDS_coserec_insert_F_BPR_seed1_topk.csv.gz"
+  },
+  {
+    "backbone": "LightGCN",
+    "kind": "checkpoint",
+    "file": "CDS_coserec_insert_F_LightGCN_seed1_best.pth",
+    "bytes": 218375579,
+    "sha256": "67463b1fc37d2bf7cd9e154219c342243153353e54fe882d31f2d819f9fb6da4",
+    "url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/cds-coserec-insert-session-F-seed-1/CDS_coserec_insert_F_LightGCN_seed1_best.pth",
+    "source_local_path": "/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth",
+    "upload_local_path": "/workspace/github-upload-session-F/assets/seed_1/CDS_coserec_insert_F_LightGCN_seed1_best.pth"
+  },
+  {
+    "backbone": "LightGCN",
+    "kind": "topk_gzip",
+    "file": "CDS_coserec_insert_F_LightGCN_seed1_topk.csv.gz",
+    "bytes": 57550675,
+    "sha256": "2c14e55cbb46bca3f523680d2dc90b6169fd4fc29a8ef48591859f83e143b076",
+    "url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/cds-coserec-insert-session-F-seed-1/CDS_coserec_insert_F_LightGCN_seed1_topk.csv.gz",
+    "source_local_path": "/workspace/experiment_f/deliverables/session_F_downloads/LightGCN_topk.csv.gz",
+    "upload_local_path": "/workspace/github-upload-session-F/assets/seed_1/CDS_coserec_insert_F_LightGCN_seed1_topk.csv.gz"
+  }
+]

@@ -1,0 +1,458 @@
+
+COMMAND ["/workspace/experiment_f/venv/bin/python", "/workspace/experiment_f/resume_backbone.py", "--checkpoint", "/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth", "--data", "/workspace/experiment_f/data_archive/amazon_cds_and_vinyl", "--run", "/workspace/experiment_f/runs/LightGCN", "--backbone", "LightGCN", "--seed", "1", "--topk", "50", "--config", "/workspace/experiment_f/method-coserec_code_only/method_coserec/config/lightgcn.yaml", "--device", "cpu", "--epochs", "300", "--eval_step", "5", "--stopping_step", "4"]
+RecBole 1.2.1 shims applied -> numpy 2.3.5: restored 21 removed alias(es) | scipy 1.17.0: restored dok_matrix._update
+pandas 2.2.3: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+command line args [--data /workspace/experiment_f/data_archive/amazon_cds_and_vinyl --run /workspace/experiment_f/runs/LightGCN --backbone LightGCN --seed 1 --topk 50 --config /workspace/experiment_f/method-coserec_code_only/method_coserec/config/lightgcn.yaml --device cpu --epochs 300 --eval_step 5 --stopping_step 4] will not be used in RecBole
+/workspace/experiment_f/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:648: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=0, inplace=True)
+/workspace/experiment_f/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:650: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=feat[field].mean(), inplace=True)
+17 Nov 16:01    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'uniform', 'sample_num': 1, 'alpha': 1.0, 'dynamic': False, 'candidate_num': 0}]
+17 Nov 16:01    INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+/workspace/experiment_f/venv/lib/python3.12/site-packages/recbole/model/general_recommender/lightgcn.py:125: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_new.cpp:668.)
+  SparseL = torch.sparse.FloatTensor(i, data, torch.Size(L.shape))
+17 Nov 16:01    INFO  Checkpoint loaded. Resume training from epoch 65
+Original checkpoint has no RNG states. Seed remains 1; continuation is not bitwise identical to an uninterrupted run.
+RESUME VERIFIED epoch=65 optimizer_restored=True cur_step=0 best_valid_score=0.0347
+/workspace/experiment_f/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler(enabled=self.enable_scaler)
+17 Nov 16:09    INFO  epoch 65 training [time: 509.23s, train loss: 12.1109]
+17 Nov 16:18    INFO  epoch 66 training [time: 514.81s, train loss: 11.6954]
+17 Nov 16:26    INFO  epoch 67 training [time: 524.27s, train loss: 11.4409]
+17 Nov 16:35    INFO  epoch 68 training [time: 516.39s, train loss: 11.1412]
+17 Nov 16:44    INFO  epoch 69 training [time: 534.52s, train loss: 10.7862]
+17 Nov 16:48    INFO  epoch 69 evaluating [time: 238.41s, valid_score: 0.035700]
+17 Nov 16:48    INFO  valid result: 
+ndcg@20 : 0.0357
+17 Nov 16:48    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+RECOVERY SAVED epoch=69 score=0.0357 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+17 Nov 16:57    INFO  epoch 70 training [time: 539.55s, train loss: 10.3884]
+17 Nov 17:06    INFO  epoch 71 training [time: 545.46s, train loss: 10.3130]
+17 Nov 17:15    INFO  epoch 72 training [time: 534.04s, train loss: 10.1538]
+17 Nov 17:24    INFO  epoch 73 training [time: 533.52s, train loss: 9.8287]
+17 Nov 17:33    INFO  epoch 74 training [time: 561.40s, train loss: 9.6031]
+17 Nov 17:37    INFO  epoch 74 evaluating [time: 240.87s, valid_score: 0.036400]
+17 Nov 17:37    INFO  valid result: 
+ndcg@20 : 0.0364
+17 Nov 17:37    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+RECOVERY SAVED epoch=74 score=0.0364 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+17 Nov 17:46    INFO  epoch 75 training [time: 546.09s, train loss: 9.3079]
+17 Nov 17:56    INFO  epoch 76 training [time: 552.84s, train loss: 9.0882]
+17 Nov 18:05    INFO  epoch 77 training [time: 590.18s, train loss: 8.9182]
+17 Nov 18:15    INFO  epoch 78 training [time: 561.03s, train loss: 8.8230]
+17 Nov 18:24    INFO  epoch 79 training [time: 555.17s, train loss: 8.4781]
+17 Nov 18:28    INFO  epoch 79 evaluating [time: 239.24s, valid_score: 0.036900]
+17 Nov 18:28    INFO  valid result: 
+ndcg@20 : 0.0369
+17 Nov 18:28    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+RECOVERY SAVED epoch=79 score=0.0369 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+17 Nov 18:37    INFO  epoch 80 training [time: 562.77s, train loss: 8.3134]
+17 Nov 18:47    INFO  epoch 81 training [time: 550.85s, train loss: 8.1885]
+17 Nov 18:56    INFO  epoch 82 training [time: 540.06s, train loss: 8.0109]
+17 Nov 19:05    INFO  epoch 83 training [time: 550.93s, train loss: 7.6607]
+17 Nov 19:14    INFO  epoch 84 training [time: 539.38s, train loss: 7.5373]
+17 Nov 19:18    INFO  epoch 84 evaluating [time: 239.88s, valid_score: 0.037600]
+17 Nov 19:18    INFO  valid result: 
+ndcg@20 : 0.0376
+17 Nov 19:18    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+RECOVERY SAVED epoch=84 score=0.0376 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+17 Nov 19:27    INFO  epoch 85 training [time: 532.52s, train loss: 7.4584]
+17 Nov 19:35    INFO  epoch 86 training [time: 531.88s, train loss: 7.1864]
+17 Nov 19:45    INFO  epoch 87 training [time: 547.20s, train loss: 6.9785]
+17 Nov 19:54    INFO  epoch 88 training [time: 544.27s, train loss: 6.8457]
+17 Nov 20:03    INFO  epoch 89 training [time: 566.96s, train loss: 6.8278]
+17 Nov 20:07    INFO  epoch 89 evaluating [time: 242.53s, valid_score: 0.038300]
+17 Nov 20:07    INFO  valid result: 
+ndcg@20 : 0.0383
+17 Nov 20:07    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+RECOVERY SAVED epoch=89 score=0.0383 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+17 Nov 20:16    INFO  epoch 90 training [time: 525.98s, train loss: 6.6833]
+17 Nov 20:25    INFO  epoch 91 training [time: 555.58s, train loss: 6.5046]
+17 Nov 20:34    INFO  epoch 92 training [time: 545.40s, train loss: 6.5044]
+17 Nov 20:43    INFO  epoch 93 training [time: 547.49s, train loss: 6.2753]
+17 Nov 20:53    INFO  epoch 94 training [time: 568.85s, train loss: 6.1431]
+17 Nov 20:57    INFO  epoch 94 evaluating [time: 244.11s, valid_score: 0.038900]
+17 Nov 20:57    INFO  valid result: 
+ndcg@20 : 0.0389
+17 Nov 20:57    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+RECOVERY SAVED epoch=94 score=0.0389 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+17 Nov 21:06    INFO  epoch 95 training [time: 535.25s, train loss: 6.2273]
+17 Nov 21:15    INFO  epoch 96 training [time: 530.20s, train loss: 5.9690]
+17 Nov 21:24    INFO  epoch 97 training [time: 540.41s, train loss: 5.8873]
+17 Nov 21:32    INFO  epoch 98 training [time: 523.52s, train loss: 5.6785]
+17 Nov 21:42    INFO  epoch 99 training [time: 557.15s, train loss: 5.6825]
+17 Nov 21:46    INFO  epoch 99 evaluating [time: 241.01s, valid_score: 0.039200]
+17 Nov 21:46    INFO  valid result: 
+ndcg@20 : 0.0392
+17 Nov 21:46    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+RECOVERY SAVED epoch=99 score=0.0392 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+17 Nov 21:55    INFO  epoch 100 training [time: 554.58s, train loss: 5.5401]
+17 Nov 22:04    INFO  epoch 101 training [time: 562.85s, train loss: 5.4397]
+17 Nov 22:14    INFO  epoch 102 training [time: 567.24s, train loss: 5.3150]
+17 Nov 22:23    INFO  epoch 103 training [time: 566.21s, train loss: 5.2400]
+17 Nov 22:32    INFO  epoch 104 training [time: 552.73s, train loss: 5.1323]
+17 Nov 22:36    INFO  epoch 104 evaluating [time: 230.87s, valid_score: 0.039400]
+17 Nov 22:36    INFO  valid result: 
+ndcg@20 : 0.0394
+17 Nov 22:36    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+RECOVERY SAVED epoch=104 score=0.0394 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+17 Nov 22:45    INFO  epoch 105 training [time: 518.27s, train loss: 5.0469]
+17 Nov 22:54    INFO  epoch 106 training [time: 517.65s, train loss: 4.9446]
+17 Nov 23:03    INFO  epoch 107 training [time: 539.46s, train loss: 4.8882]
+17 Nov 23:12    INFO  epoch 108 training [time: 562.69s, train loss: 4.7888]
+17 Nov 23:22    INFO  epoch 109 training [time: 584.89s, train loss: 4.6102]
+17 Nov 23:26    INFO  epoch 109 evaluating [time: 253.45s, valid_score: 0.039800]
+17 Nov 23:26    INFO  valid result: 
+ndcg@20 : 0.0398
+17 Nov 23:26    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+RECOVERY SAVED epoch=109 score=0.0398 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+17 Nov 23:36    INFO  epoch 110 training [time: 630.47s, train loss: 4.5752]
+17 Nov 23:47    INFO  epoch 111 training [time: 624.75s, train loss: 4.4642]
+17 Nov 23:57    INFO  epoch 112 training [time: 602.91s, train loss: 4.3894]
+18 Nov 00:06    INFO  epoch 113 training [time: 542.91s, train loss: 4.3188]
+18 Nov 00:15    INFO  epoch 114 training [time: 533.90s, train loss: 4.2737]
+18 Nov 00:19    INFO  epoch 114 evaluating [time: 234.72s, valid_score: 0.040300]
+18 Nov 00:19    INFO  valid result: 
+ndcg@20 : 0.0403
+18 Nov 00:19    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+RECOVERY SAVED epoch=114 score=0.0403 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+18 Nov 00:27    INFO  epoch 115 training [time: 518.65s, train loss: 4.2692]
+18 Nov 00:36    INFO  epoch 116 training [time: 526.89s, train loss: 4.2204]
+18 Nov 00:45    INFO  epoch 117 training [time: 510.55s, train loss: 4.1329]
+18 Nov 00:53    INFO  epoch 118 training [time: 514.57s, train loss: 3.9609]
+18 Nov 01:02    INFO  epoch 119 training [time: 534.08s, train loss: 3.8627]
+18 Nov 01:06    INFO  epoch 119 evaluating [time: 231.03s, valid_score: 0.040400]
+18 Nov 01:06    INFO  valid result: 
+ndcg@20 : 0.0404
+18 Nov 01:06    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+RECOVERY SAVED epoch=119 score=0.0404 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+18 Nov 01:15    INFO  epoch 120 training [time: 515.20s, train loss: 3.8648]
+18 Nov 01:24    INFO  epoch 121 training [time: 538.18s, train loss: 3.7547]
+18 Nov 01:32    INFO  epoch 122 training [time: 523.14s, train loss: 3.6938]
+18 Nov 01:41    INFO  epoch 123 training [time: 540.46s, train loss: 3.6104]
+18 Nov 01:51    INFO  epoch 124 training [time: 571.41s, train loss: 3.6392]
+18 Nov 01:55    INFO  epoch 124 evaluating [time: 238.87s, valid_score: 0.040600]
+18 Nov 01:55    INFO  valid result: 
+ndcg@20 : 0.0406
+18 Nov 01:55    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+RECOVERY SAVED epoch=124 score=0.0406 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+18 Nov 02:04    INFO  epoch 125 training [time: 559.89s, train loss: 3.5521]
+18 Nov 02:13    INFO  epoch 126 training [time: 554.59s, train loss: 3.5606]
+18 Nov 02:23    INFO  epoch 127 training [time: 575.84s, train loss: 3.4811]
+18 Nov 02:32    INFO  epoch 128 training [time: 528.14s, train loss: 3.3851]
+18 Nov 02:40    INFO  epoch 129 training [time: 485.95s, train loss: 3.3920]
+18 Nov 02:44    INFO  epoch 129 evaluating [time: 218.59s, valid_score: 0.040800]
+18 Nov 02:44    INFO  valid result: 
+ndcg@20 : 0.0408
+18 Nov 02:44    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+RECOVERY SAVED epoch=129 score=0.0408 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+18 Nov 02:52    INFO  epoch 130 training [time: 485.67s, train loss: 4.2341]
+18 Nov 03:00    INFO  epoch 131 training [time: 500.82s, train loss: 4.2772]
+18 Nov 03:08    INFO  epoch 132 training [time: 504.71s, train loss: 4.2013]
+18 Nov 03:17    INFO  epoch 133 training [time: 490.00s, train loss: 4.0516]
+18 Nov 03:25    INFO  epoch 134 training [time: 508.35s, train loss: 4.0328]
+18 Nov 03:29    INFO  epoch 134 evaluating [time: 221.17s, valid_score: 0.041100]
+18 Nov 03:29    INFO  valid result: 
+ndcg@20 : 0.0411
+18 Nov 03:29    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+RECOVERY SAVED epoch=134 score=0.0411 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+18 Nov 03:37    INFO  epoch 135 training [time: 488.52s, train loss: 3.9162]
+18 Nov 03:45    INFO  epoch 136 training [time: 485.05s, train loss: 3.9041]
+18 Nov 03:53    INFO  epoch 137 training [time: 484.66s, train loss: 3.9703]
+18 Nov 04:01    INFO  epoch 138 training [time: 479.20s, train loss: 3.8707]
+18 Nov 04:09    INFO  epoch 139 training [time: 491.42s, train loss: 3.6332]
+18 Nov 04:13    INFO  epoch 139 evaluating [time: 221.77s, valid_score: 0.041400]
+18 Nov 04:13    INFO  valid result: 
+ndcg@20 : 0.0414
+18 Nov 04:13    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+RECOVERY SAVED epoch=139 score=0.0414 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+18 Nov 04:21    INFO  epoch 140 training [time: 498.44s, train loss: 3.7233]
+18 Nov 04:29    INFO  epoch 141 training [time: 479.21s, train loss: 3.7668]
+18 Nov 04:37    INFO  epoch 142 training [time: 489.83s, train loss: 3.6556]
+18 Nov 04:45    INFO  epoch 143 training [time: 478.94s, train loss: 3.5895]
+18 Nov 04:53    INFO  epoch 144 training [time: 476.48s, train loss: 3.5238]
+18 Nov 04:57    INFO  epoch 144 evaluating [time: 216.91s, valid_score: 0.041500]
+18 Nov 04:57    INFO  valid result: 
+ndcg@20 : 0.0415
+18 Nov 04:57    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+RECOVERY SAVED epoch=144 score=0.0415 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+18 Nov 05:05    INFO  epoch 145 training [time: 494.84s, train loss: 3.4967]
+18 Nov 05:13    INFO  epoch 146 training [time: 477.58s, train loss: 3.4001]
+18 Nov 05:21    INFO  epoch 147 training [time: 477.45s, train loss: 3.3616]
+18 Nov 05:29    INFO  epoch 148 training [time: 475.00s, train loss: 3.3665]
+18 Nov 05:37    INFO  epoch 149 training [time: 469.64s, train loss: 3.4063]
+18 Nov 05:40    INFO  epoch 149 evaluating [time: 212.03s, valid_score: 0.041900]
+18 Nov 05:40    INFO  valid result: 
+ndcg@20 : 0.0419
+18 Nov 05:40    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+RECOVERY SAVED epoch=149 score=0.0419 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+18 Nov 05:48    INFO  epoch 150 training [time: 468.70s, train loss: 3.3497]
+18 Nov 05:56    INFO  epoch 151 training [time: 461.85s, train loss: 3.2630]
+18 Nov 06:04    INFO  epoch 152 training [time: 464.65s, train loss: 3.2315]
+18 Nov 06:11    INFO  epoch 153 training [time: 455.33s, train loss: 3.1548]
+18 Nov 06:19    INFO  epoch 154 training [time: 453.54s, train loss: 3.1878]
+18 Nov 06:22    INFO  epoch 154 evaluating [time: 208.87s, valid_score: 0.042100]
+18 Nov 06:22    INFO  valid result: 
+ndcg@20 : 0.0421
+18 Nov 06:22    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+RECOVERY SAVED epoch=154 score=0.0421 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+18 Nov 06:30    INFO  epoch 155 training [time: 462.27s, train loss: 3.0896]
+18 Nov 06:38    INFO  epoch 156 training [time: 468.16s, train loss: 3.1373]
+18 Nov 06:46    INFO  epoch 157 training [time: 471.79s, train loss: 3.0490]
+18 Nov 06:53    INFO  epoch 158 training [time: 463.54s, train loss: 2.9451]
+18 Nov 07:01    INFO  epoch 159 training [time: 461.69s, train loss: 2.9303]
+18 Nov 07:04    INFO  epoch 159 evaluating [time: 201.21s, valid_score: 0.042300]
+18 Nov 07:04    INFO  valid result: 
+ndcg@20 : 0.0423
+18 Nov 07:04    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+RECOVERY SAVED epoch=159 score=0.0423 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+18 Nov 07:12    INFO  epoch 160 training [time: 445.78s, train loss: 2.8922]
+18 Nov 07:19    INFO  epoch 161 training [time: 444.27s, train loss: 2.9147]
+18 Nov 07:27    INFO  epoch 162 training [time: 451.03s, train loss: 2.9465]
+18 Nov 07:34    INFO  epoch 163 training [time: 438.89s, train loss: 2.9027]
+18 Nov 07:41    INFO  epoch 164 training [time: 425.75s, train loss: 2.8044]
+18 Nov 07:45    INFO  epoch 164 evaluating [time: 200.98s, valid_score: 0.042400]
+18 Nov 07:45    INFO  valid result: 
+ndcg@20 : 0.0424
+18 Nov 07:45    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+RECOVERY SAVED epoch=164 score=0.0424 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+18 Nov 07:52    INFO  epoch 165 training [time: 424.59s, train loss: 2.7774]
+18 Nov 07:59    INFO  epoch 166 training [time: 430.25s, train loss: 2.7735]
+18 Nov 08:06    INFO  epoch 167 training [time: 427.66s, train loss: 2.6961]
+18 Nov 08:13    INFO  epoch 168 training [time: 423.79s, train loss: 2.6120]
+18 Nov 08:20    INFO  epoch 169 training [time: 416.78s, train loss: 2.6976]
+18 Nov 08:23    INFO  epoch 169 evaluating [time: 195.06s, valid_score: 0.042500]
+18 Nov 08:23    INFO  valid result: 
+ndcg@20 : 0.0425
+18 Nov 08:23    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+RECOVERY SAVED epoch=169 score=0.0425 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+18 Nov 08:30    INFO  epoch 170 training [time: 420.43s, train loss: 2.6366]
+18 Nov 08:37    INFO  epoch 171 training [time: 416.89s, train loss: 2.6120]
+18 Nov 08:44    INFO  epoch 172 training [time: 414.48s, train loss: 2.5792]
+18 Nov 08:51    INFO  epoch 173 training [time: 413.61s, train loss: 2.5831]
+18 Nov 08:58    INFO  epoch 174 training [time: 413.80s, train loss: 2.5672]
+18 Nov 09:01    INFO  epoch 174 evaluating [time: 194.30s, valid_score: 0.042800]
+18 Nov 09:01    INFO  valid result: 
+ndcg@20 : 0.0428
+18 Nov 09:01    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+RECOVERY SAVED epoch=174 score=0.0428 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+18 Nov 09:08    INFO  epoch 175 training [time: 408.37s, train loss: 2.5637]
+18 Nov 09:15    INFO  epoch 176 training [time: 408.42s, train loss: 2.4667]
+18 Nov 09:22    INFO  epoch 177 training [time: 411.27s, train loss: 2.5222]
+18 Nov 09:28    INFO  epoch 178 training [time: 410.68s, train loss: 2.4330]
+18 Nov 09:35    INFO  epoch 179 training [time: 410.39s, train loss: 2.4046]
+18 Nov 09:38    INFO  epoch 179 evaluating [time: 190.65s, valid_score: 0.042700]
+18 Nov 09:38    INFO  valid result: 
+ndcg@20 : 0.0427
+RECOVERY SAVED epoch=179 score=0.0427 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+18 Nov 09:45    INFO  epoch 180 training [time: 407.53s, train loss: 2.4202]
+18 Nov 09:52    INFO  epoch 181 training [time: 406.39s, train loss: 2.4348]
+18 Nov 09:59    INFO  epoch 182 training [time: 399.38s, train loss: 2.3777]
+18 Nov 10:05    INFO  epoch 183 training [time: 398.16s, train loss: 2.4138]
+18 Nov 10:12    INFO  epoch 184 training [time: 400.81s, train loss: 2.2254]
+18 Nov 10:15    INFO  epoch 184 evaluating [time: 190.37s, valid_score: 0.043000]
+18 Nov 10:15    INFO  valid result: 
+ndcg@20 : 0.043
+18 Nov 10:15    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+RECOVERY SAVED epoch=184 score=0.043 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+18 Nov 10:22    INFO  epoch 185 training [time: 416.61s, train loss: 2.3354]
+18 Nov 10:29    INFO  epoch 186 training [time: 437.85s, train loss: 2.2715]
+18 Nov 10:36    INFO  epoch 187 training [time: 412.56s, train loss: 2.2717]
+18 Nov 10:43    INFO  epoch 188 training [time: 426.65s, train loss: 2.2793]
+18 Nov 10:50    INFO  epoch 189 training [time: 408.49s, train loss: 2.1914]
+18 Nov 10:53    INFO  epoch 189 evaluating [time: 189.27s, valid_score: 0.043100]
+18 Nov 10:53    INFO  valid result: 
+ndcg@20 : 0.0431
+18 Nov 10:53    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+RECOVERY SAVED epoch=189 score=0.0431 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+18 Nov 11:00    INFO  epoch 190 training [time: 395.75s, train loss: 2.2662]
+18 Nov 11:07    INFO  epoch 191 training [time: 399.95s, train loss: 2.1988]
+18 Nov 11:13    INFO  epoch 192 training [time: 398.84s, train loss: 2.1179]
+18 Nov 11:20    INFO  epoch 193 training [time: 402.24s, train loss: 2.1132]
+18 Nov 11:27    INFO  epoch 194 training [time: 402.01s, train loss: 2.1919]
+18 Nov 11:30    INFO  epoch 194 evaluating [time: 192.53s, valid_score: 0.043200]
+18 Nov 11:30    INFO  valid result: 
+ndcg@20 : 0.0432
+18 Nov 11:30    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+RECOVERY SAVED epoch=194 score=0.0432 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+18 Nov 11:36    INFO  epoch 195 training [time: 400.77s, train loss: 2.1529]
+18 Nov 11:43    INFO  epoch 196 training [time: 408.01s, train loss: 2.0489]
+18 Nov 11:50    INFO  epoch 197 training [time: 400.11s, train loss: 2.1070]
+18 Nov 11:57    INFO  epoch 198 training [time: 397.16s, train loss: 2.1059]
+18 Nov 12:03    INFO  epoch 199 training [time: 402.40s, train loss: 2.0164]
+18 Nov 12:06    INFO  epoch 199 evaluating [time: 188.80s, valid_score: 0.043200]
+18 Nov 12:06    INFO  valid result: 
+ndcg@20 : 0.0432
+18 Nov 12:06    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+RECOVERY SAVED epoch=199 score=0.0432 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+18 Nov 12:13    INFO  epoch 200 training [time: 406.48s, train loss: 2.0408]
+18 Nov 12:20    INFO  epoch 201 training [time: 404.99s, train loss: 1.9804]
+18 Nov 12:27    INFO  epoch 202 training [time: 405.28s, train loss: 2.0074]
+18 Nov 12:33    INFO  epoch 203 training [time: 401.75s, train loss: 1.9764]
+18 Nov 12:40    INFO  epoch 204 training [time: 414.41s, train loss: 1.9833]
+18 Nov 12:44    INFO  epoch 204 evaluating [time: 191.52s, valid_score: 0.043100]
+18 Nov 12:44    INFO  valid result: 
+ndcg@20 : 0.0431
+RECOVERY SAVED epoch=204 score=0.0431 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+18 Nov 12:50    INFO  epoch 205 training [time: 401.55s, train loss: 1.9984]
+18 Nov 12:57    INFO  epoch 206 training [time: 412.72s, train loss: 1.9658]
+18 Nov 13:04    INFO  epoch 207 training [time: 407.91s, train loss: 1.9605]
+18 Nov 13:11    INFO  epoch 208 training [time: 412.70s, train loss: 1.9491]
+18 Nov 13:18    INFO  epoch 209 training [time: 414.57s, train loss: 1.9418]
+18 Nov 13:21    INFO  epoch 209 evaluating [time: 192.60s, valid_score: 0.043300]
+18 Nov 13:21    INFO  valid result: 
+ndcg@20 : 0.0433
+18 Nov 13:21    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+RECOVERY SAVED epoch=209 score=0.0433 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+18 Nov 13:28    INFO  epoch 210 training [time: 418.63s, train loss: 1.8831]
+18 Nov 13:35    INFO  epoch 211 training [time: 431.63s, train loss: 1.9394]
+18 Nov 13:42    INFO  epoch 212 training [time: 431.80s, train loss: 1.9175]
+18 Nov 13:50    INFO  epoch 213 training [time: 438.37s, train loss: 1.8785]
+18 Nov 13:57    INFO  epoch 214 training [time: 435.98s, train loss: 1.8706]
+18 Nov 14:00    INFO  epoch 214 evaluating [time: 200.55s, valid_score: 0.043300]
+18 Nov 14:00    INFO  valid result: 
+ndcg@20 : 0.0433
+18 Nov 14:00    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+RECOVERY SAVED epoch=214 score=0.0433 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+18 Nov 14:08    INFO  epoch 215 training [time: 480.30s, train loss: 1.8540]
+18 Nov 14:16    INFO  epoch 216 training [time: 442.38s, train loss: 1.8350]
+18 Nov 14:23    INFO  epoch 217 training [time: 450.04s, train loss: 1.7931]
+18 Nov 14:31    INFO  epoch 218 training [time: 451.68s, train loss: 1.8149]
+18 Nov 14:38    INFO  epoch 219 training [time: 471.52s, train loss: 1.7785]
+18 Nov 14:42    INFO  epoch 219 evaluating [time: 210.97s, valid_score: 0.043100]
+18 Nov 14:42    INFO  valid result: 
+ndcg@20 : 0.0431
+RECOVERY SAVED epoch=219 score=0.0431 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+18 Nov 14:50    INFO  epoch 220 training [time: 458.44s, train loss: 1.7270]
+18 Nov 14:57    INFO  epoch 221 training [time: 461.50s, train loss: 1.7654]
+18 Nov 15:05    INFO  epoch 222 training [time: 459.74s, train loss: 1.6748]
+18 Nov 15:13    INFO  epoch 223 training [time: 479.49s, train loss: 1.7316]
+18 Nov 15:21    INFO  epoch 224 training [time: 471.96s, train loss: 1.7018]
+18 Nov 15:24    INFO  epoch 224 evaluating [time: 211.18s, valid_score: 0.043200]
+18 Nov 15:24    INFO  valid result: 
+ndcg@20 : 0.0432
+RECOVERY SAVED epoch=224 score=0.0432 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+18 Nov 15:32    INFO  epoch 225 training [time: 487.67s, train loss: 1.8025]
+18 Nov 15:40    INFO  epoch 226 training [time: 477.54s, train loss: 1.6735]
+18 Nov 15:49    INFO  epoch 227 training [time: 486.59s, train loss: 1.6966]
+18 Nov 15:57    INFO  epoch 228 training [time: 494.45s, train loss: 1.7208]
+18 Nov 16:05    INFO  epoch 229 training [time: 492.72s, train loss: 1.6626]
+18 Nov 16:09    INFO  epoch 229 evaluating [time: 226.66s, valid_score: 0.043200]
+18 Nov 16:09    INFO  valid result: 
+ndcg@20 : 0.0432
+RECOVERY SAVED epoch=229 score=0.0432 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+18 Nov 16:17    INFO  epoch 230 training [time: 508.91s, train loss: 1.6558]
+18 Nov 16:25    INFO  epoch 231 training [time: 491.83s, train loss: 1.6200]
+18 Nov 16:34    INFO  epoch 232 training [time: 503.77s, train loss: 1.5758]
+18 Nov 16:42    INFO  epoch 233 training [time: 497.59s, train loss: 1.6047]
+18 Nov 16:50    INFO  epoch 234 training [time: 499.40s, train loss: 1.5958]
+18 Nov 16:54    INFO  epoch 234 evaluating [time: 224.27s, valid_score: 0.043300]
+18 Nov 16:54    INFO  valid result: 
+ndcg@20 : 0.0433
+18 Nov 16:54    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+RECOVERY SAVED epoch=234 score=0.0433 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+18 Nov 17:03    INFO  epoch 235 training [time: 509.08s, train loss: 1.5520]
+18 Nov 17:11    INFO  epoch 236 training [time: 505.25s, train loss: 1.6289]
+18 Nov 17:20    INFO  epoch 237 training [time: 509.30s, train loss: 1.5746]
+18 Nov 17:28    INFO  epoch 238 training [time: 511.04s, train loss: 1.5691]
+18 Nov 17:37    INFO  epoch 239 training [time: 520.19s, train loss: 1.6164]
+18 Nov 17:41    INFO  epoch 239 evaluating [time: 230.29s, valid_score: 0.043300]
+18 Nov 17:41    INFO  valid result: 
+ndcg@20 : 0.0433
+18 Nov 17:41    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+RECOVERY SAVED epoch=239 score=0.0433 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+18 Nov 17:49    INFO  epoch 240 training [time: 514.73s, train loss: 1.4801]
+18 Nov 17:58    INFO  epoch 241 training [time: 500.93s, train loss: 1.5249]
+18 Nov 18:06    INFO  epoch 242 training [time: 524.62s, train loss: 1.5351]
+18 Nov 18:15    INFO  epoch 243 training [time: 529.02s, train loss: 1.4525]
+18 Nov 18:24    INFO  epoch 244 training [time: 535.94s, train loss: 1.4626]
+18 Nov 18:28    INFO  epoch 244 evaluating [time: 238.57s, valid_score: 0.043300]
+18 Nov 18:28    INFO  valid result: 
+ndcg@20 : 0.0433
+18 Nov 18:28    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+RECOVERY SAVED epoch=244 score=0.0433 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+18 Nov 18:37    INFO  epoch 245 training [time: 539.58s, train loss: 1.5403]
+18 Nov 18:46    INFO  epoch 246 training [time: 544.92s, train loss: 1.4904]
+18 Nov 18:55    INFO  epoch 247 training [time: 532.59s, train loss: 1.4793]
+18 Nov 19:04    INFO  epoch 248 training [time: 516.20s, train loss: 1.4565]
+18 Nov 19:12    INFO  epoch 249 training [time: 513.28s, train loss: 1.4713]
+18 Nov 19:16    INFO  epoch 249 evaluating [time: 229.90s, valid_score: 0.043300]
+18 Nov 19:16    INFO  valid result: 
+ndcg@20 : 0.0433
+18 Nov 19:16    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+RECOVERY SAVED epoch=249 score=0.0433 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+18 Nov 19:25    INFO  epoch 250 training [time: 529.21s, train loss: 1.5095]
+18 Nov 19:34    INFO  epoch 251 training [time: 543.43s, train loss: 1.5084]
+18 Nov 19:43    INFO  epoch 252 training [time: 543.30s, train loss: 1.3993]
+18 Nov 19:52    INFO  epoch 253 training [time: 529.43s, train loss: 1.4504]
+18 Nov 20:00    INFO  epoch 254 training [time: 522.51s, train loss: 1.4548]
+18 Nov 20:04    INFO  epoch 254 evaluating [time: 236.42s, valid_score: 0.043300]
+18 Nov 20:04    INFO  valid result: 
+ndcg@20 : 0.0433
+18 Nov 20:04    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+RECOVERY SAVED epoch=254 score=0.0433 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+18 Nov 20:13    INFO  epoch 255 training [time: 543.76s, train loss: 1.4079]
+18 Nov 20:22    INFO  epoch 256 training [time: 536.48s, train loss: 1.3942]
+18 Nov 20:31    INFO  epoch 257 training [time: 522.67s, train loss: 1.3903]
+18 Nov 20:40    INFO  epoch 258 training [time: 520.19s, train loss: 1.4481]
+18 Nov 20:49    INFO  epoch 259 training [time: 532.06s, train loss: 1.4269]
+18 Nov 20:52    INFO  epoch 259 evaluating [time: 233.14s, valid_score: 0.043000]
+18 Nov 20:52    INFO  valid result: 
+ndcg@20 : 0.043
+RECOVERY SAVED epoch=259 score=0.043 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+18 Nov 21:01    INFO  epoch 260 training [time: 527.69s, train loss: 1.4294]
+18 Nov 21:10    INFO  epoch 261 training [time: 523.54s, train loss: 1.3701]
+18 Nov 21:19    INFO  epoch 262 training [time: 523.90s, train loss: 1.4382]
+18 Nov 21:28    INFO  epoch 263 training [time: 537.13s, train loss: 1.3637]
+18 Nov 21:36    INFO  epoch 264 training [time: 521.98s, train loss: 1.3441]
+18 Nov 21:40    INFO  epoch 264 evaluating [time: 233.20s, valid_score: 0.043200]
+18 Nov 21:40    INFO  valid result: 
+ndcg@20 : 0.0432
+RECOVERY SAVED epoch=264 score=0.0432 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+18 Nov 21:49    INFO  epoch 265 training [time: 523.10s, train loss: 1.3267]
+18 Nov 21:58    INFO  epoch 266 training [time: 525.72s, train loss: 1.3295]
+18 Nov 22:06    INFO  epoch 267 training [time: 521.92s, train loss: 1.3305]
+18 Nov 22:15    INFO  epoch 268 training [time: 536.73s, train loss: 1.3166]
+18 Nov 22:25    INFO  epoch 269 training [time: 571.79s, train loss: 1.3842]
+18 Nov 22:29    INFO  epoch 269 evaluating [time: 249.65s, valid_score: 0.043100]
+18 Nov 22:29    INFO  valid result: 
+ndcg@20 : 0.0431
+RECOVERY SAVED epoch=269 score=0.0431 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+18 Nov 22:38    INFO  epoch 270 training [time: 551.01s, train loss: 1.3426]
+18 Nov 22:47    INFO  epoch 271 training [time: 504.26s, train loss: 1.3377]
+18 Nov 22:55    INFO  epoch 272 training [time: 521.19s, train loss: 1.2490]
+18 Nov 23:04    INFO  epoch 273 training [time: 525.62s, train loss: 1.2624]
+18 Nov 23:13    INFO  epoch 274 training [time: 510.83s, train loss: 1.2814]
+18 Nov 23:16    INFO  epoch 274 evaluating [time: 227.45s, valid_score: 0.043100]
+18 Nov 23:16    INFO  valid result: 
+ndcg@20 : 0.0431
+RECOVERY SAVED epoch=274 score=0.0431 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+18 Nov 23:25    INFO  epoch 275 training [time: 501.11s, train loss: 1.3458]
+18 Nov 23:33    INFO  epoch 276 training [time: 520.04s, train loss: 1.2576]
+18 Nov 23:42    INFO  epoch 277 training [time: 528.65s, train loss: 1.2080]
+18 Nov 23:51    INFO  epoch 278 training [time: 525.27s, train loss: 1.2683]
+19 Nov 00:00    INFO  epoch 279 training [time: 518.48s, train loss: 1.2849]
+19 Nov 00:04    INFO  epoch 279 evaluating [time: 233.31s, valid_score: 0.043000]
+19 Nov 00:04    INFO  valid result: 
+ndcg@20 : 0.043
+RECOVERY SAVED epoch=279 score=0.043 best_model=/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth
+19 Nov 00:04    INFO  Finished training, best eval result in epoch 254
+restored the best validation epoch (254) from LightGCN-resumed-best.pth
+top-50 lists for 123876 users -> /workspace/experiment_f/runs/LightGCN/topk.csv
+best validation NDCG@20: 0.0433
+
+COMMAND ["/workspace/experiment_f/venv/bin/python", "/workspace/experiment_f/method-coserec_code_only/method_coserec/src/evaluate.py", "--data", "/workspace/experiment_f/data_archive/amazon_cds_and_vinyl", "--run", "/workspace/experiment_f/runs/LightGCN", "--results", "/workspace/experiment_f/results/LightGCN_test.csv", "--ks", "10", "20", "50"]
+run_name backbone  method  seed  recall@10  ndcg@10   arp@10  gini@10  coverage@10  tail_recall@10  recall@20  ndcg@20  arp@20  gini@20  coverage@20  tail_recall@20  recall@50  ndcg@50  arp@50  gini@50  coverage@50  tail_recall@50
+LightGCN LightGCN coserec     1     0.0475   0.0262 105.6266   0.8961       0.5479          0.0119     0.0698   0.0318 94.6092   0.8678       0.7180          0.0193     0.1102   0.0398 80.4835   0.8189       0.9114          0.0358
+
+appended to /workspace/experiment_f/results/LightGCN_test.csv (1 rows total)

@@ -1,0 +1,144 @@
+
+COMMAND ["/workspace/experiment_f/venv/bin/python", "/workspace/experiment_f/method-coserec_code_only/method_coserec/src/run_backbone.py", "--data", "/workspace/experiment_f/data_archive/amazon_cds_and_vinyl", "--run", "/workspace/experiment_f/runs/LightGCN", "--backbone", "LightGCN", "--seed", "1", "--topk", "50", "--config", "/workspace/experiment_f/method-coserec_code_only/method_coserec/config/lightgcn.yaml", "--device", "cpu", "--epochs", "300", "--eval_step", "5", "--stopping_step", "4"]
+RecBole 1.2.1 shims applied -> numpy 2.3.5: restored 21 removed alias(es) | scipy 1.17.0: restored dok_matrix._update
+pandas 2.2.3: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+command line args [--data /workspace/experiment_f/data_archive/amazon_cds_and_vinyl --run /workspace/experiment_f/runs/LightGCN --backbone LightGCN --seed 1 --topk 50 --config /workspace/experiment_f/method-coserec_code_only/method_coserec/config/lightgcn.yaml --device cpu --epochs 300 --eval_step 5 --stopping_step 4] will not be used in RecBole
+/workspace/experiment_f/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:648: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=0, inplace=True)
+/workspace/experiment_f/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:650: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=feat[field].mean(), inplace=True)
+16 Nov 08:32    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'uniform', 'sample_num': 1, 'alpha': 1.0, 'dynamic': False, 'candidate_num': 0}]
+16 Nov 08:32    INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+/workspace/experiment_f/venv/lib/python3.12/site-packages/recbole/model/general_recommender/lightgcn.py:125: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_new.cpp:668.)
+  SparseL = torch.sparse.FloatTensor(i, data, torch.Size(L.shape))
+/workspace/experiment_f/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler(enabled=self.enable_scaler)
+16 Nov 08:39    INFO  epoch 0 training [time: 443.07s, train loss: 333.5279]
+16 Nov 08:47    INFO  epoch 1 training [time: 448.01s, train loss: 203.8718]
+16 Nov 08:54    INFO  epoch 2 training [time: 453.39s, train loss: 167.3178]
+16 Nov 09:02    INFO  epoch 3 training [time: 449.47s, train loss: 146.8310]
+16 Nov 09:09    INFO  epoch 4 training [time: 452.28s, train loss: 130.8338]
+16 Nov 09:12    INFO  epoch 4 evaluating [time: 176.99s, valid_score: 0.013500]
+16 Nov 09:12    INFO  valid result: 
+ndcg@20 : 0.0135
+16 Nov 09:12    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-Nov-16-2026_08-32-15.pth
+16 Nov 09:20    INFO  epoch 5 training [time: 449.12s, train loss: 118.4879]
+16 Nov 09:27    INFO  epoch 6 training [time: 452.16s, train loss: 109.1575]
+16 Nov 09:35    INFO  epoch 7 training [time: 442.01s, train loss: 100.8824]
+16 Nov 09:42    INFO  epoch 8 training [time: 451.49s, train loss: 93.9144]
+16 Nov 09:49    INFO  epoch 9 training [time: 439.39s, train loss: 87.6907]
+16 Nov 09:52    INFO  epoch 9 evaluating [time: 175.70s, valid_score: 0.017100]
+16 Nov 09:52    INFO  valid result: 
+ndcg@20 : 0.0171
+16 Nov 09:52    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-Nov-16-2026_08-32-15.pth
+16 Nov 10:00    INFO  epoch 10 training [time: 442.31s, train loss: 81.9568]
+16 Nov 10:07    INFO  epoch 11 training [time: 439.74s, train loss: 77.2264]
+16 Nov 10:14    INFO  epoch 12 training [time: 445.08s, train loss: 72.7840]
+16 Nov 10:22    INFO  epoch 13 training [time: 440.86s, train loss: 68.7789]
+16 Nov 10:29    INFO  epoch 14 training [time: 439.92s, train loss: 65.0956]
+16 Nov 10:32    INFO  epoch 14 evaluating [time: 175.78s, valid_score: 0.019800]
+16 Nov 10:32    INFO  valid result: 
+ndcg@20 : 0.0198
+16 Nov 10:32    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-Nov-16-2026_08-32-15.pth
+16 Nov 10:39    INFO  epoch 15 training [time: 437.53s, train loss: 61.6737]
+16 Nov 10:47    INFO  epoch 16 training [time: 435.58s, train loss: 58.6049]
+16 Nov 10:54    INFO  epoch 17 training [time: 432.85s, train loss: 55.5373]
+16 Nov 11:01    INFO  epoch 18 training [time: 429.28s, train loss: 52.6412]
+16 Nov 11:08    INFO  epoch 19 training [time: 429.78s, train loss: 50.4780]
+16 Nov 11:11    INFO  epoch 19 evaluating [time: 171.90s, valid_score: 0.022200]
+16 Nov 11:11    INFO  valid result: 
+ndcg@20 : 0.0222
+16 Nov 11:11    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-Nov-16-2026_08-32-15.pth
+16 Nov 11:18    INFO  epoch 20 training [time: 432.74s, train loss: 48.3214]
+16 Nov 11:25    INFO  epoch 21 training [time: 435.49s, train loss: 45.7870]
+16 Nov 11:33    INFO  epoch 22 training [time: 434.99s, train loss: 43.8692]
+16 Nov 11:40    INFO  epoch 23 training [time: 444.70s, train loss: 42.0749]
+16 Nov 11:47    INFO  epoch 24 training [time: 440.79s, train loss: 40.5698]
+16 Nov 11:50    INFO  epoch 24 evaluating [time: 174.25s, valid_score: 0.024100]
+16 Nov 11:50    INFO  valid result: 
+ndcg@20 : 0.0241
+16 Nov 11:50    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-Nov-16-2026_08-32-15.pth
+16 Nov 11:58    INFO  epoch 25 training [time: 444.87s, train loss: 38.8056]
+16 Nov 12:05    INFO  epoch 26 training [time: 444.66s, train loss: 37.5004]
+16 Nov 12:13    INFO  epoch 27 training [time: 446.48s, train loss: 36.3870]
+16 Nov 12:20    INFO  epoch 28 training [time: 449.98s, train loss: 34.9770]
+16 Nov 12:28    INFO  epoch 29 training [time: 454.73s, train loss: 33.8163]
+16 Nov 12:31    INFO  epoch 29 evaluating [time: 175.35s, valid_score: 0.026000]
+16 Nov 12:31    INFO  valid result: 
+ndcg@20 : 0.026
+16 Nov 12:31    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-Nov-16-2026_08-32-15.pth
+16 Nov 12:38    INFO  epoch 30 training [time: 449.29s, train loss: 32.6597]
+16 Nov 12:46    INFO  epoch 31 training [time: 454.82s, train loss: 31.4489]
+16 Nov 12:53    INFO  epoch 32 training [time: 457.16s, train loss: 30.3559]
+16 Nov 13:01    INFO  epoch 33 training [time: 462.65s, train loss: 29.2115]
+16 Nov 13:09    INFO  epoch 34 training [time: 455.94s, train loss: 28.5227]
+16 Nov 13:12    INFO  epoch 34 evaluating [time: 176.52s, valid_score: 0.027400]
+16 Nov 13:12    INFO  valid result: 
+ndcg@20 : 0.0274
+16 Nov 13:12    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-Nov-16-2026_08-32-15.pth
+16 Nov 13:19    INFO  epoch 35 training [time: 453.36s, train loss: 27.2962]
+16 Nov 13:27    INFO  epoch 36 training [time: 458.46s, train loss: 26.5608]
+16 Nov 13:35    INFO  epoch 37 training [time: 462.83s, train loss: 26.0016]
+16 Nov 13:42    INFO  epoch 38 training [time: 473.15s, train loss: 24.9865]
+16 Nov 13:50    INFO  epoch 39 training [time: 470.21s, train loss: 24.1684]
+16 Nov 13:53    INFO  epoch 39 evaluating [time: 183.63s, valid_score: 0.028900]
+16 Nov 13:53    INFO  valid result: 
+ndcg@20 : 0.0289
+16 Nov 13:53    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-Nov-16-2026_08-32-15.pth
+16 Nov 14:01    INFO  epoch 40 training [time: 472.58s, train loss: 23.6517]
+16 Nov 14:09    INFO  epoch 41 training [time: 478.15s, train loss: 22.7943]
+16 Nov 14:17    INFO  epoch 42 training [time: 484.47s, train loss: 22.1838]
+16 Nov 14:25    INFO  epoch 43 training [time: 475.30s, train loss: 21.5353]
+16 Nov 14:33    INFO  epoch 44 training [time: 498.20s, train loss: 20.8747]
+16 Nov 14:37    INFO  epoch 44 evaluating [time: 188.04s, valid_score: 0.030300]
+16 Nov 14:37    INFO  valid result: 
+ndcg@20 : 0.0303
+16 Nov 14:37    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-Nov-16-2026_08-32-15.pth
+16 Nov 14:45    INFO  epoch 45 training [time: 490.30s, train loss: 20.2528]
+16 Nov 14:53    INFO  epoch 46 training [time: 518.20s, train loss: 19.8363]
+16 Nov 15:02    INFO  epoch 47 training [time: 510.53s, train loss: 19.2590]
+16 Nov 15:11    INFO  epoch 48 training [time: 548.05s, train loss: 18.6131]
+16 Nov 15:20    INFO  epoch 49 training [time: 543.28s, train loss: 18.3024]
+16 Nov 15:24    INFO  epoch 49 evaluating [time: 226.89s, valid_score: 0.031500]
+16 Nov 15:24    INFO  valid result: 
+ndcg@20 : 0.0315
+16 Nov 15:24    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-Nov-16-2026_08-32-15.pth
+16 Nov 15:34    INFO  epoch 50 training [time: 580.82s, train loss: 17.8629]
+16 Nov 15:44    INFO  epoch 51 training [time: 610.36s, train loss: 17.3728]
+16 Nov 15:54    INFO  epoch 52 training [time: 598.86s, train loss: 17.0189]
+16 Nov 16:03    INFO  epoch 53 training [time: 573.46s, train loss: 16.4779]
+16 Nov 16:12    INFO  epoch 54 training [time: 539.89s, train loss: 15.9552]
+16 Nov 16:16    INFO  epoch 54 evaluating [time: 221.69s, valid_score: 0.032600]
+16 Nov 16:16    INFO  valid result: 
+ndcg@20 : 0.0326
+16 Nov 16:16    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-Nov-16-2026_08-32-15.pth
+16 Nov 16:25    INFO  epoch 55 training [time: 547.49s, train loss: 15.8012]
+16 Nov 16:34    INFO  epoch 56 training [time: 562.28s, train loss: 15.2545]
+16 Nov 16:44    INFO  epoch 57 training [time: 557.39s, train loss: 14.8970]
+16 Nov 16:53    INFO  epoch 58 training [time: 551.15s, train loss: 14.5347]
+16 Nov 17:02    INFO  epoch 59 training [time: 561.94s, train loss: 14.2373]
+16 Nov 17:06    INFO  epoch 59 evaluating [time: 232.73s, valid_score: 0.033700]
+16 Nov 17:06    INFO  valid result: 
+ndcg@20 : 0.0337
+16 Nov 17:06    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-Nov-16-2026_08-32-15.pth
+16 Nov 17:16    INFO  epoch 60 training [time: 578.58s, train loss: 13.9296]
+16 Nov 17:26    INFO  epoch 61 training [time: 588.49s, train loss: 13.7435]
+16 Nov 17:35    INFO  epoch 62 training [time: 591.09s, train loss: 13.2863]
+16 Nov 17:46    INFO  epoch 63 training [time: 604.97s, train loss: 12.9250]
+16 Nov 17:55    INFO  epoch 64 training [time: 575.43s, train loss: 12.6568]
+16 Nov 17:59    INFO  epoch 64 evaluating [time: 233.48s, valid_score: 0.034700]
+16 Nov 17:59    INFO  valid result: 
+ndcg@20 : 0.0347
+16 Nov 17:59    INFO  Saving current: /workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-Nov-16-2026_08-32-15.pth
+16 Nov 18:09    INFO  epoch 65 training [time: 574.86s, train loss: 12.3471]
+16 Nov 18:18    INFO  epoch 66 training [time: 570.16s, train loss: 12.2878]

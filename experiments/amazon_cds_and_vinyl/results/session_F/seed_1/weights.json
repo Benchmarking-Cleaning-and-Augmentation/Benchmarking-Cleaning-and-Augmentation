@@ -1,0 +1,16 @@
+[
+  {
+    "backbone": "BPR",
+    "checkpoint": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/cds-coserec-insert-session-F-seed-1/CDS_coserec_insert_F_BPR_seed1_best.pth",
+    "bytes": 163783675,
+    "sha256": "61248eb49bc075c6ebaffdf81a88b94bed48121c2d1f57acaf770ca16746a4f5",
+    "local_path": "/workspace/experiment_f/runs/BPR/recbole_ckpt/BPR-Nov-16-2026_06-03-31.pth"
+  },
+  {
+    "backbone": "LightGCN",
+    "checkpoint": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/cds-coserec-insert-session-F-seed-1/CDS_coserec_insert_F_LightGCN_seed1_best.pth",
+    "bytes": 218375579,
+    "sha256": "67463b1fc37d2bf7cd9e154219c342243153353e54fe882d31f2d819f9fb6da4",
+    "local_path": "/workspace/experiment_f/runs/LightGCN/recbole_ckpt/LightGCN-resumed-best.pth"
+  }
+]

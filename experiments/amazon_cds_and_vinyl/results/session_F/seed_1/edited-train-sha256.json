@@ -1,0 +1,12 @@
+{
+  "BPR": {
+    "sha256": "8ac3f60c5bff1922e8e7e8bee3b84a3b5ee80e13f005a1a447319a2b3935243d",
+    "local_path": "/workspace/experiment_f/runs/BPR/train_edited.csv",
+    "n_train": 1370263
+  },
+  "LightGCN": {
+    "sha256": "8ac3f60c5bff1922e8e7e8bee3b84a3b5ee80e13f005a1a447319a2b3935243d",
+    "local_path": "/workspace/experiment_f/runs/LightGCN/train_edited.csv",
+    "n_train": 1370263
+  }
+}

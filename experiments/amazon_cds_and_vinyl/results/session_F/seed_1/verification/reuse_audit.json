@@ -1,0 +1,14 @@
+{
+  "assigned": "F",
+  "method": "coserec",
+  "sub_frac": 0,
+  "backbones": [
+    "BPR",
+    "LightGCN"
+  ],
+  "new_training_runs": 2,
+  "reused_runs": 0,
+  "reason": "No CDS final test CSV or matching run manifests in any of the six uploaded archives. Baby Products README results use a different dataset; prepared HSD file is Video Games.",
+  "protocol_declared_commit": "9cf11dda8828b9aabf1a92ebcd8284789b05da2e",
+  "commit_verification": "Uploaded code archive contains no .git or COMMIT; source file SHA-256 recorded; association to protocol commit is declared, not independently authenticated."
+}

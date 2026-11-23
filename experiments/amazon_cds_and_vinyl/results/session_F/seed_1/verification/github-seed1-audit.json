@@ -1,0 +1,40 @@
+{
+  "BPR": {
+    "seed": 1,
+    "backbone_seed": 1,
+    "method": "coserec",
+    "sub_frac": 0,
+    "checkpoint_filename": "BPR-Nov-16-2026_06-03-31.pth",
+    "best_epoch_zero_based": 139,
+    "best_valid_ndcg20": 0.0346,
+    "checkpoint_sha256": "61248eb49bc075c6ebaffdf81a88b94bed48121c2d1f57acaf770ca16746a4f5",
+    "checkpoint_config_verified": true,
+    "log_seed_flags": [
+      "1"
+    ],
+    "topk_users": 123876,
+    "topk_rows": 6193800,
+    "topk_sha256": "3304042321be97d498952fc7b8000a6d8aaa3d9087b6cacb1305577f2b6f9da9",
+    "test_csv_sha256": "ddc2a86e21512d79283c14faeaa2b1ceb5846453fcf08ac6ff2de51188b1a7fc",
+    "export_checkpoint_verified": true
+  },
+  "LightGCN": {
+    "seed": 1,
+    "backbone_seed": 1,
+    "method": "coserec",
+    "sub_frac": 0,
+    "checkpoint_filename": "LightGCN-resumed-best.pth",
+    "best_epoch_zero_based": 254,
+    "best_valid_ndcg20": 0.0433,
+    "checkpoint_sha256": "67463b1fc37d2bf7cd9e154219c342243153353e54fe882d31f2d819f9fb6da4",
+    "checkpoint_config_verified": true,
+    "log_seed_flags": [
+      "1"
+    ],
+    "topk_users": 123876,
+    "topk_rows": 6193800,
+    "topk_sha256": "63929c4feb003428d557c13407723da37222a501590da649cd94623fa6e3f02e",
+    "test_csv_sha256": "3e7811908ada0118a9fe179b431126efd102bb7e386b49d869f5210b015eb206",
+    "export_checkpoint_verified": true
+  }
+}
