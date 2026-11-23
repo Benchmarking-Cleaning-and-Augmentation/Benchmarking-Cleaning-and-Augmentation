@@ -1,0 +1,119 @@
+
+2026-11-20T17:44:08.124003+00:00 ["/workspace/venvs/recsys/bin/python", "/workspace/results/random_drop_B_run/resume_tools/resume_backbone.py", "--data", "/workspace/inputs/data/amazon_cds_and_vinyl", "--run", "/workspace/results/random_drop_B_run/runs/random_drop-5pct-LightGCN-s1", "--backbone", "LightGCN", "--seed", "1", "--topk", "50", "--config", "/workspace/inputs/method-coserec_code_only/method_coserec/config/lightgcn.yaml", "--device", "cpu", "--epochs", "300", "--eval_step", "5", "--stopping_step", "4"]
+RecBole 1.2.1 shims applied -> numpy 2.3.5: restored 21 removed alias(es) | scipy 1.17.0: restored dok_matrix._update
+pandas 2.2.3: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+command line args [--data /workspace/inputs/data/amazon_cds_and_vinyl --run /workspace/results/random_drop_B_run/runs/random_drop-5pct-LightGCN-s1 --backbone LightGCN --seed 1 --topk 50 --config /workspace/inputs/method-coserec_code_only/method_coserec/config/lightgcn.yaml --device cpu --epochs 300 --eval_step 5 --stopping_step 4] will not be used in RecBole
+/workspace/venvs/recsys/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:648: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=0, inplace=True)
+/workspace/venvs/recsys/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:650: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=feat[field].mean(), inplace=True)
+21 Nov 01:44    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'uniform', 'sample_num': 1, 'alpha': 1.0, 'dynamic': False, 'candidate_num': 0}]
+21 Nov 01:44    INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+/workspace/venvs/recsys/lib/python3.12/site-packages/recbole/model/general_recommender/lightgcn.py:125: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_new.cpp:668.)
+  SparseL = torch.sparse.FloatTensor(i, data, torch.Size(L.shape))
+RESUME: restored model, optimizer and early-stopping state; epoch 215 of 300 RNG restored: True
+/workspace/venvs/recsys/lib/python3.12/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler(enabled=self.enable_scaler)
+21 Nov 01:54    INFO  epoch 215 training [time: 578.50s, train loss: 1.5641]
+21 Nov 02:03    INFO  epoch 216 training [time: 570.79s, train loss: 1.5328]
+21 Nov 02:13    INFO  epoch 217 training [time: 560.53s, train loss: 1.4650]
+21 Nov 02:22    INFO  epoch 218 training [time: 567.65s, train loss: 1.4823]
+21 Nov 02:32    INFO  epoch 219 training [time: 578.37s, train loss: 1.4764]
+21 Nov 02:36    INFO  epoch 219 evaluating [time: 252.46s, valid_score: 0.042000]
+21 Nov 02:36    INFO  valid result: 
+ndcg@20 : 0.042
+21 Nov 02:45    INFO  epoch 220 training [time: 564.28s, train loss: 1.5223]
+21 Nov 02:55    INFO  epoch 221 training [time: 556.55s, train loss: 1.4912]
+21 Nov 03:04    INFO  epoch 222 training [time: 550.96s, train loss: 1.4585]
+21 Nov 03:13    INFO  epoch 223 training [time: 543.79s, train loss: 1.4718]
+21 Nov 03:22    INFO  epoch 224 training [time: 545.76s, train loss: 1.4607]
+21 Nov 03:26    INFO  epoch 224 evaluating [time: 237.68s, valid_score: 0.042000]
+21 Nov 03:26    INFO  valid result: 
+ndcg@20 : 0.042
+21 Nov 03:35    INFO  epoch 225 training [time: 544.39s, train loss: 1.4876]
+21 Nov 03:44    INFO  epoch 226 training [time: 531.41s, train loss: 1.4875]
+21 Nov 03:53    INFO  epoch 227 training [time: 557.65s, train loss: 1.4265]
+21 Nov 04:03    INFO  epoch 228 training [time: 569.83s, train loss: 1.4306]
+21 Nov 04:12    INFO  epoch 229 training [time: 551.10s, train loss: 1.4079]
+21 Nov 04:16    INFO  epoch 229 evaluating [time: 244.91s, valid_score: 0.042100]
+21 Nov 04:16    INFO  valid result: 
+ndcg@20 : 0.0421
+21 Nov 04:16    INFO  Saving current: /workspace/results/random_drop_B_run/runs/random_drop-5pct-LightGCN-s1/recbole_ckpt/LightGCN-best-resumed.pth
+21 Nov 04:25    INFO  epoch 230 training [time: 554.69s, train loss: 1.4216]
+21 Nov 04:34    INFO  epoch 231 training [time: 540.12s, train loss: 1.3800]
+21 Nov 04:43    INFO  epoch 232 training [time: 536.10s, train loss: 1.4289]
+21 Nov 04:52    INFO  epoch 233 training [time: 531.47s, train loss: 1.3554]
+21 Nov 05:01    INFO  epoch 234 training [time: 532.81s, train loss: 1.3859]
+21 Nov 05:05    INFO  epoch 234 evaluating [time: 239.54s, valid_score: 0.042200]
+21 Nov 05:05    INFO  valid result: 
+ndcg@20 : 0.0422
+21 Nov 05:05    INFO  Saving current: /workspace/results/random_drop_B_run/runs/random_drop-5pct-LightGCN-s1/recbole_ckpt/LightGCN-best-resumed.pth
+21 Nov 05:14    INFO  epoch 235 training [time: 545.76s, train loss: 1.3759]
+21 Nov 05:23    INFO  epoch 236 training [time: 548.84s, train loss: 1.3337]
+21 Nov 05:32    INFO  epoch 237 training [time: 543.08s, train loss: 1.3392]
+21 Nov 05:41    INFO  epoch 238 training [time: 536.43s, train loss: 1.3148]
+21 Nov 05:50    INFO  epoch 239 training [time: 535.87s, train loss: 1.2999]
+21 Nov 05:54    INFO  epoch 239 evaluating [time: 234.90s, valid_score: 0.042300]
+21 Nov 05:54    INFO  valid result: 
+ndcg@20 : 0.0423
+21 Nov 05:54    INFO  Saving current: /workspace/results/random_drop_B_run/runs/random_drop-5pct-LightGCN-s1/recbole_ckpt/LightGCN-best-resumed.pth
+21 Nov 06:03    INFO  epoch 240 training [time: 560.38s, train loss: 1.3143]
+21 Nov 06:12    INFO  epoch 241 training [time: 531.23s, train loss: 1.3612]
+21 Nov 06:21    INFO  epoch 242 training [time: 534.66s, train loss: 1.3453]
+21 Nov 06:30    INFO  epoch 243 training [time: 525.10s, train loss: 1.3122]
+21 Nov 06:39    INFO  epoch 244 training [time: 529.27s, train loss: 1.3384]
+21 Nov 06:42    INFO  epoch 244 evaluating [time: 228.47s, valid_score: 0.042100]
+21 Nov 06:42    INFO  valid result: 
+ndcg@20 : 0.0421
+21 Nov 06:51    INFO  epoch 245 training [time: 517.75s, train loss: 1.2375]
+21 Nov 07:00    INFO  epoch 246 training [time: 528.87s, train loss: 1.3249]
+21 Nov 07:09    INFO  epoch 247 training [time: 527.97s, train loss: 1.3054]
+21 Nov 07:17    INFO  epoch 248 training [time: 523.97s, train loss: 1.2270]
+21 Nov 07:26    INFO  epoch 249 training [time: 523.07s, train loss: 1.2575]
+21 Nov 07:30    INFO  epoch 249 evaluating [time: 230.90s, valid_score: 0.042100]
+21 Nov 07:30    INFO  valid result: 
+ndcg@20 : 0.0421
+21 Nov 07:39    INFO  epoch 250 training [time: 520.18s, train loss: 1.2645]
+21 Nov 07:47    INFO  epoch 251 training [time: 523.89s, train loss: 1.2091]
+21 Nov 07:56    INFO  epoch 252 training [time: 533.94s, train loss: 1.2217]
+21 Nov 08:05    INFO  epoch 253 training [time: 510.12s, train loss: 1.1743]
+21 Nov 08:13    INFO  epoch 254 training [time: 509.05s, train loss: 1.1721]
+21 Nov 08:17    INFO  epoch 254 evaluating [time: 223.11s, valid_score: 0.042200]
+21 Nov 08:17    INFO  valid result: 
+ndcg@20 : 0.0422
+21 Nov 08:26    INFO  epoch 255 training [time: 519.18s, train loss: 1.1975]
+21 Nov 08:34    INFO  epoch 256 training [time: 512.00s, train loss: 1.1649]
+21 Nov 08:42    INFO  epoch 257 training [time: 504.67s, train loss: 1.1894]
+21 Nov 08:51    INFO  epoch 258 training [time: 527.48s, train loss: 1.1997]
+21 Nov 09:00    INFO  epoch 259 training [time: 512.47s, train loss: 1.1862]
+21 Nov 09:04    INFO  epoch 259 evaluating [time: 227.00s, valid_score: 0.042100]
+21 Nov 09:04    INFO  valid result: 
+ndcg@20 : 0.0421
+21 Nov 09:13    INFO  epoch 260 training [time: 538.25s, train loss: 1.1828]
+21 Nov 09:21    INFO  epoch 261 training [time: 530.77s, train loss: 1.1398]
+21 Nov 09:30    INFO  epoch 262 training [time: 522.51s, train loss: 1.1951]
+21 Nov 09:39    INFO  epoch 263 training [time: 533.33s, train loss: 1.1091]
+21 Nov 09:47    INFO  epoch 264 training [time: 507.56s, train loss: 1.1332]
+21 Nov 09:51    INFO  epoch 264 evaluating [time: 219.68s, valid_score: 0.042200]
+21 Nov 09:51    INFO  valid result: 
+ndcg@20 : 0.0422
+21 Nov 09:51    INFO  Finished training, best eval result in epoch 239
+restored the best validation epoch (239) from LightGCN-best-resumed.pth
+top-50 lists for 123876 users -> /workspace/results/random_drop_B_run/runs/random_drop-5pct-LightGCN-s1/topk.csv
+best validation NDCG@20: 0.0423
+
+2026-11-21T01:52:15.843956+00:00 ["/workspace/venvs/recsys/bin/python", "/workspace/inputs/method-coserec_code_only/method_coserec/src/evaluate.py", "--data", "/workspace/inputs/data/amazon_cds_and_vinyl", "--run", "/workspace/results/random_drop_B_run/runs/random_drop-5pct-LightGCN-s1", "--results", "/workspace/results/random_drop_B_run/results/random_drop-5pct-LightGCN-s1.csv", "--ks", "10", "20", "50"]
+                    run_name backbone      method  seed  recall@10  ndcg@10   arp@10  gini@10  coverage@10  tail_recall@10  recall@20  ndcg@20  arp@20  gini@20  coverage@20  tail_recall@20  recall@50  ndcg@50  arp@50  gini@50  coverage@50  tail_recall@50
+random_drop-5pct-LightGCN-s1 LightGCN random_drop     1     0.0474   0.0259 110.1428   0.9058       0.5087          0.0109     0.0695   0.0314 98.3385   0.8798       0.6656          0.0178     0.1092   0.0393 83.3841   0.8348       0.8588          0.0348
+
+appended to /workspace/results/random_drop_B_run/results/random_drop-5pct-LightGCN-s1.csv (1 rows total)
