@@ -1,0 +1,47 @@
+{
+  "seed": 1,
+  "verified_at": "2026-11-23T05:57:45.010425+00:00",
+  "state": "release_assets_verified",
+  "manifest_seed": 1,
+  "best_epoch_zero_based": 134,
+  "best_valid_ndcg20": 0.0557,
+  "test_ndcg20": "0.06745418032922386",
+  "metrics_byte_identical_to_evaluation_csv": true,
+  "source_snapshot_checksums_verified": true,
+  "input_hashes_verified": true,
+  "edited_train_hash_verified": true,
+  "checkpoint_hash_verified": true,
+  "gzip_roundtrip_hash_verified": true,
+  "topk_rows": 6193800,
+  "topk_users": 123876,
+  "restoration_log": "restored the best validation epoch (134) from best.pth",
+  "repository": "Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation",
+  "branch": "yeji",
+  "release_tag": "cds-session-I-random-add-SASRec-seed-1",
+  "assets": [
+    {
+      "name": "session_I-SASRec-best.pth",
+      "path": "/workspace/github_upload_session_I/release-assets/seed_1/session_I-SASRec-best.pth",
+      "bytes": 69916189,
+      "sha256": "562f0b172d6a3a1efe822d5b6dec7bc1eb828b197c8fd95086b90add573f2fbb",
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/untagged-99bcef75765643428c78/session_I-SASRec-best.pth",
+      "github_digest": "sha256:562f0b172d6a3a1efe822d5b6dec7bc1eb828b197c8fd95086b90add573f2fbb"
+    },
+    {
+      "name": "session_I-SASRec-topk.csv.gz",
+      "path": "/workspace/github_upload_session_I/release-assets/seed_1/session_I-SASRec-topk.csv.gz",
+      "bytes": 50963248,
+      "sha256": "1de0b0fd77f6d779b77f0f42c4cd0bb7ef80b7672f0d4bb6b422f3a91cc00bcb",
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/untagged-99bcef75765643428c78/session_I-SASRec-topk.csv.gz",
+      "github_digest": "sha256:1de0b0fd77f6d779b77f0f42c4cd0bb7ef80b7672f0d4bb6b422f3a91cc00bcb"
+    }
+  ],
+  "release_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/untagged-99bcef75765643428c78",
+  "checkpoint_payload_metadata": {
+    "seed": 1,
+    "backbone": "SASRec",
+    "epoch": 134,
+    "best_valid_score": 0.0557
+  },
+  "youngmin_reference_note": "youngmin branch exists; requested baby_products/results/session_D is absent in its current tree. Attached protocol and requested schema retained."
+}

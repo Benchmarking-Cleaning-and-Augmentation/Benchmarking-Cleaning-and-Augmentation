@@ -1,0 +1,12 @@
+{
+  "SASRec": {
+    "file": "/workspace/cds_random_add_sasrec/run/train_edited.csv",
+    "sha256": "baeb6aaeff8e85cc6e3a4258e1bae7746a8dce5330c4185566a2260ee9d52b9c",
+    "method": "random_add",
+    "seed": 1,
+    "budget_requested": 65251,
+    "n_edits_actual": 65251,
+    "n_train_before": 1305012,
+    "n_train_after": 1370263
+  }
+}

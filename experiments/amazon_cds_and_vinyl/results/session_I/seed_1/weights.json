@@ -1,0 +1,9 @@
+[
+  {
+    "backbone": "SASRec",
+    "checkpoint": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/untagged-99bcef75765643428c78/session_I-SASRec-best.pth",
+    "bytes": 69916189,
+    "sha256": "562f0b172d6a3a1efe822d5b6dec7bc1eb828b197c8fd95086b90add573f2fbb",
+    "local_path": "/workspace/exports/session_I-SASRec-best.pth"
+  }
+]

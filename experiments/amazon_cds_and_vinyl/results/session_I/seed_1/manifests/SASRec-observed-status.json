@@ -1,0 +1,17 @@
+{
+  "generated_at": "2026-11-22T13:37:40.670269+00:00",
+  "session": "I",
+  "assigned_condition": "random_add × SASRec",
+  "state": "completed",
+  "raw_training_state": "completed",
+  "training_process_alive": false,
+  "driver_process_alive": false,
+  "last_completed_epoch_zero_based": 159,
+  "best_validation_epoch_zero_based": 134,
+  "best_validation_ndcg20": 0.0557,
+  "logged_training_seconds": 329813.75,
+  "logged_validation_seconds": 1557.83,
+  "logged_training_and_validation_seconds": 331371.58,
+  "verification_error": null,
+  "completed_final_test_rows": 1
+}

@@ -1,0 +1,40 @@
+{
+  "attachment": "youngmin_protocol_only.zip",
+  "files": {
+    "README.md": "2dff465a0af58a172a378705f6b70505913e53ff50c3980ae4fa80c40695300a",
+    "apply_methods.py": "0308f8657988c4150ef89b89907cc3a3733cf60ad5072863c8cc5a80df30fbab",
+    "run_experiments.py": "c75b682661aceae520d6e8d334f697f017e6fb0675142228b185286d4018e496",
+    "sources.json": "e547cc006ff97956b72efcf36ff1e9ac521a7a9ff1ddf12193b2b4b9259d473b"
+  },
+  "source_commits": {
+    "yunji": "2749d9c41892b3c949f1f69b6b93e79577bf6ec0",
+    "yeji": "9a6af506111f0dec3421f71347b54ed6cbe58610",
+    "method/coserec": "9cf11dda8828b9aabf1a92ebcd8284789b05da2e"
+  },
+  "shard": "I",
+  "methods": [
+    "random_add"
+  ],
+  "backbones": [
+    "SASRec"
+  ],
+  "applied": [
+    "Fixed per-user evaluation split and pre-edit popularity statistics",
+    "Yunji random_add; seed 1; original-train 5% edit budget",
+    "CoSeRec fixed training/evaluation sources and SASRec YAML",
+    "CPU, max 300 epochs, eval_step 5, stopping_step 4, validation NDCG@20",
+    "Top-50 export and final test K=10/20/50",
+    "runs keyed by method-budget-backbone-seed in training-status.json",
+    "Separate provenance, logs, manifests, and completed metrics"
+  ],
+  "dataset_adaptation": {
+    "dataset": "CDs_and_Vinyl",
+    "n_train": 1305012,
+    "budget_requested": 65251
+  },
+  "explicit_user_overrides": [
+    "Resume saved checkpoint after interruption rather than restart from scratch",
+    "Result folder and weights JSON schema follow the user supplied export requirements"
+  ],
+  "reference_contents": "The attachment contains README.md, apply_methods.py, run_experiments.py, and sources.json. It references session_D but does not include the session_D folder or a weights.json example."
+}

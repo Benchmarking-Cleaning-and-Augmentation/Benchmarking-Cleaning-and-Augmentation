@@ -1,0 +1,110 @@
+{
+  "method": "random_add",
+  "direction": "add",
+  "budget_requested": 65251,
+  "n_edits_actual": 65251,
+  "n_train_before": 1305012,
+  "n_train_after": 1370263,
+  "seed": 1,
+  "data_dir": "/workspace/cds_random_add_sasrec/inputs/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl",
+  "dataset": "CDs_and_Vinyl",
+  "budget_frac": 0.05,
+  "train_edited_sha256": "baeb6aaeff8e85cc6e3a4258e1bae7746a8dce5330c4185566a2260ee9d52b9c",
+  "original_file_sha256": {
+    "train.csv": "2df6c4204f2f70349ceb8533814aaed30243b4ebca585aec6d9e5600354cf602",
+    "valid.csv": "c0809026e1f2a14d9c9adeb3377a88235bcb9e1e939ea86409c1be2aa002b8e9",
+    "test.csv": "bf067e07953a1aa9fa57b793e57e866e44a17fa16597c7ed793fdfcdf2bbece3",
+    "item_stats.csv": "ddb624d1bab6c1e276609ff6868b4d3647442f57375813facffd629c9036cd66",
+    "meta.json": "e8e8efb5831483283314c7bcc59f0593f460d29eec79e7f4dcb9f509a8abda17"
+  },
+  "source_commits_claimed_by_protocol": {
+    "yunji": "2749d9c41892b3c949f1f69b6b93e79577bf6ec0",
+    "yeji": "9a6af506111f0dec3421f71347b54ed6cbe58610",
+    "method/coserec": "9cf11dda8828b9aabf1a92ebcd8284789b05da2e"
+  },
+  "commit_verification": "Code-only archives have no Git metadata; provenance recorded using attachment and source file SHA-256.",
+  "requested_backbone": "SASRec",
+  "requested_training": {
+    "device": "cpu",
+    "seed": 1,
+    "epochs_max": 300,
+    "eval_step": 5,
+    "stopping_step": 4,
+    "selection_metric": "NDCG@20",
+    "topk": 50,
+    "ks": [
+      10,
+      20,
+      50
+    ],
+    "train_batch_size": 2048,
+    "eval_batch_size": 4096
+  },
+  "reuse_decision": {
+    "new_runs": 1,
+    "reused_runs": 0,
+    "reason": "All six attachment archives inspected; no existing CDS final test CSV, topk, or training records present. Video Games attachment contains only an HSD edited train and manifest for another dataset/method."
+  },
+  "training_state": "completed",
+  "final_test_evaluated": true,
+  "resume_history": [
+    {
+      "attempt": 1,
+      "started": "2026-11-16T17:23:40.664116+00:00",
+      "checkpoint": "/workspace/cds_random_add_sasrec/run/recbole_ckpt/SASRec-Nov-16-2026_06-10-01.pth",
+      "state": "interrupted",
+      "last_observed_alive": "2026-11-17T15:46:31.187631+00:00",
+      "last_completed_epoch_zero_based": 57,
+      "termination_exit_code": null
+    },
+    {
+      "attempt": 2,
+      "started": "2026-11-18T04:40:48.525930+00:00",
+      "checkpoint": "/workspace/cds_random_add_sasrec/run/recovery/latest.pth",
+      "state": "interrupted",
+      "last_observed_alive": "2026-11-18T19:24:54.989517+00:00",
+      "last_completed_epoch_zero_based": 82,
+      "termination_exit_code": null
+    },
+    {
+      "attempt": 3,
+      "started": "2026-11-20T17:40:44.085600+00:00",
+      "checkpoint": "/workspace/cds_random_add_sasrec/run/recovery/latest.pth",
+      "state": "completed",
+      "finished": "2026-11-22T13:05:02.174685+00:00"
+    }
+  ],
+  "resume_details": {
+    "source_checkpoint": "/workspace/cds_random_add_sasrec/run/recovery/latest.pth",
+    "checkpoint_epoch_zero_based": 82,
+    "start_epoch_zero_based": 83,
+    "rng_state_restored": true,
+    "dataloader_rng_state_restored": true,
+    "rng_limitation": null,
+    "historical_rng_limitations": "The first resume from epoch 19 lacked RNG states. Checkpoints through epoch 57 lacked dataloader-generator states. This run is not bitwise equivalent to uninterrupted training.",
+    "mapping_sha256": "f78a55a29795daf308ca2fb74d146acbc265fc33f5ffc404352bba446bc58108",
+    "configuration_differences": {},
+    "best_checkpoint": "/workspace/cds_random_add_sasrec/run/recovery/best.pth",
+    "last_completed_epoch_zero_based": 158,
+    "next_epoch_zero_based": 159,
+    "best_valid_score": 0.0557,
+    "cur_step": 4,
+    "latest_checkpoint": "/workspace/cds_random_add_sasrec/run/recovery/latest.pth"
+  },
+  "run_name": "run",
+  "backbone": "SASRec",
+  "backbone_seed": 1,
+  "topk_exported": 50,
+  "epochs_configured": 300,
+  "eval_step": 5,
+  "stopping_step": 4,
+  "best_epoch": 134,
+  "best_valid_score": 0.0557,
+  "best_valid_result": {
+    "ndcg@20": 0.0557
+  },
+  "n_duplicate_pairs_in_train": 0,
+  "embedding_size": 64,
+  "learning_rate": 0.001,
+  "max_item_list_length": 50
+}
