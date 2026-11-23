@@ -1,0 +1,6 @@
+BPR: completed training and final evaluation, exit codes 0/0.
+LightGCN: interrupted; no live queue/training Python process.
+Last training log: epoch 30 (zero-based). Last validation: epoch 29 NDCG@20=0.0261.
+Checkpoint retained; no final LightGCN test CSV or topk exists.
+Current environment uptime is about one hour; original training session is absent. Exact termination cause unverified.
+No training restarted by this status audit.

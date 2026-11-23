@@ -1,0 +1,12 @@
+
+COMMAND ["/workspace/cds_baseline_A/venv/bin/python", "/workspace/cds_baseline_A/code/yunji_code_only/yunji/src/intervene.py", "--data", "/workspace/cds_baseline_A/data/amazon_cds_and_vinyl", "--out", "/workspace/cds_baseline_A/execution/interventions/baseline-s1", "--method", "baseline", "--seed", "1"]
+{
+  "method": "baseline",
+  "direction": "none",
+  "budget_requested": 0,
+  "n_edits_actual": 0,
+  "n_train_before": 1305012,
+  "n_train_after": 1305012,
+  "seed": 1,
+  "data_dir": "/workspace/cds_baseline_A/data/amazon_cds_and_vinyl"
+}

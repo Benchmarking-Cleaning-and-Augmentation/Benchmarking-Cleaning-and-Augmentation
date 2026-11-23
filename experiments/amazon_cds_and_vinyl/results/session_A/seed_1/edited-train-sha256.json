@@ -1,0 +1,24 @@
+[
+  {
+    "backbone": "BPR",
+    "method": "baseline",
+    "requested_edits": 0,
+    "actual_edits": 0,
+    "rows": 1305012,
+    "sha256": "2df6c4204f2f70349ceb8533814aaed30243b4ebca585aec6d9e5600354cf602",
+    "bytes": 75616420,
+    "local_path": "/workspace/cds_baseline_A/execution/runs/baseline-0-BPR-s1/train_edited.csv",
+    "shared_intervention_path": "/workspace/cds_baseline_A/execution/interventions/baseline-s1/train_edited.csv"
+  },
+  {
+    "backbone": "LightGCN",
+    "method": "baseline",
+    "requested_edits": 0,
+    "actual_edits": 0,
+    "rows": 1305012,
+    "sha256": "2df6c4204f2f70349ceb8533814aaed30243b4ebca585aec6d9e5600354cf602",
+    "bytes": 75616420,
+    "local_path": "/workspace/cds_baseline_A/execution/runs/baseline-0-LightGCN-s1/train_edited.csv",
+    "shared_intervention_path": "/workspace/cds_baseline_A/execution/interventions/baseline-s1/train_edited.csv"
+  }
+]

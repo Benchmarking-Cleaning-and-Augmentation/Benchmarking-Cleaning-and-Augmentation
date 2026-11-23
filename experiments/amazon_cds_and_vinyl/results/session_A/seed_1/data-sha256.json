@@ -1,0 +1,32 @@
+{
+  "item_stats.csv": {
+    "bytes": 2170967,
+    "sha256": "ddb624d1bab6c1e276609ff6868b4d3647442f57375813facffd629c9036cd66",
+    "local_path": "/workspace/cds_baseline_A/data/amazon_cds_and_vinyl/item_stats.csv"
+  },
+  "test.csv": {
+    "bytes": 7182293,
+    "sha256": "bf067e07953a1aa9fa57b793e57e866e44a17fa16597c7ed793fdfcdf2bbece3",
+    "local_path": "/workspace/cds_baseline_A/data/amazon_cds_and_vinyl/test.csv"
+  },
+  "temporal_signal.json": {
+    "bytes": 272,
+    "sha256": "2ee23967474553246135e9cb054e890ef5135feefd988be0967b7388aba504ac",
+    "local_path": "/workspace/cds_baseline_A/data/amazon_cds_and_vinyl/temporal_signal.json"
+  },
+  "meta.json": {
+    "bytes": 810,
+    "sha256": "e8e8efb5831483283314c7bcc59f0593f460d29eec79e7f4dcb9f509a8abda17",
+    "local_path": "/workspace/cds_baseline_A/data/amazon_cds_and_vinyl/meta.json"
+  },
+  "valid.csv": {
+    "bytes": 7181535,
+    "sha256": "c0809026e1f2a14d9c9adeb3377a88235bcb9e1e939ea86409c1be2aa002b8e9",
+    "local_path": "/workspace/cds_baseline_A/data/amazon_cds_and_vinyl/valid.csv"
+  },
+  "train.csv": {
+    "bytes": 75616420,
+    "sha256": "2df6c4204f2f70349ceb8533814aaed30243b4ebca585aec6d9e5600354cf602",
+    "local_path": "/workspace/cds_baseline_A/data/amazon_cds_and_vinyl/train.csv"
+  }
+}

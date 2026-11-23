@@ -1,0 +1,46 @@
+{
+  "BPR": {
+    "seed_verified_in_manifest_result_checkpoint": 1,
+    "checkpoint_inspection": {
+      "epoch": 134,
+      "seed": 1,
+      "backbone": "BPR",
+      "best_valid_score": 0.0354
+    },
+    "restored_checkpoint": "BPR-Nov-16-2026_05-54-25.pth",
+    "checkpoint_sha256": "57e39339141a65f3c6e875521df687cdcb341c2e79f32d5e5a2e4c4c6d675d2c",
+    "topk_sha256": "77afda48b21e9c2aea7102dee1f40437e452f6a105311cc9559ac0b1d6498546",
+    "topk_validation": {
+      "sha256": "77afda48b21e9c2aea7102dee1f40437e452f6a105311cc9559ac0b1d6498546",
+      "rows": 6193800,
+      "users": 123876,
+      "items_per_user": 50,
+      "all_users_match_test": true,
+      "all_items_in_original_catalogue": true,
+      "ranks_and_unique_items_verified": true
+    },
+    "test_result_source": "/workspace/cds_baseline_A/execution/results/baseline-0-BPR-s1.csv"
+  },
+  "LightGCN": {
+    "seed_verified_in_manifest_result_checkpoint": 1,
+    "checkpoint_inspection": {
+      "epoch": 229,
+      "seed": 1,
+      "backbone": "LightGCN",
+      "best_valid_score": 0.044
+    },
+    "restored_checkpoint": "LightGCN-Nov-17-2026_01-28-05.pth",
+    "checkpoint_sha256": "8cbdf0e928a04e60f3928b59643dd0b16a59410bca934db314498e70a6aa36b4",
+    "topk_sha256": "fc186c38011ce9d914cda86c7b772f0363a49267badb76880b47a5f45ec13fdc",
+    "topk_validation": {
+      "sha256": "fc186c38011ce9d914cda86c7b772f0363a49267badb76880b47a5f45ec13fdc",
+      "rows": 6193800,
+      "users": 123876,
+      "items_per_user": 50,
+      "all_users_match_test": true,
+      "all_items_in_original_catalogue": true,
+      "ranks_and_unique_items_verified": true
+    },
+    "test_result_source": "/workspace/cds_baseline_A/execution/results/baseline-0-LightGCN-s1.csv"
+  }
+}

@@ -1,0 +1,6 @@
+
+COMMAND ["/workspace/cds_baseline_A/venv/bin/python", "/workspace/cds_baseline_A/code/method-coserec_code_only/method_coserec/src/evaluate.py", "--data", "/workspace/cds_baseline_A/data/amazon_cds_and_vinyl", "--run", "/workspace/cds_baseline_A/execution/runs/baseline-0-BPR-s1", "--results", "/workspace/cds_baseline_A/execution/results/baseline-0-BPR-s1.csv", "--ks", "10", "20", "50"]
+         run_name backbone   method  seed  recall@10  ndcg@10   arp@10  gini@10  coverage@10  tail_recall@10  recall@20  ndcg@20  arp@20  gini@20  coverage@20  tail_recall@20  recall@50  ndcg@50  arp@50  gini@50  coverage@50  tail_recall@50
+baseline-0-BPR-s1      BPR baseline     1     0.0390   0.0210 106.5223   0.8864       0.5946          0.0101     0.0586   0.0260 96.7213   0.8626       0.7402          0.0156     0.0961   0.0334 84.0467   0.8253       0.8994          0.0272
+
+appended to /workspace/cds_baseline_A/execution/results/baseline-0-BPR-s1.csv (1 rows total)

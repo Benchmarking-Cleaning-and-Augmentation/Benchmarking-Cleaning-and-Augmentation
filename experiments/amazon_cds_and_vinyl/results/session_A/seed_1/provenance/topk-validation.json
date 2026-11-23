@@ -1,0 +1,20 @@
+{
+  "BPR": {
+    "sha256": "77afda48b21e9c2aea7102dee1f40437e452f6a105311cc9559ac0b1d6498546",
+    "rows": 6193800,
+    "users": 123876,
+    "items_per_user": 50,
+    "all_users_match_test": true,
+    "all_items_in_original_catalogue": true,
+    "ranks_and_unique_items_verified": true
+  },
+  "LightGCN": {
+    "sha256": "fc186c38011ce9d914cda86c7b772f0363a49267badb76880b47a5f45ec13fdc",
+    "rows": 6193800,
+    "users": 123876,
+    "items_per_user": 50,
+    "all_users_match_test": true,
+    "all_items_in_original_catalogue": true,
+    "ranks_and_unique_items_verified": true
+  }
+}

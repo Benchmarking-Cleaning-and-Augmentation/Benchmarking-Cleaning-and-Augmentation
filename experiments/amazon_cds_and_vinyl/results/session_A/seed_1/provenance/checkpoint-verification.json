@@ -1,0 +1,26 @@
+{
+  "BPR": {
+    "restored_epoch_zero_based": 134,
+    "restoration_log_checkpoint": "BPR-Nov-16-2026_05-54-25.pth",
+    "checkpoint_inspection": {
+      "epoch": 134,
+      "best_valid_score": 0.0354,
+      "backbone": "BPR"
+    },
+    "checkpoint_sha256": "57e39339141a65f3c6e875521df687cdcb341c2e79f32d5e5a2e4c4c6d675d2c",
+    "topk_file": "/workspace/cds_baseline_A/execution/runs/baseline-0-BPR-s1/topk.csv",
+    "final_test_csv": "/workspace/cds_baseline_A/execution/results/baseline-0-BPR-s1.csv"
+  },
+  "LightGCN": {
+    "restored_epoch_zero_based": 229,
+    "restoration_log_checkpoint": "LightGCN-Nov-17-2026_01-28-05.pth",
+    "checkpoint_inspection": {
+      "epoch": 229,
+      "best_valid_score": 0.044,
+      "backbone": "LightGCN"
+    },
+    "checkpoint_sha256": "8cbdf0e928a04e60f3928b59643dd0b16a59410bca934db314498e70a6aa36b4",
+    "topk_file": "/workspace/cds_baseline_A/execution/runs/baseline-0-LightGCN-s1/topk.csv",
+    "final_test_csv": "/workspace/cds_baseline_A/execution/results/baseline-0-LightGCN-s1.csv"
+  }
+}

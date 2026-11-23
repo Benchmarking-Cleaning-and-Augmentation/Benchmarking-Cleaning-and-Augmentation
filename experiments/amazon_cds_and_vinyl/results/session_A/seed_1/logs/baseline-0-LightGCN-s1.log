@@ -1,0 +1,80 @@
+
+COMMAND ["/workspace/cds_baseline_A/venv/bin/python", "/workspace/cds_baseline_A/code/method-coserec_code_only/method_coserec/src/run_backbone.py", "--data", "/workspace/cds_baseline_A/data/amazon_cds_and_vinyl", "--run", "/workspace/cds_baseline_A/execution/runs/baseline-0-LightGCN-s1", "--backbone", "LightGCN", "--seed", "1", "--topk", "50", "--config", "/workspace/cds_baseline_A/code/method-coserec_code_only/method_coserec/config/lightgcn.yaml", "--device", "cpu", "--epochs", "300", "--eval_step", "5", "--stopping_step", "4"]
+RecBole 1.2.1 shims applied -> numpy 2.3.5: restored 21 removed alias(es) | scipy 1.17.0: restored dok_matrix._update
+pandas 2.2.3: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+command line args [--data /workspace/cds_baseline_A/data/amazon_cds_and_vinyl --run /workspace/cds_baseline_A/execution/runs/baseline-0-LightGCN-s1 --backbone LightGCN --seed 1 --topk 50 --config /workspace/cds_baseline_A/code/method-coserec_code_only/method_coserec/config/lightgcn.yaml --device cpu --epochs 300 --eval_step 5 --stopping_step 4] will not be used in RecBole
+/workspace/cds_baseline_A/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:648: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=0, inplace=True)
+/workspace/cds_baseline_A/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:650: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=feat[field].mean(), inplace=True)
+16 Nov 10:04    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'uniform', 'sample_num': 1, 'alpha': 1.0, 'dynamic': False, 'candidate_num': 0}]
+16 Nov 10:04    INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+/workspace/cds_baseline_A/venv/lib/python3.12/site-packages/recbole/model/general_recommender/lightgcn.py:125: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_new.cpp:668.)
+  SparseL = torch.sparse.FloatTensor(i, data, torch.Size(L.shape))
+/workspace/cds_baseline_A/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler(enabled=self.enable_scaler)
+16 Nov 10:16    INFO  epoch 0 training [time: 704.48s, train loss: 317.8083]
+16 Nov 10:28    INFO  epoch 1 training [time: 733.22s, train loss: 190.8286]
+16 Nov 10:39    INFO  epoch 2 training [time: 660.88s, train loss: 154.2539]
+16 Nov 10:52    INFO  epoch 3 training [time: 771.37s, train loss: 134.5430]
+16 Nov 11:05    INFO  epoch 4 training [time: 768.62s, train loss: 119.9835]
+16 Nov 11:10    INFO  epoch 4 evaluating [time: 311.59s, valid_score: 0.013500]
+16 Nov 11:10    INFO  valid result: 
+ndcg@20 : 0.0135
+16 Nov 11:10    INFO  Saving current: /workspace/cds_baseline_A/execution/runs/baseline-0-LightGCN-s1/recbole_ckpt/LightGCN-Nov-16-2026_10-04-31.pth
+16 Nov 11:26    INFO  epoch 5 training [time: 961.59s, train loss: 109.1248]
+16 Nov 11:40    INFO  epoch 6 training [time: 823.27s, train loss: 100.2842]
+16 Nov 12:02    INFO  epoch 7 training [time: 1346.48s, train loss: 92.9377]
+16 Nov 12:15    INFO  epoch 8 training [time: 797.05s, train loss: 86.5754]
+16 Nov 12:28    INFO  epoch 9 training [time: 758.84s, train loss: 80.9365]
+16 Nov 12:33    INFO  epoch 9 evaluating [time: 305.58s, valid_score: 0.016800]
+16 Nov 12:33    INFO  valid result: 
+ndcg@20 : 0.0168
+16 Nov 12:33    INFO  Saving current: /workspace/cds_baseline_A/execution/runs/baseline-0-LightGCN-s1/recbole_ckpt/LightGCN-Nov-16-2026_10-04-31.pth
+16 Nov 12:46    INFO  epoch 10 training [time: 774.66s, train loss: 76.1426]
+16 Nov 12:59    INFO  epoch 11 training [time: 752.90s, train loss: 70.8584]
+16 Nov 13:12    INFO  epoch 12 training [time: 824.77s, train loss: 66.4273]
+16 Nov 13:26    INFO  epoch 13 training [time: 796.90s, train loss: 63.0547]
+16 Nov 13:40    INFO  epoch 14 training [time: 867.61s, train loss: 59.2670]
+16 Nov 13:50    INFO  epoch 14 evaluating [time: 602.25s, valid_score: 0.019700]
+16 Nov 13:50    INFO  valid result: 
+ndcg@20 : 0.0197
+16 Nov 13:50    INFO  Saving current: /workspace/cds_baseline_A/execution/runs/baseline-0-LightGCN-s1/recbole_ckpt/LightGCN-Nov-16-2026_10-04-31.pth
+16 Nov 14:04    INFO  epoch 15 training [time: 851.34s, train loss: 55.9765]
+16 Nov 14:18    INFO  epoch 16 training [time: 844.64s, train loss: 53.1685]
+16 Nov 14:31    INFO  epoch 17 training [time: 780.70s, train loss: 50.3870]
+16 Nov 14:48    INFO  epoch 18 training [time: 978.00s, train loss: 47.8628]
+16 Nov 15:02    INFO  epoch 19 training [time: 828.01s, train loss: 45.7332]
+16 Nov 15:07    INFO  epoch 19 evaluating [time: 344.52s, valid_score: 0.022300]
+16 Nov 15:07    INFO  valid result: 
+ndcg@20 : 0.0223
+16 Nov 15:07    INFO  Saving current: /workspace/cds_baseline_A/execution/runs/baseline-0-LightGCN-s1/recbole_ckpt/LightGCN-Nov-16-2026_10-04-31.pth
+16 Nov 15:21    INFO  epoch 20 training [time: 821.23s, train loss: 43.5854]
+16 Nov 15:37    INFO  epoch 21 training [time: 954.67s, train loss: 41.4162]
+16 Nov 15:54    INFO  epoch 22 training [time: 1046.65s, train loss: 39.5338]
+16 Nov 16:08    INFO  epoch 23 training [time: 821.86s, train loss: 38.3312]
+16 Nov 16:21    INFO  epoch 24 training [time: 760.20s, train loss: 36.3564]
+16 Nov 16:26    INFO  epoch 24 evaluating [time: 300.91s, valid_score: 0.024400]
+16 Nov 16:26    INFO  valid result: 
+ndcg@20 : 0.0244
+16 Nov 16:26    INFO  Saving current: /workspace/cds_baseline_A/execution/runs/baseline-0-LightGCN-s1/recbole_ckpt/LightGCN-Nov-16-2026_10-04-31.pth
+16 Nov 16:39    INFO  epoch 25 training [time: 774.59s, train loss: 34.8669]
+16 Nov 16:51    INFO  epoch 26 training [time: 733.74s, train loss: 33.6912]
+16 Nov 17:03    INFO  epoch 27 training [time: 730.22s, train loss: 32.5315]
+16 Nov 17:16    INFO  epoch 28 training [time: 783.26s, train loss: 31.2153]
+16 Nov 17:29    INFO  epoch 29 training [time: 763.02s, train loss: 30.0399]
+16 Nov 17:34    INFO  epoch 29 evaluating [time: 305.95s, valid_score: 0.026100]
+16 Nov 17:34    INFO  valid result: 
+ndcg@20 : 0.0261
+16 Nov 17:34    INFO  Saving current: /workspace/cds_baseline_A/execution/runs/baseline-0-LightGCN-s1/recbole_ckpt/LightGCN-Nov-16-2026_10-04-31.pth
+16 Nov 17:47    INFO  epoch 30 training [time: 773.44s, train loss: 29.0585]
