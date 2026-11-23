@@ -1,0 +1,13 @@
+{
+  "original_rows": 1305012,
+  "edited_rows": 1370263,
+  "requested_edits": 65251,
+  "actual_added_pairs": 65251,
+  "removed_rows": 0,
+  "original_prefix_unchanged": true,
+  "heldout_overlap_added": 0,
+  "duplicate_added_pairs": 0,
+  "new_items_outside_universe": 0,
+  "timestamps_within_user_training_span": true,
+  "edited_train_sha256": "baeb6aaeff8e85cc6e3a4258e1bae7746a8dce5330c4185566a2260ee9d52b9c"
+}

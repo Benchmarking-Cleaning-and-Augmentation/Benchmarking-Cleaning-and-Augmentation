@@ -1,0 +1,98 @@
+
+COMMAND ["/workspace/venvs/recsys/bin/python", "/workspace/cds_random_add_C/code/method_coserec/src/run_backbone.py", "--data", "/workspace/inputs/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl", "--run", "/workspace/cds_random_add_C/runs/random_add-5pct-LightGCN-s1", "--backbone", "LightGCN", "--seed", "1", "--topk", "50", "--config", "/workspace/cds_random_add_C/code/method_coserec/config/lightgcn.yaml", "--device", "cpu", "--epochs", "300", "--eval_step", "5", "--stopping_step", "4"]
+RecBole 1.2.1 shims applied -> numpy 2.3.5: restored 21 removed alias(es) | scipy 1.17.0: restored dok_matrix._update
+pandas 2.2.3: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+command line args [--data /workspace/inputs/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl --run /workspace/cds_random_add_C/runs/random_add-5pct-LightGCN-s1 --backbone LightGCN --seed 1 --topk 50 --config /workspace/cds_random_add_C/code/method_coserec/config/lightgcn.yaml --device cpu --epochs 300 --eval_step 5 --stopping_step 4] will not be used in RecBole
+/workspace/venvs/recsys/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:648: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=0, inplace=True)
+/workspace/venvs/recsys/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:650: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=feat[field].mean(), inplace=True)
+16 Nov 09:27    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'uniform', 'sample_num': 1, 'alpha': 1.0, 'dynamic': False, 'candidate_num': 0}]
+16 Nov 09:27    INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+/workspace/venvs/recsys/lib/python3.12/site-packages/recbole/model/general_recommender/lightgcn.py:125: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_new.cpp:668.)
+  SparseL = torch.sparse.FloatTensor(i, data, torch.Size(L.shape))
+/workspace/venvs/recsys/lib/python3.12/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler(enabled=self.enable_scaler)
+16 Nov 09:39    INFO  epoch 0 training [time: 684.59s, train loss: 345.8849]
+16 Nov 09:50    INFO  epoch 1 training [time: 686.06s, train loss: 221.2747]
+16 Nov 10:02    INFO  epoch 2 training [time: 698.90s, train loss: 184.0786]
+16 Nov 10:13    INFO  epoch 3 training [time: 692.42s, train loss: 163.0508]
+16 Nov 10:25    INFO  epoch 4 training [time: 692.02s, train loss: 147.0889]
+16 Nov 10:29    INFO  epoch 4 evaluating [time: 229.43s, valid_score: 0.012600]
+16 Nov 10:29    INFO  valid result: 
+ndcg@20 : 0.0126
+16 Nov 10:29    INFO  Saving current: /workspace/cds_random_add_C/runs/random_add-5pct-LightGCN-s1/recbole_ckpt/LightGCN-Nov-16-2026_09-27-46.pth
+16 Nov 10:40    INFO  epoch 5 training [time: 696.21s, train loss: 134.3588]
+16 Nov 10:52    INFO  epoch 6 training [time: 694.09s, train loss: 124.2538]
+16 Nov 11:03    INFO  epoch 7 training [time: 677.23s, train loss: 115.1693]
+16 Nov 11:14    INFO  epoch 8 training [time: 679.56s, train loss: 107.5396]
+16 Nov 11:26    INFO  epoch 9 training [time: 675.52s, train loss: 100.3487]
+16 Nov 11:29    INFO  epoch 9 evaluating [time: 222.20s, valid_score: 0.015900]
+16 Nov 11:29    INFO  valid result: 
+ndcg@20 : 0.0159
+16 Nov 11:29    INFO  Saving current: /workspace/cds_random_add_C/runs/random_add-5pct-LightGCN-s1/recbole_ckpt/LightGCN-Nov-16-2026_09-27-46.pth
+16 Nov 11:41    INFO  epoch 10 training [time: 688.61s, train loss: 94.6135]
+16 Nov 11:52    INFO  epoch 11 training [time: 683.82s, train loss: 88.8346]
+16 Nov 12:03    INFO  epoch 12 training [time: 662.09s, train loss: 83.4762]
+16 Nov 12:15    INFO  epoch 13 training [time: 672.42s, train loss: 78.9348]
+16 Nov 12:26    INFO  epoch 14 training [time: 678.60s, train loss: 74.6748]
+16 Nov 12:30    INFO  epoch 14 evaluating [time: 230.62s, valid_score: 0.018600]
+16 Nov 12:30    INFO  valid result: 
+ndcg@20 : 0.0186
+16 Nov 12:30    INFO  Saving current: /workspace/cds_random_add_C/runs/random_add-5pct-LightGCN-s1/recbole_ckpt/LightGCN-Nov-16-2026_09-27-46.pth
+16 Nov 12:41    INFO  epoch 15 training [time: 668.02s, train loss: 70.2558]
+16 Nov 12:52    INFO  epoch 16 training [time: 674.66s, train loss: 66.6195]
+16 Nov 13:03    INFO  epoch 17 training [time: 676.08s, train loss: 63.2666]
+16 Nov 13:15    INFO  epoch 18 training [time: 678.46s, train loss: 60.1334]
+16 Nov 13:26    INFO  epoch 19 training [time: 671.21s, train loss: 57.1752]
+16 Nov 13:30    INFO  epoch 19 evaluating [time: 231.81s, valid_score: 0.020700]
+16 Nov 13:30    INFO  valid result: 
+ndcg@20 : 0.0207
+16 Nov 13:30    INFO  Saving current: /workspace/cds_random_add_C/runs/random_add-5pct-LightGCN-s1/recbole_ckpt/LightGCN-Nov-16-2026_09-27-46.pth
+16 Nov 13:41    INFO  epoch 20 training [time: 682.74s, train loss: 54.4232]
+16 Nov 13:52    INFO  epoch 21 training [time: 668.17s, train loss: 51.7188]
+16 Nov 14:04    INFO  epoch 22 training [time: 681.99s, train loss: 49.1079]
+16 Nov 14:15    INFO  epoch 23 training [time: 691.64s, train loss: 47.1797]
+16 Nov 14:27    INFO  epoch 24 training [time: 696.33s, train loss: 45.0461]
+16 Nov 14:31    INFO  epoch 24 evaluating [time: 231.76s, valid_score: 0.022700]
+16 Nov 14:31    INFO  valid result: 
+ndcg@20 : 0.0227
+16 Nov 14:31    INFO  Saving current: /workspace/cds_random_add_C/runs/random_add-5pct-LightGCN-s1/recbole_ckpt/LightGCN-Nov-16-2026_09-27-46.pth
+16 Nov 14:42    INFO  epoch 25 training [time: 684.63s, train loss: 43.1250]
+16 Nov 14:54    INFO  epoch 26 training [time: 692.18s, train loss: 41.1973]
+16 Nov 15:05    INFO  epoch 27 training [time: 704.26s, train loss: 39.7693]
+16 Nov 15:17    INFO  epoch 28 training [time: 703.96s, train loss: 38.0092]
+16 Nov 15:29    INFO  epoch 29 training [time: 693.45s, train loss: 36.4562]
+16 Nov 15:33    INFO  epoch 29 evaluating [time: 236.28s, valid_score: 0.024400]
+16 Nov 15:33    INFO  valid result: 
+ndcg@20 : 0.0244
+16 Nov 15:33    INFO  Saving current: /workspace/cds_random_add_C/runs/random_add-5pct-LightGCN-s1/recbole_ckpt/LightGCN-Nov-16-2026_09-27-46.pth
+16 Nov 15:44    INFO  epoch 30 training [time: 694.07s, train loss: 35.0559]
+16 Nov 15:56    INFO  epoch 31 training [time: 697.84s, train loss: 33.7199]
+16 Nov 16:07    INFO  epoch 32 training [time: 693.02s, train loss: 32.5552]
+16 Nov 16:19    INFO  epoch 33 training [time: 689.14s, train loss: 31.2877]
+16 Nov 16:30    INFO  epoch 34 training [time: 697.57s, train loss: 29.8819]
+16 Nov 16:34    INFO  epoch 34 evaluating [time: 231.80s, valid_score: 0.025900]
+16 Nov 16:34    INFO  valid result: 
+ndcg@20 : 0.0259
+16 Nov 16:34    INFO  Saving current: /workspace/cds_random_add_C/runs/random_add-5pct-LightGCN-s1/recbole_ckpt/LightGCN-Nov-16-2026_09-27-46.pth
+16 Nov 16:46    INFO  epoch 35 training [time: 691.89s, train loss: 28.7690]
+16 Nov 16:57    INFO  epoch 36 training [time: 686.97s, train loss: 27.7195]
+16 Nov 17:09    INFO  epoch 37 training [time: 693.60s, train loss: 26.6802]
+16 Nov 17:20    INFO  epoch 38 training [time: 693.25s, train loss: 25.8019]
+16 Nov 17:32    INFO  epoch 39 training [time: 687.08s, train loss: 25.1983]
+16 Nov 17:36    INFO  epoch 39 evaluating [time: 235.29s, valid_score: 0.027100]
+16 Nov 17:36    INFO  valid result: 
+ndcg@20 : 0.0271
+16 Nov 17:36    INFO  Saving current: /workspace/cds_random_add_C/runs/random_add-5pct-LightGCN-s1/recbole_ckpt/LightGCN-Nov-16-2026_09-27-46.pth
+16 Nov 17:47    INFO  epoch 40 training [time: 691.44s, train loss: 24.2120]

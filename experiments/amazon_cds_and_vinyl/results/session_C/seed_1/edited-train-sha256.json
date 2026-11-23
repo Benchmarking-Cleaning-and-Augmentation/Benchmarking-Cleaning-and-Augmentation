@@ -1,0 +1,9 @@
+[
+  {
+    "backbone": "LightGCN",
+    "seed": 1,
+    "local_path": "/workspace/cds_random_add_C/runs/random_add-5pct-LightGCN-s1/train_edited.csv",
+    "bytes": 79397911,
+    "sha256": "baeb6aaeff8e85cc6e3a4258e1bae7746a8dce5330c4185566a2260ee9d52b9c"
+  }
+]

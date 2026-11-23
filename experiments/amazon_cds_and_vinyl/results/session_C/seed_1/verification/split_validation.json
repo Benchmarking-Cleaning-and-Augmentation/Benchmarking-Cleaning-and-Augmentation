@@ -1,0 +1,19 @@
+{
+  "train": {
+    "rows": 1370263,
+    "atomic_values_identical_to_input": true
+  },
+  "valid": {
+    "rows": 123876,
+    "atomic_values_identical_to_input": true
+  },
+  "test": {
+    "rows": 123876,
+    "atomic_values_identical_to_input": true
+  },
+  "recbole_benchmark_build_path": {
+    "file": "/workspace/venvs/recsys/lib/python3.12/site-packages/recbole/data/dataset/dataset.py",
+    "excerpt": "        if self.benchmark_filename_list is not None:\n            self._drop_unused_col()\n            cumsum = list(np.cumsum(self.file_size_list))\n            datasets = [\n                self.copy(self.inter_feat[start:end])\n                for start, end in zip([0] + cumsum[:-1], cumsum)\n            ]\n            return datasets\n",
+    "note": "benchmark_filename selects explicit file boundaries before random split processing; default eval_args.split is unused."
+  }
+}

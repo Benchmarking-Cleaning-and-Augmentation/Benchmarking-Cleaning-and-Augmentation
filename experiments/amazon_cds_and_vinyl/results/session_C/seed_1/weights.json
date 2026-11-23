@@ -1,0 +1,9 @@
+[
+  {
+    "backbone": "LightGCN",
+    "checkpoint": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/cds-random-add-session-C-seed-1/CDS_random_add_C_seed1_LightGCN_best.pth",
+    "bytes": 218374985,
+    "sha256": "bf7a9bd381db40e02052f9271d810b9d46f432ad949fbbab286425d60b4f51b6",
+    "local_path": "/workspace/cds_random_add_C/runs/random_add-5pct-LightGCN-s1/resume_state/best-resumed.pth"
+  }
+]

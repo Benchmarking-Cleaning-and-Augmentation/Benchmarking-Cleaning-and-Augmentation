@@ -1,0 +1,23 @@
+{
+  "release_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/cds-random-add-session-C-seed-1",
+  "assets": [
+    {
+      "kind": "checkpoint",
+      "name": "CDS_random_add_C_seed1_LightGCN_best.pth",
+      "path": "/workspace/publish_session_C_seed1/release_assets/CDS_random_add_C_seed1_LightGCN_best.pth",
+      "bytes": 218374985,
+      "sha256": "bf7a9bd381db40e02052f9271d810b9d46f432ad949fbbab286425d60b4f51b6",
+      "url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/cds-random-add-session-C-seed-1/CDS_random_add_C_seed1_LightGCN_best.pth"
+    },
+    {
+      "kind": "topk_gzip",
+      "name": "CDS_random_add_C_seed1_LightGCN_topk.csv.gz",
+      "path": "/workspace/publish_session_C_seed1/release_assets/CDS_random_add_C_seed1_LightGCN_topk.csv.gz",
+      "bytes": 49965013,
+      "sha256": "5839ac907167900df1a810a4091a23530acfa45db478a7254b9af81504fbad0f",
+      "url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/cds-random-add-session-C-seed-1/CDS_random_add_C_seed1_LightGCN_topk.csv.gz"
+    }
+  ],
+  "topk_csv_sha256": "4a90b17ed0e75661bcd3a84f6a744d6f302e6912069bb02b391d6b243a46c424",
+  "topk_csv_bytes": 265218737
+}

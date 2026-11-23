@@ -1,0 +1,30 @@
+{
+  "restored_at_utc": "2026-11-17T08:04:00.009396+00:00",
+  "source_checkpoint": "/workspace/cds_random_add_C/runs/random_add-5pct-LightGCN-s1/recbole_ckpt/LightGCN-Nov-17-2026_01-24-45.pth",
+  "source_epoch": 44,
+  "next_epoch": 45,
+  "model_tensor_equality_verified": true,
+  "optimizer_restored": true,
+  "early_stopping_cur_step": 0,
+  "best_valid_score": 0.0286,
+  "original_rng_state_available": false,
+  "rng_limitation": "Legacy checkpoint has no RNG/loader state. Fixed seed 1 initialization is retained, but uninterrupted sampling cannot be reproduced.",
+  "protocol_override": "User explicitly requested continuation; supplied youngmin queue restarts incomplete runs from scratch.",
+  "configuration_checks": {
+    "model": "LightGCN",
+    "seed": 1,
+    "epochs": 300,
+    "eval_step": 5,
+    "stopping_step": 4,
+    "train_batch_size": 2048,
+    "eval_batch_size": 4096,
+    "embedding_size": 64,
+    "n_layers": 2,
+    "benchmark_filename": [
+      "train",
+      "valid",
+      "test"
+    ]
+  },
+  "best_checkpoint_path": "/workspace/cds_random_add_C/runs/random_add-5pct-LightGCN-s1/resume_state/best-resumed.pth"
+}

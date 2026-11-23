@@ -1,0 +1,35 @@
+{
+  "scope": "CDs_and_Vinyl/random_add/LightGCN/seed1",
+  "manifest_seed": 1,
+  "checkpoint_seed": 1,
+  "checkpoint_epoch": 209,
+  "checkpoint_validation_ndcg20": 0.0391,
+  "configuration": {
+    "model": "LightGCN",
+    "seed": 1,
+    "epochs": 300,
+    "eval_step": 5,
+    "stopping_step": 4,
+    "train_batch_size": 2048,
+    "eval_batch_size": 4096,
+    "embedding_size": 64,
+    "n_layers": 2,
+    "valid_metric": "NDCG@20",
+    "benchmark_filename": [
+      "train",
+      "valid",
+      "test"
+    ]
+  },
+  "metrics_and_manifest_seed_match": true,
+  "all_supplied_training_commands_seed1": true,
+  "checkpoint_matches_actual_restore_log": true,
+  "topk_rows": 6193800,
+  "topk_users": 123876,
+  "topk_csv_sha256": "4a90b17ed0e75661bcd3a84f6a744d6f302e6912069bb02b391d6b243a46c424",
+  "gzip_decompressed_hash_matches_original": true,
+  "original_input_hashes_unchanged": true,
+  "resume_segment_seconds": 139440.781039,
+  "source_run_dir": "/workspace/cds_random_add_C/runs/random_add-5pct-LightGCN-s1",
+  "source_log": "/workspace/cds_random_add_C/logs/LightGCN-resume-3.log"
+}
