@@ -1,0 +1,1 @@
+{"folder": "/workspace/experiments/amazon_cds_and_vinyl/results/session_E", "zip": "/workspace/downloads/session_E/session_E_results.zip", "completed": ["BPR"], "states": {"BPR": "completed", "LightGCN": "training_and_export"}, "weight_count": 1, "download_count": 4}

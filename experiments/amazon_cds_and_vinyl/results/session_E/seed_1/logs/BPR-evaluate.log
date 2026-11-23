@@ -1,0 +1,9 @@
+
+2026-11-16T03:27:12.387388+00:00
+["/workspace/cds_uniform_e/venv/bin/python", "/workspace/cds_uniform_e/inputs_method-coserec_code_only/method_coserec/src/evaluate.py", "--data", "/workspace/cds_uniform_e/inputs_CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl", "--run", "/workspace/cds_uniform_e/runs/uniform_prune-5pct-BPR-s1", "--results", "/workspace/cds_uniform_e/results/uniform_prune-5pct-BPR-s1.csv", "--ks", "10", "20", "50"]
+                 run_name backbone        method  seed  recall@10  ndcg@10   arp@10  gini@10  coverage@10  tail_recall@10  recall@20  ndcg@20  arp@20  gini@20  coverage@20  tail_recall@20  recall@50  ndcg@50  arp@50  gini@50  coverage@50  tail_recall@50
+uniform_prune-5pct-BPR-s1      BPR uniform_prune     1     0.0384   0.0205 103.0929   0.8762       0.6173          0.0096     0.0565   0.0251 93.8985   0.8528       0.7609          0.0147     0.0922   0.0321 82.1149   0.8163       0.9073          0.0272
+
+appended to /workspace/cds_uniform_e/results/uniform_prune-5pct-BPR-s1.csv (1 rows total)
+
+2026-11-16T03:27:42.398472+00:00 stage=test_evaluation exit_code=0
