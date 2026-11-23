@@ -1,5 +1,5 @@
 {
-  "README.md": "3e8bb6961baf6d7fd845cae1006b85c4ec2226f730589154da19943d9324930d",
+  "README.md": "58f5d643ce8589a71f90ca9a85cbca9af58d6258d9d3efc387db5af8082cc881",
   "data-meta.json": "e8e8efb5831483283314c7bcc59f0593f460d29eec79e7f4dcb9f509a8abda17",
   "data-sha256.json": "f7131d788cb621d8c5934c4718beccde3db170ae3a0626ec124436496491a4fc",
   "edited-train-sha256.json": "04e497f0059f683258c4b8904e15ccb88b2b326dac799098c8bafd52d5b6bad1",
@@ -46,9 +46,9 @@
   "protocol/sources.json": "e547cc006ff97956b72efcf36ff1e9ac521a7a9ff1ddf12193b2b4b9259d473b",
   "protocol-reference.json": "f786af9e5ac4a2159236f8984c9743fbfbf6adad6a5cf7fa2a86231df9d88f8c",
   "provenance.json": "76d1f0d6605d38bf1a63742b2d1bb7be721119fc3548ba7bd9df1ec85d132467",
-  "publication-verification.json": "f4b8ae095db2e6e450af36f6b4b2a5948f7eb0a0179384e00c5717a71080d744",
+  "publication-verification.json": "bb765c5bb18ccea28a5207f4fa8bb3ef8eeb579ec238dfa66438841a3391ce15",
   "timing.json": "ed45f87b2d9b006c0a4f2b0f5afd8956247226ca1565e8b5ad29639eb08d3dbc",
   "topk-verification.json": "7881f93c29c26006f5ffb046985ed26a16a70fb5c0d68fdf2829e65b4a22dfbf",
   "training-status.json": "d606ad8c045d43629ccaabfc25e3e345eae498946eaba8329f8127ecfc7c770e",
-  "weights.json": "8dc5560792ff6efcf3958636bf1ff455d8f519af02c5ce02a84e091264736048"
+  "weights.json": "c0a31e1e394d12bd6caee44fc14c0d247bfcb853d4b60ab26c8f372d7055efdb"
 }

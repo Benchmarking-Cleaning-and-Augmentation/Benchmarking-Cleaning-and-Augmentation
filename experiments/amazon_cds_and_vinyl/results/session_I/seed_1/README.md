@@ -52,8 +52,8 @@ seed 1 결과 폴더 ZIP: `/workspace/exports/session_I-seed1.zip`. 실제 `.pth
 
 ## GitHub 다운로드
 
-- [Release](https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/untagged-99bcef75765643428c78)
-- [최적 가중치 best.pth](https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/untagged-99bcef75765643428c78/session_I-SASRec-best.pth)
-- [Top-50 topk.csv.gz](https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/untagged-99bcef75765643428c78/session_I-SASRec-topk.csv.gz)
+- [Release](https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/cds-session-I-random-add-SASRec-seed-1)
+- [최적 가중치 best.pth](https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/cds-session-I-random-add-SASRec-seed-1/session_I-SASRec-best.pth)
+- [Top-50 topk.csv.gz](https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/cds-session-I-random-add-SASRec-seed-1/session_I-SASRec-topk.csv.gz)
 
 `weights.json`의 5개 키를 유지하며 `checkpoint`에는 Release 다운로드 URL, `local_path`에는 실제 로컬 보존본 경로를 기록했습니다. 원래 학습 체크포인트 경로는 manifest·로그·Top-50 검증 기록에 보존했습니다. Release 파일의 크기 및 서버 SHA-256이 로컬 검증값과 일치함을 확인했습니다. seed 2·3은 별도 순차 큐에서 실행하며 이 폴더에는 seed 1 완료 결과만 포함합니다.

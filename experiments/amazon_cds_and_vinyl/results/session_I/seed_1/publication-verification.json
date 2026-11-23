@@ -1,7 +1,7 @@
 {
   "seed": 1,
   "verified_at": "2026-11-23T05:57:45.010425+00:00",
-  "state": "release_assets_verified",
+  "state": "published",
   "manifest_seed": 1,
   "best_epoch_zero_based": 134,
   "best_valid_ndcg20": 0.0557,
@@ -24,7 +24,7 @@
       "path": "/workspace/github_upload_session_I/release-assets/seed_1/session_I-SASRec-best.pth",
       "bytes": 69916189,
       "sha256": "562f0b172d6a3a1efe822d5b6dec7bc1eb828b197c8fd95086b90add573f2fbb",
-      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/untagged-99bcef75765643428c78/session_I-SASRec-best.pth",
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/cds-session-I-random-add-SASRec-seed-1/session_I-SASRec-best.pth",
       "github_digest": "sha256:562f0b172d6a3a1efe822d5b6dec7bc1eb828b197c8fd95086b90add573f2fbb"
     },
     {
@@ -32,11 +32,11 @@
       "path": "/workspace/github_upload_session_I/release-assets/seed_1/session_I-SASRec-topk.csv.gz",
       "bytes": 50963248,
       "sha256": "1de0b0fd77f6d779b77f0f42c4cd0bb7ef80b7672f0d4bb6b422f3a91cc00bcb",
-      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/untagged-99bcef75765643428c78/session_I-SASRec-topk.csv.gz",
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/cds-session-I-random-add-SASRec-seed-1/session_I-SASRec-topk.csv.gz",
       "github_digest": "sha256:1de0b0fd77f6d779b77f0f42c4cd0bb7ef80b7672f0d4bb6b422f3a91cc00bcb"
     }
   ],
-  "release_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/untagged-99bcef75765643428c78",
+  "release_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/cds-session-I-random-add-SASRec-seed-1",
   "checkpoint_payload_metadata": {
     "seed": 1,
     "backbone": "SASRec",
