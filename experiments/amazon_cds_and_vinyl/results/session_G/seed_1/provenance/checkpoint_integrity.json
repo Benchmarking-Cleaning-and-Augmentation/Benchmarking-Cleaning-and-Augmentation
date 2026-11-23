@@ -1,0 +1,18 @@
+{
+  "checkpoint_path": "/workspace/cds_G_retry/runs/uniform_prune-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-16-2026_07-07-02.pth",
+  "checkpoint_sha256": "24fe0ece963e260e61a569ac88946802e01a33799ad06486549c8baf6affbd3e",
+  "load_verified": true,
+  "checkpoint_epoch_zero_based": 9,
+  "best_valid_score": 0.0489,
+  "cur_step": 0,
+  "optimizer_state_present": true,
+  "checkpoint_keys": [
+    "config",
+    "epoch",
+    "cur_step",
+    "best_valid_score",
+    "state_dict",
+    "other_parameter",
+    "optimizer"
+  ]
+}

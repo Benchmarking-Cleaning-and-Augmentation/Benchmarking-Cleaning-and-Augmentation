@@ -1,0 +1,22 @@
+{
+  "final_top50_checkpoint_verified": true,
+  "source_checkpoint": "/workspace/cds_G_retry/runs/uniform_prune-5pct-SASRec-s1/recbole_ckpt/SASRec-resumed-best.pth",
+  "snapshot": {
+    "backbone": "SASRec",
+    "checkpoint": "SASRec-resumed-best.pth",
+    "bytes": 69925415,
+    "sha256": "66d996e18fe62725337f41d04a40fae64152d74a3c5f564fdb1973a24492d254",
+    "local_path": "/workspace/downloads/session_G/SASRec-resumed-best.pth"
+  },
+  "checkpoint_metadata": {
+    "epoch_zero_based": 134,
+    "best_valid_score": 0.0546,
+    "cur_step": 0,
+    "rng_present": false,
+    "optimizer_present": true
+  },
+  "top50_restore_log_evidence": [
+    "134",
+    "SASRec-resumed-best.pth"
+  ]
+}

@@ -1,0 +1,4 @@
+                    run_name backbone        method  seed  recall@10  ndcg@10  arp@10  gini@10  coverage@10  tail_recall@10  recall@20  ndcg@20  arp@20  gini@20  coverage@20  tail_recall@20  recall@50  ndcg@50  arp@50  gini@50  coverage@50  tail_recall@50
+uniform_prune-5pct-SASRec-s1   SASRec uniform_prune     1     0.0989   0.0594 73.7851   0.7577       0.8597          0.0450     0.1316   0.0677 72.3376   0.7486       0.9328          0.0609     0.1865   0.0785 68.7341   0.7301       0.9817          0.0894
+
+appended to /workspace/cds_G_retry/results/uniform_prune-5pct-SASRec-s1.csv (1 rows total)

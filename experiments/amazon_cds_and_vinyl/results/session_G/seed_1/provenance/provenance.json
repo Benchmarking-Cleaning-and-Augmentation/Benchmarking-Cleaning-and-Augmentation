@@ -1,0 +1,71 @@
+{
+  "source_commits_declared_in_youngmin_protocol": {
+    "yunji": "2749d9c41892b3c949f1f69b6b93e79577bf6ec0",
+    "yeji": "9a6af506111f0dec3421f71347b54ed6cbe58610",
+    "method/coserec": "9cf11dda8828b9aabf1a92ebcd8284789b05da2e"
+  },
+  "source_verification": "Uploaded code-only ZIPs have no Git metadata. Commit IDs are protocol declarations; exact executed file hashes are recorded below. Only src/sequences.py was replaced byte-for-byte with the uploaded yeji implementation, explicitly authorized by the user follow-up. run_backbone.py, evaluate.py and YAML remain identical to the CoSeRec upload.",
+  "common_code_files": {
+    "requirements-runtime.txt": "f2589aa28aa4ad56dd1b73a4158af33c879c51dc0f02f538fea0c5258c58bf8e",
+    "requirements.txt": "5124265577d6c521d9797018bfbbd2e33666d252db8dd1153f753a0d0cbdc4ab",
+    "run_grid.py": "2b3cc8a29c0c8b7be8992c0c0ac50a1a4072dfbc15b47d0363123752efbd5391",
+    "src/intervene.py": "9053ca9f552eadd382b03cf1403b42f45c1c38d7be32170f0ae9fce58ddbcb92",
+    "src/_compat.py": "375fbab0d2f1e541be3c553e25fa35f2089a5696cd825bfc3ef47f25d1565b10",
+    "src/metrics.py": "b495dc7441857e1e393cc4bb6b1e20f26201146b30d3b47952ce147d19e89362",
+    "src/sequences.py": "01a3f269722254d23295a6ed49ff3775530c1eac07fc894a387fada5236354c2",
+    "src/run_backbone.py": "246b6c64c6e8776ea76b25e9d1f22984c6e124ce62f0eb3aaeee2fcbb9011622",
+    "src/evaluate.py": "de457467ad23ad239e95208dbb2334b40c657d1d09a669a518a29833a268b407",
+    "tests/test_sequences.py": "5d044a0c7881061df8ec1f36f49378cc9acba4ae0b8264993429e4bd51b8b0cd",
+    "config/sasrec.yaml": "c42db96cd254cae5a80c00c5d1dd28dee2da0c4410fd1d2b8dced0363e237e10",
+    "config/bpr.yaml": "6b4122ffd7b7cc6c74ac34e04427b694dc54b40aa3f77d42783f34e37293891d",
+    "config/lightgcn.yaml": "112c70590207f8f7bf0cd52d0f82a975dba8c1e2bd7e7db0219f89ca5776b9e1",
+    "src/interventions/__init__.py": "2d373dc89216a3b70f8b3be6efe41a8fd1009e69f6b27b00010e3d015117ba62",
+    "src/interventions/coserec.py": "bf59a32c8adaa8bbc6991d36519cecd9d8f747409f90bd76c04bb1a1f384e8c4",
+    "src/interventions/contract.py": "0af5b841bd7b772c1e2fce672dac45919cb324a109817bfe3fd465d3500bd729",
+    "src/interventions/coserec_insert.py": "f1fd6a9ac1e7b745de56f4f48b2bdd8f7573d7974d110dda35d1275ba839d9d4"
+  },
+  "sequence_compatibility": {
+    "authorization": "User follow-up: refer to yeji sequence implementation to support validation-only histories and proceed.",
+    "replacement_source": "/workspace/inputs/Benchmarking-Cleaning-and-Augmentation-yeji-hsd (1)/Benchmarking-Cleaning-and-Augmentation-yeji/src/sequences.py",
+    "replacement_source_sha256": "01a3f269722254d23295a6ed49ff3775530c1eac07fc894a387fada5236354c2",
+    "original_coserec_sequence_sha256": "48a80aac6413a2c38610ca921fbbcaa89cc457adfedede023b1891a77a8d6e71",
+    "executed_sequence_sha256": "01a3f269722254d23295a6ed49ff3775530c1eac07fc894a387fada5236354c2",
+    "only_modified_original_source_file": "src/sequences.py",
+    "unchanged_files": {
+      "src/run_backbone.py": {
+        "original_sha256": "246b6c64c6e8776ea76b25e9d1f22984c6e124ce62f0eb3aaeee2fcbb9011622",
+        "executed_sha256": "246b6c64c6e8776ea76b25e9d1f22984c6e124ce62f0eb3aaeee2fcbb9011622"
+      },
+      "src/evaluate.py": {
+        "original_sha256": "de457467ad23ad239e95208dbb2334b40c657d1d09a669a518a29833a268b407",
+        "executed_sha256": "de457467ad23ad239e95208dbb2334b40c657d1d09a669a518a29833a268b407"
+      },
+      "config/sasrec.yaml": {
+        "original_sha256": "c42db96cd254cae5a80c00c5d1dd28dee2da0c4410fd1d2b8dced0363e237e10",
+        "executed_sha256": "c42db96cd254cae5a80c00c5d1dd28dee2da0c4410fd1d2b8dced0363e237e10"
+      }
+    },
+    "behavior": "Iterate over the union of edited-train and validation users. Users whose training history was removed can use validation history for test input; validation rows do not become model training examples."
+  },
+  "intervention_files": {
+    "__init__.py": "2d373dc89216a3b70f8b3be6efe41a8fd1009e69f6b27b00010e3d015117ba62",
+    "contract.py": "0af5b841bd7b772c1e2fce672dac45919cb324a109817bfe3fd465d3500bd729",
+    "uniform_prune.py": "822baee5e65af4cc1fbad1dda1dbd624b28afa3c62bcc5e109d482bbaecac70f",
+    "hsd.py": "ae29c8b3d73782ed6c2bad7178868bef2fe3957143e2da7a0a59dd2cec6dc065",
+    "_template.py": "246be862eb8eb83fba5bf8a602bdb767836d8f519ae8ff5b7bc90b5cc4f0fb21"
+  },
+  "runtime_environment": {
+    "OMP_NUM_THREADS": "4",
+    "OPENBLAS_NUM_THREADS": "4",
+    "MKL_NUM_THREADS": "4",
+    "LD_PRELOAD": "/lib/x86_64-linux-gnu/libjemalloc.so.2",
+    "MALLOC_CONF": "oversize_threshold:0,background_thread:true,dirty_decay_ms:-1,muzzy_decay_ms:-1"
+  },
+  "resume_session_001": {
+    "preflight": "recovery/session_001/preflight.json",
+    "wrapper_sha256": "61c6e14d7ed698283ff73819404d1c7e525fd91248ecb06f2b1149a7f475a2f3",
+    "original_backbone_unchanged": true,
+    "native_resume_method": "recbole.trainer.Trainer.resume_checkpoint",
+    "recovery_checkpoints_include_rng": true
+  }
+}

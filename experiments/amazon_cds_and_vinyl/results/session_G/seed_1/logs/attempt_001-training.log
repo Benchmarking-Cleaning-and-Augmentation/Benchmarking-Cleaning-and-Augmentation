@@ -1,0 +1,5 @@
+COMMAND ["/workspace/venvs/recsys/bin/python", "/workspace/inputs/method-coserec_code_only/method_coserec/src/run_backbone.py", "--data", "/workspace/inputs/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl", "--run", "/workspace/cds_G/runs/uniform_prune-5pct-SASRec-s1", "--backbone", "SASRec", "--config", "/workspace/inputs/method-coserec_code_only/method_coserec/config/sasrec.yaml", "--seed", "1", "--device", "cpu", "--epochs", "300", "--eval_step", "5", "--stopping_step", "4", "--topk", "50"]
+RecBole 1.2.1 shims applied -> numpy 2.3.5: restored 21 removed alias(es) | scipy 1.17.0: restored dok_matrix._update
+pandas 2.2.3: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+the sequence tables are not usable:
+  6 user(s) have test interactions but no test sequence row, so they would be silently dropped from scoring

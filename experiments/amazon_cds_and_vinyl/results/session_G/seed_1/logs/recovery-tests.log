@@ -1,0 +1,2 @@
+RECOVERY SAVED completed_epoch=13 next_epoch=14
+PASS: recovery checkpoint roundtrip restores parameters, optimizer, epoch, early stopping and preserves RNG payload.

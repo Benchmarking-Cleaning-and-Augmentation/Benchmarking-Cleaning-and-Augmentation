@@ -1,0 +1,29 @@
+{
+  "state": "interrupted",
+  "interruption_detected_utc": "2026-11-16T17:20:14.949597+00:00",
+  "last_alive_observation_utc": "2026-11-16T10:03:08.775254+00:00",
+  "epochs_completed": 14,
+  "last_completed_epoch_zero_based": 13,
+  "interruption_reason": "Both processes absent after environment restart; no terminal error or exit status was preserved. Exact original stop cause is unknown.",
+  "last_recorded_memory_events_before_interruption": "low 0, high 0, max 0, oom 0, oom_kill 0, oom_group_kill 0",
+  "input_hashes_unchanged": true,
+  "train_edited_hash_unchanged": true,
+  "checkpoint_integrity": {
+    "checkpoint_path": "/workspace/cds_G_retry/runs/uniform_prune-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-16-2026_07-07-02.pth",
+    "checkpoint_sha256": "24fe0ece963e260e61a569ac88946802e01a33799ad06486549c8baf6affbd3e",
+    "load_verified": true,
+    "checkpoint_epoch_zero_based": 9,
+    "best_valid_score": 0.0489,
+    "cur_step": 0,
+    "optimizer_state_present": true,
+    "checkpoint_keys": [
+      "config",
+      "epoch",
+      "cur_step",
+      "best_valid_score",
+      "state_dict",
+      "other_parameter",
+      "optimizer"
+    ]
+  }
+}

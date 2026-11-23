@@ -1,0 +1,25 @@
+{
+  "checkpoint": "/workspace/cds_G_retry/recovery/session_002/source-recovery.pth",
+  "start_epoch_zero_based": 20,
+  "best_valid_score": 0.0514,
+  "cur_step": 0,
+  "optimizer_restored": true,
+  "rng_restored": true,
+  "atomic_files_unchanged": true,
+  "settings_verified": {
+    "model": "SASRec",
+    "seed": 1,
+    "epochs": 300,
+    "eval_step": 5,
+    "stopping_step": 4,
+    "train_batch_size": 2048,
+    "eval_batch_size": 4096,
+    "valid_metric": "NDCG@20",
+    "topk": [
+      20
+    ],
+    "learning_rate": 0.001,
+    "MAX_ITEM_LIST_LENGTH": 50
+  },
+  "best_checkpoint_path": "/workspace/cds_G_retry/runs/uniform_prune-5pct-SASRec-s1/recbole_ckpt/SASRec-resumed-best.pth"
+}

@@ -1,0 +1,13 @@
+{
+  "automation_id": "Automation_10e9dab51b2481919c57d473e8430a9b",
+  "title": "G 실험 중단 감지·재개",
+  "enabled": true,
+  "schedule": "HOURLY",
+  "timezone": "Asia/Seoul",
+  "mode": "condition_watch",
+  "notification_limit": "Hourly polling; not an immediate event-driven push. Report interruption on detection and resume only assigned G from latest verified state.",
+  "resume_helper": "/workspace/cds_G_retry/ensure_running.py",
+  "workspace_scope": "/workspace/cds_G_retry",
+  "environment_selection": "inherited",
+  "environment_details_at_creation": null
+}

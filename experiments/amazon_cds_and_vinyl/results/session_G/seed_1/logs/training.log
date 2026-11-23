@@ -1,0 +1,702 @@
+COMMAND ["/workspace/venvs/recsys/bin/python", "/workspace/cds_G_retry/code/method_coserec/src/run_backbone.py", "--data", "/workspace/inputs/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl", "--run", "/workspace/cds_G_retry/runs/uniform_prune-5pct-SASRec-s1", "--backbone", "SASRec", "--config", "/workspace/cds_G_retry/code/method_coserec/config/sasrec.yaml", "--seed", "1", "--device", "cpu", "--epochs", "300", "--eval_step", "5", "--stopping_step", "4", "--topk", "50"]
+RecBole 1.2.1 shims applied -> numpy 2.3.5: restored 21 removed alias(es) | scipy 1.17.0: restored dok_matrix._update
+pandas 2.2.3: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+sequence tables: train 1,115,891행  valid 123,870행  test 123,876행  (max_len=50)
+command line args [--data /workspace/inputs/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl --run /workspace/cds_G_retry/runs/uniform_prune-5pct-SASRec-s1 --backbone SASRec --config /workspace/cds_G_retry/code/method_coserec/config/sasrec.yaml --seed 1 --device cpu --epochs 300 --eval_step 5 --stopping_step 4 --topk 50] will not be used in RecBole
+/workspace/venvs/recsys/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  df[field].fillna(value="", inplace=True)
+/workspace/venvs/recsys/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  df[field].fillna(value="", inplace=True)
+/workspace/venvs/recsys/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  df[field].fillna(value="", inplace=True)
+/workspace/venvs/recsys/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:648: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=0, inplace=True)
+16 Nov 07:07    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'none', 'sample_num': 'none', 'alpha': 'none', 'dynamic': False, 'candidate_num': 0}]
+16 Nov 07:07    INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+/workspace/venvs/recsys/lib/python3.12/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler(enabled=self.enable_scaler)
+16 Nov 07:55    INFO  epoch 0 training [time: 2914.32s, train loss: 5886.3482]
+16 Nov 08:45    INFO  epoch 1 training [time: 3000.81s, train loss: 5526.0213]
+16 Nov 09:36    INFO  epoch 2 training [time: 3027.31s, train loss: 5216.8469]
+16 Nov 10:28    INFO  epoch 3 training [time: 3147.01s, train loss: 5007.2981]
+16 Nov 11:17    INFO  epoch 4 training [time: 2956.08s, train loss: 4863.1474]
+16 Nov 11:19    INFO  epoch 4 evaluating [time: 122.55s, valid_score: 0.039700]
+16 Nov 11:19    INFO  valid result: 
+ndcg@20 : 0.0397
+16 Nov 11:19    INFO  Saving current: /workspace/cds_G_retry/runs/uniform_prune-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-16-2026_07-07-02.pth
+16 Nov 12:14    INFO  epoch 5 training [time: 3272.35s, train loss: 4756.4666]
+16 Nov 12:52    INFO  epoch 6 training [time: 2296.75s, train loss: 4673.3851]
+16 Nov 13:34    INFO  epoch 7 training [time: 2528.34s, train loss: 4608.1310]
+16 Nov 14:15    INFO  epoch 8 training [time: 2416.61s, train loss: 4556.2000]
+16 Nov 14:55    INFO  epoch 9 training [time: 2452.59s, train loss: 4514.6895]
+16 Nov 14:57    INFO  epoch 9 evaluating [time: 84.23s, valid_score: 0.048900]
+16 Nov 14:57    INFO  valid result: 
+ndcg@20 : 0.0489
+16 Nov 14:57    INFO  Saving current: /workspace/cds_G_retry/runs/uniform_prune-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-16-2026_07-07-02.pth
+16 Nov 15:45    INFO  epoch 10 training [time: 2875.68s, train loss: 4480.3336]
+16 Nov 16:29    INFO  epoch 11 training [time: 2674.70s, train loss: 4452.2185]
+16 Nov 17:12    INFO  epoch 12 training [time: 2558.77s, train loss: 4428.3761]
+16 Nov 17:58    INFO  epoch 13 training [time: 2784.96s, train loss: 4407.5897]
+
+=== RESUME SESSION 001 ===
+COMMAND ["/workspace/venvs/recsys/bin/python", "/workspace/cds_G_retry/resume_backbone.py", "--data", "/workspace/inputs/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl", "--run", "/workspace/cds_G_retry/runs/uniform_prune-5pct-SASRec-s1", "--backbone", "SASRec", "--config", "/workspace/cds_G_retry/code/method_coserec/config/sasrec.yaml", "--seed", "1", "--device", "cpu", "--epochs", "300", "--eval_step", "5", "--stopping_step", "4", "--topk", "50"]
+RecBole 1.2.1 shims applied -> numpy 2.3.5: restored 21 removed alias(es) | scipy 1.17.0: restored dok_matrix._update
+pandas 2.2.3: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+sequence tables: train 1,115,891행  valid 123,870행  test 123,876행  (max_len=50)
+command line args [--data /workspace/inputs/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl --run /workspace/cds_G_retry/runs/uniform_prune-5pct-SASRec-s1 --backbone SASRec --config /workspace/cds_G_retry/code/method_coserec/config/sasrec.yaml --seed 1 --device cpu --epochs 300 --eval_step 5 --stopping_step 4 --topk 50] will not be used in RecBole
+/workspace/venvs/recsys/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  df[field].fillna(value="", inplace=True)
+/workspace/venvs/recsys/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  df[field].fillna(value="", inplace=True)
+/workspace/venvs/recsys/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  df[field].fillna(value="", inplace=True)
+/workspace/venvs/recsys/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:648: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=0, inplace=True)
+17 Nov 01:25    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'none', 'sample_num': 'none', 'alpha': 'none', 'dynamic': False, 'candidate_num': 0}]
+17 Nov 01:25    INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+17 Nov 01:25    INFO  Checkpoint loaded. Resume training from epoch 10
+RESUME VERIFIED {"checkpoint": "/workspace/cds_G_retry/recovery/session_001/source-best.pth", "start_epoch_zero_based": 10, "best_valid_score": 0.0489, "cur_step": 0, "optimizer_restored": true, "rng_restored": false, "atomic_files_unchanged": true, "settings_verified": {"model": "SASRec", "seed": 1, "epochs": 300, "eval_step": 5, "stopping_step": 4, "train_batch_size": 2048, "eval_batch_size": 4096, "valid_metric": "NDCG@20", "topk": [20], "learning_rate": 0.001, "MAX_ITEM_LIST_LENGTH": 50}, "best_checkpoint_path": "/workspace/cds_G_retry/runs/uniform_prune-5pct-SASRec-s1/recbole_ckpt/SASRec-resumed-best.pth"}
+EPOCH START zero_based=10
+/workspace/venvs/recsys/lib/python3.12/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler(enabled=self.enable_scaler)
+17 Nov 02:25    INFO  epoch 10 training [time: 3592.56s, train loss: 4451.5020]
+RECOVERY SAVED completed_epoch=10 next_epoch=11
+EPOCH START zero_based=11
+17 Nov 03:51    INFO  epoch 11 training [time: 5175.48s, train loss: 4405.0748]
+RECOVERY SAVED completed_epoch=11 next_epoch=12
+EPOCH START zero_based=12
+17 Nov 05:12    INFO  epoch 12 training [time: 4858.31s, train loss: 4371.5895]
+RECOVERY SAVED completed_epoch=12 next_epoch=13
+EPOCH START zero_based=13
+17 Nov 06:02    INFO  epoch 13 training [time: 3021.87s, train loss: 4351.3406]
+RECOVERY SAVED completed_epoch=13 next_epoch=14
+EPOCH START zero_based=14
+17 Nov 06:45    INFO  epoch 14 training [time: 2545.52s, train loss: 4337.5549]
+17 Nov 06:46    INFO  epoch 14 evaluating [time: 52.07s, valid_score: 0.050400]
+17 Nov 06:46    INFO  valid result: 
+ndcg@20 : 0.0504
+17 Nov 06:46    INFO  Saving current: /workspace/cds_G_retry/runs/uniform_prune-5pct-SASRec-s1/recbole_ckpt/SASRec-resumed-best.pth
+RECOVERY SAVED completed_epoch=14 next_epoch=15
+EPOCH START zero_based=15
+17 Nov 07:25    INFO  epoch 15 training [time: 2342.82s, train loss: 4327.2519]
+RECOVERY SAVED completed_epoch=15 next_epoch=16
+EPOCH START zero_based=16
+17 Nov 08:03    INFO  epoch 16 training [time: 2289.25s, train loss: 4318.0895]
+RECOVERY SAVED completed_epoch=16 next_epoch=17
+EPOCH START zero_based=17
+17 Nov 08:43    INFO  epoch 17 training [time: 2406.14s, train loss: 4310.0309]
+RECOVERY SAVED completed_epoch=17 next_epoch=18
+EPOCH START zero_based=18
+17 Nov 09:29    INFO  epoch 18 training [time: 2772.08s, train loss: 4302.4046]
+RECOVERY SAVED completed_epoch=18 next_epoch=19
+EPOCH START zero_based=19
+17 Nov 10:12    INFO  epoch 19 training [time: 2579.31s, train loss: 4294.0823]
+17 Nov 10:13    INFO  epoch 19 evaluating [time: 66.58s, valid_score: 0.051400]
+17 Nov 10:13    INFO  valid result: 
+ndcg@20 : 0.0514
+17 Nov 10:13    INFO  Saving current: /workspace/cds_G_retry/runs/uniform_prune-5pct-SASRec-s1/recbole_ckpt/SASRec-resumed-best.pth
+RECOVERY SAVED completed_epoch=19 next_epoch=20
+EPOCH START zero_based=20
+
+=== RESUME SESSION 002 ===
+COMMAND ["/workspace/venvs/recsys/bin/python", "/workspace/cds_G_retry/resume_backbone.py", "--data", "/workspace/inputs/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl", "--run", "/workspace/cds_G_retry/runs/uniform_prune-5pct-SASRec-s1", "--backbone", "SASRec", "--config", "/workspace/cds_G_retry/code/method_coserec/config/sasrec.yaml", "--seed", "1", "--device", "cpu", "--epochs", "300", "--eval_step", "5", "--stopping_step", "4", "--topk", "50"]
+RecBole 1.2.1 shims applied -> numpy 2.3.5: restored 21 removed alias(es) | scipy 1.17.0: restored dok_matrix._update
+pandas 2.2.3: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+sequence tables: train 1,115,891행  valid 123,870행  test 123,876행  (max_len=50)
+command line args [--data /workspace/inputs/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl --run /workspace/cds_G_retry/runs/uniform_prune-5pct-SASRec-s1 --backbone SASRec --config /workspace/cds_G_retry/code/method_coserec/config/sasrec.yaml --seed 1 --device cpu --epochs 300 --eval_step 5 --stopping_step 4 --topk 50] will not be used in RecBole
+/workspace/venvs/recsys/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  df[field].fillna(value="", inplace=True)
+/workspace/venvs/recsys/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  df[field].fillna(value="", inplace=True)
+/workspace/venvs/recsys/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  df[field].fillna(value="", inplace=True)
+/workspace/venvs/recsys/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:648: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=0, inplace=True)
+17 Nov 15:59    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'none', 'sample_num': 'none', 'alpha': 'none', 'dynamic': False, 'candidate_num': 0}]
+17 Nov 15:59    INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+17 Nov 15:59    INFO  Checkpoint loaded. Resume training from epoch 20
+RESUME VERIFIED {"checkpoint": "/workspace/cds_G_retry/recovery/session_002/source-recovery.pth", "start_epoch_zero_based": 20, "best_valid_score": 0.0514, "cur_step": 0, "optimizer_restored": true, "rng_restored": true, "atomic_files_unchanged": true, "settings_verified": {"model": "SASRec", "seed": 1, "epochs": 300, "eval_step": 5, "stopping_step": 4, "train_batch_size": 2048, "eval_batch_size": 4096, "valid_metric": "NDCG@20", "topk": [20], "learning_rate": 0.001, "MAX_ITEM_LIST_LENGTH": 50}, "best_checkpoint_path": "/workspace/cds_G_retry/runs/uniform_prune-5pct-SASRec-s1/recbole_ckpt/SASRec-resumed-best.pth"}
+EPOCH START zero_based=20
+/workspace/venvs/recsys/lib/python3.12/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler(enabled=self.enable_scaler)
+17 Nov 16:39    INFO  epoch 20 training [time: 2419.30s, train loss: 4334.4194]
+RECOVERY SAVED completed_epoch=20 next_epoch=21
+EPOCH START zero_based=21
+17 Nov 17:20    INFO  epoch 21 training [time: 2468.77s, train loss: 4322.9582]
+RECOVERY SAVED completed_epoch=21 next_epoch=22
+EPOCH START zero_based=22
+17 Nov 18:10    INFO  epoch 22 training [time: 3012.67s, train loss: 4313.1531]
+RECOVERY SAVED completed_epoch=22 next_epoch=23
+EPOCH START zero_based=23
+17 Nov 18:54    INFO  epoch 23 training [time: 2614.72s, train loss: 4303.5572]
+RECOVERY SAVED completed_epoch=23 next_epoch=24
+EPOCH START zero_based=24
+17 Nov 19:48    INFO  epoch 24 training [time: 3221.05s, train loss: 4295.3545]
+17 Nov 19:49    INFO  epoch 24 evaluating [time: 79.61s, valid_score: 0.052600]
+17 Nov 19:49    INFO  valid result: 
+ndcg@20 : 0.0526
+17 Nov 19:49    INFO  Saving current: /workspace/cds_G_retry/runs/uniform_prune-5pct-SASRec-s1/recbole_ckpt/SASRec-resumed-best.pth
+RECOVERY SAVED completed_epoch=24 next_epoch=25
+EPOCH START zero_based=25
+17 Nov 20:37    INFO  epoch 25 training [time: 2893.19s, train loss: 4289.3881]
+RECOVERY SAVED completed_epoch=25 next_epoch=26
+EPOCH START zero_based=26
+17 Nov 21:20    INFO  epoch 26 training [time: 2576.38s, train loss: 4281.1959]
+RECOVERY SAVED completed_epoch=26 next_epoch=27
+EPOCH START zero_based=27
+17 Nov 22:16    INFO  epoch 27 training [time: 3325.60s, train loss: 4274.5058]
+RECOVERY SAVED completed_epoch=27 next_epoch=28
+EPOCH START zero_based=28
+17 Nov 23:04    INFO  epoch 28 training [time: 2871.97s, train loss: 4269.0729]
+RECOVERY SAVED completed_epoch=28 next_epoch=29
+EPOCH START zero_based=29
+17 Nov 23:51    INFO  epoch 29 training [time: 2841.14s, train loss: 4262.1639]
+17 Nov 23:53    INFO  epoch 29 evaluating [time: 102.18s, valid_score: 0.052900]
+17 Nov 23:53    INFO  valid result: 
+ndcg@20 : 0.0529
+17 Nov 23:53    INFO  Saving current: /workspace/cds_G_retry/runs/uniform_prune-5pct-SASRec-s1/recbole_ckpt/SASRec-resumed-best.pth
+RECOVERY SAVED completed_epoch=29 next_epoch=30
+EPOCH START zero_based=30
+18 Nov 00:39    INFO  epoch 30 training [time: 2760.11s, train loss: 4256.9268]
+RECOVERY SAVED completed_epoch=30 next_epoch=31
+EPOCH START zero_based=31
+18 Nov 01:29    INFO  epoch 31 training [time: 3026.36s, train loss: 4252.2288]
+RECOVERY SAVED completed_epoch=31 next_epoch=32
+EPOCH START zero_based=32
+18 Nov 02:36    INFO  epoch 32 training [time: 4000.90s, train loss: 4247.0052]
+RECOVERY SAVED completed_epoch=32 next_epoch=33
+EPOCH START zero_based=33
+18 Nov 03:25    INFO  epoch 33 training [time: 2979.55s, train loss: 4241.7927]
+RECOVERY SAVED completed_epoch=33 next_epoch=34
+EPOCH START zero_based=34
+18 Nov 04:20    INFO  epoch 34 training [time: 3290.77s, train loss: 4237.5483]
+18 Nov 04:21    INFO  epoch 34 evaluating [time: 73.38s, valid_score: 0.053200]
+18 Nov 04:21    INFO  valid result: 
+ndcg@20 : 0.0532
+18 Nov 04:21    INFO  Saving current: /workspace/cds_G_retry/runs/uniform_prune-5pct-SASRec-s1/recbole_ckpt/SASRec-resumed-best.pth
+RECOVERY SAVED completed_epoch=34 next_epoch=35
+EPOCH START zero_based=35
+18 Nov 05:14    INFO  epoch 35 training [time: 3174.46s, train loss: 4233.1949]
+RECOVERY SAVED completed_epoch=35 next_epoch=36
+EPOCH START zero_based=36
+18 Nov 06:00    INFO  epoch 36 training [time: 2720.17s, train loss: 4230.4148]
+RECOVERY SAVED completed_epoch=36 next_epoch=37
+EPOCH START zero_based=37
+18 Nov 06:42    INFO  epoch 37 training [time: 2557.67s, train loss: 4225.6972]
+RECOVERY SAVED completed_epoch=37 next_epoch=38
+EPOCH START zero_based=38
+18 Nov 07:28    INFO  epoch 38 training [time: 2766.34s, train loss: 4223.0027]
+RECOVERY SAVED completed_epoch=38 next_epoch=39
+EPOCH START zero_based=39
+18 Nov 08:13    INFO  epoch 39 training [time: 2650.91s, train loss: 4218.4058]
+18 Nov 08:14    INFO  epoch 39 evaluating [time: 87.47s, valid_score: 0.053300]
+18 Nov 08:14    INFO  valid result: 
+ndcg@20 : 0.0533
+18 Nov 08:14    INFO  Saving current: /workspace/cds_G_retry/runs/uniform_prune-5pct-SASRec-s1/recbole_ckpt/SASRec-resumed-best.pth
+RECOVERY SAVED completed_epoch=39 next_epoch=40
+EPOCH START zero_based=40
+18 Nov 08:56    INFO  epoch 40 training [time: 2511.37s, train loss: 4214.9134]
+RECOVERY SAVED completed_epoch=40 next_epoch=41
+EPOCH START zero_based=41
+18 Nov 09:41    INFO  epoch 41 training [time: 2702.42s, train loss: 4211.9539]
+RECOVERY SAVED completed_epoch=41 next_epoch=42
+EPOCH START zero_based=42
+18 Nov 10:31    INFO  epoch 42 training [time: 2990.11s, train loss: 4208.2558]
+RECOVERY SAVED completed_epoch=42 next_epoch=43
+EPOCH START zero_based=43
+18 Nov 11:15    INFO  epoch 43 training [time: 2675.04s, train loss: 4206.6693]
+RECOVERY SAVED completed_epoch=43 next_epoch=44
+EPOCH START zero_based=44
+18 Nov 12:03    INFO  epoch 44 training [time: 2829.48s, train loss: 4202.8266]
+18 Nov 12:04    INFO  epoch 44 evaluating [time: 81.13s, valid_score: 0.053600]
+18 Nov 12:04    INFO  valid result: 
+ndcg@20 : 0.0536
+18 Nov 12:04    INFO  Saving current: /workspace/cds_G_retry/runs/uniform_prune-5pct-SASRec-s1/recbole_ckpt/SASRec-resumed-best.pth
+RECOVERY SAVED completed_epoch=44 next_epoch=45
+EPOCH START zero_based=45
+18 Nov 12:49    INFO  epoch 45 training [time: 2728.40s, train loss: 4199.9845]
+RECOVERY SAVED completed_epoch=45 next_epoch=46
+EPOCH START zero_based=46
+18 Nov 13:44    INFO  epoch 46 training [time: 3251.48s, train loss: 4196.8056]
+RECOVERY SAVED completed_epoch=46 next_epoch=47
+EPOCH START zero_based=47
+18 Nov 14:33    INFO  epoch 47 training [time: 2963.81s, train loss: 4195.3278]
+RECOVERY SAVED completed_epoch=47 next_epoch=48
+EPOCH START zero_based=48
+18 Nov 15:25    INFO  epoch 48 training [time: 3121.49s, train loss: 4192.6670]
+RECOVERY SAVED completed_epoch=48 next_epoch=49
+EPOCH START zero_based=49
+18 Nov 16:07    INFO  epoch 49 training [time: 2501.08s, train loss: 4189.9309]
+18 Nov 16:08    INFO  epoch 49 evaluating [time: 73.41s, valid_score: 0.053700]
+18 Nov 16:08    INFO  valid result: 
+ndcg@20 : 0.0537
+18 Nov 16:08    INFO  Saving current: /workspace/cds_G_retry/runs/uniform_prune-5pct-SASRec-s1/recbole_ckpt/SASRec-resumed-best.pth
+RECOVERY SAVED completed_epoch=49 next_epoch=50
+EPOCH START zero_based=50
+18 Nov 16:52    INFO  epoch 50 training [time: 2660.59s, train loss: 4186.6230]
+RECOVERY SAVED completed_epoch=50 next_epoch=51
+EPOCH START zero_based=51
+18 Nov 17:32    INFO  epoch 51 training [time: 2374.56s, train loss: 4184.8919]
+RECOVERY SAVED completed_epoch=51 next_epoch=52
+EPOCH START zero_based=52
+18 Nov 18:12    INFO  epoch 52 training [time: 2383.17s, train loss: 4182.0408]
+RECOVERY SAVED completed_epoch=52 next_epoch=53
+EPOCH START zero_based=53
+18 Nov 18:52    INFO  epoch 53 training [time: 2402.27s, train loss: 4179.8452]
+RECOVERY SAVED completed_epoch=53 next_epoch=54
+EPOCH START zero_based=54
+18 Nov 19:36    INFO  epoch 54 training [time: 2646.09s, train loss: 4178.3315]
+18 Nov 19:37    INFO  epoch 54 evaluating [time: 80.68s, valid_score: 0.053900]
+18 Nov 19:37    INFO  valid result: 
+ndcg@20 : 0.0539
+18 Nov 19:37    INFO  Saving current: /workspace/cds_G_retry/runs/uniform_prune-5pct-SASRec-s1/recbole_ckpt/SASRec-resumed-best.pth
+RECOVERY SAVED completed_epoch=54 next_epoch=55
+EPOCH START zero_based=55
+18 Nov 20:22    INFO  epoch 55 training [time: 2679.20s, train loss: 4175.1645]
+RECOVERY SAVED completed_epoch=55 next_epoch=56
+EPOCH START zero_based=56
+18 Nov 21:09    INFO  epoch 56 training [time: 2814.32s, train loss: 4172.9947]
+RECOVERY SAVED completed_epoch=56 next_epoch=57
+EPOCH START zero_based=57
+18 Nov 21:55    INFO  epoch 57 training [time: 2813.16s, train loss: 4172.0183]
+RECOVERY SAVED completed_epoch=57 next_epoch=58
+EPOCH START zero_based=58
+18 Nov 22:51    INFO  epoch 58 training [time: 3308.44s, train loss: 4170.9239]
+RECOVERY SAVED completed_epoch=58 next_epoch=59
+EPOCH START zero_based=59
+18 Nov 23:42    INFO  epoch 59 training [time: 3068.83s, train loss: 4169.0241]
+18 Nov 23:43    INFO  epoch 59 evaluating [time: 94.58s, valid_score: 0.054100]
+18 Nov 23:43    INFO  valid result: 
+ndcg@20 : 0.0541
+18 Nov 23:43    INFO  Saving current: /workspace/cds_G_retry/runs/uniform_prune-5pct-SASRec-s1/recbole_ckpt/SASRec-resumed-best.pth
+RECOVERY SAVED completed_epoch=59 next_epoch=60
+EPOCH START zero_based=60
+19 Nov 00:30    INFO  epoch 60 training [time: 2815.14s, train loss: 4166.2950]
+RECOVERY SAVED completed_epoch=60 next_epoch=61
+EPOCH START zero_based=61
+19 Nov 01:18    INFO  epoch 61 training [time: 2864.39s, train loss: 4165.5921]
+RECOVERY SAVED completed_epoch=61 next_epoch=62
+EPOCH START zero_based=62
+19 Nov 02:02    INFO  epoch 62 training [time: 2667.11s, train loss: 4163.8634]
+RECOVERY SAVED completed_epoch=62 next_epoch=63
+EPOCH START zero_based=63
+19 Nov 02:45    INFO  epoch 63 training [time: 2541.99s, train loss: 4161.4621]
+RECOVERY SAVED completed_epoch=63 next_epoch=64
+EPOCH START zero_based=64
+19 Nov 03:26    INFO  epoch 64 training [time: 2498.92s, train loss: 4159.3858]
+19 Nov 03:28    INFO  epoch 64 evaluating [time: 74.67s, valid_score: 0.054000]
+19 Nov 03:28    INFO  valid result: 
+ndcg@20 : 0.054
+RECOVERY SAVED completed_epoch=64 next_epoch=65
+EPOCH START zero_based=65
+19 Nov 04:11    INFO  epoch 65 training [time: 2601.72s, train loss: 4158.0411]
+RECOVERY SAVED completed_epoch=65 next_epoch=66
+EPOCH START zero_based=66
+19 Nov 04:53    INFO  epoch 66 training [time: 2494.62s, train loss: 4156.8753]
+RECOVERY SAVED completed_epoch=66 next_epoch=67
+EPOCH START zero_based=67
+19 Nov 05:33    INFO  epoch 67 training [time: 2406.81s, train loss: 4155.2388]
+RECOVERY SAVED completed_epoch=67 next_epoch=68
+EPOCH START zero_based=68
+19 Nov 06:14    INFO  epoch 68 training [time: 2456.47s, train loss: 4153.6493]
+RECOVERY SAVED completed_epoch=68 next_epoch=69
+EPOCH START zero_based=69
+19 Nov 06:56    INFO  epoch 69 training [time: 2513.09s, train loss: 4152.3959]
+19 Nov 06:57    INFO  epoch 69 evaluating [time: 90.84s, valid_score: 0.054100]
+19 Nov 06:57    INFO  valid result: 
+ndcg@20 : 0.0541
+19 Nov 06:57    INFO  Saving current: /workspace/cds_G_retry/runs/uniform_prune-5pct-SASRec-s1/recbole_ckpt/SASRec-resumed-best.pth
+RECOVERY SAVED completed_epoch=69 next_epoch=70
+EPOCH START zero_based=70
+19 Nov 07:40    INFO  epoch 70 training [time: 2603.29s, train loss: 4150.7544]
+RECOVERY SAVED completed_epoch=70 next_epoch=71
+EPOCH START zero_based=71
+19 Nov 08:20    INFO  epoch 71 training [time: 2386.93s, train loss: 4148.6050]
+RECOVERY SAVED completed_epoch=71 next_epoch=72
+EPOCH START zero_based=72
+19 Nov 08:59    INFO  epoch 72 training [time: 2326.54s, train loss: 4147.8976]
+RECOVERY SAVED completed_epoch=72 next_epoch=73
+EPOCH START zero_based=73
+19 Nov 09:42    INFO  epoch 73 training [time: 2568.22s, train loss: 4146.6551]
+RECOVERY SAVED completed_epoch=73 next_epoch=74
+EPOCH START zero_based=74
+19 Nov 10:24    INFO  epoch 74 training [time: 2531.09s, train loss: 4145.3657]
+19 Nov 10:25    INFO  epoch 74 evaluating [time: 82.65s, valid_score: 0.053900]
+19 Nov 10:25    INFO  valid result: 
+ndcg@20 : 0.0539
+RECOVERY SAVED completed_epoch=74 next_epoch=75
+EPOCH START zero_based=75
+19 Nov 11:07    INFO  epoch 75 training [time: 2502.45s, train loss: 4144.5537]
+RECOVERY SAVED completed_epoch=75 next_epoch=76
+EPOCH START zero_based=76
+19 Nov 11:50    INFO  epoch 76 training [time: 2544.55s, train loss: 4142.6363]
+RECOVERY SAVED completed_epoch=76 next_epoch=77
+EPOCH START zero_based=77
+19 Nov 12:30    INFO  epoch 77 training [time: 2442.37s, train loss: 4141.5633]
+RECOVERY SAVED completed_epoch=77 next_epoch=78
+EPOCH START zero_based=78
+19 Nov 13:13    INFO  epoch 78 training [time: 2541.39s, train loss: 4140.3474]
+RECOVERY SAVED completed_epoch=78 next_epoch=79
+EPOCH START zero_based=79
+19 Nov 13:55    INFO  epoch 79 training [time: 2530.75s, train loss: 4138.7813]
+19 Nov 13:56    INFO  epoch 79 evaluating [time: 81.31s, valid_score: 0.053900]
+19 Nov 13:56    INFO  valid result: 
+ndcg@20 : 0.0539
+RECOVERY SAVED completed_epoch=79 next_epoch=80
+EPOCH START zero_based=80
+19 Nov 14:38    INFO  epoch 80 training [time: 2540.59s, train loss: 4137.7365]
+RECOVERY SAVED completed_epoch=80 next_epoch=81
+EPOCH START zero_based=81
+19 Nov 15:21    INFO  epoch 81 training [time: 2529.12s, train loss: 4136.1646]
+RECOVERY SAVED completed_epoch=81 next_epoch=82
+EPOCH START zero_based=82
+19 Nov 16:07    INFO  epoch 82 training [time: 2752.70s, train loss: 4135.4568]
+RECOVERY SAVED completed_epoch=82 next_epoch=83
+EPOCH START zero_based=83
+19 Nov 16:50    INFO  epoch 83 training [time: 2635.43s, train loss: 4133.0168]
+RECOVERY SAVED completed_epoch=83 next_epoch=84
+EPOCH START zero_based=84
+19 Nov 17:44    INFO  epoch 84 training [time: 3206.12s, train loss: 4133.9403]
+19 Nov 17:46    INFO  epoch 84 evaluating [time: 103.01s, valid_score: 0.053800]
+19 Nov 17:46    INFO  valid result: 
+ndcg@20 : 0.0538
+RECOVERY SAVED completed_epoch=84 next_epoch=85
+EPOCH START zero_based=85
+19 Nov 18:46    INFO  epoch 85 training [time: 3620.01s, train loss: 4132.0071]
+RECOVERY SAVED completed_epoch=85 next_epoch=86
+EPOCH START zero_based=86
+19 Nov 19:42    INFO  epoch 86 training [time: 3377.69s, train loss: 4131.2041]
+RECOVERY SAVED completed_epoch=86 next_epoch=87
+EPOCH START zero_based=87
+19 Nov 20:32    INFO  epoch 87 training [time: 3017.55s, train loss: 4129.8900]
+RECOVERY SAVED completed_epoch=87 next_epoch=88
+EPOCH START zero_based=88
+19 Nov 21:18    INFO  epoch 88 training [time: 2702.02s, train loss: 4128.7467]
+RECOVERY SAVED completed_epoch=88 next_epoch=89
+EPOCH START zero_based=89
+19 Nov 22:03    INFO  epoch 89 training [time: 2707.09s, train loss: 4126.9979]
+19 Nov 22:04    INFO  epoch 89 evaluating [time: 88.73s, valid_score: 0.054200]
+19 Nov 22:04    INFO  valid result: 
+ndcg@20 : 0.0542
+19 Nov 22:04    INFO  Saving current: /workspace/cds_G_retry/runs/uniform_prune-5pct-SASRec-s1/recbole_ckpt/SASRec-resumed-best.pth
+RECOVERY SAVED completed_epoch=89 next_epoch=90
+EPOCH START zero_based=90
+19 Nov 22:52    INFO  epoch 90 training [time: 2853.51s, train loss: 4125.7711]
+RECOVERY SAVED completed_epoch=90 next_epoch=91
+EPOCH START zero_based=91
+19 Nov 23:41    INFO  epoch 91 training [time: 2983.29s, train loss: 4125.8789]
+RECOVERY SAVED completed_epoch=91 next_epoch=92
+EPOCH START zero_based=92
+20 Nov 00:25    INFO  epoch 92 training [time: 2641.57s, train loss: 4124.2179]
+RECOVERY SAVED completed_epoch=92 next_epoch=93
+EPOCH START zero_based=93
+20 Nov 01:08    INFO  epoch 93 training [time: 2577.63s, train loss: 4122.5944]
+RECOVERY SAVED completed_epoch=93 next_epoch=94
+EPOCH START zero_based=94
+20 Nov 01:52    INFO  epoch 94 training [time: 2635.79s, train loss: 4122.9207]
+20 Nov 01:54    INFO  epoch 94 evaluating [time: 89.67s, valid_score: 0.054100]
+20 Nov 01:54    INFO  valid result: 
+ndcg@20 : 0.0541
+RECOVERY SAVED completed_epoch=94 next_epoch=95
+EPOCH START zero_based=95
+20 Nov 02:36    INFO  epoch 95 training [time: 2509.27s, train loss: 4121.9775]
+RECOVERY SAVED completed_epoch=95 next_epoch=96
+EPOCH START zero_based=96
+20 Nov 03:21    INFO  epoch 96 training [time: 2716.41s, train loss: 4122.0429]
+RECOVERY SAVED completed_epoch=96 next_epoch=97
+EPOCH START zero_based=97
+20 Nov 04:02    INFO  epoch 97 training [time: 2471.59s, train loss: 4120.5904]
+RECOVERY SAVED completed_epoch=97 next_epoch=98
+EPOCH START zero_based=98
+20 Nov 04:46    INFO  epoch 98 training [time: 2608.96s, train loss: 4117.6346]
+RECOVERY SAVED completed_epoch=98 next_epoch=99
+EPOCH START zero_based=99
+20 Nov 05:30    INFO  epoch 99 training [time: 2677.68s, train loss: 4117.1821]
+20 Nov 05:32    INFO  epoch 99 evaluating [time: 79.96s, valid_score: 0.054100]
+20 Nov 05:32    INFO  valid result: 
+ndcg@20 : 0.0541
+RECOVERY SAVED completed_epoch=99 next_epoch=100
+EPOCH START zero_based=100
+20 Nov 06:15    INFO  epoch 100 training [time: 2617.73s, train loss: 4116.3123]
+RECOVERY SAVED completed_epoch=100 next_epoch=101
+EPOCH START zero_based=101
+20 Nov 07:00    INFO  epoch 101 training [time: 2675.49s, train loss: 4116.4731]
+RECOVERY SAVED completed_epoch=101 next_epoch=102
+EPOCH START zero_based=102
+20 Nov 08:12    INFO  epoch 102 training [time: 4322.12s, train loss: 4115.3429]
+RECOVERY SAVED completed_epoch=102 next_epoch=103
+EPOCH START zero_based=103
+20 Nov 09:31    INFO  epoch 103 training [time: 4728.75s, train loss: 4114.8860]
+RECOVERY SAVED completed_epoch=103 next_epoch=104
+EPOCH START zero_based=104
+20 Nov 10:56    INFO  epoch 104 training [time: 5151.09s, train loss: 4113.8606]
+20 Nov 10:59    INFO  epoch 104 evaluating [time: 140.52s, valid_score: 0.054100]
+20 Nov 10:59    INFO  valid result: 
+ndcg@20 : 0.0541
+RECOVERY SAVED completed_epoch=104 next_epoch=105
+EPOCH START zero_based=105
+20 Nov 12:25    INFO  epoch 105 training [time: 5161.89s, train loss: 4112.9067]
+RECOVERY SAVED completed_epoch=105 next_epoch=106
+EPOCH START zero_based=106
+20 Nov 13:50    INFO  epoch 106 training [time: 5088.82s, train loss: 4111.4731]
+RECOVERY SAVED completed_epoch=106 next_epoch=107
+EPOCH START zero_based=107
+20 Nov 15:04    INFO  epoch 107 training [time: 4435.64s, train loss: 4110.5437]
+RECOVERY SAVED completed_epoch=107 next_epoch=108
+EPOCH START zero_based=108
+20 Nov 15:46    INFO  epoch 108 training [time: 2537.20s, train loss: 4110.1026]
+RECOVERY SAVED completed_epoch=108 next_epoch=109
+EPOCH START zero_based=109
+20 Nov 16:27    INFO  epoch 109 training [time: 2487.37s, train loss: 4109.5647]
+20 Nov 16:29    INFO  epoch 109 evaluating [time: 74.67s, valid_score: 0.054300]
+20 Nov 16:29    INFO  valid result: 
+ndcg@20 : 0.0543
+20 Nov 16:29    INFO  Saving current: /workspace/cds_G_retry/runs/uniform_prune-5pct-SASRec-s1/recbole_ckpt/SASRec-resumed-best.pth
+RECOVERY SAVED completed_epoch=109 next_epoch=110
+EPOCH START zero_based=110
+20 Nov 17:09    INFO  epoch 110 training [time: 2402.84s, train loss: 4108.2783]
+RECOVERY SAVED completed_epoch=110 next_epoch=111
+EPOCH START zero_based=111
+20 Nov 17:48    INFO  epoch 111 training [time: 2387.35s, train loss: 4108.4532]
+RECOVERY SAVED completed_epoch=111 next_epoch=112
+EPOCH START zero_based=112
+20 Nov 18:30    INFO  epoch 112 training [time: 2476.75s, train loss: 4106.6779]
+RECOVERY SAVED completed_epoch=112 next_epoch=113
+EPOCH START zero_based=113
+20 Nov 19:12    INFO  epoch 113 training [time: 2524.80s, train loss: 4106.6012]
+RECOVERY SAVED completed_epoch=113 next_epoch=114
+EPOCH START zero_based=114
+20 Nov 19:51    INFO  epoch 114 training [time: 2341.25s, train loss: 4106.0627]
+20 Nov 19:52    INFO  epoch 114 evaluating [time: 68.77s, valid_score: 0.054400]
+20 Nov 19:52    INFO  valid result: 
+ndcg@20 : 0.0544
+20 Nov 19:52    INFO  Saving current: /workspace/cds_G_retry/runs/uniform_prune-5pct-SASRec-s1/recbole_ckpt/SASRec-resumed-best.pth
+RECOVERY SAVED completed_epoch=114 next_epoch=115
+EPOCH START zero_based=115
+20 Nov 20:32    INFO  epoch 115 training [time: 2432.06s, train loss: 4104.8326]
+RECOVERY SAVED completed_epoch=115 next_epoch=116
+EPOCH START zero_based=116
+20 Nov 21:11    INFO  epoch 116 training [time: 2303.24s, train loss: 4102.2167]
+RECOVERY SAVED completed_epoch=116 next_epoch=117
+EPOCH START zero_based=117
+20 Nov 21:51    INFO  epoch 117 training [time: 2399.66s, train loss: 4103.0484]
+RECOVERY SAVED completed_epoch=117 next_epoch=118
+EPOCH START zero_based=118
+20 Nov 22:30    INFO  epoch 118 training [time: 2336.32s, train loss: 4102.7804]
+RECOVERY SAVED completed_epoch=118 next_epoch=119
+EPOCH START zero_based=119
+20 Nov 23:14    INFO  epoch 119 training [time: 2653.52s, train loss: 4102.9235]
+20 Nov 23:15    INFO  epoch 119 evaluating [time: 77.49s, valid_score: 0.054600]
+20 Nov 23:15    INFO  valid result: 
+ndcg@20 : 0.0546
+20 Nov 23:15    INFO  Saving current: /workspace/cds_G_retry/runs/uniform_prune-5pct-SASRec-s1/recbole_ckpt/SASRec-resumed-best.pth
+RECOVERY SAVED completed_epoch=119 next_epoch=120
+EPOCH START zero_based=120
+20 Nov 23:57    INFO  epoch 120 training [time: 2505.74s, train loss: 4100.7435]
+RECOVERY SAVED completed_epoch=120 next_epoch=121
+EPOCH START zero_based=121
+21 Nov 00:38    INFO  epoch 121 training [time: 2451.34s, train loss: 4100.3904]
+RECOVERY SAVED completed_epoch=121 next_epoch=122
+EPOCH START zero_based=122
+21 Nov 01:24    INFO  epoch 122 training [time: 2785.78s, train loss: 4099.4249]
+RECOVERY SAVED completed_epoch=122 next_epoch=123
+EPOCH START zero_based=123
+21 Nov 02:19    INFO  epoch 123 training [time: 3274.01s, train loss: 4098.1891]
+RECOVERY SAVED completed_epoch=123 next_epoch=124
+EPOCH START zero_based=124
+21 Nov 03:01    INFO  epoch 124 training [time: 2504.64s, train loss: 4097.8699]
+21 Nov 03:02    INFO  epoch 124 evaluating [time: 72.38s, valid_score: 0.054200]
+21 Nov 03:02    INFO  valid result: 
+ndcg@20 : 0.0542
+RECOVERY SAVED completed_epoch=124 next_epoch=125
+EPOCH START zero_based=125
+21 Nov 03:41    INFO  epoch 125 training [time: 2331.25s, train loss: 4097.3289]
+RECOVERY SAVED completed_epoch=125 next_epoch=126
+EPOCH START zero_based=126
+21 Nov 04:28    INFO  epoch 126 training [time: 2839.21s, train loss: 4097.1537]
+RECOVERY SAVED completed_epoch=126 next_epoch=127
+EPOCH START zero_based=127
+21 Nov 05:05    INFO  epoch 127 training [time: 2242.64s, train loss: 4097.6395]
+RECOVERY SAVED completed_epoch=127 next_epoch=128
+EPOCH START zero_based=128
+21 Nov 05:44    INFO  epoch 128 training [time: 2304.90s, train loss: 4096.2845]
+RECOVERY SAVED completed_epoch=128 next_epoch=129
+EPOCH START zero_based=129
+21 Nov 06:24    INFO  epoch 129 training [time: 2378.80s, train loss: 4095.3339]
+21 Nov 06:25    INFO  epoch 129 evaluating [time: 71.13s, valid_score: 0.054400]
+21 Nov 06:25    INFO  valid result: 
+ndcg@20 : 0.0544
+RECOVERY SAVED completed_epoch=129 next_epoch=130
+EPOCH START zero_based=130
+21 Nov 07:02    INFO  epoch 130 training [time: 2259.85s, train loss: 4093.3053]
+RECOVERY SAVED completed_epoch=130 next_epoch=131
+EPOCH START zero_based=131
+21 Nov 07:40    INFO  epoch 131 training [time: 2231.96s, train loss: 4093.7158]
+RECOVERY SAVED completed_epoch=131 next_epoch=132
+EPOCH START zero_based=132
+21 Nov 08:19    INFO  epoch 132 training [time: 2374.72s, train loss: 4092.0266]
+RECOVERY SAVED completed_epoch=132 next_epoch=133
+EPOCH START zero_based=133
+21 Nov 08:56    INFO  epoch 133 training [time: 2195.75s, train loss: 4091.9759]
+RECOVERY SAVED completed_epoch=133 next_epoch=134
+EPOCH START zero_based=134
+21 Nov 09:32    INFO  epoch 134 training [time: 2179.69s, train loss: 4091.2928]
+21 Nov 09:33    INFO  epoch 134 evaluating [time: 57.22s, valid_score: 0.054600]
+21 Nov 09:33    INFO  valid result: 
+ndcg@20 : 0.0546
+21 Nov 09:33    INFO  Saving current: /workspace/cds_G_retry/runs/uniform_prune-5pct-SASRec-s1/recbole_ckpt/SASRec-resumed-best.pth
+RECOVERY SAVED completed_epoch=134 next_epoch=135
+EPOCH START zero_based=135
+21 Nov 10:09    INFO  epoch 135 training [time: 2136.30s, train loss: 4090.6182]
+RECOVERY SAVED completed_epoch=135 next_epoch=136
+EPOCH START zero_based=136
+21 Nov 10:47    INFO  epoch 136 training [time: 2279.21s, train loss: 4090.0747]
+RECOVERY SAVED completed_epoch=136 next_epoch=137
+EPOCH START zero_based=137
+21 Nov 11:23    INFO  epoch 137 training [time: 2179.35s, train loss: 4090.2496]
+RECOVERY SAVED completed_epoch=137 next_epoch=138
+EPOCH START zero_based=138
+21 Nov 12:00    INFO  epoch 138 training [time: 2250.71s, train loss: 4087.5360]
+RECOVERY SAVED completed_epoch=138 next_epoch=139
+EPOCH START zero_based=139
+21 Nov 12:35    INFO  epoch 139 training [time: 2099.93s, train loss: 4088.5530]
+21 Nov 12:36    INFO  epoch 139 evaluating [time: 59.40s, valid_score: 0.054200]
+21 Nov 12:36    INFO  valid result: 
+ndcg@20 : 0.0542
+RECOVERY SAVED completed_epoch=139 next_epoch=140
+EPOCH START zero_based=140
+21 Nov 13:11    INFO  epoch 140 training [time: 2054.62s, train loss: 4086.6164]
+RECOVERY SAVED completed_epoch=140 next_epoch=141
+EPOCH START zero_based=141
+21 Nov 13:53    INFO  epoch 141 training [time: 2535.57s, train loss: 4087.5333]
+RECOVERY SAVED completed_epoch=141 next_epoch=142
+EPOCH START zero_based=142
+21 Nov 14:32    INFO  epoch 142 training [time: 2364.78s, train loss: 4086.0180]
+RECOVERY SAVED completed_epoch=142 next_epoch=143
+EPOCH START zero_based=143
+21 Nov 15:11    INFO  epoch 143 training [time: 2320.22s, train loss: 4085.4834]
+RECOVERY SAVED completed_epoch=143 next_epoch=144
+EPOCH START zero_based=144
+21 Nov 15:47    INFO  epoch 144 training [time: 2160.79s, train loss: 4085.7048]
+21 Nov 15:48    INFO  epoch 144 evaluating [time: 68.31s, valid_score: 0.054500]
+21 Nov 15:48    INFO  valid result: 
+ndcg@20 : 0.0545
+RECOVERY SAVED completed_epoch=144 next_epoch=145
+EPOCH START zero_based=145
+21 Nov 16:25    INFO  epoch 145 training [time: 2234.80s, train loss: 4083.9154]
+RECOVERY SAVED completed_epoch=145 next_epoch=146
+EPOCH START zero_based=146
+21 Nov 17:02    INFO  epoch 146 training [time: 2177.28s, train loss: 4084.1431]
+RECOVERY SAVED completed_epoch=146 next_epoch=147
+EPOCH START zero_based=147
+21 Nov 17:37    INFO  epoch 147 training [time: 2134.46s, train loss: 4082.1511]
+RECOVERY SAVED completed_epoch=147 next_epoch=148
+EPOCH START zero_based=148
+21 Nov 18:11    INFO  epoch 148 training [time: 2028.92s, train loss: 4082.1677]
+RECOVERY SAVED completed_epoch=148 next_epoch=149
+EPOCH START zero_based=149
+21 Nov 18:46    INFO  epoch 149 training [time: 2071.34s, train loss: 4081.4774]
+21 Nov 18:47    INFO  epoch 149 evaluating [time: 64.46s, valid_score: 0.054200]
+21 Nov 18:47    INFO  valid result: 
+ndcg@20 : 0.0542
+RECOVERY SAVED completed_epoch=149 next_epoch=150
+EPOCH START zero_based=150
+21 Nov 19:23    INFO  epoch 150 training [time: 2161.81s, train loss: 4081.3416]
+RECOVERY SAVED completed_epoch=150 next_epoch=151
+EPOCH START zero_based=151
+21 Nov 20:00    INFO  epoch 151 training [time: 2216.98s, train loss: 4080.5311]
+RECOVERY SAVED completed_epoch=151 next_epoch=152
+EPOCH START zero_based=152
+21 Nov 20:36    INFO  epoch 152 training [time: 2153.60s, train loss: 4080.4565]
+RECOVERY SAVED completed_epoch=152 next_epoch=153
+EPOCH START zero_based=153
+21 Nov 21:12    INFO  epoch 153 training [time: 2178.45s, train loss: 4080.0578]
+RECOVERY SAVED completed_epoch=153 next_epoch=154
+EPOCH START zero_based=154
+21 Nov 21:47    INFO  epoch 154 training [time: 2121.63s, train loss: 4079.0279]
+21 Nov 21:48    INFO  epoch 154 evaluating [time: 64.07s, valid_score: 0.054100]
+21 Nov 21:48    INFO  valid result: 
+ndcg@20 : 0.0541
+RECOVERY SAVED completed_epoch=154 next_epoch=155
+EPOCH START zero_based=155
+21 Nov 22:31    INFO  epoch 155 training [time: 2551.61s, train loss: 4078.8628]
+RECOVERY SAVED completed_epoch=155 next_epoch=156
+EPOCH START zero_based=156
+21 Nov 23:12    INFO  epoch 156 training [time: 2459.84s, train loss: 4078.5154]
+RECOVERY SAVED completed_epoch=156 next_epoch=157
+EPOCH START zero_based=157
+21 Nov 23:53    INFO  epoch 157 training [time: 2447.61s, train loss: 4077.2226]
+RECOVERY SAVED completed_epoch=157 next_epoch=158
+EPOCH START zero_based=158
+22 Nov 00:32    INFO  epoch 158 training [time: 2380.06s, train loss: 4077.0859]
+RECOVERY SAVED completed_epoch=158 next_epoch=159
+EPOCH START zero_based=159
+22 Nov 01:16    INFO  epoch 159 training [time: 2638.02s, train loss: 4077.1640]
+22 Nov 01:17    INFO  epoch 159 evaluating [time: 68.73s, valid_score: 0.054400]
+22 Nov 01:17    INFO  valid result: 
+ndcg@20 : 0.0544
+22 Nov 01:17    INFO  Finished training, best eval result in epoch 134
+RECOVERY SAVED completed_epoch=159 next_epoch=160
+restored the best validation epoch (134) from SASRec-resumed-best.pth
+top-50 lists for 123876 users -> /workspace/cds_G_retry/runs/uniform_prune-5pct-SASRec-s1/topk.csv
+best validation NDCG@20: 0.0546

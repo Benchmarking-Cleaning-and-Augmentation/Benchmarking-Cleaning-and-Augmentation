@@ -1,0 +1,25 @@
+{
+  "verified": true,
+  "seed": 1,
+  "backbone": "SASRec",
+  "method": "uniform_prune",
+  "best_epoch_zero_based": 134,
+  "best_epoch_ordinal": 135,
+  "topk_users": 123876,
+  "topk_rows": 6193800,
+  "input_hashes_verified": true,
+  "edited_hash_verified": true,
+  "final_test_exit_code": 0,
+  "assets": [
+    {
+      "file": "SASRec-s1-best.pth",
+      "bytes": 69925415,
+      "sha256": "66d996e18fe62725337f41d04a40fae64152d74a3c5f564fdb1973a24492d254"
+    },
+    {
+      "file": "SASRec-s1-topk.csv.gz",
+      "bytes": 59955778,
+      "sha256": "47265ee058f9c1908446dde96456162127bc91273a7ec858b25d423f2336384a"
+    }
+  ]
+}

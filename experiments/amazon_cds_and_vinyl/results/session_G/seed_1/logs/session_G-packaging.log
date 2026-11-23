@@ -1,0 +1,18 @@
+{
+  "session_directory": "/workspace/experiments/amazon_cds_and_vinyl/results/session_G",
+  "state": "training",
+  "completed_backbones": 0,
+  "weights_json_entries": 0,
+  "archive": "/workspace/downloads/session_G/session_G_results.zip",
+  "archive_bytes": 156488,
+  "separate_downloads": [
+    {
+      "backbone": "SASRec",
+      "checkpoint": "SASRec-provisional-b472d39d1aa3.pth",
+      "bytes": 69925415,
+      "sha256": "b472d39d1aa31b6a281fefe1113621514f850344c78887e3681ee92282732769",
+      "local_path": "/workspace/downloads/session_G/SASRec-provisional-b472d39d1aa3.pth",
+      "role": "provisional_best_validation_weights_NOT_used_for_top50"
+    }
+  ]
+}

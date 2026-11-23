@@ -1,0 +1,7 @@
+{
+  "recorded_completed_training_seconds_including_recomputed_epochs": 447350.88,
+  "recorded_validation_seconds": 2575.86,
+  "recorded_active_seconds_lower_bound": 449926.74,
+  "wall_seconds_including_interruptions": 497649.78497,
+  "note": "Completed logged epochs and validation only; partial interrupted/current epochs and preprocessing/export/evaluation overhead excluded from active lower bound."
+}

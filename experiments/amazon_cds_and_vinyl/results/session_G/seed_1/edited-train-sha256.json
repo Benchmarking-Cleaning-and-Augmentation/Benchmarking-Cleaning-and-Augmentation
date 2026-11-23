@@ -1,0 +1,12 @@
+{
+  "SASRec": {
+    "file": "train_edited.csv",
+    "local_path": "/workspace/cds_G_retry/runs/uniform_prune-5pct-SASRec-s1/train_edited.csv",
+    "bytes": 71835496,
+    "sha256": "39be43a7c2712902718fe62278e8f9401a3e840eaec13e3cc53ffdb2bcf5bebf",
+    "n_train_before": 1305012,
+    "n_train_after": 1239761,
+    "budget_requested": 65251,
+    "n_edits_actual": 65251
+  }
+}

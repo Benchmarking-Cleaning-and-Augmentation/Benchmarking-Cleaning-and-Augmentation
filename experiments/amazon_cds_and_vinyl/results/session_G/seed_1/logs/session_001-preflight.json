@@ -1,0 +1,31 @@
+{
+  "source_checkpoint": "/workspace/cds_G_retry/recovery/session_001/source-best.pth",
+  "source_checkpoint_sha256": "24fe0ece963e260e61a569ac88946802e01a33799ad06486549c8baf6affbd3e",
+  "source_epoch_zero_based": 9,
+  "resume_epoch_zero_based": 10,
+  "best_valid_score": 0.0489,
+  "train_edited_sha256": "39be43a7c2712902718fe62278e8f9401a3e840eaec13e3cc53ffdb2bcf5bebf",
+  "atomic_sha256": {
+    "bench.train.inter": "70f024bceabc626c0dcb1e3c21e561372d9f74959e4dfc38880c30bc5a01a973",
+    "bench.valid.inter": "d7e5ba4a998695ecbcbd90988a07b9f534bf5fb80b68c3f0e5a98265aa101b1f",
+    "bench.test.inter": "29a3d8c76fd1adf3fa1bef72709010a4aa017d9b7fe4a98e71791256d79484aa"
+  },
+  "training_settings": {
+    "model": "SASRec",
+    "seed": 1,
+    "epochs": 300,
+    "eval_step": 5,
+    "stopping_step": 4,
+    "train_batch_size": 2048,
+    "eval_batch_size": 4096,
+    "valid_metric": "NDCG@20",
+    "topk": [
+      20
+    ],
+    "learning_rate": 0.001,
+    "MAX_ITEM_LIST_LENGTH": 50
+  },
+  "rng_limitation": "Original best checkpoint omitted RNG state. Native resume restores model/optimizer/epoch/early-stopping state, but does not reproduce the uninterrupted stochastic trajectory. Future recovery checkpoints include Python, NumPy, Torch and dataloader RNG states.",
+  "backbone_source_sha256": "246b6c64c6e8776ea76b25e9d1f22984c6e124ce62f0eb3aaeee2fcbb9011622",
+  "resume_wrapper_sha256": "61c6e14d7ed698283ff73819404d1c7e525fd91248ecb06f2b1149a7f475a2f3"
+}

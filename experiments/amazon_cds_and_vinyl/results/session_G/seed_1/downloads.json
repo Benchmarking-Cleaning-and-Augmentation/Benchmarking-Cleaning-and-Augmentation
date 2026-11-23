@@ -1,0 +1,21 @@
+{
+  "publication_state": "release_assets_uploaded_and_digest_verified",
+  "assets": [
+    {
+      "file": "SASRec-s1-best.pth",
+      "bytes": 69925415,
+      "sha256": "66d996e18fe62725337f41d04a40fae64152d74a3c5f564fdb1973a24492d254",
+      "url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/untagged-460b3ce646ddd09364ab/SASRec-s1-best.pth"
+    },
+    {
+      "file": "SASRec-s1-topk.csv.gz",
+      "bytes": 59955778,
+      "sha256": "47265ee058f9c1908446dde96456162127bc91273a7ec858b25d423f2336384a",
+      "url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/untagged-460b3ce646ddd09364ab/SASRec-s1-topk.csv.gz"
+    }
+  ],
+  "topk_uncompressed_sha256": "84fcc0ed510dd0fd86e2047fa47e2f294b17b700e0b23eed20d87bf3a2638e67",
+  "topk_users": 123876,
+  "topk_rows": 6193800,
+  "release_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/cds-uniform-prune-session-G-seed-1"
+}

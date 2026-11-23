@@ -1,0 +1,24 @@
+{
+  "validation_problems": [],
+  "sequence_rows": {
+    "train": 1115891,
+    "valid": 123870,
+    "test": 123876
+  },
+  "test_users": 123876,
+  "recovered_test_users": [
+    "AE43UBBPOCMDNLBGKAL3JVWWITKA",
+    "AEMP4UMKGERYHC5F25MNOB3MRECA",
+    "AEOIEF5JLS2MEMH245CDHHH4OJFQ",
+    "AG2ROC7XWOY4SPF5ACGYJUEQLF7Q",
+    "AH57O2PU263F7JMSILN36UYVGTFQ",
+    "AHAPJKS2B4G63BGQQPPGTT2GIV5A"
+  ],
+  "train_sequences_unchanged": true,
+  "validation_sequences_unchanged": true,
+  "existing_test_sequences_unchanged": true,
+  "six_recovered_test_histories_use_valid_only": true,
+  "no_training_examples_added_from_valid": true,
+  "original_input_hashes_unchanged": true,
+  "train_edited_sha256": "39be43a7c2712902718fe62278e8f9401a3e840eaec13e3cc53ffdb2bcf5bebf"
+}
