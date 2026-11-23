@@ -1,0 +1,50 @@
+[
+  {
+    "attempt": 1,
+    "checkpoint": "SASRec-Nov-16-2026_06-09-23.pth",
+    "local_path": "/workspace/experiment_h/attempts/attempt-01/recbole_ckpt/SASRec-Nov-16-2026_06-09-23.pth",
+    "bytes": 69926178,
+    "sha256": "7be8efce9f75979ff725bc4d8a1102f17cc8a88e360a592acc93a291743ec357",
+    "checkpoint_epoch_zero_based": 19,
+    "best_valid_score": 0.0551,
+    "cur_step": 0,
+    "configuration": {
+      "model": "SASRec",
+      "seed": 1,
+      "device": "cpu",
+      "epochs": 300,
+      "eval_step": 5,
+      "stopping_step": 4,
+      "valid_metric": "NDCG@20",
+      "train_batch_size": 2048,
+      "eval_batch_size": 4096,
+      "MAX_ITEM_LIST_LENGTH": 50
+    },
+    "used_for_top50": false,
+    "status": "interrupted"
+  },
+  {
+    "attempt": 2,
+    "checkpoint": "SASRec-Nov-17-2026_01-25-30.pth",
+    "local_path": "/workspace/experiment_h/runs/repeat_add-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-17-2026_01-25-30.pth",
+    "bytes": 69926178,
+    "sha256": "c561c5b92638b6f20f088ba718df2bd9ab3e42aa5a2db65f50f1aa8ce4e75fec",
+    "checkpoint_epoch_zero_based": 14,
+    "best_valid_score": 0.0541,
+    "cur_step": 0,
+    "configuration": {
+      "model": "SASRec",
+      "seed": 1,
+      "device": "cpu",
+      "epochs": 300,
+      "eval_step": 5,
+      "stopping_step": 4,
+      "valid_metric": "NDCG@20",
+      "train_batch_size": 2048,
+      "eval_batch_size": 4096,
+      "MAX_ITEM_LIST_LENGTH": 50
+    },
+    "used_for_top50": false,
+    "status": "interrupted"
+  }
+]

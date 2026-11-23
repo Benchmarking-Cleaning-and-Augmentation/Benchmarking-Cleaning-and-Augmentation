@@ -1,0 +1,79 @@
+{
+  "session": "H",
+  "dataset": "amazon_cds_and_vinyl",
+  "observed_utc": "2026-11-20T12:26:20.044475+00:00",
+  "assigned_condition_count": 1,
+  "completed_backbones": 1,
+  "runs": {
+    "SASRec": {
+      "assignment": "H",
+      "method": "repeat_add",
+      "backbone": "SASRec",
+      "new_runs": 1,
+      "reused_runs": 0,
+      "started_utc": "2026-11-17T08:02:43.024505+00:00",
+      "runner_pid": 1274,
+      "settings": {
+        "seed": 1,
+        "device": "cpu",
+        "budget_frac": 0.05,
+        "epochs": 300,
+        "eval_step": 5,
+        "stopping_step": 4,
+        "valid_metric": "NDCG@20",
+        "topk": 50,
+        "ks": [
+          10,
+          20,
+          50
+        ],
+        "train_batch_size": 2048,
+        "eval_batch_size": 4096,
+        "max_item_list_length": 50
+      },
+      "runtime_environment": {
+        "OMP_NUM_THREADS": "4",
+        "OPENBLAS_NUM_THREADS": "4",
+        "MKL_NUM_THREADS": "4",
+        "LD_PRELOAD": "/lib/x86_64-linux-gnu/libjemalloc.so.2",
+        "MALLOC_CONF": "oversize_threshold:0,background_thread:true,dirty_decay_ms:-1,muzzy_decay_ms:-1"
+      },
+      "attempt": 3,
+      "previous_attempts": [
+        "interrupted",
+        "interrupted"
+      ],
+      "train_edited_sha256": "1b1db6bf447784297f36d6dba8bd9884ea498aa85242317ec796915ab4eae93c",
+      "state": "completed",
+      "updated_utc": "2026-11-20T12:20:21.205965+00:00",
+      "child_pid": null,
+      "command": [
+        "/workspace/experiment_h/venv/bin/python",
+        "/workspace/experiment_h/inputs/method-coserec_code_only/method_coserec/src/evaluate.py",
+        "--data",
+        "/workspace/experiment_h/inputs/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl",
+        "--run",
+        "/workspace/experiment_h/runs/repeat_add-5pct-SASRec-s1",
+        "--results",
+        "/workspace/experiment_h/results/repeat_add-5pct-SASRec-s1-test.csv",
+        "--ks",
+        "10",
+        "20",
+        "50"
+      ],
+      "log": "/workspace/experiment_h/logs/evaluation.log",
+      "last_completed_epoch": 184,
+      "final_test_csv_available": true,
+      "topk_available": true,
+      "continuation": true,
+      "resume_checkpoint": "/workspace/experiment_h/attempts/attempt-01/recbole_ckpt/SASRec-Nov-16-2026_06-09-23.pth",
+      "resume_from_epoch": 20,
+      "exit_code": 0,
+      "finished_utc": "2026-11-20T12:20:20.902710+00:00"
+    }
+  },
+  "previous_attempts": [
+    "interrupted",
+    "interrupted"
+  ]
+}

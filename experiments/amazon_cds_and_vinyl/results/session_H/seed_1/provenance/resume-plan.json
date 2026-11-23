@@ -1,0 +1,11 @@
+{
+  "source": "/workspace/experiment_h/attempts/attempt-01/recbole_ckpt/SASRec-Nov-16-2026_06-09-23.pth",
+  "sha256": "7be8efce9f75979ff725bc4d8a1102f17cc8a88e360a592acc93a291743ec357",
+  "checkpoint_epoch": 19,
+  "next_epoch": 20,
+  "optimizer_restore": true,
+  "cur_step_restore": true,
+  "rng_state_available": false,
+  "original_fixed_code_unchanged": true,
+  "latest_snapshot_frequency": "every completed epoch; after early-stopping update on validation epochs"
+}

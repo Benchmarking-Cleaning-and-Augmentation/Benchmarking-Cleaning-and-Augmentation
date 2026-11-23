@@ -1,0 +1,16 @@
+[
+  {
+    "backbone": "SASRec",
+    "checkpoint": "SASRec-Nov-16-2026_06-09-23.pth",
+    "bytes": 69926178,
+    "sha256": "7be8efce9f75979ff725bc4d8a1102f17cc8a88e360a592acc93a291743ec357",
+    "local_path": "/workspace/experiment_h/attempts/attempt-01/recbole_ckpt/SASRec-Nov-16-2026_06-09-23.pth"
+  },
+  {
+    "backbone": "SASRec",
+    "checkpoint": "SASRec-Nov-17-2026_01-25-30.pth",
+    "bytes": 69926178,
+    "sha256": "c561c5b92638b6f20f088ba718df2bd9ab3e42aa5a2db65f50f1aa8ce4e75fec",
+    "local_path": "/workspace/experiment_h/runs/repeat_add-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-17-2026_01-25-30.pth"
+  }
+]

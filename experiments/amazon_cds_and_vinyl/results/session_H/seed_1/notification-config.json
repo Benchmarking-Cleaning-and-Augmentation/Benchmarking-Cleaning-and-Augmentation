@@ -1,0 +1,13 @@
+{
+  "automation_created": true,
+  "title": "H 실험 중단 알림",
+  "automation_id": "Automation_307c0ebf8b3c81918d3b4d53fa1d460a",
+  "timing_mode": "condition_watch",
+  "frequency": "hourly",
+  "timezone": "Asia/Seoul",
+  "immediate_notification_guaranteed": false,
+  "limitation": "The external service supports hourly condition polling. Whole-runtime shutdown also stops local monitoring; notifications depend on successful access on a later scheduled check.",
+  "normal_running_notifications": false,
+  "is_enabled": false,
+  "disabled_reason": "Experiment completed; terminal notification delivered by monitor."
+}

@@ -1,0 +1,13 @@
+{
+  "source": "/workspace/experiment_h/attempts/attempt-01/recbole_ckpt/SASRec-Nov-16-2026_06-09-23.pth",
+  "source_sha256": "7be8efce9f75979ff725bc4d8a1102f17cc8a88e360a592acc93a291743ec357",
+  "checkpoint_epoch": 19,
+  "next_epoch": 20,
+  "model_restored": true,
+  "optimizer_restored": true,
+  "cur_step": 0,
+  "best_valid_score": 0.0551,
+  "rng_restored": false,
+  "rng_limitation": "Original checkpoint lacks RNG state. Seed remains 1; this is not a bitwise continuation.",
+  "fixed_source_sha256": "246b6c64c6e8776ea76b25e9d1f22984c6e124ce62f0eb3aaeee2fcbb9011622"
+}

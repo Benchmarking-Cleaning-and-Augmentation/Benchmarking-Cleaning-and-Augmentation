@@ -1,0 +1,17 @@
+{
+  "checked_utc": "2026-11-16T17:24:13.045653+00:00",
+  "assignment": "H",
+  "method": "repeat_add",
+  "backbone": "SASRec",
+  "assigned_conditions": 1,
+  "reused_completed_results": 0,
+  "training_attempts_started_total": 2,
+  "prior_attempt_state": "interrupted",
+  "reason_no_reuse": "Prior CDS attempt has only an epoch-19 checkpoint and logs through completed epoch 20; no final test CSV or topk.csv. Fixed training entry point has no resume-training flag. Restarted unchanged fixed source from seed 1.",
+  "generation_reused": true,
+  "requested_edits": 65251,
+  "actual_edits": 65251,
+  "n_train_before": 1305012,
+  "n_train_after": 1370263,
+  "unchanged_data_and_source_hashes_verified_before_restart": true
+}

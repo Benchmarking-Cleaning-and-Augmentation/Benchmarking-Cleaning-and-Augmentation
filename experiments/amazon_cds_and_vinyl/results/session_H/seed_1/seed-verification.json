@@ -1,0 +1,22 @@
+{
+  "seed": 1,
+  "verified_utc": "2026-11-23T03:54:51.836402+00:00",
+  "manifest_seed": 1,
+  "backbone_seed": 1,
+  "test_seed": 1,
+  "best_checkpoint_epoch": 159,
+  "checkpoint_seed": 1,
+  "checkpoint_model": "SASRec",
+  "checkpoint_sha256": "de02181b48723285f3ad0a707b0a5c0dd97541193c481ca30c84f8dd22c7ea97",
+  "topk_sha256": "c7097aae8c8524508a5e8380fb23e8aeaa6f37f3aa03f6bfa23c6747088499a1",
+  "test_csv_sha256": "04ec733f497c2fcd167d5aa4927d38635c484597e6902d09c3799b63113b5174",
+  "training_log_best_restore_verified": true,
+  "excluded_seed_directories": [
+    2,
+    3
+  ],
+  "sources": {
+    "run": "/workspace/experiment_h/runs/repeat_add-5pct-SASRec-s1",
+    "training_log": "/workspace/experiment_h/logs/training.log"
+  }
+}

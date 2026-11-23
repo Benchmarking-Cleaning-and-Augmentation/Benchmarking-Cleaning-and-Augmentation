@@ -1,0 +1,63 @@
+{
+  "model": "SASRec",
+  "seed": 1,
+  "device": "cpu",
+  "epochs": 300,
+  "eval_step": 5,
+  "stopping_step": 4,
+  "valid_metric": "NDCG@20",
+  "valid_metric_bigger": true,
+  "train_batch_size": 2048,
+  "eval_batch_size": 4096,
+  "learning_rate": 0.001,
+  "embedding_size": 64,
+  "hidden_size": 64,
+  "inner_size": 256,
+  "n_layers": 2,
+  "n_heads": 2,
+  "hidden_dropout_prob": 0.5,
+  "attn_dropout_prob": 0.5,
+  "loss_type": "CE",
+  "train_neg_sample_args": {
+    "distribution": "none",
+    "sample_num": "none",
+    "alpha": "none",
+    "dynamic": false,
+    "candidate_num": 0
+  },
+  "MAX_ITEM_LIST_LENGTH": 50,
+  "reproducibility": true,
+  "benchmark_filename": [
+    "train",
+    "valid",
+    "test"
+  ],
+  "eval_args": {
+    "split": {
+      "RS": [
+        0.8,
+        0.1,
+        0.1
+      ]
+    },
+    "order": "TO",
+    "group_by": "user",
+    "mode": {
+      "valid": "full",
+      "test": "full"
+    }
+  },
+  "topk": [
+    20
+  ],
+  "alias_of_item_id": [
+    "item_id_list"
+  ],
+  "load_col": {
+    "inter": [
+      "user_id",
+      "item_id_list",
+      "item_id"
+    ]
+  }
+}

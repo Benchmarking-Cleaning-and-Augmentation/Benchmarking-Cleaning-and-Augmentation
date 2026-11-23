@@ -1,0 +1,6 @@
+{
+  "status": "uploaded",
+  "release_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/cds-vinyl-H-repeat-add-SASRec-seed-1",
+  "checkpoint_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/untagged-4c9a31a518cba6cafc6c/SASRec-best-final.pth",
+  "topk_gzip_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/untagged-4c9a31a518cba6cafc6c/SASRec-topk.csv.gz"
+}

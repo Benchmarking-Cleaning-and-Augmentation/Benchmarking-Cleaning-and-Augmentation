@@ -1,0 +1,24 @@
+{
+  "method": "repeat_add",
+  "direction": "add",
+  "budget_requested": 65251,
+  "n_edits_actual": 65251,
+  "n_train_before": 1305012,
+  "n_train_after": 1370263,
+  "seed": 1,
+  "data_dir": "/workspace/experiment_h/inputs/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl",
+  "budget_frac": 0.05,
+  "train_edited_sha256": "1b1db6bf447784297f36d6dba8bd9884ea498aa85242317ec796915ab4eae93c",
+  "source_branch": "yunji",
+  "source_commit_declared": "2749d9c41892b3c949f1f69b6b93e79577bf6ec0",
+  "generation_command": [
+    "src/intervene.py",
+    "--method",
+    "repeat_add",
+    "--budget_frac",
+    "0.05",
+    "--seed",
+    "1"
+  ],
+  "original_inputs_inventory": "input_inventory.json"
+}

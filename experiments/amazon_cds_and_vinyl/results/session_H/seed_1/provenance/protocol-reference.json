@@ -1,0 +1,14 @@
+{
+  "reference": "youngmin_protocol_only.zip",
+  "assigned_shard": "H",
+  "method": "repeat_add",
+  "backbone": "SASRec",
+  "training_settings_preserved": true,
+  "exception_authorized_by_latest_user_instruction": "Protocol default restarts incomplete training from scratch; user explicitly requested continuing the interrupted checkpoint. Separate adapter restores checkpoint; no supplied source files changed.",
+  "source_sha256": {
+    "README.md": "2dff465a0af58a172a378705f6b70505913e53ff50c3980ae4fa80c40695300a",
+    "run_experiments.py": "c75b682661aceae520d6e8d334f697f017e6fb0675142228b185286d4018e496",
+    "sources.json": "e547cc006ff97956b72efcf36ff1e9ac521a7a9ff1ddf12193b2b4b9259d473b",
+    "apply_methods.py": "0308f8657988c4150ef89b89907cc3a3733cf60ad5072863c8cc5a80df30fbab"
+  }
+}
