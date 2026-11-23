@@ -38,6 +38,6 @@ manifests/는 백본별 manifest, logs/attempt-03-resumed/는 실제 현재 로�
 
 ## GitHub 업로드 상태
 
-[Release](https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/cds-vinyl-H-repeat-add-SASRec-seed-1) · [최적 가중치](https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/untagged-4c9a31a518cba6cafc6c/SASRec-best-final.pth) · [Top-50 CSV 압축본](https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/untagged-4c9a31a518cba6cafc6c/SASRec-topk.csv.gz)
+[Release](https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/cds-vinyl-H-repeat-add-SASRec-seed-1) · [최적 가중치](https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/cds-vinyl-H-repeat-add-SASRec-seed-1/SASRec-best-final.pth) · [Top-50 CSV 압축본](https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/cds-vinyl-H-repeat-add-SASRec-seed-1/SASRec-topk.csv.gz)
 
 Release 첨부파일의 크기·SHA-256을 로컬 검증본과 대조했습니다.

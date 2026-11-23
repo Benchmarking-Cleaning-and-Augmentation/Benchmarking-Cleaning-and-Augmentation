@@ -1,7 +1,7 @@
 [
   {
     "backbone": "SASRec",
-    "checkpoint": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/untagged-4c9a31a518cba6cafc6c/SASRec-best-final.pth",
+    "checkpoint": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/cds-vinyl-H-repeat-add-SASRec-seed-1/SASRec-best-final.pth",
     "bytes": 69923894,
     "sha256": "de02181b48723285f3ad0a707b0a5c0dd97541193c481ca30c84f8dd22c7ea97",
     "local_path": "/workspace/experiment_h/runs/repeat_add-5pct-SASRec-s1/recbole_ckpt/best-resumed.pth"
