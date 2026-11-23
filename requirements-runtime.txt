@@ -1,0 +1,47 @@
+# What RecBole 1.2.1 actually imports on this project's code path, installed
+# separately because its own pins cannot be resolved (see requirements.txt).
+#
+#   pip install -r requirements-runtime.txt
+#
+# This list was measured, not copied from RecBole's setup.py. The method: import
+# the exact entry points src/run_backbone.py uses, then read back which
+# third-party top-level modules ended up in sys.modules. Several packages
+# RecBole declares turned out never to be imported on this path:
+#
+#   ray             only recbole/quick_start/quick_start.py, which we never call.
+#                   This is also the package whose pin makes plain
+#                   `pip install recbole==1.2.1` fail, so installing it to
+#                   satisfy a dependency that does not exist is the worst of
+#                   both worlds.
+#   hyperopt        imported inside functions in trainer/hyper_tuning.py, and
+#                   only for a hyperparameter search this project never runs.
+#   thop            only used by get_flops, called only from quick_start.py.
+#   plotly          only hyper_tuning.py's plotting.
+#   kmeans_pytorch  only the LDiffRec model, which is not one of our backbones.
+#   tabulate        no caller anywhere in recbole 1.2.1.
+
+# Deliberately NOT pinned below 2. RecBole 1.2.1 predates NumPy 2, but the rest
+# of a modern environment (torch, scipy, sklearn, and on Colab jax) is built for
+# NumPy 2, and pinning below it breaks those instead. src/_compat.py restores
+# the aliases RecBole still expects.
+numpy>=2.0
+
+# Verified on pandas 2.x and 3.x. src/_compat.py replaces the three RecBole
+# methods that rely on Series.agg, whose meaning changed between versions and
+# which break (one loudly, two silently) on the sequential path SASRec uses.
+pandas>=2.0
+
+scipy>=1.10
+scikit-learn>=1.2
+torch
+tqdm>=4.65
+pyyaml>=6.0
+
+# Imported at module load: recbole.utils.logger needs both, and
+# Trainer.__init__ calls get_tensorboard.
+colorlog
+colorama
+tensorboard>=2.13
+texttable
+
+pytest>=7.4
