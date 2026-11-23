@@ -1,0 +1,319 @@
+Mon 16 Nov 2026 05:59:35 INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'uniform', 'sample_num': 1, 'alpha': 1.0, 'dynamic': False, 'candidate_num': 0}]
+Mon 16 Nov 2026 05:59:35 INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+Mon 16 Nov 2026 06:00:18 INFO  epoch 0 training [time: 41.70s, train loss: 458.5754]
+Mon 16 Nov 2026 06:01:05 INFO  epoch 1 training [time: 47.79s, train loss: 374.5026]
+Mon 16 Nov 2026 06:01:46 INFO  epoch 2 training [time: 40.55s, train loss: 275.7559]
+Mon 16 Nov 2026 06:02:26 INFO  epoch 3 training [time: 39.82s, train loss: 211.9739]
+Mon 16 Nov 2026 06:03:11 INFO  epoch 4 training [time: 44.76s, train loss: 168.9834]
+Mon 16 Nov 2026 06:11:43 INFO  epoch 4 evaluating [time: 512.82s, valid_score: 0.016000]
+Mon 16 Nov 2026 06:11:43 INFO  valid result: 
+ndcg@20 : 0.016
+Mon 16 Nov 2026 06:11:44 INFO  Saving current: /workspace/repeat_add_D/runs/repeat_add-5pct-BPR-s1/recbole_ckpt/BPR-Nov-16-2026_05-59-35.pth
+Mon 16 Nov 2026 06:12:24 INFO  epoch 5 training [time: 39.62s, train loss: 138.4777]
+Mon 16 Nov 2026 06:13:02 INFO  epoch 6 training [time: 38.01s, train loss: 115.5147]
+Mon 16 Nov 2026 06:13:46 INFO  epoch 7 training [time: 43.94s, train loss: 97.5600]
+Mon 16 Nov 2026 06:14:23 INFO  epoch 8 training [time: 37.48s, train loss: 83.4774]
+Mon 16 Nov 2026 06:15:13 INFO  epoch 9 training [time: 50.16s, train loss: 71.9397]
+Mon 16 Nov 2026 06:21:54 INFO  epoch 9 evaluating [time: 400.60s, valid_score: 0.020500]
+Mon 16 Nov 2026 06:21:54 INFO  valid result: 
+ndcg@20 : 0.0205
+Mon 16 Nov 2026 06:21:54 INFO  Saving current: /workspace/repeat_add_D/runs/repeat_add-5pct-BPR-s1/recbole_ckpt/BPR-Nov-16-2026_05-59-35.pth
+Mon 16 Nov 2026 06:22:34 INFO  epoch 10 training [time: 39.67s, train loss: 62.4852]
+Mon 16 Nov 2026 06:23:14 INFO  epoch 11 training [time: 40.65s, train loss: 54.7602]
+Mon 16 Nov 2026 06:24:00 INFO  epoch 12 training [time: 45.43s, train loss: 48.5281]
+Mon 16 Nov 2026 06:24:36 INFO  epoch 13 training [time: 35.78s, train loss: 42.6343]
+Mon 16 Nov 2026 06:25:15 INFO  epoch 14 training [time: 39.22s, train loss: 38.2275]
+Mon 16 Nov 2026 06:31:05 INFO  epoch 14 evaluating [time: 350.52s, valid_score: 0.023600]
+Mon 16 Nov 2026 06:31:05 INFO  valid result: 
+ndcg@20 : 0.0236
+Mon 16 Nov 2026 06:31:06 INFO  Saving current: /workspace/repeat_add_D/runs/repeat_add-5pct-BPR-s1/recbole_ckpt/BPR-Nov-16-2026_05-59-35.pth
+Mon 16 Nov 2026 06:31:41 INFO  epoch 15 training [time: 35.52s, train loss: 34.3427]
+Mon 16 Nov 2026 06:32:17 INFO  epoch 16 training [time: 36.21s, train loss: 30.9519]
+Mon 16 Nov 2026 06:32:53 INFO  epoch 17 training [time: 35.75s, train loss: 28.2136]
+Mon 16 Nov 2026 06:33:35 INFO  epoch 18 training [time: 41.65s, train loss: 25.6346]
+Mon 16 Nov 2026 06:34:10 INFO  epoch 19 training [time: 35.50s, train loss: 23.5050]
+Mon 16 Nov 2026 06:39:54 INFO  epoch 19 evaluating [time: 344.17s, valid_score: 0.025900]
+Mon 16 Nov 2026 06:39:54 INFO  valid result: 
+ndcg@20 : 0.0259
+Mon 16 Nov 2026 06:39:55 INFO  Saving current: /workspace/repeat_add_D/runs/repeat_add-5pct-BPR-s1/recbole_ckpt/BPR-Nov-16-2026_05-59-35.pth
+Mon 16 Nov 2026 06:40:31 INFO  epoch 20 training [time: 36.31s, train loss: 21.6285]
+Mon 16 Nov 2026 06:41:06 INFO  epoch 21 training [time: 34.87s, train loss: 20.0202]
+Mon 16 Nov 2026 06:41:40 INFO  epoch 22 training [time: 34.00s, train loss: 18.4307]
+Mon 16 Nov 2026 06:42:15 INFO  epoch 23 training [time: 34.86s, train loss: 17.1081]
+Mon 16 Nov 2026 06:42:49 INFO  epoch 24 training [time: 34.74s, train loss: 16.0356]
+Mon 16 Nov 2026 06:48:39 INFO  epoch 24 evaluating [time: 349.88s, valid_score: 0.027700]
+Mon 16 Nov 2026 06:48:39 INFO  valid result: 
+ndcg@20 : 0.0277
+Mon 16 Nov 2026 06:48:40 INFO  Saving current: /workspace/repeat_add_D/runs/repeat_add-5pct-BPR-s1/recbole_ckpt/BPR-Nov-16-2026_05-59-35.pth
+Mon 16 Nov 2026 06:49:15 INFO  epoch 25 training [time: 35.30s, train loss: 14.9693]
+Mon 16 Nov 2026 06:49:50 INFO  epoch 26 training [time: 35.54s, train loss: 14.0774]
+Mon 16 Nov 2026 06:50:25 INFO  epoch 27 training [time: 34.98s, train loss: 13.2913]
+Mon 16 Nov 2026 06:50:59 INFO  epoch 28 training [time: 33.87s, train loss: 12.4248]
+Mon 16 Nov 2026 06:51:33 INFO  epoch 29 training [time: 34.24s, train loss: 11.8335]
+Mon 16 Nov 2026 06:57:06 INFO  epoch 29 evaluating [time: 332.09s, valid_score: 0.028800]
+Mon 16 Nov 2026 06:57:06 INFO  valid result: 
+ndcg@20 : 0.0288
+Mon 16 Nov 2026 06:57:06 INFO  Saving current: /workspace/repeat_add_D/runs/repeat_add-5pct-BPR-s1/recbole_ckpt/BPR-Nov-16-2026_05-59-35.pth
+Mon 16 Nov 2026 06:57:42 INFO  epoch 30 training [time: 36.15s, train loss: 11.2162]
+Mon 16 Nov 2026 06:58:18 INFO  epoch 31 training [time: 35.64s, train loss: 10.5783]
+Mon 16 Nov 2026 06:58:52 INFO  epoch 32 training [time: 34.81s, train loss: 10.1436]
+Mon 16 Nov 2026 06:59:35 INFO  epoch 33 training [time: 42.88s, train loss: 9.7851]
+Mon 16 Nov 2026 07:00:59 INFO  epoch 34 training [time: 83.57s, train loss: 9.2054]
+Mon 16 Nov 2026 07:06:55 INFO  epoch 34 evaluating [time: 356.09s, valid_score: 0.029700]
+Mon 16 Nov 2026 07:06:55 INFO  valid result: 
+ndcg@20 : 0.0297
+Mon 16 Nov 2026 07:06:55 INFO  Saving current: /workspace/repeat_add_D/runs/repeat_add-5pct-BPR-s1/recbole_ckpt/BPR-Nov-16-2026_05-59-35.pth
+Mon 16 Nov 2026 07:07:31 INFO  epoch 35 training [time: 35.36s, train loss: 8.9580]
+Mon 16 Nov 2026 07:08:06 INFO  epoch 36 training [time: 35.58s, train loss: 8.4718]
+Mon 16 Nov 2026 07:08:42 INFO  epoch 37 training [time: 36.12s, train loss: 8.0870]
+Mon 16 Nov 2026 07:09:18 INFO  epoch 38 training [time: 35.58s, train loss: 7.7616]
+Mon 16 Nov 2026 07:09:54 INFO  epoch 39 training [time: 35.74s, train loss: 7.5231]
+Mon 16 Nov 2026 07:15:20 INFO  epoch 39 evaluating [time: 326.65s, valid_score: 0.030500]
+Mon 16 Nov 2026 07:15:20 INFO  valid result: 
+ndcg@20 : 0.0305
+Mon 16 Nov 2026 07:15:20 INFO  Saving current: /workspace/repeat_add_D/runs/repeat_add-5pct-BPR-s1/recbole_ckpt/BPR-Nov-16-2026_05-59-35.pth
+Mon 16 Nov 2026 07:16:05 INFO  epoch 40 training [time: 44.27s, train loss: 7.1956]
+Mon 16 Nov 2026 07:16:39 INFO  epoch 41 training [time: 34.44s, train loss: 6.8500]
+Mon 16 Nov 2026 07:17:14 INFO  epoch 42 training [time: 34.70s, train loss: 6.7112]
+Mon 16 Nov 2026 07:17:49 INFO  epoch 43 training [time: 34.97s, train loss: 6.5054]
+Mon 16 Nov 2026 07:18:25 INFO  epoch 44 training [time: 36.33s, train loss: 6.3221]
+Mon 16 Nov 2026 07:23:51 INFO  epoch 44 evaluating [time: 325.65s, valid_score: 0.031000]
+Mon 16 Nov 2026 07:23:51 INFO  valid result: 
+ndcg@20 : 0.031
+Mon 16 Nov 2026 07:23:51 INFO  Saving current: /workspace/repeat_add_D/runs/repeat_add-5pct-BPR-s1/recbole_ckpt/BPR-Nov-16-2026_05-59-35.pth
+Mon 16 Nov 2026 07:24:26 INFO  epoch 45 training [time: 34.83s, train loss: 6.0160]
+Mon 16 Nov 2026 07:25:00 INFO  epoch 46 training [time: 33.88s, train loss: 5.9159]
+Mon 16 Nov 2026 07:25:34 INFO  epoch 47 training [time: 34.66s, train loss: 5.7747]
+Mon 16 Nov 2026 07:26:11 INFO  epoch 48 training [time: 36.29s, train loss: 5.4653]
+Mon 16 Nov 2026 07:26:48 INFO  epoch 49 training [time: 37.26s, train loss: 5.4181]
+Mon 16 Nov 2026 07:32:30 INFO  epoch 49 evaluating [time: 341.81s, valid_score: 0.031600]
+Mon 16 Nov 2026 07:32:30 INFO  valid result: 
+ndcg@20 : 0.0316
+Mon 16 Nov 2026 07:32:30 INFO  Saving current: /workspace/repeat_add_D/runs/repeat_add-5pct-BPR-s1/recbole_ckpt/BPR-Nov-16-2026_05-59-35.pth
+Mon 16 Nov 2026 07:33:06 INFO  epoch 50 training [time: 36.58s, train loss: 5.2729]
+Mon 16 Nov 2026 07:33:47 INFO  epoch 51 training [time: 40.24s, train loss: 5.0709]
+Mon 16 Nov 2026 07:34:21 INFO  epoch 52 training [time: 34.35s, train loss: 4.9700]
+Mon 16 Nov 2026 07:34:56 INFO  epoch 53 training [time: 35.01s, train loss: 4.8447]
+Mon 16 Nov 2026 07:35:31 INFO  epoch 54 training [time: 35.37s, train loss: 4.7020]
+Mon 16 Nov 2026 07:41:09 INFO  epoch 54 evaluating [time: 337.75s, valid_score: 0.032200]
+Mon 16 Nov 2026 07:41:09 INFO  valid result: 
+ndcg@20 : 0.0322
+Mon 16 Nov 2026 07:41:09 INFO  Saving current: /workspace/repeat_add_D/runs/repeat_add-5pct-BPR-s1/recbole_ckpt/BPR-Nov-16-2026_05-59-35.pth
+Mon 16 Nov 2026 07:41:45 INFO  epoch 55 training [time: 35.45s, train loss: 4.5428]
+Mon 16 Nov 2026 07:42:20 INFO  epoch 56 training [time: 35.63s, train loss: 4.4270]
+Mon 16 Nov 2026 07:42:57 INFO  epoch 57 training [time: 36.50s, train loss: 4.3950]
+Mon 16 Nov 2026 07:43:33 INFO  epoch 58 training [time: 35.78s, train loss: 4.3331]
+Mon 16 Nov 2026 07:44:08 INFO  epoch 59 training [time: 34.77s, train loss: 4.1179]
+Mon 16 Nov 2026 07:49:45 INFO  epoch 59 evaluating [time: 337.85s, valid_score: 0.032300]
+Mon 16 Nov 2026 07:49:45 INFO  valid result: 
+ndcg@20 : 0.0323
+Mon 16 Nov 2026 07:49:46 INFO  Saving current: /workspace/repeat_add_D/runs/repeat_add-5pct-BPR-s1/recbole_ckpt/BPR-Nov-16-2026_05-59-35.pth
+Mon 16 Nov 2026 07:50:21 INFO  epoch 60 training [time: 35.80s, train loss: 4.0989]
+Mon 16 Nov 2026 07:50:57 INFO  epoch 61 training [time: 36.01s, train loss: 3.9726]
+Mon 16 Nov 2026 07:51:33 INFO  epoch 62 training [time: 35.29s, train loss: 3.8547]
+Mon 16 Nov 2026 07:52:27 INFO  epoch 63 training [time: 54.08s, train loss: 3.8253]
+Mon 16 Nov 2026 07:53:23 INFO  epoch 64 training [time: 56.41s, train loss: 3.7024]
+Mon 16 Nov 2026 07:59:33 INFO  epoch 64 evaluating [time: 369.37s, valid_score: 0.032700]
+Mon 16 Nov 2026 07:59:33 INFO  valid result: 
+ndcg@20 : 0.0327
+Mon 16 Nov 2026 07:59:33 INFO  Saving current: /workspace/repeat_add_D/runs/repeat_add-5pct-BPR-s1/recbole_ckpt/BPR-Nov-16-2026_05-59-35.pth
+Mon 16 Nov 2026 08:00:12 INFO  epoch 65 training [time: 38.87s, train loss: 3.6059]
+Mon 16 Nov 2026 08:00:46 INFO  epoch 66 training [time: 34.73s, train loss: 3.6830]
+Mon 16 Nov 2026 08:01:21 INFO  epoch 67 training [time: 34.25s, train loss: 3.5241]
+Mon 16 Nov 2026 08:01:55 INFO  epoch 68 training [time: 34.88s, train loss: 3.4966]
+Mon 16 Nov 2026 08:02:30 INFO  epoch 69 training [time: 34.33s, train loss: 3.4443]
+Mon 16 Nov 2026 08:07:54 INFO  epoch 69 evaluating [time: 323.86s, valid_score: 0.033100]
+Mon 16 Nov 2026 08:07:54 INFO  valid result: 
+ndcg@20 : 0.0331
+Mon 16 Nov 2026 08:07:54 INFO  Saving current: /workspace/repeat_add_D/runs/repeat_add-5pct-BPR-s1/recbole_ckpt/BPR-Nov-16-2026_05-59-35.pth
+Mon 16 Nov 2026 08:08:30 INFO  epoch 70 training [time: 36.37s, train loss: 3.3103]
+Mon 16 Nov 2026 08:09:04 INFO  epoch 71 training [time: 33.94s, train loss: 3.1974]
+Mon 16 Nov 2026 08:09:39 INFO  epoch 72 training [time: 34.68s, train loss: 3.2470]
+Mon 16 Nov 2026 08:10:15 INFO  epoch 73 training [time: 35.63s, train loss: 3.2153]
+Mon 16 Nov 2026 08:10:51 INFO  epoch 74 training [time: 36.44s, train loss: 3.0695]
+Mon 16 Nov 2026 08:16:10 INFO  epoch 74 evaluating [time: 318.59s, valid_score: 0.033200]
+Mon 16 Nov 2026 08:16:10 INFO  valid result: 
+ndcg@20 : 0.0332
+Mon 16 Nov 2026 08:16:10 INFO  Saving current: /workspace/repeat_add_D/runs/repeat_add-5pct-BPR-s1/recbole_ckpt/BPR-Nov-16-2026_05-59-35.pth
+Mon 16 Nov 2026 08:16:45 INFO  epoch 75 training [time: 34.79s, train loss: 3.0521]
+Mon 16 Nov 2026 08:17:23 INFO  epoch 76 training [time: 38.50s, train loss: 2.9851]
+Mon 16 Nov 2026 08:17:58 INFO  epoch 77 training [time: 35.02s, train loss: 2.9790]
+Mon 16 Nov 2026 08:18:33 INFO  epoch 78 training [time: 34.84s, train loss: 2.8896]
+Mon 16 Nov 2026 08:19:09 INFO  epoch 79 training [time: 35.57s, train loss: 2.8815]
+Mon 16 Nov 2026 08:24:24 INFO  epoch 79 evaluating [time: 315.28s, valid_score: 0.033300]
+Mon 16 Nov 2026 08:24:24 INFO  valid result: 
+ndcg@20 : 0.0333
+Mon 16 Nov 2026 08:24:24 INFO  Saving current: /workspace/repeat_add_D/runs/repeat_add-5pct-BPR-s1/recbole_ckpt/BPR-Nov-16-2026_05-59-35.pth
+Mon 16 Nov 2026 08:25:00 INFO  epoch 80 training [time: 35.85s, train loss: 2.8418]
+Mon 16 Nov 2026 08:25:34 INFO  epoch 81 training [time: 34.09s, train loss: 2.7377]
+Mon 16 Nov 2026 08:26:08 INFO  epoch 82 training [time: 34.13s, train loss: 2.7843]
+Mon 16 Nov 2026 08:26:44 INFO  epoch 83 training [time: 36.13s, train loss: 2.7021]
+Mon 16 Nov 2026 08:27:19 INFO  epoch 84 training [time: 34.90s, train loss: 2.6857]
+Mon 16 Nov 2026 08:32:26 INFO  epoch 84 evaluating [time: 307.35s, valid_score: 0.033900]
+Mon 16 Nov 2026 08:32:26 INFO  valid result: 
+ndcg@20 : 0.0339
+Mon 16 Nov 2026 08:32:27 INFO  Saving current: /workspace/repeat_add_D/runs/repeat_add-5pct-BPR-s1/recbole_ckpt/BPR-Nov-16-2026_05-59-35.pth
+Mon 16 Nov 2026 08:33:03 INFO  epoch 85 training [time: 36.69s, train loss: 2.6602]
+Mon 16 Nov 2026 08:33:39 INFO  epoch 86 training [time: 35.22s, train loss: 2.6205]
+Mon 16 Nov 2026 08:34:15 INFO  epoch 87 training [time: 36.09s, train loss: 2.5901]
+Mon 16 Nov 2026 08:34:51 INFO  epoch 88 training [time: 36.27s, train loss: 2.5925]
+Mon 16 Nov 2026 08:35:27 INFO  epoch 89 training [time: 36.18s, train loss: 2.5043]
+Mon 16 Nov 2026 08:41:16 INFO  epoch 89 evaluating [time: 348.69s, valid_score: 0.033900]
+Mon 16 Nov 2026 08:41:16 INFO  valid result: 
+ndcg@20 : 0.0339
+Mon 16 Nov 2026 08:41:16 INFO  Saving current: /workspace/repeat_add_D/runs/repeat_add-5pct-BPR-s1/recbole_ckpt/BPR-Nov-16-2026_05-59-35.pth
+Mon 16 Nov 2026 08:41:53 INFO  epoch 90 training [time: 37.14s, train loss: 2.5144]
+Mon 16 Nov 2026 08:42:29 INFO  epoch 91 training [time: 35.34s, train loss: 2.3157]
+Mon 16 Nov 2026 08:43:03 INFO  epoch 92 training [time: 34.24s, train loss: 2.3983]
+Mon 16 Nov 2026 08:43:37 INFO  epoch 93 training [time: 34.18s, train loss: 2.3985]
+Mon 16 Nov 2026 08:44:13 INFO  epoch 94 training [time: 35.54s, train loss: 2.3243]
+Mon 16 Nov 2026 08:49:25 INFO  epoch 94 evaluating [time: 312.03s, valid_score: 0.034100]
+Mon 16 Nov 2026 08:49:25 INFO  valid result: 
+ndcg@20 : 0.0341
+Mon 16 Nov 2026 08:49:25 INFO  Saving current: /workspace/repeat_add_D/runs/repeat_add-5pct-BPR-s1/recbole_ckpt/BPR-Nov-16-2026_05-59-35.pth
+Mon 16 Nov 2026 08:49:59 INFO  epoch 95 training [time: 33.91s, train loss: 2.2711]
+Mon 16 Nov 2026 08:50:38 INFO  epoch 96 training [time: 39.42s, train loss: 2.2742]
+Mon 16 Nov 2026 08:51:25 INFO  epoch 97 training [time: 47.38s, train loss: 2.3249]
+Mon 16 Nov 2026 08:52:04 INFO  epoch 98 training [time: 38.68s, train loss: 2.2219]
+Mon 16 Nov 2026 08:52:38 INFO  epoch 99 training [time: 34.33s, train loss: 2.1196]
+Mon 16 Nov 2026 08:57:37 INFO  epoch 99 evaluating [time: 298.54s, valid_score: 0.034300]
+Mon 16 Nov 2026 08:57:37 INFO  valid result: 
+ndcg@20 : 0.0343
+Mon 16 Nov 2026 08:57:37 INFO  Saving current: /workspace/repeat_add_D/runs/repeat_add-5pct-BPR-s1/recbole_ckpt/BPR-Nov-16-2026_05-59-35.pth
+Mon 16 Nov 2026 08:58:20 INFO  epoch 100 training [time: 42.79s, train loss: 2.2123]
+Mon 16 Nov 2026 08:58:57 INFO  epoch 101 training [time: 36.66s, train loss: 2.1308]
+Mon 16 Nov 2026 08:59:39 INFO  epoch 102 training [time: 42.24s, train loss: 2.1386]
+Mon 16 Nov 2026 09:00:15 INFO  epoch 103 training [time: 36.54s, train loss: 2.0650]
+Mon 16 Nov 2026 09:00:53 INFO  epoch 104 training [time: 37.40s, train loss: 2.1012]
+Mon 16 Nov 2026 09:06:14 INFO  epoch 104 evaluating [time: 321.29s, valid_score: 0.034400]
+Mon 16 Nov 2026 09:06:14 INFO  valid result: 
+ndcg@20 : 0.0344
+Mon 16 Nov 2026 09:06:14 INFO  Saving current: /workspace/repeat_add_D/runs/repeat_add-5pct-BPR-s1/recbole_ckpt/BPR-Nov-16-2026_05-59-35.pth
+Mon 16 Nov 2026 09:06:49 INFO  epoch 105 training [time: 35.02s, train loss: 2.0583]
+Mon 16 Nov 2026 09:07:25 INFO  epoch 106 training [time: 35.55s, train loss: 2.0619]
+Mon 16 Nov 2026 09:08:00 INFO  epoch 107 training [time: 34.76s, train loss: 2.0468]
+Mon 16 Nov 2026 09:08:34 INFO  epoch 108 training [time: 34.52s, train loss: 2.0358]
+Mon 16 Nov 2026 09:09:09 INFO  epoch 109 training [time: 34.51s, train loss: 1.9426]
+Mon 16 Nov 2026 09:14:35 INFO  epoch 109 evaluating [time: 326.52s, valid_score: 0.034300]
+Mon 16 Nov 2026 09:14:35 INFO  valid result: 
+ndcg@20 : 0.0343
+Mon 16 Nov 2026 09:15:11 INFO  epoch 110 training [time: 35.44s, train loss: 1.9718]
+Mon 16 Nov 2026 09:15:48 INFO  epoch 111 training [time: 37.46s, train loss: 1.9044]
+Mon 16 Nov 2026 09:16:23 INFO  epoch 112 training [time: 34.79s, train loss: 1.9087]
+Mon 16 Nov 2026 09:16:59 INFO  epoch 113 training [time: 35.67s, train loss: 1.8835]
+Mon 16 Nov 2026 09:17:34 INFO  epoch 114 training [time: 35.31s, train loss: 1.8626]
+Mon 16 Nov 2026 09:22:39 INFO  epoch 114 evaluating [time: 305.43s, valid_score: 0.034600]
+Mon 16 Nov 2026 09:22:39 INFO  valid result: 
+ndcg@20 : 0.0346
+Mon 16 Nov 2026 09:22:40 INFO  Saving current: /workspace/repeat_add_D/runs/repeat_add-5pct-BPR-s1/recbole_ckpt/BPR-Nov-16-2026_05-59-35.pth
+Mon 16 Nov 2026 09:23:14 INFO  epoch 115 training [time: 34.03s, train loss: 1.8384]
+Mon 16 Nov 2026 09:23:49 INFO  epoch 116 training [time: 35.05s, train loss: 1.8752]
+Mon 16 Nov 2026 09:24:22 INFO  epoch 117 training [time: 33.65s, train loss: 1.7999]
+Mon 16 Nov 2026 09:24:56 INFO  epoch 118 training [time: 34.00s, train loss: 1.8373]
+Mon 16 Nov 2026 09:25:29 INFO  epoch 119 training [time: 33.09s, train loss: 1.8278]
+Mon 16 Nov 2026 09:30:53 INFO  epoch 119 evaluating [time: 324.04s, valid_score: 0.034400]
+Mon 16 Nov 2026 09:30:53 INFO  valid result: 
+ndcg@20 : 0.0344
+Mon 16 Nov 2026 09:31:31 INFO  epoch 120 training [time: 37.42s, train loss: 1.7912]
+Mon 16 Nov 2026 09:32:05 INFO  epoch 121 training [time: 34.61s, train loss: 1.7666]
+Mon 16 Nov 2026 09:32:39 INFO  epoch 122 training [time: 33.32s, train loss: 1.6893]
+Mon 16 Nov 2026 09:33:11 INFO  epoch 123 training [time: 32.58s, train loss: 1.7713]
+Mon 16 Nov 2026 09:33:45 INFO  epoch 124 training [time: 33.96s, train loss: 1.7080]
+Mon 16 Nov 2026 09:39:45 INFO  epoch 124 evaluating [time: 359.52s, valid_score: 0.034700]
+Mon 16 Nov 2026 09:39:45 INFO  valid result: 
+ndcg@20 : 0.0347
+Mon 16 Nov 2026 09:39:45 INFO  Saving current: /workspace/repeat_add_D/runs/repeat_add-5pct-BPR-s1/recbole_ckpt/BPR-Nov-16-2026_05-59-35.pth
+Mon 16 Nov 2026 09:40:19 INFO  epoch 125 training [time: 33.85s, train loss: 1.7380]
+Mon 16 Nov 2026 09:40:53 INFO  epoch 126 training [time: 34.10s, train loss: 1.6863]
+Mon 16 Nov 2026 09:41:30 INFO  epoch 127 training [time: 36.69s, train loss: 1.6517]
+Mon 16 Nov 2026 09:42:06 INFO  epoch 128 training [time: 36.41s, train loss: 1.6900]
+Mon 16 Nov 2026 09:42:41 INFO  epoch 129 training [time: 34.64s, train loss: 1.6737]
+Mon 16 Nov 2026 09:47:44 INFO  epoch 129 evaluating [time: 303.41s, valid_score: 0.034500]
+Mon 16 Nov 2026 09:47:44 INFO  valid result: 
+ndcg@20 : 0.0345
+Mon 16 Nov 2026 09:48:19 INFO  epoch 130 training [time: 35.31s, train loss: 1.6188]
+Mon 16 Nov 2026 09:48:52 INFO  epoch 131 training [time: 32.38s, train loss: 1.6219]
+Mon 16 Nov 2026 09:49:25 INFO  epoch 132 training [time: 33.45s, train loss: 1.6013]
+Mon 16 Nov 2026 09:49:59 INFO  epoch 133 training [time: 33.81s, train loss: 1.6205]
+Mon 16 Nov 2026 09:50:32 INFO  epoch 134 training [time: 32.58s, train loss: 1.6214]
+Mon 16 Nov 2026 09:55:25 INFO  epoch 134 evaluating [time: 293.39s, valid_score: 0.034700]
+Mon 16 Nov 2026 09:55:25 INFO  valid result: 
+ndcg@20 : 0.0347
+Mon 16 Nov 2026 09:55:25 INFO  Saving current: /workspace/repeat_add_D/runs/repeat_add-5pct-BPR-s1/recbole_ckpt/BPR-Nov-16-2026_05-59-35.pth
+Mon 16 Nov 2026 09:56:00 INFO  epoch 135 training [time: 35.20s, train loss: 1.5690]
+Mon 16 Nov 2026 09:56:36 INFO  epoch 136 training [time: 35.65s, train loss: 1.5792]
+Mon 16 Nov 2026 09:57:10 INFO  epoch 137 training [time: 33.99s, train loss: 1.5203]
+Mon 16 Nov 2026 09:57:44 INFO  epoch 138 training [time: 33.63s, train loss: 1.5094]
+Mon 16 Nov 2026 09:58:19 INFO  epoch 139 training [time: 35.44s, train loss: 1.4871]
+Mon 16 Nov 2026 10:03:35 INFO  epoch 139 evaluating [time: 315.72s, valid_score: 0.034800]
+Mon 16 Nov 2026 10:03:35 INFO  valid result: 
+ndcg@20 : 0.0348
+Mon 16 Nov 2026 10:03:35 INFO  Saving current: /workspace/repeat_add_D/runs/repeat_add-5pct-BPR-s1/recbole_ckpt/BPR-Nov-16-2026_05-59-35.pth
+Mon 16 Nov 2026 10:04:10 INFO  epoch 140 training [time: 34.79s, train loss: 1.4909]
+Mon 16 Nov 2026 10:04:43 INFO  epoch 141 training [time: 32.83s, train loss: 1.4911]
+Mon 16 Nov 2026 10:05:16 INFO  epoch 142 training [time: 33.40s, train loss: 1.5251]
+Mon 16 Nov 2026 10:05:50 INFO  epoch 143 training [time: 34.21s, train loss: 1.5015]
+Mon 16 Nov 2026 10:06:22 INFO  epoch 144 training [time: 31.97s, train loss: 1.5664]
+Mon 16 Nov 2026 10:11:25 INFO  epoch 144 evaluating [time: 302.45s, valid_score: 0.034800]
+Mon 16 Nov 2026 10:11:25 INFO  valid result: 
+ndcg@20 : 0.0348
+Mon 16 Nov 2026 10:11:25 INFO  Saving current: /workspace/repeat_add_D/runs/repeat_add-5pct-BPR-s1/recbole_ckpt/BPR-Nov-16-2026_05-59-35.pth
+Mon 16 Nov 2026 10:11:58 INFO  epoch 145 training [time: 33.10s, train loss: 1.4769]
+Mon 16 Nov 2026 10:12:31 INFO  epoch 146 training [time: 32.86s, train loss: 1.4618]
+Mon 16 Nov 2026 10:13:05 INFO  epoch 147 training [time: 33.64s, train loss: 1.4797]
+Mon 16 Nov 2026 10:13:42 INFO  epoch 148 training [time: 37.27s, train loss: 1.5437]
+Mon 16 Nov 2026 10:14:20 INFO  epoch 149 training [time: 38.59s, train loss: 1.5029]
+Mon 16 Nov 2026 10:19:27 INFO  epoch 149 evaluating [time: 306.40s, valid_score: 0.034900]
+Mon 16 Nov 2026 10:19:27 INFO  valid result: 
+ndcg@20 : 0.0349
+Mon 16 Nov 2026 10:19:27 INFO  Saving current: /workspace/repeat_add_D/runs/repeat_add-5pct-BPR-s1/recbole_ckpt/BPR-Nov-16-2026_05-59-35.pth
+Mon 16 Nov 2026 10:20:01 INFO  epoch 150 training [time: 34.02s, train loss: 1.4505]
+Mon 16 Nov 2026 10:20:33 INFO  epoch 151 training [time: 31.83s, train loss: 1.4268]
+Mon 16 Nov 2026 10:21:05 INFO  epoch 152 training [time: 32.27s, train loss: 1.4044]
+Mon 16 Nov 2026 10:21:38 INFO  epoch 153 training [time: 33.21s, train loss: 1.4157]
+Mon 16 Nov 2026 10:22:10 INFO  epoch 154 training [time: 32.17s, train loss: 1.4226]
+Mon 16 Nov 2026 10:27:04 INFO  epoch 154 evaluating [time: 293.02s, valid_score: 0.035100]
+Mon 16 Nov 2026 10:27:04 INFO  valid result: 
+ndcg@20 : 0.0351
+Mon 16 Nov 2026 10:27:04 INFO  Saving current: /workspace/repeat_add_D/runs/repeat_add-5pct-BPR-s1/recbole_ckpt/BPR-Nov-16-2026_05-59-35.pth
+Mon 16 Nov 2026 10:27:37 INFO  epoch 155 training [time: 33.10s, train loss: 1.4123]
+Mon 16 Nov 2026 10:28:10 INFO  epoch 156 training [time: 33.54s, train loss: 1.3487]
+Mon 16 Nov 2026 10:28:44 INFO  epoch 157 training [time: 33.94s, train loss: 1.3784]
+Mon 16 Nov 2026 10:29:18 INFO  epoch 158 training [time: 33.71s, train loss: 1.4189]
+Mon 16 Nov 2026 10:29:51 INFO  epoch 159 training [time: 33.36s, train loss: 1.3442]
+Mon 16 Nov 2026 10:34:49 INFO  epoch 159 evaluating [time: 297.83s, valid_score: 0.034900]
+Mon 16 Nov 2026 10:34:49 INFO  valid result: 
+ndcg@20 : 0.0349
+Mon 16 Nov 2026 10:35:25 INFO  epoch 160 training [time: 36.15s, train loss: 1.3842]
+Mon 16 Nov 2026 10:36:00 INFO  epoch 161 training [time: 34.85s, train loss: 1.3218]
+Mon 16 Nov 2026 10:36:35 INFO  epoch 162 training [time: 34.55s, train loss: 1.3690]
+Mon 16 Nov 2026 10:37:08 INFO  epoch 163 training [time: 33.17s, train loss: 1.3700]
+Mon 16 Nov 2026 10:37:44 INFO  epoch 164 training [time: 36.19s, train loss: 1.3489]
+Mon 16 Nov 2026 10:42:27 INFO  epoch 164 evaluating [time: 283.08s, valid_score: 0.035000]
+Mon 16 Nov 2026 10:42:27 INFO  valid result: 
+ndcg@20 : 0.035
+Mon 16 Nov 2026 10:43:00 INFO  epoch 165 training [time: 32.70s, train loss: 1.2987]
+Mon 16 Nov 2026 10:43:33 INFO  epoch 166 training [time: 33.21s, train loss: 1.2692]
+Mon 16 Nov 2026 10:44:05 INFO  epoch 167 training [time: 31.89s, train loss: 1.3387]
+Mon 16 Nov 2026 10:44:37 INFO  epoch 168 training [time: 32.04s, train loss: 1.2545]
+Mon 16 Nov 2026 10:45:09 INFO  epoch 169 training [time: 31.90s, train loss: 1.2856]
+Mon 16 Nov 2026 10:49:47 INFO  epoch 169 evaluating [time: 278.00s, valid_score: 0.035000]
+Mon 16 Nov 2026 10:49:47 INFO  valid result: 
+ndcg@20 : 0.035
+Mon 16 Nov 2026 10:50:20 INFO  epoch 170 training [time: 32.98s, train loss: 1.2591]
+Mon 16 Nov 2026 10:50:53 INFO  epoch 171 training [time: 33.40s, train loss: 1.3347]
+Mon 16 Nov 2026 10:51:26 INFO  epoch 172 training [time: 32.37s, train loss: 1.2618]
+Mon 16 Nov 2026 10:51:58 INFO  epoch 173 training [time: 32.21s, train loss: 1.2474]
+Mon 16 Nov 2026 10:52:30 INFO  epoch 174 training [time: 31.87s, train loss: 1.2170]
+Mon 16 Nov 2026 10:57:04 INFO  epoch 174 evaluating [time: 273.92s, valid_score: 0.034700]
+Mon 16 Nov 2026 10:57:04 INFO  valid result: 
+ndcg@20 : 0.0347
+Mon 16 Nov 2026 10:57:35 INFO  epoch 175 training [time: 31.46s, train loss: 1.2069]
+Mon 16 Nov 2026 10:58:07 INFO  epoch 176 training [time: 31.69s, train loss: 1.2316]
+Mon 16 Nov 2026 10:58:40 INFO  epoch 177 training [time: 33.21s, train loss: 1.2420]
+Mon 16 Nov 2026 10:59:14 INFO  epoch 178 training [time: 33.60s, train loss: 1.2211]
+Mon 16 Nov 2026 10:59:45 INFO  epoch 179 training [time: 31.51s, train loss: 1.2378]
+Mon 16 Nov 2026 11:04:37 INFO  epoch 179 evaluating [time: 292.14s, valid_score: 0.034900]
+Mon 16 Nov 2026 11:04:37 INFO  valid result: 
+ndcg@20 : 0.0349
+Mon 16 Nov 2026 11:04:37 INFO  Finished training, best eval result in epoch 154

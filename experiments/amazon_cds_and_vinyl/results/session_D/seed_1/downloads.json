@@ -1,0 +1,50 @@
+[
+  {
+    "backbone": "BPR",
+    "kind": "checkpoint",
+    "path": "/workspace/downloads/CDS_repeat_add_D_BPR_best.pth",
+    "bytes": 163783739,
+    "sha256": "9ecc5af62f4cdb221d2f0a8858ee25b10674dc99e6973de6ba9b5dca10409eda",
+    "staged_path": "/workspace/github_upload_D_seed1/release-assets/CDS_repeat_add_D_BPR_best.pth",
+    "upload_status": "published",
+    "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/cds-repeat-add-session-D-seed-1/CDS_repeat_add_D_BPR_best.pth",
+    "github_sha256_verified": true
+  },
+  {
+    "backbone": "BPR",
+    "kind": "topk_gzip",
+    "path": "/workspace/downloads/CDS_repeat_add_D_BPR_topk.csv.gz",
+    "bytes": 57333902,
+    "sha256": "6719d60bdfaccc42b83e4300979d9fcd7c2cbfe95edc3bfe5a33a71f39614b12",
+    "uncompressed_sha256": "707e49aa5a73ea3371dddb7bf1decb4500f2a0fbfae92f6e71fc39e7fafbbbb6",
+    "uncompressed_local_path": "/workspace/repeat_add_D/runs/repeat_add-5pct-BPR-s1/topk.csv",
+    "staged_path": "/workspace/github_upload_D_seed1/release-assets/CDS_repeat_add_D_BPR_topk.csv.gz",
+    "upload_status": "published",
+    "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/cds-repeat-add-session-D-seed-1/CDS_repeat_add_D_BPR_topk.csv.gz",
+    "github_sha256_verified": true
+  },
+  {
+    "backbone": "LightGCN",
+    "kind": "checkpoint",
+    "path": "/workspace/downloads/CDS_repeat_add_D_LightGCN_best.pth",
+    "bytes": 218375763,
+    "sha256": "1c2c9dda378e0ede773ba583b0e26b0c940a04ee0f15fb3a52a3da6b2df77030",
+    "staged_path": "/workspace/github_upload_D_seed1/release-assets/CDS_repeat_add_D_LightGCN_best.pth",
+    "upload_status": "published",
+    "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/cds-repeat-add-session-D-seed-1/CDS_repeat_add_D_LightGCN_best.pth",
+    "github_sha256_verified": true
+  },
+  {
+    "backbone": "LightGCN",
+    "kind": "topk_gzip",
+    "path": "/workspace/downloads/CDS_repeat_add_D_LightGCN_topk.csv.gz",
+    "bytes": 57439555,
+    "sha256": "5a0f2be016a8a18942ea3b5cba163a188421d22e62bf026b7658d90f27764b72",
+    "uncompressed_sha256": "a55e4091512274416832e23b14154db33a2117ceefd591b78585dd328a4aa51f",
+    "uncompressed_local_path": "/workspace/repeat_add_D/runs/repeat_add-5pct-LightGCN-s1/topk.csv",
+    "staged_path": "/workspace/github_upload_D_seed1/release-assets/CDS_repeat_add_D_LightGCN_topk.csv.gz",
+    "upload_status": "published",
+    "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/cds-repeat-add-session-D-seed-1/CDS_repeat_add_D_LightGCN_topk.csv.gz",
+    "github_sha256_verified": true
+  }
+]

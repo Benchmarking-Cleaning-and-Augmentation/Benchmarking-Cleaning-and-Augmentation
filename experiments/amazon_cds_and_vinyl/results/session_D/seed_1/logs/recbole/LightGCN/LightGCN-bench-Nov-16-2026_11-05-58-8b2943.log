@@ -1,0 +1,42 @@
+Mon 16 Nov 2026 11:06:12 INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'uniform', 'sample_num': 1, 'alpha': 1.0, 'dynamic': False, 'candidate_num': 0}]
+Mon 16 Nov 2026 11:06:12 INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+Mon 16 Nov 2026 11:17:35 INFO  epoch 0 training [time: 675.83s, train loss: 328.1812]
+Mon 16 Nov 2026 11:29:08 INFO  epoch 1 training [time: 692.06s, train loss: 195.6656]
+Mon 16 Nov 2026 11:41:42 INFO  epoch 2 training [time: 754.96s, train loss: 158.8569]
+Mon 16 Nov 2026 11:54:30 INFO  epoch 3 training [time: 767.39s, train loss: 137.6541]
+Mon 16 Nov 2026 12:06:14 INFO  epoch 4 training [time: 703.65s, train loss: 122.0871]
+Mon 16 Nov 2026 12:11:15 INFO  epoch 4 evaluating [time: 301.05s, valid_score: 0.013600]
+Mon 16 Nov 2026 12:11:15 INFO  valid result: 
+ndcg@20 : 0.0136
+Mon 16 Nov 2026 12:11:15 INFO  Saving current: /workspace/repeat_add_D/runs/repeat_add-5pct-LightGCN-s1/recbole_ckpt/LightGCN-Nov-16-2026_11-06-18.pth
+Mon 16 Nov 2026 12:23:35 INFO  epoch 5 training [time: 739.88s, train loss: 110.6008]
+Mon 16 Nov 2026 12:36:14 INFO  epoch 6 training [time: 759.44s, train loss: 101.1415]
+Mon 16 Nov 2026 12:48:29 INFO  epoch 7 training [time: 734.95s, train loss: 93.1956]
+Mon 16 Nov 2026 13:00:57 INFO  epoch 8 training [time: 748.23s, train loss: 86.7500]
+Mon 16 Nov 2026 13:13:29 INFO  epoch 9 training [time: 751.76s, train loss: 80.5874]
+Mon 16 Nov 2026 13:18:39 INFO  epoch 9 evaluating [time: 309.80s, valid_score: 0.017100]
+Mon 16 Nov 2026 13:18:39 INFO  valid result: 
+ndcg@20 : 0.0171
+Mon 16 Nov 2026 13:18:39 INFO  Saving current: /workspace/repeat_add_D/runs/repeat_add-5pct-LightGCN-s1/recbole_ckpt/LightGCN-Nov-16-2026_11-06-18.pth
+Mon 16 Nov 2026 13:31:20 INFO  epoch 10 training [time: 760.51s, train loss: 75.3092]
+Mon 16 Nov 2026 13:44:11 INFO  epoch 11 training [time: 771.37s, train loss: 70.5076]
+Mon 16 Nov 2026 13:58:32 INFO  epoch 12 training [time: 860.18s, train loss: 66.8353]
+Mon 16 Nov 2026 14:11:32 INFO  epoch 13 training [time: 780.48s, train loss: 62.3111]
+Mon 16 Nov 2026 14:24:42 INFO  epoch 14 training [time: 790.04s, train loss: 59.1217]
+Mon 16 Nov 2026 14:30:15 INFO  epoch 14 evaluating [time: 333.11s, valid_score: 0.020000]
+Mon 16 Nov 2026 14:30:15 INFO  valid result: 
+ndcg@20 : 0.02
+Mon 16 Nov 2026 14:30:16 INFO  Saving current: /workspace/repeat_add_D/runs/repeat_add-5pct-LightGCN-s1/recbole_ckpt/LightGCN-Nov-16-2026_11-06-18.pth
+Mon 16 Nov 2026 14:47:01 INFO  epoch 15 training [time: 1005.90s, train loss: 55.8575]
+Mon 16 Nov 2026 15:02:12 INFO  epoch 16 training [time: 910.03s, train loss: 52.7795]
+Mon 16 Nov 2026 15:18:40 INFO  epoch 17 training [time: 988.54s, train loss: 50.2826]
+Mon 16 Nov 2026 15:37:02 INFO  epoch 18 training [time: 1101.52s, train loss: 47.5322]
+Mon 16 Nov 2026 16:02:03 INFO  epoch 19 training [time: 1501.49s, train loss: 45.3687]
+Mon 16 Nov 2026 16:14:12 INFO  epoch 19 evaluating [time: 728.54s, valid_score: 0.022700]
+Mon 16 Nov 2026 16:14:12 INFO  valid result: 
+ndcg@20 : 0.0227
+Mon 16 Nov 2026 16:14:12 INFO  Saving current: /workspace/repeat_add_D/runs/repeat_add-5pct-LightGCN-s1/recbole_ckpt/LightGCN-Nov-16-2026_11-06-18.pth
+Mon 16 Nov 2026 16:35:36 INFO  epoch 20 training [time: 1283.94s, train loss: 43.0634]
+Mon 16 Nov 2026 16:57:22 INFO  epoch 21 training [time: 1305.55s, train loss: 41.2502]
+Mon 16 Nov 2026 17:18:40 INFO  epoch 22 training [time: 1278.63s, train loss: 39.2614]
+Mon 16 Nov 2026 17:42:11 INFO  epoch 23 training [time: 1410.58s, train loss: 37.5995]

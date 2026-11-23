@@ -1,0 +1,16 @@
+[
+  {
+    "backbone": "BPR",
+    "checkpoint": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/cds-repeat-add-session-D-seed-1/CDS_repeat_add_D_BPR_best.pth",
+    "bytes": 163783739,
+    "sha256": "9ecc5af62f4cdb221d2f0a8858ee25b10674dc99e6973de6ba9b5dca10409eda",
+    "local_path": "/workspace/repeat_add_D/runs/repeat_add-5pct-BPR-s1/recbole_ckpt/BPR-Nov-16-2026_05-59-35.pth"
+  },
+  {
+    "backbone": "LightGCN",
+    "checkpoint": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/cds-repeat-add-session-D-seed-1/CDS_repeat_add_D_LightGCN_best.pth",
+    "bytes": 218375763,
+    "sha256": "1c2c9dda378e0ede773ba583b0e26b0c940a04ee0f15fb3a52a3da6b2df77030",
+    "local_path": "/workspace/repeat_add_D/runs/repeat_add-5pct-LightGCN-s1/recbole_ckpt/LightGCN-Nov-17-2026_01-27-02.pth"
+  }
+]

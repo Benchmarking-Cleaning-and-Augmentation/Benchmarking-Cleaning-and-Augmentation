@@ -1,0 +1,34 @@
+{
+  "release_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/cds-repeat-add-session-D-seed-1",
+  "tag": "cds-repeat-add-session-D-seed-1",
+  "assets": [
+    {
+      "name": "CDS_repeat_add_D_BPR_best.pth",
+      "size": 163783739,
+      "digest": "sha256:9ecc5af62f4cdb221d2f0a8858ee25b10674dc99e6973de6ba9b5dca10409eda",
+      "browser_download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/untagged-059477418e45428f9ae9/CDS_repeat_add_D_BPR_best.pth",
+      "state": "uploaded"
+    },
+    {
+      "name": "CDS_repeat_add_D_BPR_topk.csv.gz",
+      "size": 57333902,
+      "digest": "sha256:6719d60bdfaccc42b83e4300979d9fcd7c2cbfe95edc3bfe5a33a71f39614b12",
+      "browser_download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/untagged-059477418e45428f9ae9/CDS_repeat_add_D_BPR_topk.csv.gz",
+      "state": "uploaded"
+    },
+    {
+      "name": "CDS_repeat_add_D_LightGCN_best.pth",
+      "size": 218375763,
+      "digest": "sha256:1c2c9dda378e0ede773ba583b0e26b0c940a04ee0f15fb3a52a3da6b2df77030",
+      "browser_download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/untagged-059477418e45428f9ae9/CDS_repeat_add_D_LightGCN_best.pth",
+      "state": "uploaded"
+    },
+    {
+      "name": "CDS_repeat_add_D_LightGCN_topk.csv.gz",
+      "size": 57439555,
+      "digest": "sha256:5a0f2be016a8a18942ea3b5cba163a188421d22e62bf026b7658d90f27764b72",
+      "browser_download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/untagged-059477418e45428f9ae9/CDS_repeat_add_D_LightGCN_topk.csv.gz",
+      "state": "uploaded"
+    }
+  ]
+}
