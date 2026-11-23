@@ -1,0 +1,40 @@
+[
+  {
+    "name": "CDs-Vinyl-uniform_prune-seed1-BPR-best.pth",
+    "local_path": "/workspace/cds_uniform_e_publish/release-assets/CDs-Vinyl-uniform_prune-seed1-BPR-best.pth",
+    "bytes": 163783739,
+    "sha256": "6169899b6b3cb28a2cf0807e7625e4787251aa5f652851058827040e26ca9d91",
+    "backbone": "BPR",
+    "kind": "weights",
+    "url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/untagged-7129526d82b4484c9d52/CDs-Vinyl-uniform_prune-seed1-BPR-best.pth"
+  },
+  {
+    "name": "CDs-Vinyl-uniform_prune-seed1-BPR-topk.csv.gz",
+    "local_path": "/workspace/cds_uniform_e_publish/release-assets/CDs-Vinyl-uniform_prune-seed1-BPR-topk.csv.gz",
+    "bytes": 49750822,
+    "sha256": "85ce47c471c7e225375f54a2f96a13a1050e3f22c2392d853411317911f07c85",
+    "csv_sha256": "35b84e3c48b26dd83216a7bfe35063f9b40f6e6a6b466d6795dcb5e34437da21",
+    "backbone": "BPR",
+    "kind": "top50",
+    "url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/untagged-7129526d82b4484c9d52/CDs-Vinyl-uniform_prune-seed1-BPR-topk.csv.gz"
+  },
+  {
+    "name": "CDs-Vinyl-uniform_prune-seed1-LightGCN-best.pth",
+    "local_path": "/workspace/cds_uniform_e_publish/release-assets/CDs-Vinyl-uniform_prune-seed1-LightGCN-best.pth",
+    "bytes": 218375947,
+    "sha256": "130d79070d86fbf2d508694a0c26c80a4a633ac2028dc0eadf0ebf898bdef856",
+    "backbone": "LightGCN",
+    "kind": "weights",
+    "url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/untagged-7129526d82b4484c9d52/CDs-Vinyl-uniform_prune-seed1-LightGCN-best.pth"
+  },
+  {
+    "name": "CDs-Vinyl-uniform_prune-seed1-LightGCN-topk.csv.gz",
+    "local_path": "/workspace/cds_uniform_e_publish/release-assets/CDs-Vinyl-uniform_prune-seed1-LightGCN-topk.csv.gz",
+    "bytes": 49926286,
+    "sha256": "2c6223b5f9050e675391f5d772ab931063d4cbfc01ac3634e8c7df530beca6c2",
+    "csv_sha256": "3b9cbc9aea1f2f47d9063f5f440bd8604182c4fec4188f5585df69d90b289da4",
+    "backbone": "LightGCN",
+    "kind": "top50",
+    "url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/untagged-7129526d82b4484c9d52/CDs-Vinyl-uniform_prune-seed1-LightGCN-topk.csv.gz"
+  }
+]

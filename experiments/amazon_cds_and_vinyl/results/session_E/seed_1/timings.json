@@ -1,0 +1,24 @@
+{
+  "BPR": {
+    "seconds": 19554.684717,
+    "meaning": "completed wall time including export and final test"
+  },
+  "LightGCN": {
+    "seconds": 209631.148945,
+    "meaning": "completed wall time including export and final test"
+  },
+  "interrupted_attempts": [
+    {
+      "attempt": 1,
+      "seconds_lower_bound": 23676.327471,
+      "start": "2026-11-16T03:28:37.792586+00:00",
+      "last_heartbeat": "2026-11-16T10:03:14.120057+00:00"
+    },
+    {
+      "attempt": 2,
+      "seconds_lower_bound": 22352.126602,
+      "start": "2026-11-16T17:22:22.742978+00:00",
+      "last_heartbeat": "2026-11-16T23:34:54.869580+00:00"
+    }
+  ]
+}

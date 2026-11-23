@@ -1,0 +1,17 @@
+{
+  "started_at": "2026-11-16T17:22:22.742435+00:00",
+  "selected_backbones": [
+    "LightGCN"
+  ],
+  "completed_BPR_preserved": true,
+  "new_training_attempts": 1,
+  "resume_from_checkpoint": false,
+  "restart_from_epoch_zero": true,
+  "data_regenerated": false,
+  "fixed_source_hashes_verified": true,
+  "original_data_hashes_verified": true,
+  "train_edited_sha256": "39be43a7c2712902718fe62278e8f9401a3e840eaec13e3cc53ffdb2bcf5bebf",
+  "previous_attempt": "/workspace/cds_uniform_e/attempts/LightGCN-attempt1-interrupted",
+  "settings_changed": false,
+  "reason": "Fixed run_backbone.py has no training-resume flag; attached protocol specifies fresh restart for incomplete training."
+}

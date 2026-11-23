@@ -1,0 +1,24 @@
+[
+  {
+    "backbone": "BPR",
+    "checkpoint": "BPR-Nov-16-2026_06-02-06.pth",
+    "bytes": 163783739,
+    "sha256": "6169899b6b3cb28a2cf0807e7625e4787251aa5f652851058827040e26ca9d91",
+    "local_path": "/workspace/cds_uniform_e/runs/uniform_prune-5pct-BPR-s1/recbole_ckpt/BPR-Nov-16-2026_06-02-06.pth",
+    "release_asset": "CDs-Vinyl-uniform_prune-seed1-BPR-best.pth",
+    "release_asset_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/untagged-7129526d82b4484c9d52/CDs-Vinyl-uniform_prune-seed1-BPR-best.pth",
+    "topk_asset": "CDs-Vinyl-uniform_prune-seed1-BPR-topk.csv.gz",
+    "topk_asset_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/untagged-7129526d82b4484c9d52/CDs-Vinyl-uniform_prune-seed1-BPR-topk.csv.gz"
+  },
+  {
+    "backbone": "LightGCN",
+    "checkpoint": "LightGCN-Nov-17-2026_16-02-00.pth",
+    "bytes": 218375947,
+    "sha256": "130d79070d86fbf2d508694a0c26c80a4a633ac2028dc0eadf0ebf898bdef856",
+    "local_path": "/workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s1/recbole_ckpt/LightGCN-Nov-17-2026_16-02-00.pth",
+    "release_asset": "CDs-Vinyl-uniform_prune-seed1-LightGCN-best.pth",
+    "release_asset_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/untagged-7129526d82b4484c9d52/CDs-Vinyl-uniform_prune-seed1-LightGCN-best.pth",
+    "topk_asset": "CDs-Vinyl-uniform_prune-seed1-LightGCN-topk.csv.gz",
+    "topk_asset_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/untagged-7129526d82b4484c9d52/CDs-Vinyl-uniform_prune-seed1-LightGCN-topk.csv.gz"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "last_recoverable_epoch_zero_based": 259,
+  "best_valid_score": 0.0422,
+  "best_checkpoint": "/workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s1/recbole_ckpt/LightGCN-Nov-17-2026_16-02-00.pth",
+  "state_file": "/workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s1/last-training-state.pt",
+  "rng_saved": true,
+  "dataloader_rng_saved": [
+    "train",
+    "valid"
+  ]
+}

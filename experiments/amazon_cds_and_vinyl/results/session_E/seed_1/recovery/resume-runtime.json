@@ -1,0 +1,26 @@
+{
+  "source": "/workspace/cds_uniform_e/attempts/LightGCN-attempt1-interrupted/run/recbole_ckpt/LightGCN-Nov-16-2026_11-29-11.pth",
+  "source_epoch_zero_based": 24,
+  "start_epoch_zero_based": 25,
+  "cur_step": 0,
+  "best_valid_score": 0.0235,
+  "rng_restored": false,
+  "settings_verified": [
+    "model",
+    "seed",
+    "epochs",
+    "eval_step",
+    "stopping_step",
+    "valid_metric",
+    "train_batch_size",
+    "eval_batch_size",
+    "embedding_size",
+    "learning_rate",
+    "reg_weight",
+    "n_layers",
+    "benchmark_filename",
+    "train_neg_sample_args"
+  ],
+  "selected_best_checkpoint": "/workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s1/recbole_ckpt/LightGCN-Nov-17-2026_16-02-00.pth",
+  "legacy_rng_limitation": "Source checkpoint omitted RNG state; stochastic continuation is not bitwise identical to an uninterrupted run."
+}

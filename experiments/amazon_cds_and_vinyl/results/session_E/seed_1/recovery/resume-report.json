@@ -1,0 +1,16 @@
+{
+  "started_at": "2026-11-17T08:01:24.781960+00:00",
+  "attempt": 3,
+  "resume_checkpoint": "/workspace/cds_uniform_e/attempts/LightGCN-attempt1-interrupted/run/recbole_ckpt/LightGCN-Nov-16-2026_11-29-11.pth",
+  "resume_checkpoint_sha256": "3a09a8c52382793c563d0be6327b0850b9a9c4f0e1239b5eec48c05ceab068ba",
+  "source_epoch_zero_based": 24,
+  "start_epoch_zero_based": 25,
+  "source_attempt": 1,
+  "reason_for_selection": "Furthest verified compatible checkpoint across interrupted attempts.",
+  "fixed_source_modified": false,
+  "recovery_adapter": "/workspace/cds_uniform_e/resume_backbone.py",
+  "training_hyperparameters_changed": false,
+  "legacy_rng_missing": true,
+  "future_epoch_recovery_saves_rng": true,
+  "limitation": "Legacy checkpoint lacks RNG state; resumed stochastic sequence differs from uninterrupted training."
+}

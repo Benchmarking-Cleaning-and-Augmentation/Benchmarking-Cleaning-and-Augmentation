@@ -1,0 +1,48 @@
+{
+  "BPR": {
+    "checkpoint": {
+      "epoch_zero_based": 169,
+      "best_valid_score": 0.034,
+      "model": "BPR",
+      "seed": 1,
+      "checkpoint_keys": [
+        "config",
+        "epoch",
+        "cur_step",
+        "best_valid_score",
+        "state_dict",
+        "other_parameter",
+        "optimizer"
+      ]
+    },
+    "log_restoration_epoch_zero_based": 169,
+    "restoration_log_line": "restored the best validation epoch (169) from BPR-Nov-16-2026_06-02-06.pth",
+    "top50_rows_verified": 6193800,
+    "top50_users_verified": 123876,
+    "top50_sha256": "35b84e3c48b26dd83216a7bfe35063f9b40f6e6a6b466d6795dcb5e34437da21",
+    "compressed_top50_matches_original": true
+  },
+  "LightGCN": {
+    "checkpoint": {
+      "epoch_zero_based": 234,
+      "best_valid_score": 0.0422,
+      "model": "LightGCN",
+      "seed": 1,
+      "checkpoint_keys": [
+        "config",
+        "epoch",
+        "cur_step",
+        "best_valid_score",
+        "state_dict",
+        "other_parameter",
+        "optimizer"
+      ]
+    },
+    "log_restoration_epoch_zero_based": 234,
+    "restoration_log_line": "restored the best validation epoch (234) from LightGCN-Nov-17-2026_16-02-00.pth",
+    "top50_rows_verified": 6193800,
+    "top50_users_verified": 123876,
+    "top50_sha256": "3b9cbc9aea1f2f47d9063f5f440bd8604182c4fec4188f5585df69d90b289da4",
+    "compressed_top50_matches_original": true
+  }
+}

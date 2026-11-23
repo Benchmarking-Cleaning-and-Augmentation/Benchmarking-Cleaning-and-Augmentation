@@ -1,0 +1,24 @@
+{
+  "BPR": {
+    "seed": 1,
+    "best_epoch": 169,
+    "best_valid_score": 0.034,
+    "log_restoration": [
+      "169",
+      "BPR-Nov-16-2026_06-02-06.pth"
+    ],
+    "checkpoint_sha256": "6169899b6b3cb28a2cf0807e7625e4787251aa5f652851058827040e26ca9d91",
+    "top50_csv_sha256": "35b84e3c48b26dd83216a7bfe35063f9b40f6e6a6b466d6795dcb5e34437da21"
+  },
+  "LightGCN": {
+    "seed": 1,
+    "best_epoch": 234,
+    "best_valid_score": 0.0422,
+    "log_restoration": [
+      "234",
+      "LightGCN-Nov-17-2026_16-02-00.pth"
+    ],
+    "checkpoint_sha256": "130d79070d86fbf2d508694a0c26c80a4a633ac2028dc0eadf0ebf898bdef856",
+    "top50_csv_sha256": "3b9cbc9aea1f2f47d9063f5f440bd8604182c4fec4188f5585df69d90b289da4"
+  }
+}
