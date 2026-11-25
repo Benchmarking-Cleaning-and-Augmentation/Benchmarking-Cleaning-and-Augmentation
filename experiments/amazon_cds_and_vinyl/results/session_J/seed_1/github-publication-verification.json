@@ -1,0 +1,11 @@
+{
+  "seed": 1,
+  "backbone": "SASRec",
+  "best_epoch": 169,
+  "test_ndcg20": "0.06977711502116711",
+  "result_commit": "cdc35070a401f78a76f9f0625f2e1936de6612b9",
+  "release_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/session-j-cds-coserec-sasrec-seed1-20261125",
+  "assets_verified": true,
+  "checked_utc": "2026-11-25T11:56:22.553408+00:00",
+  "source_training_paths_unchanged": true
+}
