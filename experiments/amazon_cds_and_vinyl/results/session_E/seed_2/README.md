@@ -1,6 +1,6 @@
 # CDS & Vinyl · session E · seed 2
 
-완료 2/2. 상태 시각 2026-11-25T22:15:39.479978+00:00. seed 1 결과는 상위 폴더에 보존한다.
+완료 2/2. 상태 시각 2026-11-25T22:15:39.479978+00:00. seed 1 결과는 ../seed_1/에 보존한다.
 
 | 백본 | 상태 | 최적 epoch (0-based) | 검증 NDCG@20 | 소요 시간(초) |
 |---|---|---:|---:|---:|
@@ -22,4 +22,4 @@ uniform_prune × BPR·LightGCN, 편집과 학습 seed 2. seed별 편집은 원�
 
 metrics.csv는 완료된 테스트 CSV의 전체 지표 숫자 문자열을 원래 정밀도로 보관한다. 아직 미완료인 결과·가중치·Top50은 누락 상태이며 최종 결과로 집계하지 않는다. weights.json은 backbone/checkpoint/bytes/sha256/local_path 키의 배열이다. 실제 Top50에 사용한 최적 .pth를 로그·manifest·체크포인트와 대조한다. 별도 다운로드 위치는 downloads.json과 /workspace/downloads/session_E/seed_2이다. 원본 .pth/topk.csv는 runs에 유지한다. gzip -dk <backbone>-topk.csv.gz 로 복원한다. 현재 파일 크기 거부가 없어 분할하지 않았다.
 
-실행 상태·명령행·heartbeat는 training-status.json, 실제 로그는 logs에 있다. 세부 코드 출처와 소스 해시는 provenance.json, 원본 프로토콜은 protocol에 보관했다. Git checkout이 없어 youngmin 브랜치에 커밋/푸시한 결과는 아니다.
+실행 상태·명령행·heartbeat는 training-status.json, 실제 로그는 logs에 있다. 세부 코드 출처와 소스 해시는 provenance.json, 원본 프로토콜은 protocol에 보관했다. 이 결과는 yeji 브랜치의 session_E 아래에 보관하며, 세 seed 집계는 상위 폴더의 metrics_by_seed.csv와 metrics_summary.csv에 있다.
