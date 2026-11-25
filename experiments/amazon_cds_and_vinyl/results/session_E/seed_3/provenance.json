@@ -1,0 +1,267 @@
+{
+  "task": "E",
+  "dataset": "CDs & Vinyl",
+  "method": "uniform_prune",
+  "backbones": [
+    "BPR",
+    "LightGCN"
+  ],
+  "planned_new_runs": 2,
+  "reused_runs": 0,
+  "reuse_audit": {
+    "result": "No CDS results, final test CSVs, or run configurations found in any of six attached ZIP inventories. Baby Products README results concern another dataset; Video Games ZIP contains only an edited train and a manifest for another dataset.",
+    "differences": [
+      "dataset differs for reported Baby Products results",
+      "no attached CDS final test CSV"
+    ]
+  },
+  "declared_source_commits": {
+    "yeji": "9a6af506111f0dec3421f71347b54ed6cbe58610",
+    "method/coserec": "9cf11dda8828b9aabf1a92ebcd8284789b05da2e"
+  },
+  "source_verification": "Used attached source files without modifications. ZIPs have no .git history; commit IDs are declarations from attached sources.json, not independently authenticated.",
+  "seed": 1,
+  "budget_frac": 0.05,
+  "budget_requested": 65251,
+  "n_edits_actual": 65251,
+  "n_train_before": 1305012,
+  "n_train_after": 1239761,
+  "train_edited_sha256": "39be43a7c2712902718fe62278e8f9401a3e840eaec13e3cc53ffdb2bcf5bebf",
+  "deterministic_subset_verified": true,
+  "original_data_unchanged_verified": true,
+  "data_files": {
+    "item_stats.csv": {
+      "sha256": "ddb624d1bab6c1e276609ff6868b4d3647442f57375813facffd629c9036cd66",
+      "bytes": 2170967,
+      "columns": [
+        "item_id",
+        "train_count",
+        "pop_rank",
+        "group"
+      ],
+      "rows": 89370
+    },
+    "meta.json": {
+      "sha256": "e8e8efb5831483283314c7bcc59f0593f460d29eec79e7f4dcb9f509a8abda17",
+      "bytes": 810
+    },
+    "temporal_signal.json": {
+      "sha256": "2ee23967474553246135e9cb054e890ef5135feefd988be0967b7388aba504ac",
+      "bytes": 272
+    },
+    "test.csv": {
+      "sha256": "bf067e07953a1aa9fa57b793e57e866e44a17fa16597c7ed793fdfcdf2bbece3",
+      "bytes": 7182293,
+      "columns": [
+        "user_id",
+        "item_id",
+        "rating",
+        "timestamp"
+      ],
+      "rows": 123876
+    },
+    "train.csv": {
+      "sha256": "2df6c4204f2f70349ceb8533814aaed30243b4ebca585aec6d9e5600354cf602",
+      "bytes": 75616420,
+      "columns": [
+        "user_id",
+        "item_id",
+        "rating",
+        "timestamp"
+      ],
+      "rows": 1305012
+    },
+    "valid.csv": {
+      "sha256": "c0809026e1f2a14d9c9adeb3377a88235bcb9e1e939ea86409c1be2aa002b8e9",
+      "bytes": 7181535,
+      "columns": [
+        "user_id",
+        "item_id",
+        "rating",
+        "timestamp"
+      ],
+      "rows": 123876
+    }
+  },
+  "source_files": {
+    "inputs_Benchmarking-Cleaning-and-Augmentation-yeji-hsd_(1)/Benchmarking-Cleaning-and-Augmentation-yeji/run_grid.py": "15ec595b0b0a592c5952d0128c286a95adaaaf92bbb05849d484c7d1c1628646",
+    "inputs_Benchmarking-Cleaning-and-Augmentation-yeji-hsd_(1)/Benchmarking-Cleaning-and-Augmentation-yeji/requirements.txt": "5124265577d6c521d9797018bfbbd2e33666d252db8dd1153f753a0d0cbdc4ab",
+    "inputs_Benchmarking-Cleaning-and-Augmentation-yeji-hsd_(1)/Benchmarking-Cleaning-and-Augmentation-yeji/check_reference.py": "a92cbe7afee6775b30f9f5918e1071d61be475bdd680e6f5a3023f004cd27551",
+    "inputs_Benchmarking-Cleaning-and-Augmentation-yeji-hsd_(1)/Benchmarking-Cleaning-and-Augmentation-yeji/check_temporal_signal.py": "cf61c12725b89c2d009ec8173e508e80309d98673bc34c5334093e035e64eb74",
+    "inputs_Benchmarking-Cleaning-and-Augmentation-yeji-hsd_(1)/Benchmarking-Cleaning-and-Augmentation-yeji/README.md": "95c9fe3cc06b869042c0d53eb607e3c421bdf5933e39a02b7ff9d8df53adbbc8",
+    "inputs_Benchmarking-Cleaning-and-Augmentation-yeji-hsd_(1)/Benchmarking-Cleaning-and-Augmentation-yeji/CONTRIBUTING.md": "c8ea9a92a28dfaf7f021ccc6c5783e4c6708f4ad2ee5cefcab45387e6a4d3c17",
+    "inputs_Benchmarking-Cleaning-and-Augmentation-yeji-hsd_(1)/Benchmarking-Cleaning-and-Augmentation-yeji/requirements-runtime.txt": "f2589aa28aa4ad56dd1b73a4158af33c879c51dc0f02f538fea0c5258c58bf8e",
+    "inputs_Benchmarking-Cleaning-and-Augmentation-yeji-hsd_(1)/Benchmarking-Cleaning-and-Augmentation-yeji/src/prepare_presplit.py": "eb949881c7a9b34d999c324edce6a1095893d8db32674a7a981fa09db3f85175",
+    "inputs_Benchmarking-Cleaning-and-Augmentation-yeji-hsd_(1)/Benchmarking-Cleaning-and-Augmentation-yeji/src/evaluate.py": "de457467ad23ad239e95208dbb2334b40c657d1d09a669a518a29833a268b407",
+    "inputs_Benchmarking-Cleaning-and-Augmentation-yeji-hsd_(1)/Benchmarking-Cleaning-and-Augmentation-yeji/src/_compat.py": "375fbab0d2f1e541be3c553e25fa35f2089a5696cd825bfc3ef47f25d1565b10",
+    "inputs_Benchmarking-Cleaning-and-Augmentation-yeji-hsd_(1)/Benchmarking-Cleaning-and-Augmentation-yeji/src/prepare_data.py": "bed68c6e6105b3b2bc1a87cea019e7e6e6cf84ce2cab4bb2898d25261e383344",
+    "inputs_Benchmarking-Cleaning-and-Augmentation-yeji-hsd_(1)/Benchmarking-Cleaning-and-Augmentation-yeji/src/sequences.py": "01a3f269722254d23295a6ed49ff3775530c1eac07fc894a387fada5236354c2",
+    "inputs_Benchmarking-Cleaning-and-Augmentation-yeji-hsd_(1)/Benchmarking-Cleaning-and-Augmentation-yeji/src/intervene.py": "9053ca9f552eadd382b03cf1403b42f45c1c38d7be32170f0ae9fce58ddbcb92",
+    "inputs_Benchmarking-Cleaning-and-Augmentation-yeji-hsd_(1)/Benchmarking-Cleaning-and-Augmentation-yeji/src/metrics.py": "b495dc7441857e1e393cc4bb6b1e20f26201146b30d3b47952ce147d19e89362",
+    "inputs_Benchmarking-Cleaning-and-Augmentation-yeji-hsd_(1)/Benchmarking-Cleaning-and-Augmentation-yeji/src/run_backbone.py": "08671a641c020e0d42e75c36f4a07e5b94abd46e62234432476c521c546d4913",
+    "inputs_Benchmarking-Cleaning-and-Augmentation-yeji-hsd_(1)/Benchmarking-Cleaning-and-Augmentation-yeji/tests/test_contract.py": "79b8c03963715329a99630b9e7d9b5a4550a469282f06e456d5e03baac23060b",
+    "inputs_Benchmarking-Cleaning-and-Augmentation-yeji-hsd_(1)/Benchmarking-Cleaning-and-Augmentation-yeji/tests/test_presplit.py": "09fa8597e8e0ff14f2060679f5b451cd6dca4c803699fbf9bb0c3e8987f087df",
+    "inputs_Benchmarking-Cleaning-and-Augmentation-yeji-hsd_(1)/Benchmarking-Cleaning-and-Augmentation-yeji/tests/test_sequences.py": "5d044a0c7881061df8ec1f36f49378cc9acba4ae0b8264993429e4bd51b8b0cd",
+    "inputs_Benchmarking-Cleaning-and-Augmentation-yeji-hsd_(1)/Benchmarking-Cleaning-and-Augmentation-yeji/tests/test_metrics.py": "cb7aaa49414c44c6c6e01cfc8e386b92476314cf6fd0d886e388ea20bd688967",
+    "inputs_Benchmarking-Cleaning-and-Augmentation-yeji-hsd_(1)/Benchmarking-Cleaning-and-Augmentation-yeji/tests/test_compat.py": "c4398afbbca8f3e76d7394ad49d749e389af4b9999ebc1de25b7f8becc2ca694",
+    "inputs_Benchmarking-Cleaning-and-Augmentation-yeji-hsd_(1)/Benchmarking-Cleaning-and-Augmentation-yeji/tests/test_loaders.py": "8fbe2f63c4fb3d97f60749278fc5cdb5800ae4a96e0375879f593a570c970b2e",
+    "inputs_Benchmarking-Cleaning-and-Augmentation-yeji-hsd_(1)/Benchmarking-Cleaning-and-Augmentation-yeji/tests/smoke_pipeline.py": "1ffae50e9e95692e81d7d22586bbc4c57e7ead4e7dcf31216df11248c29948b4",
+    "inputs_Benchmarking-Cleaning-and-Augmentation-yeji-hsd_(1)/Benchmarking-Cleaning-and-Augmentation-yeji/config/bpr.yaml": "6b4122ffd7b7cc6c74ac34e04427b694dc54b40aa3f77d42783f34e37293891d",
+    "inputs_Benchmarking-Cleaning-and-Augmentation-yeji-hsd_(1)/Benchmarking-Cleaning-and-Augmentation-yeji/config/sasrec.yaml": "c42db96cd254cae5a80c00c5d1dd28dee2da0c4410fd1d2b8dced0363e237e10",
+    "inputs_Benchmarking-Cleaning-and-Augmentation-yeji-hsd_(1)/Benchmarking-Cleaning-and-Augmentation-yeji/config/lightgcn.yaml": "112c70590207f8f7bf0cd52d0f82a975dba8c1e2bd7e7db0219f89ca5776b9e1",
+    "inputs_Benchmarking-Cleaning-and-Augmentation-yeji-hsd_(1)/Benchmarking-Cleaning-and-Augmentation-yeji/reference/ml1m_seed1.json": "7a0582966e01789af3218b8a6fbf408600df341e768d213e220c7711cee7723c",
+    "inputs_Benchmarking-Cleaning-and-Augmentation-yeji-hsd_(1)/Benchmarking-Cleaning-and-Augmentation-yeji/src/interventions/hsd.py": "ae29c8b3d73782ed6c2bad7178868bef2fe3957143e2da7a0a59dd2cec6dc065",
+    "inputs_Benchmarking-Cleaning-and-Augmentation-yeji-hsd_(1)/Benchmarking-Cleaning-and-Augmentation-yeji/src/interventions/_template.py": "246be862eb8eb83fba5bf8a602bdb767836d8f519ae8ff5b7bc90b5cc4f0fb21",
+    "inputs_Benchmarking-Cleaning-and-Augmentation-yeji-hsd_(1)/Benchmarking-Cleaning-and-Augmentation-yeji/src/interventions/uniform_prune.py": "822baee5e65af4cc1fbad1dda1dbd624b28afa3c62bcc5e109d482bbaecac70f",
+    "inputs_Benchmarking-Cleaning-and-Augmentation-yeji-hsd_(1)/Benchmarking-Cleaning-and-Augmentation-yeji/src/interventions/__init__.py": "2d373dc89216a3b70f8b3be6efe41a8fd1009e69f6b27b00010e3d015117ba62",
+    "inputs_Benchmarking-Cleaning-and-Augmentation-yeji-hsd_(1)/Benchmarking-Cleaning-and-Augmentation-yeji/src/interventions/contract.py": "0af5b841bd7b772c1e2fce672dac45919cb324a109817bfe3fd465d3500bd729",
+    "inputs_youngmin_protocol_only/youngmin/experiments/baby_products/apply_methods.py": "0308f8657988c4150ef89b89907cc3a3733cf60ad5072863c8cc5a80df30fbab",
+    "inputs_youngmin_protocol_only/youngmin/experiments/baby_products/README.md": "2dff465a0af58a172a378705f6b70505913e53ff50c3980ae4fa80c40695300a",
+    "inputs_youngmin_protocol_only/youngmin/experiments/baby_products/sources.json": "e547cc006ff97956b72efcf36ff1e9ac521a7a9ff1ddf12193b2b4b9259d473b",
+    "inputs_youngmin_protocol_only/youngmin/experiments/baby_products/run_experiments.py": "c75b682661aceae520d6e8d334f697f017e6fb0675142228b185286d4018e496",
+    "inputs_method-coserec_code_only/method_coserec/run_grid.py": "2b3cc8a29c0c8b7be8992c0c0ac50a1a4072dfbc15b47d0363123752efbd5391",
+    "inputs_method-coserec_code_only/method_coserec/requirements.txt": "5124265577d6c521d9797018bfbbd2e33666d252db8dd1153f753a0d0cbdc4ab",
+    "inputs_method-coserec_code_only/method_coserec/requirements-runtime.txt": "f2589aa28aa4ad56dd1b73a4158af33c879c51dc0f02f538fea0c5258c58bf8e",
+    "inputs_method-coserec_code_only/method_coserec/src/evaluate.py": "de457467ad23ad239e95208dbb2334b40c657d1d09a669a518a29833a268b407",
+    "inputs_method-coserec_code_only/method_coserec/src/_compat.py": "375fbab0d2f1e541be3c553e25fa35f2089a5696cd825bfc3ef47f25d1565b10",
+    "inputs_method-coserec_code_only/method_coserec/src/sequences.py": "48a80aac6413a2c38610ca921fbbcaa89cc457adfedede023b1891a77a8d6e71",
+    "inputs_method-coserec_code_only/method_coserec/src/intervene.py": "9053ca9f552eadd382b03cf1403b42f45c1c38d7be32170f0ae9fce58ddbcb92",
+    "inputs_method-coserec_code_only/method_coserec/src/metrics.py": "b495dc7441857e1e393cc4bb6b1e20f26201146b30d3b47952ce147d19e89362",
+    "inputs_method-coserec_code_only/method_coserec/src/run_backbone.py": "246b6c64c6e8776ea76b25e9d1f22984c6e124ce62f0eb3aaeee2fcbb9011622",
+    "inputs_method-coserec_code_only/method_coserec/config/bpr.yaml": "6b4122ffd7b7cc6c74ac34e04427b694dc54b40aa3f77d42783f34e37293891d",
+    "inputs_method-coserec_code_only/method_coserec/config/sasrec.yaml": "c42db96cd254cae5a80c00c5d1dd28dee2da0c4410fd1d2b8dced0363e237e10",
+    "inputs_method-coserec_code_only/method_coserec/config/lightgcn.yaml": "112c70590207f8f7bf0cd52d0f82a975dba8c1e2bd7e7db0219f89ca5776b9e1",
+    "inputs_method-coserec_code_only/method_coserec/src/interventions/coserec.py": "bf59a32c8adaa8bbc6991d36519cecd9d8f747409f90bd76c04bb1a1f384e8c4",
+    "inputs_method-coserec_code_only/method_coserec/src/interventions/coserec_insert.py": "f1fd6a9ac1e7b745de56f4f48b2bdd8f7573d7974d110dda35d1275ba839d9d4",
+    "inputs_method-coserec_code_only/method_coserec/src/interventions/__init__.py": "2d373dc89216a3b70f8b3be6efe41a8fd1009e69f6b27b00010e3d015117ba62",
+    "inputs_method-coserec_code_only/method_coserec/src/interventions/contract.py": "0af5b841bd7b772c1e2fce672dac45919cb324a109817bfe3fd465d3500bd729",
+    "inputs_yunji_code_only/yunji/src/intervene.py": "9053ca9f552eadd382b03cf1403b42f45c1c38d7be32170f0ae9fce58ddbcb92",
+    "inputs_yunji_code_only/yunji/src/interventions/__init__.py": "2d373dc89216a3b70f8b3be6efe41a8fd1009e69f6b27b00010e3d015117ba62",
+    "inputs_yunji_code_only/yunji/src/interventions/contract.py": "0af5b841bd7b772c1e2fce672dac45919cb324a109817bfe3fd465d3500bd729"
+  },
+  "input_archives": {
+    "CDs_and_Vinyl_benchmark_data.zip": {
+      "sha256": "30fa68b6e7b61926404ff16a8e2fe9fa72762fe598573564b118246c6b385ff4",
+      "entries": [
+        "amazon_cds_and_vinyl/",
+        "amazon_cds_and_vinyl/item_stats.csv",
+        "amazon_cds_and_vinyl/meta.json",
+        "amazon_cds_and_vinyl/temporal_signal.json",
+        "amazon_cds_and_vinyl/test.csv",
+        "amazon_cds_and_vinyl/train.csv",
+        "amazon_cds_and_vinyl/valid.csv"
+      ]
+    },
+    "hsd_prepared_video_games.zip": {
+      "sha256": "266cd7952f6c7d6c060be77eba3c0bebf8d7384b962597e75d3362c4db682a27",
+      "entries": [
+        "train_edited.csv",
+        "manifest.json"
+      ]
+    },
+    "Benchmarking-Cleaning-and-Augmentation-yeji-hsd (1).zip": {
+      "sha256": "e06f984562f09216cbd8b8d02eb6e7b1b2d8d1309290559244bf7267ba0676df",
+      "entries": [
+        "Benchmarking-Cleaning-and-Augmentation-yeji/",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/.gitignore",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/CONTRIBUTING.md",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/README.md",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/check_reference.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/check_temporal_signal.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/config/",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/config/bpr.yaml",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/config/lightgcn.yaml",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/config/sasrec.yaml",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/data/",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/data/.gitkeep",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/notebooks/",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/notebooks/pipeline.ipynb",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/notebooks/verify_colab.ipynb",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/reference/",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/reference/ml1m_seed1.json",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/requirements-runtime.txt",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/requirements.txt",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/results/",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/results/.gitkeep",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/run_grid.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/runs/",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/runs/.gitkeep",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/src/",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/src/_compat.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/src/evaluate.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/src/intervene.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/src/interventions/",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/src/interventions/__init__.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/src/interventions/_template.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/src/interventions/contract.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/src/interventions/uniform_prune.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/src/metrics.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/src/prepare_data.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/src/prepare_presplit.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/src/run_backbone.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/src/sequences.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/tests/",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/tests/smoke_pipeline.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/tests/test_compat.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/tests/test_contract.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/tests/test_loaders.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/tests/test_metrics.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/tests/test_presplit.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/tests/test_sequences.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/src/interventions/hsd.py"
+      ]
+    },
+    "yunji_code_only.zip": {
+      "sha256": "1279546447edef835e1228ee25bb85d59e9943b302bd83a8a8106073062a92ae",
+      "entries": [
+        "yunji/src/intervene.py",
+        "yunji/src/interventions/__init__.py",
+        "yunji/src/interventions/contract.py"
+      ]
+    },
+    "youngmin_protocol_only.zip": {
+      "sha256": "b683e80ecaf8de1356d5a7b58ae42f295a942f9acb943cf9bd5a10f54af94f10",
+      "entries": [
+        "youngmin/experiments/baby_products/README.md",
+        "youngmin/experiments/baby_products/apply_methods.py",
+        "youngmin/experiments/baby_products/run_experiments.py",
+        "youngmin/experiments/baby_products/sources.json"
+      ]
+    },
+    "method-coserec_code_only.zip": {
+      "sha256": "f8ca421251dcaf7046d2bf44e6dd25b6344b9cad69acac066fa5d44442a02c5d",
+      "entries": [
+        "method_coserec/config/bpr.yaml",
+        "method_coserec/config/lightgcn.yaml",
+        "method_coserec/config/sasrec.yaml",
+        "method_coserec/requirements-runtime.txt",
+        "method_coserec/requirements.txt",
+        "method_coserec/run_grid.py",
+        "method_coserec/src/_compat.py",
+        "method_coserec/src/evaluate.py",
+        "method_coserec/src/intervene.py",
+        "method_coserec/src/interventions/__init__.py",
+        "method_coserec/src/interventions/contract.py",
+        "method_coserec/src/interventions/coserec.py",
+        "method_coserec/src/interventions/coserec_insert.py",
+        "method_coserec/src/metrics.py",
+        "method_coserec/src/run_backbone.py",
+        "method_coserec/src/sequences.py"
+      ]
+    }
+  },
+  "runtime": {
+    "cpu_limit_cores": 4,
+    "memory_limit_bytes": 17179869184,
+    "python": "3.12.14",
+    "torch": "2.15.0+cpu",
+    "recbole": "1.2.1",
+    "thread_settings": {
+      "OMP_NUM_THREADS": 4,
+      "OPENBLAS_NUM_THREADS": 4,
+      "MKL_NUM_THREADS": 4
+    },
+    "model_code_modified": false,
+    "training_and_eval_settings_reduced": false
+  }
+}

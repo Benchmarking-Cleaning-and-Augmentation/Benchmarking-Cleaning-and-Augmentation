@@ -1,0 +1,8 @@
+2026-11-25T21:41:49.879376+00:00
+["/workspace/cds_uniform_e/venv/bin/python", "/workspace/cds_uniform_e/inputs_method-coserec_code_only/method_coserec/src/evaluate.py", "--data", "/workspace/cds_uniform_e/inputs_CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl", "--run", "/workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3", "--results", "/workspace/cds_uniform_e/results/uniform_prune-5pct-LightGCN-s3.csv", "--ks", "10", "20", "50"]
+                      run_name backbone        method  seed  recall@10  ndcg@10   arp@10  gini@10  coverage@10  tail_recall@10  recall@20  ndcg@20  arp@20  gini@20  coverage@20  tail_recall@20  recall@50  ndcg@50  arp@50  gini@50  coverage@50  tail_recall@50
+uniform_prune-5pct-LightGCN-s3 LightGCN uniform_prune     3     0.0479   0.0261 108.2841   0.9043       0.5135          0.0114     0.0709   0.0318 96.7791   0.8778       0.6703          0.0195     0.1118   0.0399 82.2461   0.8327       0.8617          0.0359
+
+appended to /workspace/cds_uniform_e/results/uniform_prune-5pct-LightGCN-s3.csv (1 rows total)
+
+2026-11-25T21:42:27.399545+00:00 exit_code=0

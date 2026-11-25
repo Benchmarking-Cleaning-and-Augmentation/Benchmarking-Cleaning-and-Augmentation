@@ -1,0 +1,510 @@
+2026-11-23T09:42:59.084591+00:00
+["/workspace/cds_uniform_e/venv/bin/python", "/workspace/cds_uniform_e/inputs_method-coserec_code_only/method_coserec/src/run_backbone.py", "--data", "/workspace/cds_uniform_e/inputs_CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl", "--run", "/workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3", "--backbone", "LightGCN", "--config", "/workspace/cds_uniform_e/inputs_method-coserec_code_only/method_coserec/config/lightgcn.yaml", "--seed", "3", "--device", "cpu", "--epochs", "300", "--eval_step", "5", "--stopping_step", "4", "--topk", "50"]
+RecBole 1.2.1 shims applied -> numpy 2.3.5: restored 21 removed alias(es) | scipy 1.17.0: restored dok_matrix._update
+pandas 2.2.3: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+command line args [--data /workspace/cds_uniform_e/inputs_CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl --run /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3 --backbone LightGCN --config /workspace/cds_uniform_e/inputs_method-coserec_code_only/method_coserec/config/lightgcn.yaml --seed 3 --device cpu --epochs 300 --eval_step 5 --stopping_step 4 --topk 50] will not be used in RecBole
+/workspace/cds_uniform_e/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:648: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=0, inplace=True)
+/workspace/cds_uniform_e/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:650: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=feat[field].mean(), inplace=True)
+23 Nov 17:43    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'uniform', 'sample_num': 1, 'alpha': 1.0, 'dynamic': False, 'candidate_num': 0}]
+23 Nov 17:43    INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+/workspace/cds_uniform_e/venv/lib/python3.12/site-packages/recbole/model/general_recommender/lightgcn.py:125: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_new.cpp:668.)
+  SparseL = torch.sparse.FloatTensor(i, data, torch.Size(L.shape))
+/workspace/cds_uniform_e/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler(enabled=self.enable_scaler)
+23 Nov 17:55    INFO  epoch 0 training [time: 678.43s, train loss: 304.1072]
+23 Nov 18:06    INFO  epoch 1 training [time: 698.83s, train loss: 180.2754]
+23 Nov 18:17    INFO  epoch 2 training [time: 668.43s, train loss: 145.8157]
+23 Nov 18:29    INFO  epoch 3 training [time: 693.95s, train loss: 127.1442]
+23 Nov 18:40    INFO  epoch 4 training [time: 665.15s, train loss: 113.6764]
+23 Nov 18:44    INFO  epoch 4 evaluating [time: 271.52s, valid_score: 0.013100]
+23 Nov 18:44    INFO  valid result: 
+ndcg@20 : 0.0131
+23 Nov 18:44    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+23 Nov 18:55    INFO  epoch 5 training [time: 654.83s, train loss: 103.9428]
+23 Nov 19:07    INFO  epoch 6 training [time: 701.25s, train loss: 95.4758]
+23 Nov 19:20    INFO  epoch 7 training [time: 765.09s, train loss: 88.6698]
+23 Nov 19:32    INFO  epoch 8 training [time: 740.40s, train loss: 82.2766]
+23 Nov 19:44    INFO  epoch 9 training [time: 725.58s, train loss: 76.8626]
+23 Nov 19:50    INFO  epoch 9 evaluating [time: 342.43s, valid_score: 0.016200]
+23 Nov 19:50    INFO  valid result: 
+ndcg@20 : 0.0162
+23 Nov 19:50    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+23 Nov 20:02    INFO  epoch 10 training [time: 698.92s, train loss: 72.3322]
+23 Nov 20:14    INFO  epoch 11 training [time: 731.59s, train loss: 67.7399]
+23 Nov 20:27    INFO  epoch 12 training [time: 772.99s, train loss: 64.2181]
+23 Nov 20:39    INFO  epoch 13 training [time: 730.09s, train loss: 60.5754]
+23 Nov 20:51    INFO  epoch 14 training [time: 721.84s, train loss: 57.3551]
+23 Nov 20:56    INFO  epoch 14 evaluating [time: 285.90s, valid_score: 0.019000]
+23 Nov 20:56    INFO  valid result: 
+ndcg@20 : 0.019
+23 Nov 20:56    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+23 Nov 21:07    INFO  epoch 15 training [time: 687.98s, train loss: 54.2085]
+23 Nov 21:19    INFO  epoch 16 training [time: 733.24s, train loss: 51.1807]
+23 Nov 21:32    INFO  epoch 17 training [time: 736.77s, train loss: 48.6947]
+23 Nov 21:44    INFO  epoch 18 training [time: 726.37s, train loss: 46.4554]
+23 Nov 21:56    INFO  epoch 19 training [time: 732.60s, train loss: 44.4556]
+23 Nov 22:02    INFO  epoch 19 evaluating [time: 333.70s, valid_score: 0.021300]
+23 Nov 22:02    INFO  valid result: 
+ndcg@20 : 0.0213
+23 Nov 22:02    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+23 Nov 22:14    INFO  epoch 20 training [time: 758.68s, train loss: 42.3530]
+23 Nov 22:26    INFO  epoch 21 training [time: 730.50s, train loss: 40.3707]
+23 Nov 22:39    INFO  epoch 22 training [time: 752.65s, train loss: 38.7298]
+23 Nov 22:52    INFO  epoch 23 training [time: 770.10s, train loss: 36.9379]
+23 Nov 23:05    INFO  epoch 24 training [time: 813.80s, train loss: 35.3393]
+23 Nov 23:13    INFO  epoch 24 evaluating [time: 474.23s, valid_score: 0.023500]
+23 Nov 23:13    INFO  valid result: 
+ndcg@20 : 0.0235
+23 Nov 23:13    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+23 Nov 23:26    INFO  epoch 25 training [time: 751.11s, train loss: 33.7124]
+23 Nov 23:39    INFO  epoch 26 training [time: 772.00s, train loss: 32.7342]
+23 Nov 23:51    INFO  epoch 27 training [time: 768.09s, train loss: 31.2730]
+24 Nov 00:03    INFO  epoch 28 training [time: 700.32s, train loss: 30.0884]
+24 Nov 00:15    INFO  epoch 29 training [time: 725.92s, train loss: 28.8370]
+24 Nov 00:20    INFO  epoch 29 evaluating [time: 298.88s, valid_score: 0.025400]
+24 Nov 00:20    INFO  valid result: 
+ndcg@20 : 0.0254
+24 Nov 00:20    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+24 Nov 00:32    INFO  epoch 30 training [time: 720.61s, train loss: 27.9393]
+24 Nov 00:45    INFO  epoch 31 training [time: 776.51s, train loss: 26.6945]
+24 Nov 00:58    INFO  epoch 32 training [time: 758.86s, train loss: 26.0937]
+24 Nov 01:10    INFO  epoch 33 training [time: 709.34s, train loss: 25.0133]
+24 Nov 01:21    INFO  epoch 34 training [time: 680.35s, train loss: 24.3626]
+24 Nov 01:26    INFO  epoch 34 evaluating [time: 276.07s, valid_score: 0.026900]
+24 Nov 01:26    INFO  valid result: 
+ndcg@20 : 0.0269
+24 Nov 01:26    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+24 Nov 01:37    INFO  epoch 35 training [time: 706.33s, train loss: 23.3030]
+24 Nov 01:52    INFO  epoch 36 training [time: 867.04s, train loss: 22.7726]
+24 Nov 02:04    INFO  epoch 37 training [time: 709.88s, train loss: 22.1480]
+24 Nov 02:18    INFO  epoch 38 training [time: 838.02s, train loss: 21.1314]
+24 Nov 02:31    INFO  epoch 39 training [time: 797.49s, train loss: 20.7780]
+24 Nov 02:36    INFO  epoch 39 evaluating [time: 304.67s, valid_score: 0.028400]
+24 Nov 02:36    INFO  valid result: 
+ndcg@20 : 0.0284
+24 Nov 02:36    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+24 Nov 02:50    INFO  epoch 40 training [time: 828.80s, train loss: 20.0891]
+24 Nov 03:03    INFO  epoch 41 training [time: 796.75s, train loss: 19.1860]
+24 Nov 03:17    INFO  epoch 42 training [time: 839.46s, train loss: 18.7777]
+24 Nov 03:30    INFO  epoch 43 training [time: 788.55s, train loss: 18.2271]
+24 Nov 03:44    INFO  epoch 44 training [time: 835.02s, train loss: 17.8650]
+24 Nov 03:51    INFO  epoch 44 evaluating [time: 418.72s, valid_score: 0.029700]
+24 Nov 03:51    INFO  valid result: 
+ndcg@20 : 0.0297
+24 Nov 03:51    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+24 Nov 04:08    INFO  epoch 45 training [time: 1024.26s, train loss: 17.2326]
+24 Nov 04:26    INFO  epoch 46 training [time: 1046.09s, train loss: 16.8683]
+24 Nov 04:41    INFO  epoch 47 training [time: 902.97s, train loss: 16.3525]
+24 Nov 04:54    INFO  epoch 48 training [time: 825.12s, train loss: 15.8122]
+24 Nov 05:08    INFO  epoch 49 training [time: 802.94s, train loss: 15.3964]
+24 Nov 05:15    INFO  epoch 49 evaluating [time: 404.37s, valid_score: 0.031000]
+24 Nov 05:15    INFO  valid result: 
+ndcg@20 : 0.031
+24 Nov 05:15    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+24 Nov 05:27    INFO  epoch 50 training [time: 765.59s, train loss: 15.1470]
+24 Nov 05:41    INFO  epoch 51 training [time: 838.56s, train loss: 14.6300]
+24 Nov 05:54    INFO  epoch 52 training [time: 745.00s, train loss: 14.3176]
+24 Nov 06:08    INFO  epoch 53 training [time: 843.05s, train loss: 13.8476]
+24 Nov 06:22    INFO  epoch 54 training [time: 830.96s, train loss: 13.4171]
+24 Nov 06:27    INFO  epoch 54 evaluating [time: 330.99s, valid_score: 0.032200]
+24 Nov 06:27    INFO  valid result: 
+ndcg@20 : 0.0322
+24 Nov 06:27    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+24 Nov 06:39    INFO  epoch 55 training [time: 695.90s, train loss: 13.2003]
+24 Nov 06:51    INFO  epoch 56 training [time: 733.16s, train loss: 12.7876]
+24 Nov 07:02    INFO  epoch 57 training [time: 676.55s, train loss: 12.6727]
+24 Nov 07:13    INFO  epoch 58 training [time: 670.12s, train loss: 12.2402]
+24 Nov 07:25    INFO  epoch 59 training [time: 692.26s, train loss: 12.1428]
+24 Nov 07:30    INFO  epoch 59 evaluating [time: 321.70s, valid_score: 0.033100]
+24 Nov 07:30    INFO  valid result: 
+ndcg@20 : 0.0331
+24 Nov 07:30    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+24 Nov 07:43    INFO  epoch 60 training [time: 732.94s, train loss: 11.6531]
+24 Nov 07:54    INFO  epoch 61 training [time: 713.54s, train loss: 11.3601]
+24 Nov 08:06    INFO  epoch 62 training [time: 691.49s, train loss: 11.1858]
+24 Nov 08:18    INFO  epoch 63 training [time: 720.78s, train loss: 10.8258]
+24 Nov 08:30    INFO  epoch 64 training [time: 719.46s, train loss: 10.6783]
+24 Nov 08:35    INFO  epoch 64 evaluating [time: 283.46s, valid_score: 0.034200]
+24 Nov 08:35    INFO  valid result: 
+ndcg@20 : 0.0342
+24 Nov 08:35    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+24 Nov 08:46    INFO  epoch 65 training [time: 662.24s, train loss: 10.4006]
+24 Nov 08:57    INFO  epoch 66 training [time: 704.71s, train loss: 10.3513]
+24 Nov 09:09    INFO  epoch 67 training [time: 701.16s, train loss: 9.8713]
+24 Nov 09:20    INFO  epoch 68 training [time: 654.21s, train loss: 9.8740]
+24 Nov 09:31    INFO  epoch 69 training [time: 661.32s, train loss: 9.6261]
+24 Nov 09:36    INFO  epoch 69 evaluating [time: 279.95s, valid_score: 0.034900]
+24 Nov 09:36    INFO  valid result: 
+ndcg@20 : 0.0349
+24 Nov 09:36    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+24 Nov 09:47    INFO  epoch 70 training [time: 656.60s, train loss: 9.4418]
+24 Nov 09:59    INFO  epoch 71 training [time: 740.55s, train loss: 9.1852]
+24 Nov 10:10    INFO  epoch 72 training [time: 648.25s, train loss: 9.0385]
+24 Nov 10:21    INFO  epoch 73 training [time: 688.26s, train loss: 8.7495]
+24 Nov 10:33    INFO  epoch 74 training [time: 683.71s, train loss: 8.3761]
+24 Nov 10:37    INFO  epoch 74 evaluating [time: 268.89s, valid_score: 0.035600]
+24 Nov 10:37    INFO  valid result: 
+ndcg@20 : 0.0356
+24 Nov 10:37    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+24 Nov 10:49    INFO  epoch 75 training [time: 689.53s, train loss: 8.5299]
+24 Nov 11:00    INFO  epoch 76 training [time: 704.68s, train loss: 8.2693]
+24 Nov 11:12    INFO  epoch 77 training [time: 695.12s, train loss: 8.0949]
+24 Nov 11:24    INFO  epoch 78 training [time: 737.45s, train loss: 8.0280]
+24 Nov 11:36    INFO  epoch 79 training [time: 675.39s, train loss: 7.9639]
+24 Nov 11:40    INFO  epoch 79 evaluating [time: 280.71s, valid_score: 0.036400]
+24 Nov 11:40    INFO  valid result: 
+ndcg@20 : 0.0364
+24 Nov 11:40    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+24 Nov 11:52    INFO  epoch 80 training [time: 677.58s, train loss: 7.5404]
+24 Nov 12:03    INFO  epoch 81 training [time: 665.68s, train loss: 7.5150]
+24 Nov 12:13    INFO  epoch 82 training [time: 635.26s, train loss: 7.4007]
+24 Nov 12:24    INFO  epoch 83 training [time: 618.15s, train loss: 7.1317]
+24 Nov 12:34    INFO  epoch 84 training [time: 635.71s, train loss: 7.2561]
+24 Nov 12:39    INFO  epoch 84 evaluating [time: 292.25s, valid_score: 0.037000]
+24 Nov 12:39    INFO  valid result: 
+ndcg@20 : 0.037
+24 Nov 12:39    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+24 Nov 12:50    INFO  epoch 85 training [time: 659.73s, train loss: 6.9261]
+24 Nov 13:00    INFO  epoch 86 training [time: 614.26s, train loss: 6.8168]
+24 Nov 13:11    INFO  epoch 87 training [time: 622.39s, train loss: 6.7556]
+24 Nov 13:21    INFO  epoch 88 training [time: 635.10s, train loss: 6.6970]
+24 Nov 13:32    INFO  epoch 89 training [time: 658.15s, train loss: 6.6603]
+24 Nov 13:36    INFO  epoch 89 evaluating [time: 243.98s, valid_score: 0.037500]
+24 Nov 13:36    INFO  valid result: 
+ndcg@20 : 0.0375
+24 Nov 13:36    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+24 Nov 13:47    INFO  epoch 90 training [time: 645.62s, train loss: 6.3600]
+24 Nov 13:58    INFO  epoch 91 training [time: 645.74s, train loss: 6.2217]
+24 Nov 14:08    INFO  epoch 92 training [time: 615.61s, train loss: 6.1791]
+24 Nov 14:19    INFO  epoch 93 training [time: 647.56s, train loss: 5.9967]
+24 Nov 14:30    INFO  epoch 94 training [time: 670.51s, train loss: 5.8992]
+24 Nov 14:35    INFO  epoch 94 evaluating [time: 283.56s, valid_score: 0.038100]
+24 Nov 14:35    INFO  valid result: 
+ndcg@20 : 0.0381
+24 Nov 14:35    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+24 Nov 14:46    INFO  epoch 95 training [time: 695.41s, train loss: 5.9672]
+24 Nov 14:58    INFO  epoch 96 training [time: 692.74s, train loss: 5.6436]
+24 Nov 15:10    INFO  epoch 97 training [time: 739.10s, train loss: 5.6258]
+24 Nov 15:23    INFO  epoch 98 training [time: 741.92s, train loss: 5.5441]
+24 Nov 15:34    INFO  epoch 99 training [time: 713.79s, train loss: 5.4257]
+24 Nov 15:40    INFO  epoch 99 evaluating [time: 341.34s, valid_score: 0.038600]
+24 Nov 15:40    INFO  valid result: 
+ndcg@20 : 0.0386
+24 Nov 15:40    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+24 Nov 15:56    INFO  epoch 100 training [time: 942.18s, train loss: 5.3988]
+24 Nov 16:08    INFO  epoch 101 training [time: 737.95s, train loss: 5.2427]
+24 Nov 16:21    INFO  epoch 102 training [time: 777.61s, train loss: 5.1769]
+24 Nov 16:35    INFO  epoch 103 training [time: 841.33s, train loss: 5.0267]
+24 Nov 16:48    INFO  epoch 104 training [time: 766.77s, train loss: 5.1318]
+24 Nov 16:53    INFO  epoch 104 evaluating [time: 334.18s, valid_score: 0.039000]
+24 Nov 16:53    INFO  valid result: 
+ndcg@20 : 0.039
+24 Nov 16:53    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+24 Nov 17:05    INFO  epoch 105 training [time: 717.09s, train loss: 4.8709]
+24 Nov 17:17    INFO  epoch 106 training [time: 687.35s, train loss: 4.8541]
+24 Nov 17:29    INFO  epoch 107 training [time: 731.37s, train loss: 4.8240]
+24 Nov 17:41    INFO  epoch 108 training [time: 730.05s, train loss: 4.7043]
+24 Nov 17:53    INFO  epoch 109 training [time: 724.50s, train loss: 4.7336]
+24 Nov 17:58    INFO  epoch 109 evaluating [time: 291.02s, valid_score: 0.039400]
+24 Nov 17:58    INFO  valid result: 
+ndcg@20 : 0.0394
+24 Nov 17:58    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+24 Nov 18:10    INFO  epoch 110 training [time: 706.54s, train loss: 4.6650]
+24 Nov 18:22    INFO  epoch 111 training [time: 692.44s, train loss: 4.4929]
+24 Nov 18:34    INFO  epoch 112 training [time: 740.25s, train loss: 4.4201]
+24 Nov 18:47    INFO  epoch 113 training [time: 763.17s, train loss: 4.4211]
+24 Nov 18:58    INFO  epoch 114 training [time: 688.34s, train loss: 4.3729]
+24 Nov 19:03    INFO  epoch 114 evaluating [time: 316.62s, valid_score: 0.039900]
+24 Nov 19:03    INFO  valid result: 
+ndcg@20 : 0.0399
+24 Nov 19:03    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+24 Nov 19:15    INFO  epoch 115 training [time: 704.37s, train loss: 4.2118]
+24 Nov 19:27    INFO  epoch 116 training [time: 729.67s, train loss: 4.2073]
+24 Nov 19:39    INFO  epoch 117 training [time: 698.12s, train loss: 4.1412]
+24 Nov 19:51    INFO  epoch 118 training [time: 711.12s, train loss: 4.1023]
+24 Nov 20:03    INFO  epoch 119 training [time: 714.32s, train loss: 4.0680]
+24 Nov 20:08    INFO  epoch 119 evaluating [time: 312.63s, valid_score: 0.040100]
+24 Nov 20:08    INFO  valid result: 
+ndcg@20 : 0.0401
+24 Nov 20:08    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+24 Nov 20:20    INFO  epoch 120 training [time: 708.17s, train loss: 3.9889]
+24 Nov 20:31    INFO  epoch 121 training [time: 700.69s, train loss: 3.9507]
+24 Nov 20:43    INFO  epoch 122 training [time: 718.87s, train loss: 3.9348]
+24 Nov 20:55    INFO  epoch 123 training [time: 717.13s, train loss: 3.8567]
+24 Nov 21:07    INFO  epoch 124 training [time: 695.88s, train loss: 3.7697]
+24 Nov 21:12    INFO  epoch 124 evaluating [time: 288.64s, valid_score: 0.040500]
+24 Nov 21:12    INFO  valid result: 
+ndcg@20 : 0.0405
+24 Nov 21:12    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+24 Nov 21:23    INFO  epoch 125 training [time: 686.84s, train loss: 3.7022]
+24 Nov 21:36    INFO  epoch 126 training [time: 750.69s, train loss: 3.6754]
+24 Nov 21:47    INFO  epoch 127 training [time: 689.32s, train loss: 3.5968]
+24 Nov 21:59    INFO  epoch 128 training [time: 728.77s, train loss: 3.4741]
+24 Nov 22:12    INFO  epoch 129 training [time: 770.07s, train loss: 3.4668]
+24 Nov 22:18    INFO  epoch 129 evaluating [time: 378.36s, valid_score: 0.040700]
+24 Nov 22:18    INFO  valid result: 
+ndcg@20 : 0.0407
+24 Nov 22:18    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+24 Nov 22:32    INFO  epoch 130 training [time: 825.01s, train loss: 3.5134]
+24 Nov 22:44    INFO  epoch 131 training [time: 688.03s, train loss: 3.4030]
+24 Nov 22:56    INFO  epoch 132 training [time: 754.80s, train loss: 3.3829]
+24 Nov 23:10    INFO  epoch 133 training [time: 847.42s, train loss: 3.3596]
+24 Nov 23:24    INFO  epoch 134 training [time: 801.98s, train loss: 3.4152]
+24 Nov 23:29    INFO  epoch 134 evaluating [time: 325.02s, valid_score: 0.040900]
+24 Nov 23:29    INFO  valid result: 
+ndcg@20 : 0.0409
+24 Nov 23:29    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+24 Nov 23:43    INFO  epoch 135 training [time: 844.58s, train loss: 3.2271]
+24 Nov 23:57    INFO  epoch 136 training [time: 798.12s, train loss: 3.2252]
+25 Nov 00:10    INFO  epoch 137 training [time: 782.02s, train loss: 3.1672]
+25 Nov 00:24    INFO  epoch 138 training [time: 836.46s, train loss: 3.1209]
+25 Nov 00:39    INFO  epoch 139 training [time: 921.56s, train loss: 3.1839]
+25 Nov 00:45    INFO  epoch 139 evaluating [time: 383.35s, valid_score: 0.041200]
+25 Nov 00:45    INFO  valid result: 
+ndcg@20 : 0.0412
+25 Nov 00:45    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+25 Nov 00:59    INFO  epoch 140 training [time: 838.36s, train loss: 2.9827]
+25 Nov 01:15    INFO  epoch 141 training [time: 918.21s, train loss: 3.0115]
+25 Nov 01:29    INFO  epoch 142 training [time: 891.64s, train loss: 2.9569]
+25 Nov 01:44    INFO  epoch 143 training [time: 852.24s, train loss: 2.9528]
+25 Nov 01:56    INFO  epoch 144 training [time: 734.45s, train loss: 2.9059]
+25 Nov 02:01    INFO  epoch 144 evaluating [time: 299.12s, valid_score: 0.041300]
+25 Nov 02:01    INFO  valid result: 
+ndcg@20 : 0.0413
+25 Nov 02:01    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+25 Nov 02:13    INFO  epoch 145 training [time: 748.23s, train loss: 2.8576]
+25 Nov 02:25    INFO  epoch 146 training [time: 704.57s, train loss: 2.9040]
+25 Nov 02:36    INFO  epoch 147 training [time: 675.39s, train loss: 2.7208]
+25 Nov 02:47    INFO  epoch 148 training [time: 661.49s, train loss: 2.8792]
+25 Nov 02:59    INFO  epoch 149 training [time: 696.74s, train loss: 2.8159]
+25 Nov 03:04    INFO  epoch 149 evaluating [time: 295.30s, valid_score: 0.041400]
+25 Nov 03:04    INFO  valid result: 
+ndcg@20 : 0.0414
+25 Nov 03:04    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+25 Nov 03:16    INFO  epoch 150 training [time: 731.65s, train loss: 2.7319]
+25 Nov 03:27    INFO  epoch 151 training [time: 636.49s, train loss: 2.6487]
+25 Nov 03:37    INFO  epoch 152 training [time: 639.92s, train loss: 2.6395]
+25 Nov 03:50    INFO  epoch 153 training [time: 743.10s, train loss: 2.7019]
+25 Nov 04:01    INFO  epoch 154 training [time: 703.42s, train loss: 2.6240]
+25 Nov 04:06    INFO  epoch 154 evaluating [time: 280.63s, valid_score: 0.041700]
+25 Nov 04:06    INFO  valid result: 
+ndcg@20 : 0.0417
+25 Nov 04:06    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+25 Nov 04:17    INFO  epoch 155 training [time: 657.86s, train loss: 2.5860]
+25 Nov 04:28    INFO  epoch 156 training [time: 676.32s, train loss: 2.5381]
+25 Nov 04:39    INFO  epoch 157 training [time: 648.52s, train loss: 2.4648]
+25 Nov 04:50    INFO  epoch 158 training [time: 655.46s, train loss: 2.5507]
+25 Nov 05:01    INFO  epoch 159 training [time: 628.05s, train loss: 2.4892]
+25 Nov 05:05    INFO  epoch 159 evaluating [time: 256.23s, valid_score: 0.041800]
+25 Nov 05:05    INFO  valid result: 
+ndcg@20 : 0.0418
+25 Nov 05:05    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+25 Nov 05:15    INFO  epoch 160 training [time: 623.83s, train loss: 2.4429]
+25 Nov 05:26    INFO  epoch 161 training [time: 633.01s, train loss: 2.3642]
+25 Nov 05:36    INFO  epoch 162 training [time: 610.00s, train loss: 2.4509]
+25 Nov 05:47    INFO  epoch 163 training [time: 659.95s, train loss: 2.4479]
+25 Nov 05:58    INFO  epoch 164 training [time: 665.24s, train loss: 2.4189]
+25 Nov 06:02    INFO  epoch 164 evaluating [time: 248.86s, valid_score: 0.042000]
+25 Nov 06:02    INFO  valid result: 
+ndcg@20 : 0.042
+25 Nov 06:02    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+25 Nov 06:13    INFO  epoch 165 training [time: 635.83s, train loss: 2.3548]
+25 Nov 06:24    INFO  epoch 166 training [time: 656.47s, train loss: 2.2932]
+25 Nov 06:35    INFO  epoch 167 training [time: 697.22s, train loss: 2.2699]
+25 Nov 06:47    INFO  epoch 168 training [time: 675.11s, train loss: 2.1631]
+25 Nov 06:59    INFO  epoch 169 training [time: 711.54s, train loss: 2.2283]
+25 Nov 07:04    INFO  epoch 169 evaluating [time: 348.71s, valid_score: 0.042100]
+25 Nov 07:04    INFO  valid result: 
+ndcg@20 : 0.0421
+25 Nov 07:04    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+25 Nov 07:16    INFO  epoch 170 training [time: 675.25s, train loss: 2.2592]
+25 Nov 07:27    INFO  epoch 171 training [time: 685.61s, train loss: 2.2168]
+25 Nov 07:38    INFO  epoch 172 training [time: 663.76s, train loss: 2.1263]
+25 Nov 07:49    INFO  epoch 173 training [time: 665.37s, train loss: 2.2590]
+25 Nov 08:00    INFO  epoch 174 training [time: 666.34s, train loss: 2.1523]
+25 Nov 08:06    INFO  epoch 174 evaluating [time: 316.52s, valid_score: 0.042300]
+25 Nov 08:06    INFO  valid result: 
+ndcg@20 : 0.0423
+25 Nov 08:06    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+25 Nov 08:17    INFO  epoch 175 training [time: 698.03s, train loss: 2.0982]
+25 Nov 08:29    INFO  epoch 176 training [time: 722.15s, train loss: 2.1100]
+25 Nov 08:42    INFO  epoch 177 training [time: 773.52s, train loss: 2.0605]
+25 Nov 08:54    INFO  epoch 178 training [time: 708.39s, train loss: 2.0381]
+25 Nov 09:05    INFO  epoch 179 training [time: 678.26s, train loss: 2.0749]
+25 Nov 09:10    INFO  epoch 179 evaluating [time: 311.03s, valid_score: 0.042300]
+25 Nov 09:10    INFO  valid result: 
+ndcg@20 : 0.0423
+25 Nov 09:10    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+25 Nov 09:22    INFO  epoch 180 training [time: 699.29s, train loss: 2.0257]
+25 Nov 09:35    INFO  epoch 181 training [time: 751.63s, train loss: 1.9909]
+25 Nov 09:48    INFO  epoch 182 training [time: 798.34s, train loss: 1.9927]
+25 Nov 10:00    INFO  epoch 183 training [time: 706.36s, train loss: 2.0462]
+25 Nov 10:13    INFO  epoch 184 training [time: 815.07s, train loss: 2.0009]
+25 Nov 10:19    INFO  epoch 184 evaluating [time: 339.88s, valid_score: 0.042600]
+25 Nov 10:19    INFO  valid result: 
+ndcg@20 : 0.0426
+25 Nov 10:19    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+25 Nov 10:32    INFO  epoch 185 training [time: 766.78s, train loss: 1.9125]
+25 Nov 10:45    INFO  epoch 186 training [time: 816.77s, train loss: 1.9794]
+25 Nov 10:57    INFO  epoch 187 training [time: 723.73s, train loss: 1.9309]
+25 Nov 11:09    INFO  epoch 188 training [time: 689.46s, train loss: 1.9118]
+25 Nov 11:21    INFO  epoch 189 training [time: 753.17s, train loss: 1.8942]
+25 Nov 11:27    INFO  epoch 189 evaluating [time: 337.77s, valid_score: 0.042500]
+25 Nov 11:27    INFO  valid result: 
+ndcg@20 : 0.0425
+25 Nov 11:38    INFO  epoch 190 training [time: 685.71s, train loss: 1.8711]
+25 Nov 11:50    INFO  epoch 191 training [time: 674.92s, train loss: 1.8858]
+25 Nov 12:01    INFO  epoch 192 training [time: 696.69s, train loss: 1.8329]
+25 Nov 12:13    INFO  epoch 193 training [time: 703.88s, train loss: 1.8410]
+25 Nov 12:26    INFO  epoch 194 training [time: 780.01s, train loss: 1.7649]
+25 Nov 12:31    INFO  epoch 194 evaluating [time: 305.07s, valid_score: 0.042600]
+25 Nov 12:31    INFO  valid result: 
+ndcg@20 : 0.0426
+25 Nov 12:31    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+25 Nov 12:42    INFO  epoch 195 training [time: 660.64s, train loss: 1.7831]
+25 Nov 12:54    INFO  epoch 196 training [time: 688.99s, train loss: 1.8388]
+25 Nov 13:06    INFO  epoch 197 training [time: 761.65s, train loss: 1.7249]
+25 Nov 13:19    INFO  epoch 198 training [time: 732.07s, train loss: 1.7497]
+25 Nov 13:31    INFO  epoch 199 training [time: 756.90s, train loss: 1.6633]
+25 Nov 13:37    INFO  epoch 199 evaluating [time: 348.47s, valid_score: 0.042700]
+25 Nov 13:37    INFO  valid result: 
+ndcg@20 : 0.0427
+25 Nov 13:37    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+25 Nov 13:49    INFO  epoch 200 training [time: 739.04s, train loss: 1.6759]
+25 Nov 14:02    INFO  epoch 201 training [time: 745.35s, train loss: 1.6802]
+25 Nov 14:17    INFO  epoch 202 training [time: 903.25s, train loss: 1.6404]
+25 Nov 14:32    INFO  epoch 203 training [time: 929.58s, train loss: 1.6680]
+25 Nov 14:47    INFO  epoch 204 training [time: 896.53s, train loss: 1.6167]
+25 Nov 14:55    INFO  epoch 204 evaluating [time: 468.16s, valid_score: 0.042700]
+25 Nov 14:55    INFO  valid result: 
+ndcg@20 : 0.0427
+25 Nov 14:55    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+25 Nov 15:10    INFO  epoch 205 training [time: 890.75s, train loss: 1.6550]
+25 Nov 15:26    INFO  epoch 206 training [time: 942.89s, train loss: 1.5842]
+25 Nov 15:39    INFO  epoch 207 training [time: 786.56s, train loss: 1.6067]
+25 Nov 15:51    INFO  epoch 208 training [time: 734.23s, train loss: 1.6815]
+25 Nov 16:03    INFO  epoch 209 training [time: 716.62s, train loss: 1.5973]
+25 Nov 16:08    INFO  epoch 209 evaluating [time: 281.97s, valid_score: 0.042600]
+25 Nov 16:08    INFO  valid result: 
+ndcg@20 : 0.0426
+25 Nov 16:20    INFO  epoch 210 training [time: 717.98s, train loss: 1.5468]
+25 Nov 16:32    INFO  epoch 211 training [time: 743.99s, train loss: 1.6025]
+25 Nov 16:43    INFO  epoch 212 training [time: 689.45s, train loss: 1.5650]
+25 Nov 16:56    INFO  epoch 213 training [time: 744.25s, train loss: 1.5673]
+25 Nov 17:08    INFO  epoch 214 training [time: 756.99s, train loss: 1.5428]
+25 Nov 17:16    INFO  epoch 214 evaluating [time: 458.60s, valid_score: 0.042700]
+25 Nov 17:16    INFO  valid result: 
+ndcg@20 : 0.0427
+25 Nov 17:16    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+25 Nov 17:30    INFO  epoch 215 training [time: 804.39s, train loss: 1.5302]
+25 Nov 17:42    INFO  epoch 216 training [time: 755.98s, train loss: 1.5570]
+25 Nov 17:58    INFO  epoch 217 training [time: 927.73s, train loss: 1.5073]
+25 Nov 18:14    INFO  epoch 218 training [time: 961.00s, train loss: 1.4814]
+25 Nov 18:27    INFO  epoch 219 training [time: 785.20s, train loss: 1.4385]
+25 Nov 18:33    INFO  epoch 219 evaluating [time: 378.76s, valid_score: 0.042700]
+25 Nov 18:33    INFO  valid result: 
+ndcg@20 : 0.0427
+25 Nov 18:33    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+25 Nov 18:46    INFO  epoch 220 training [time: 758.96s, train loss: 1.4867]
+25 Nov 18:58    INFO  epoch 221 training [time: 710.35s, train loss: 1.4225]
+25 Nov 19:10    INFO  epoch 222 training [time: 747.47s, train loss: 1.4231]
+25 Nov 19:22    INFO  epoch 223 training [time: 745.86s, train loss: 1.4627]
+25 Nov 19:34    INFO  epoch 224 training [time: 723.10s, train loss: 1.3977]
+25 Nov 19:40    INFO  epoch 224 evaluating [time: 316.02s, valid_score: 0.042800]
+25 Nov 19:40    INFO  valid result: 
+ndcg@20 : 0.0428
+25 Nov 19:40    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+25 Nov 19:51    INFO  epoch 225 training [time: 686.74s, train loss: 1.4298]
+25 Nov 20:03    INFO  epoch 226 training [time: 708.97s, train loss: 1.3271]
+25 Nov 20:14    INFO  epoch 227 training [time: 665.97s, train loss: 1.4668]
+25 Nov 20:25    INFO  epoch 228 training [time: 682.96s, train loss: 1.3968]
+25 Nov 20:37    INFO  epoch 229 training [time: 692.44s, train loss: 1.3427]
+25 Nov 20:42    INFO  epoch 229 evaluating [time: 287.74s, valid_score: 0.042800]
+25 Nov 20:42    INFO  valid result: 
+ndcg@20 : 0.0428
+25 Nov 20:42    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+25 Nov 20:53    INFO  epoch 230 training [time: 655.84s, train loss: 1.3521]
+25 Nov 21:04    INFO  epoch 231 training [time: 688.03s, train loss: 1.3976]
+25 Nov 21:18    INFO  epoch 232 training [time: 800.01s, train loss: 1.3628]
+25 Nov 21:30    INFO  epoch 233 training [time: 767.59s, train loss: 1.4589]
+25 Nov 21:43    INFO  epoch 234 training [time: 766.06s, train loss: 1.3387]
+25 Nov 21:49    INFO  epoch 234 evaluating [time: 329.88s, valid_score: 0.042900]
+25 Nov 21:49    INFO  valid result: 
+ndcg@20 : 0.0429
+25 Nov 21:49    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+25 Nov 22:02    INFO  epoch 235 training [time: 774.44s, train loss: 1.3269]
+25 Nov 22:14    INFO  epoch 236 training [time: 737.95s, train loss: 1.3010]
+25 Nov 22:27    INFO  epoch 237 training [time: 764.46s, train loss: 1.3178]
+25 Nov 22:41    INFO  epoch 238 training [time: 855.73s, train loss: 1.3368]
+25 Nov 22:53    INFO  epoch 239 training [time: 732.91s, train loss: 1.2792]
+25 Nov 22:58    INFO  epoch 239 evaluating [time: 279.86s, valid_score: 0.042900]
+25 Nov 22:58    INFO  valid result: 
+ndcg@20 : 0.0429
+25 Nov 22:58    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+25 Nov 23:11    INFO  epoch 240 training [time: 767.47s, train loss: 1.3001]
+25 Nov 23:23    INFO  epoch 241 training [time: 774.08s, train loss: 1.3056]
+25 Nov 23:36    INFO  epoch 242 training [time: 765.23s, train loss: 1.2945]
+25 Nov 23:49    INFO  epoch 243 training [time: 780.78s, train loss: 1.3213]
+26 Nov 00:02    INFO  epoch 244 training [time: 747.13s, train loss: 1.2883]
+26 Nov 00:07    INFO  epoch 244 evaluating [time: 322.98s, valid_score: 0.043000]
+26 Nov 00:07    INFO  valid result: 
+ndcg@20 : 0.043
+26 Nov 00:07    INFO  Saving current: /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-23-2026_17-43-40.pth
+26 Nov 00:20    INFO  epoch 245 training [time: 750.27s, train loss: 1.2875]
+26 Nov 00:32    INFO  epoch 246 training [time: 763.29s, train loss: 1.2447]
+26 Nov 00:45    INFO  epoch 247 training [time: 764.50s, train loss: 1.2008]
+26 Nov 00:59    INFO  epoch 248 training [time: 815.30s, train loss: 1.2521]
+26 Nov 01:12    INFO  epoch 249 training [time: 790.64s, train loss: 1.2577]
+26 Nov 01:17    INFO  epoch 249 evaluating [time: 332.72s, valid_score: 0.042800]
+26 Nov 01:17    INFO  valid result: 
+ndcg@20 : 0.0428
+26 Nov 01:29    INFO  epoch 250 training [time: 719.64s, train loss: 1.2587]
+26 Nov 01:41    INFO  epoch 251 training [time: 700.27s, train loss: 1.2260]
+26 Nov 01:54    INFO  epoch 252 training [time: 795.90s, train loss: 1.2226]
+26 Nov 02:06    INFO  epoch 253 training [time: 704.73s, train loss: 1.2248]
+26 Nov 02:17    INFO  epoch 254 training [time: 669.30s, train loss: 1.2283]
+26 Nov 02:22    INFO  epoch 254 evaluating [time: 289.44s, valid_score: 0.042700]
+26 Nov 02:22    INFO  valid result: 
+ndcg@20 : 0.0427
+26 Nov 02:33    INFO  epoch 255 training [time: 685.13s, train loss: 1.2084]
+26 Nov 02:46    INFO  epoch 256 training [time: 773.13s, train loss: 1.2263]
+26 Nov 02:58    INFO  epoch 257 training [time: 673.73s, train loss: 1.1629]
+26 Nov 03:09    INFO  epoch 258 training [time: 699.93s, train loss: 1.1349]
+26 Nov 03:21    INFO  epoch 259 training [time: 702.61s, train loss: 1.1492]
+26 Nov 03:27    INFO  epoch 259 evaluating [time: 356.53s, valid_score: 0.042700]
+26 Nov 03:27    INFO  valid result: 
+ndcg@20 : 0.0427
+26 Nov 03:39    INFO  epoch 260 training [time: 721.52s, train loss: 1.1109]
+26 Nov 03:50    INFO  epoch 261 training [time: 680.85s, train loss: 1.1359]
+26 Nov 04:03    INFO  epoch 262 training [time: 780.73s, train loss: 1.1117]
+26 Nov 04:16    INFO  epoch 263 training [time: 763.21s, train loss: 1.0550]
+26 Nov 04:29    INFO  epoch 264 training [time: 756.52s, train loss: 1.0861]
+26 Nov 04:34    INFO  epoch 264 evaluating [time: 348.26s, valid_score: 0.042700]
+26 Nov 04:34    INFO  valid result: 
+ndcg@20 : 0.0427
+26 Nov 04:47    INFO  epoch 265 training [time: 730.61s, train loss: 1.1484]
+26 Nov 05:00    INFO  epoch 266 training [time: 781.22s, train loss: 1.1320]
+26 Nov 05:12    INFO  epoch 267 training [time: 755.68s, train loss: 1.1418]
+26 Nov 05:24    INFO  epoch 268 training [time: 719.46s, train loss: 1.1348]
+26 Nov 05:36    INFO  epoch 269 training [time: 690.77s, train loss: 1.1473]
+26 Nov 05:40    INFO  epoch 269 evaluating [time: 282.81s, valid_score: 0.042500]
+26 Nov 05:40    INFO  valid result: 
+ndcg@20 : 0.0425
+26 Nov 05:40    INFO  Finished training, best eval result in epoch 244
+restored the best validation epoch (244) from LightGCN-Nov-23-2026_17-43-40.pth
+top-50 lists for 123876 users -> /workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/topk.csv
+best validation NDCG@20: 0.0430
+
+2026-11-25T21:41:49.864758+00:00 exit_code=0

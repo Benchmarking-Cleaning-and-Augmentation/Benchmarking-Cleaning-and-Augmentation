@@ -1,0 +1,65 @@
+{
+  "seed": 2,
+  "runs": {
+    "BPR": {
+      "seed": 2,
+      "backbone": "BPR",
+      "state": "completed",
+      "started_at": "2026-11-20T17:43:52.570985+00:00",
+      "run_dir": "/workspace/cds_uniform_e/runs/uniform_prune-5pct-BPR-s2",
+      "command": [
+        "/workspace/cds_uniform_e/venv/bin/python",
+        "/workspace/cds_uniform_e/inputs_method-coserec_code_only/method_coserec/src/evaluate.py",
+        "--data",
+        "/workspace/cds_uniform_e/inputs_CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl",
+        "--run",
+        "/workspace/cds_uniform_e/runs/uniform_prune-5pct-BPR-s2",
+        "--results",
+        "/workspace/cds_uniform_e/results/uniform_prune-5pct-BPR-s2.csv",
+        "--ks",
+        "10",
+        "20",
+        "50"
+      ],
+      "log": "/workspace/cds_uniform_e/logs/BPR-s2-evaluate.log",
+      "pid": 11663,
+      "heartbeat_at": "2026-11-21T00:34:50.560488+00:00",
+      "training_and_export_exit_code": 0,
+      "test_evaluation_exit_code": 0,
+      "finished_at": "2026-11-21T00:35:00.570886+00:00",
+      "elapsed_seconds": 24667.99921923998,
+      "test_csv": "/workspace/cds_uniform_e/results/uniform_prune-5pct-BPR-s2.csv"
+    },
+    "LightGCN": {
+      "seed": 2,
+      "backbone": "LightGCN",
+      "state": "completed",
+      "started_at": "2026-11-21T00:36:11.970841+00:00",
+      "run_dir": "/workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s2",
+      "command": [
+        "/workspace/cds_uniform_e/venv/bin/python",
+        "/workspace/cds_uniform_e/inputs_method-coserec_code_only/method_coserec/src/evaluate.py",
+        "--data",
+        "/workspace/cds_uniform_e/inputs_CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl",
+        "--run",
+        "/workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s2",
+        "--results",
+        "/workspace/cds_uniform_e/results/uniform_prune-5pct-LightGCN-s2.csv",
+        "--ks",
+        "10",
+        "20",
+        "50"
+      ],
+      "log": "/workspace/cds_uniform_e/logs/LightGCN-s2-evaluate.log",
+      "pid": 17965,
+      "heartbeat_at": "2026-11-23T00:45:23.915577+00:00",
+      "training_and_export_exit_code": 0,
+      "test_evaluation_exit_code": 0,
+      "finished_at": "2026-11-23T00:45:33.921196+00:00",
+      "elapsed_seconds": 173361.950322073,
+      "test_csv": "/workspace/cds_uniform_e/results/uniform_prune-5pct-LightGCN-s2.csv"
+    }
+  },
+  "updated_at": "2026-11-25T22:15:16.935483+00:00",
+  "runner_pid": 10475
+}

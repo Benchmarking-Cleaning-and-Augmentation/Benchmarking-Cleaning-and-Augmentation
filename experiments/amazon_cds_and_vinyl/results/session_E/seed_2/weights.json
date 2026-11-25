@@ -1,0 +1,16 @@
+[
+  {
+    "backbone": "BPR",
+    "checkpoint": "BPR-Nov-21-2026_01-44-22.pth",
+    "bytes": 163783739,
+    "sha256": "3e2643c9dd087aa152f34156918cc2ccbe7fe9f929e013f2f009d20abb328ce7",
+    "local_path": "/workspace/cds_uniform_e/runs/uniform_prune-5pct-BPR-s2/recbole_ckpt/BPR-Nov-21-2026_01-44-22.pth"
+  },
+  {
+    "backbone": "LightGCN",
+    "checkpoint": "LightGCN-Nov-21-2026_08-36-52.pth",
+    "bytes": 218375827,
+    "sha256": "980b8fceb4ac951d0358c6e5e76a0e1e5be0488dcd4178f7a28280cb654ef68b",
+    "local_path": "/workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s2/recbole_ckpt/LightGCN-Nov-21-2026_08-36-52.pth"
+  }
+]

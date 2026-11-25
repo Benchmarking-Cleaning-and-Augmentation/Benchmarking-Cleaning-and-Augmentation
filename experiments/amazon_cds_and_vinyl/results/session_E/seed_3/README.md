@@ -1,0 +1,25 @@
+# CDS & Vinyl · session E · seed 3
+
+완료 2/2. 상태 시각 2026-11-25T22:15:57.639401+00:00. seed 1 결과는 상위 폴더에 보존한다.
+
+| 백본 | 상태 | 최적 epoch (0-based) | 검증 NDCG@20 | 소요 시간(초) |
+|---|---|---:|---:|---:|
+| BPR | completed | 299 | 0.0343 | 32113.21620146901 |
+| LightGCN | completed | 244 | 0.043 | 215968.319930861 |
+
+## 최종 테스트 @20
+
+| backbone | recall@20 | ndcg@20 | arp@20 | aplt@20 | tail_recall@20 | gini@20 | coverage@20 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| BPR | 0.056354741838612804 | 0.025263994933229075 | 82.85697875294649 | 0.18246714456391874 | 0.015796504910456383 | 0.8300119938507198 | 0.78676289582634 |
+| LightGCN | 0.07089347411928057 | 0.03183744343782988 | 96.77914971423036 | 0.1176281119829507 | 0.019479347198151357 | 0.877821081024283 | 0.6703479914960278 |
+
+## 조건과 보존
+
+uniform_prune × BPR·LightGCN, 편집과 학습 seed 3. seed별 편집은 원본 yeji 코드로 1회 생성해 두 백본이 공유한다. 원본 train 1,305,012행, 요청 65,251건, 실제 65251건 제거, 편집 후 1239761행. 원본 valid/test/item_stats/meta와 입력 해시는 seed 1과 동일하며 분할을 새로 만들지 않는다.
+
+첨부 CoSeRec 고정 run_backbone.py/evaluate.py와 YAML을 공통 사용한다. CPU, 최대300 epochs, eval_step5, stopping_step4, 검증 NDCG@20 모델 선택, Top50, 최종 K10/20/50. 배치 train2048/eval4096, embedding64, lr0.001, LightGCN2 layers, CPU threads4. seed 이외 설정을 바꾸지 않는다. 각 run은 처음부터 시작하며 재개 어댑터를 적용하지 않는다. 실패 시 자동 재시작하지 않고 큐를 멈춘다.
+
+metrics.csv는 완료된 테스트 CSV의 전체 지표 숫자 문자열을 원래 정밀도로 보관한다. 아직 미완료인 결과·가중치·Top50은 누락 상태이며 최종 결과로 집계하지 않는다. weights.json은 backbone/checkpoint/bytes/sha256/local_path 키의 배열이다. 실제 Top50에 사용한 최적 .pth를 로그·manifest·체크포인트와 대조한다. 별도 다운로드 위치는 downloads.json과 /workspace/downloads/session_E/seed_3이다. 원본 .pth/topk.csv는 runs에 유지한다. gzip -dk <backbone>-topk.csv.gz 로 복원한다. 현재 파일 크기 거부가 없어 분할하지 않았다.
+
+실행 상태·명령행·heartbeat는 training-status.json, 실제 로그는 logs에 있다. 세부 코드 출처와 소스 해시는 provenance.json, 원본 프로토콜은 protocol에 보관했다. Git checkout이 없어 youngmin 브랜치에 커밋/푸시한 결과는 아니다.

@@ -1,0 +1,24 @@
+{
+  "method": "uniform_prune",
+  "direction": "remove",
+  "budget_requested": 65251,
+  "n_edits_actual": 65251,
+  "n_train_before": 1305012,
+  "n_train_after": 1239761,
+  "seed": 3,
+  "data_dir": "/workspace/cds_uniform_e/inputs_CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl",
+  "train_edited_sha256": "d1a536aed70c02b8aad3042cee365dc5ee8a32aaa9726f4cda29341b21c28715",
+  "source_branch": "yeji",
+  "budget_frac": 0.05,
+  "sha256": "d1a536aed70c02b8aad3042cee365dc5ee8a32aaa9726f4cda29341b21c28715",
+  "backbones": {
+    "BPR": {
+      "local_path": "/workspace/cds_uniform_e/runs/uniform_prune-5pct-BPR-s3/train_edited.csv",
+      "sha256": "d1a536aed70c02b8aad3042cee365dc5ee8a32aaa9726f4cda29341b21c28715"
+    },
+    "LightGCN": {
+      "local_path": "/workspace/cds_uniform_e/runs/uniform_prune-5pct-LightGCN-s3/train_edited.csv",
+      "sha256": "d1a536aed70c02b8aad3042cee365dc5ee8a32aaa9726f4cda29341b21c28715"
+    }
+  }
+}

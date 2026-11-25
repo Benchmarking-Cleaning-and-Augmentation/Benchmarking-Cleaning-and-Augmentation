@@ -1,0 +1,22 @@
+{
+  "BPR": {
+    "checkpoint_epoch": 299,
+    "seed": 3,
+    "checkpoint_sha256": "aa629896af31daa86d510f753af3f6cca5152dc856b0798cc01806cc9ae06450",
+    "restoration_log": [
+      "299",
+      "BPR-Nov-23-2026_08-47-06.pth"
+    ],
+    "top50_rows": 6193800
+  },
+  "LightGCN": {
+    "checkpoint_epoch": 244,
+    "seed": 3,
+    "checkpoint_sha256": "6895eee898d3acfc88446c3fc3941d822e5f140d98d02be994da8379dd6f84d3",
+    "restoration_log": [
+      "244",
+      "LightGCN-Nov-23-2026_17-43-40.pth"
+    ],
+    "top50_rows": 6193800
+  }
+}

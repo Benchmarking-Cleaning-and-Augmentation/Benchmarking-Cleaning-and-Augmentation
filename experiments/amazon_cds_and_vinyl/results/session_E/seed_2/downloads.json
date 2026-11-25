@@ -1,0 +1,30 @@
+[
+  {
+    "kind": "weights",
+    "file": "/workspace/downloads/session_E/seed_2/weights/BPR/BPR-Nov-21-2026_01-44-22.pth",
+    "sha256": "3e2643c9dd087aa152f34156918cc2ccbe7fe9f929e013f2f009d20abb328ce7",
+    "bytes": 163783739
+  },
+  {
+    "kind": "top50",
+    "file": "/workspace/downloads/session_E/seed_2/BPR-topk.csv.gz",
+    "bytes": 49872991,
+    "sha256": "3c732872f158bf7f2b05f772937cfdcbc8785632a0c064980d2532591debf3a6",
+    "uncompressed_csv_sha256": "21c51b023409270460db8e5ca2f60a941953364cb855827456a549a170b99782",
+    "rows": 6193800
+  },
+  {
+    "kind": "weights",
+    "file": "/workspace/downloads/session_E/seed_2/weights/LightGCN/LightGCN-Nov-21-2026_08-36-52.pth",
+    "sha256": "980b8fceb4ac951d0358c6e5e76a0e1e5be0488dcd4178f7a28280cb654ef68b",
+    "bytes": 218375827
+  },
+  {
+    "kind": "top50",
+    "file": "/workspace/downloads/session_E/seed_2/LightGCN-topk.csv.gz",
+    "bytes": 49869594,
+    "sha256": "1c4b52a6e9cf99f2cb806e84ffe2d1d47f4af184369b034b4e10247646769db7",
+    "uncompressed_csv_sha256": "7550ed3077cdc63edc4a21ced688dd33e09e91825d43ba96c54d58e0fdefee00",
+    "rows": 6193800
+  }
+]
