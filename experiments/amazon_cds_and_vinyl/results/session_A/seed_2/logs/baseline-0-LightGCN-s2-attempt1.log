@@ -1,0 +1,148 @@
+
+COMMAND ["/workspace/cds_baseline_A/venv/bin/python", "/workspace/cds_baseline_A/backbone_recovery_entry.py", "--data", "/workspace/cds_baseline_A/data/amazon_cds_and_vinyl", "--run", "/workspace/cds_baseline_A/additional_seeds/runs/baseline-0-LightGCN-s2", "--backbone", "LightGCN", "--seed", "2", "--topk", "50", "--config", "/workspace/cds_baseline_A/code/method-coserec_code_only/method_coserec/config/lightgcn.yaml", "--device", "cpu", "--epochs", "300", "--eval_step", "5", "--stopping_step", "4"]
+RecBole 1.2.1 shims applied -> numpy 2.3.5: restored 21 removed alias(es) | scipy 1.17.0: restored dok_matrix._update
+pandas 2.2.3: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+command line args [--data /workspace/cds_baseline_A/data/amazon_cds_and_vinyl --run /workspace/cds_baseline_A/additional_seeds/runs/baseline-0-LightGCN-s2 --backbone LightGCN --seed 2 --topk 50 --config /workspace/cds_baseline_A/code/method-coserec_code_only/method_coserec/config/lightgcn.yaml --device cpu --epochs 300 --eval_step 5 --stopping_step 4] will not be used in RecBole
+/workspace/cds_baseline_A/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:648: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=0, inplace=True)
+/workspace/cds_baseline_A/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:650: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=feat[field].mean(), inplace=True)
+21 Nov 07:27    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'uniform', 'sample_num': 1, 'alpha': 1.0, 'dynamic': False, 'candidate_num': 0}]
+21 Nov 07:27    INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+/workspace/cds_baseline_A/venv/lib/python3.12/site-packages/recbole/model/general_recommender/lightgcn.py:125: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_new.cpp:668.)
+  SparseL = torch.sparse.FloatTensor(i, data, torch.Size(L.shape))
+FRESH LightGCN seed=2; original Trainer.fit.
+/workspace/cds_baseline_A/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler(enabled=self.enable_scaler)
+21 Nov 07:38    INFO  epoch 0 training [time: 674.05s, train loss: 317.1130]
+21 Nov 07:49    INFO  epoch 1 training [time: 657.99s, train loss: 190.7914]
+21 Nov 08:00    INFO  epoch 2 training [time: 676.88s, train loss: 155.1121]
+21 Nov 08:11    INFO  epoch 3 training [time: 652.52s, train loss: 134.6092]
+21 Nov 08:22    INFO  epoch 4 training [time: 662.96s, train loss: 121.0067]
+21 Nov 08:27    INFO  epoch 4 evaluating [time: 278.48s, valid_score: 0.013300]
+21 Nov 08:27    INFO  valid result: 
+ndcg@20 : 0.0133
+21 Nov 08:27    INFO  Saving current: /workspace/cds_baseline_A/additional_seeds/runs/baseline-0-LightGCN-s2/recbole_ckpt/LightGCN-Nov-21-2026_07-27-22.pth
+RECOVERY SAVED epoch=4: /workspace/cds_baseline_A/additional_seeds/runs/baseline-0-LightGCN-s2/recbole_ckpt/recovery_latest.pth
+21 Nov 08:38    INFO  epoch 5 training [time: 614.70s, train loss: 109.5442]
+21 Nov 08:48    INFO  epoch 6 training [time: 600.59s, train loss: 100.5664]
+21 Nov 08:58    INFO  epoch 7 training [time: 601.04s, train loss: 93.0182]
+21 Nov 09:08    INFO  epoch 8 training [time: 604.57s, train loss: 86.5616]
+21 Nov 09:18    INFO  epoch 9 training [time: 604.42s, train loss: 80.5298]
+21 Nov 09:22    INFO  epoch 9 evaluating [time: 255.71s, valid_score: 0.016700]
+21 Nov 09:22    INFO  valid result: 
+ndcg@20 : 0.0167
+21 Nov 09:22    INFO  Saving current: /workspace/cds_baseline_A/additional_seeds/runs/baseline-0-LightGCN-s2/recbole_ckpt/LightGCN-Nov-21-2026_07-27-22.pth
+RECOVERY SAVED epoch=9: /workspace/cds_baseline_A/additional_seeds/runs/baseline-0-LightGCN-s2/recbole_ckpt/recovery_latest.pth
+21 Nov 09:32    INFO  epoch 10 training [time: 575.71s, train loss: 75.3191]
+21 Nov 09:42    INFO  epoch 11 training [time: 598.89s, train loss: 70.6514]
+21 Nov 09:52    INFO  epoch 12 training [time: 589.75s, train loss: 66.3252]
+21 Nov 10:02    INFO  epoch 13 training [time: 563.51s, train loss: 62.7158]
+21 Nov 10:12    INFO  epoch 14 training [time: 603.04s, train loss: 59.4314]
+21 Nov 10:16    INFO  epoch 14 evaluating [time: 270.12s, valid_score: 0.019900]
+21 Nov 10:16    INFO  valid result: 
+ndcg@20 : 0.0199
+21 Nov 10:16    INFO  Saving current: /workspace/cds_baseline_A/additional_seeds/runs/baseline-0-LightGCN-s2/recbole_ckpt/LightGCN-Nov-21-2026_07-27-22.pth
+RECOVERY SAVED epoch=14: /workspace/cds_baseline_A/additional_seeds/runs/baseline-0-LightGCN-s2/recbole_ckpt/recovery_latest.pth
+21 Nov 10:27    INFO  epoch 15 training [time: 592.36s, train loss: 56.2280]
+21 Nov 10:37    INFO  epoch 16 training [time: 635.30s, train loss: 53.2133]
+21 Nov 10:48    INFO  epoch 17 training [time: 625.13s, train loss: 50.2145]
+21 Nov 11:00    INFO  epoch 18 training [time: 729.56s, train loss: 47.7630]
+21 Nov 11:13    INFO  epoch 19 training [time: 772.01s, train loss: 45.3715]
+21 Nov 11:17    INFO  epoch 19 evaluating [time: 269.65s, valid_score: 0.022200]
+21 Nov 11:17    INFO  valid result: 
+ndcg@20 : 0.0222
+21 Nov 11:17    INFO  Saving current: /workspace/cds_baseline_A/additional_seeds/runs/baseline-0-LightGCN-s2/recbole_ckpt/LightGCN-Nov-21-2026_07-27-22.pth
+RECOVERY SAVED epoch=19: /workspace/cds_baseline_A/additional_seeds/runs/baseline-0-LightGCN-s2/recbole_ckpt/recovery_latest.pth
+21 Nov 11:27    INFO  epoch 20 training [time: 568.81s, train loss: 43.3575]
+21 Nov 11:39    INFO  epoch 21 training [time: 715.13s, train loss: 41.5438]
+21 Nov 11:50    INFO  epoch 22 training [time: 632.23s, train loss: 40.0255]
+21 Nov 12:01    INFO  epoch 23 training [time: 696.69s, train loss: 38.3692]
+21 Nov 12:12    INFO  epoch 24 training [time: 657.59s, train loss: 36.5689]
+21 Nov 12:17    INFO  epoch 24 evaluating [time: 276.85s, valid_score: 0.024300]
+21 Nov 12:17    INFO  valid result: 
+ndcg@20 : 0.0243
+21 Nov 12:17    INFO  Saving current: /workspace/cds_baseline_A/additional_seeds/runs/baseline-0-LightGCN-s2/recbole_ckpt/LightGCN-Nov-21-2026_07-27-22.pth
+RECOVERY SAVED epoch=24: /workspace/cds_baseline_A/additional_seeds/runs/baseline-0-LightGCN-s2/recbole_ckpt/recovery_latest.pth
+21 Nov 12:30    INFO  epoch 25 training [time: 745.66s, train loss: 35.3299]
+21 Nov 12:42    INFO  epoch 26 training [time: 721.95s, train loss: 33.8638]
+21 Nov 12:52    INFO  epoch 27 training [time: 611.66s, train loss: 32.6946]
+21 Nov 13:02    INFO  epoch 28 training [time: 579.88s, train loss: 31.0651]
+21 Nov 13:12    INFO  epoch 29 training [time: 613.23s, train loss: 30.2792]
+21 Nov 13:17    INFO  epoch 29 evaluating [time: 305.12s, valid_score: 0.025900]
+21 Nov 13:17    INFO  valid result: 
+ndcg@20 : 0.0259
+21 Nov 13:17    INFO  Saving current: /workspace/cds_baseline_A/additional_seeds/runs/baseline-0-LightGCN-s2/recbole_ckpt/LightGCN-Nov-21-2026_07-27-22.pth
+RECOVERY SAVED epoch=29: /workspace/cds_baseline_A/additional_seeds/runs/baseline-0-LightGCN-s2/recbole_ckpt/recovery_latest.pth
+21 Nov 13:28    INFO  epoch 30 training [time: 627.65s, train loss: 29.0186]
+21 Nov 13:38    INFO  epoch 31 training [time: 610.16s, train loss: 28.3888]
+21 Nov 13:49    INFO  epoch 32 training [time: 613.01s, train loss: 27.1776]
+21 Nov 14:00    INFO  epoch 33 training [time: 667.56s, train loss: 26.2122]
+21 Nov 14:11    INFO  epoch 34 training [time: 679.50s, train loss: 25.6031]
+21 Nov 14:16    INFO  epoch 34 evaluating [time: 270.14s, valid_score: 0.027400]
+21 Nov 14:16    INFO  valid result: 
+ndcg@20 : 0.0274
+21 Nov 14:16    INFO  Saving current: /workspace/cds_baseline_A/additional_seeds/runs/baseline-0-LightGCN-s2/recbole_ckpt/LightGCN-Nov-21-2026_07-27-22.pth
+RECOVERY SAVED epoch=34: /workspace/cds_baseline_A/additional_seeds/runs/baseline-0-LightGCN-s2/recbole_ckpt/recovery_latest.pth
+21 Nov 14:27    INFO  epoch 35 training [time: 631.19s, train loss: 24.6488]
+21 Nov 14:37    INFO  epoch 36 training [time: 601.55s, train loss: 23.8676]
+21 Nov 14:48    INFO  epoch 37 training [time: 650.03s, train loss: 23.1472]
+21 Nov 14:59    INFO  epoch 38 training [time: 666.09s, train loss: 22.3415]
+21 Nov 15:10    INFO  epoch 39 training [time: 677.20s, train loss: 21.6513]
+21 Nov 15:15    INFO  epoch 39 evaluating [time: 321.57s, valid_score: 0.029000]
+21 Nov 15:15    INFO  valid result: 
+ndcg@20 : 0.029
+21 Nov 15:15    INFO  Saving current: /workspace/cds_baseline_A/additional_seeds/runs/baseline-0-LightGCN-s2/recbole_ckpt/LightGCN-Nov-21-2026_07-27-22.pth
+RECOVERY SAVED epoch=39: /workspace/cds_baseline_A/additional_seeds/runs/baseline-0-LightGCN-s2/recbole_ckpt/recovery_latest.pth
+21 Nov 15:27    INFO  epoch 40 training [time: 630.41s, train loss: 21.2033]
+21 Nov 15:37    INFO  epoch 41 training [time: 627.98s, train loss: 20.7822]
+21 Nov 15:48    INFO  epoch 42 training [time: 630.16s, train loss: 19.8157]
+21 Nov 15:58    INFO  epoch 43 training [time: 603.72s, train loss: 19.3047]
+21 Nov 16:08    INFO  epoch 44 training [time: 600.92s, train loss: 18.5590]
+21 Nov 16:12    INFO  epoch 44 evaluating [time: 264.02s, valid_score: 0.030300]
+21 Nov 16:12    INFO  valid result: 
+ndcg@20 : 0.0303
+21 Nov 16:12    INFO  Saving current: /workspace/cds_baseline_A/additional_seeds/runs/baseline-0-LightGCN-s2/recbole_ckpt/LightGCN-Nov-21-2026_07-27-22.pth
+RECOVERY SAVED epoch=44: /workspace/cds_baseline_A/additional_seeds/runs/baseline-0-LightGCN-s2/recbole_ckpt/recovery_latest.pth
+21 Nov 16:23    INFO  epoch 45 training [time: 593.81s, train loss: 18.1821]
+21 Nov 16:32    INFO  epoch 46 training [time: 564.61s, train loss: 17.7892]
+21 Nov 16:41    INFO  epoch 47 training [time: 543.19s, train loss: 17.2603]
+21 Nov 16:50    INFO  epoch 48 training [time: 548.84s, train loss: 16.9127]
+21 Nov 17:00    INFO  epoch 49 training [time: 564.97s, train loss: 16.3809]
+21 Nov 17:04    INFO  epoch 49 evaluating [time: 255.01s, valid_score: 0.031500]
+21 Nov 17:04    INFO  valid result: 
+ndcg@20 : 0.0315
+21 Nov 17:04    INFO  Saving current: /workspace/cds_baseline_A/additional_seeds/runs/baseline-0-LightGCN-s2/recbole_ckpt/LightGCN-Nov-21-2026_07-27-22.pth
+RECOVERY SAVED epoch=49: /workspace/cds_baseline_A/additional_seeds/runs/baseline-0-LightGCN-s2/recbole_ckpt/recovery_latest.pth
+21 Nov 17:14    INFO  epoch 50 training [time: 564.07s, train loss: 16.0964]
+21 Nov 17:23    INFO  epoch 51 training [time: 563.68s, train loss: 15.5353]
+21 Nov 17:33    INFO  epoch 52 training [time: 563.65s, train loss: 15.1022]
+21 Nov 17:42    INFO  epoch 53 training [time: 557.95s, train loss: 15.0038]
+21 Nov 17:51    INFO  epoch 54 training [time: 569.98s, train loss: 14.5612]
+21 Nov 17:56    INFO  epoch 54 evaluating [time: 279.64s, valid_score: 0.032800]
+21 Nov 17:56    INFO  valid result: 
+ndcg@20 : 0.0328
+21 Nov 17:56    INFO  Saving current: /workspace/cds_baseline_A/additional_seeds/runs/baseline-0-LightGCN-s2/recbole_ckpt/LightGCN-Nov-21-2026_07-27-22.pth
+RECOVERY SAVED epoch=54: /workspace/cds_baseline_A/additional_seeds/runs/baseline-0-LightGCN-s2/recbole_ckpt/recovery_latest.pth
+21 Nov 18:07    INFO  epoch 55 training [time: 580.39s, train loss: 13.9375]
+21 Nov 18:16    INFO  epoch 56 training [time: 560.75s, train loss: 13.8167]
+21 Nov 18:25    INFO  epoch 57 training [time: 571.70s, train loss: 13.6537]
+21 Nov 18:35    INFO  epoch 58 training [time: 575.00s, train loss: 12.9961]
+21 Nov 18:44    INFO  epoch 59 training [time: 567.24s, train loss: 12.6147]
+21 Nov 18:49    INFO  epoch 59 evaluating [time: 250.14s, valid_score: 0.034000]
+21 Nov 18:49    INFO  valid result: 
+ndcg@20 : 0.034
+21 Nov 18:49    INFO  Saving current: /workspace/cds_baseline_A/additional_seeds/runs/baseline-0-LightGCN-s2/recbole_ckpt/LightGCN-Nov-21-2026_07-27-22.pth
+RECOVERY SAVED epoch=59: /workspace/cds_baseline_A/additional_seeds/runs/baseline-0-LightGCN-s2/recbole_ckpt/recovery_latest.pth
+21 Nov 18:59    INFO  epoch 60 training [time: 582.21s, train loss: 12.6194]
+21 Nov 19:08    INFO  epoch 61 training [time: 548.52s, train loss: 12.1337]

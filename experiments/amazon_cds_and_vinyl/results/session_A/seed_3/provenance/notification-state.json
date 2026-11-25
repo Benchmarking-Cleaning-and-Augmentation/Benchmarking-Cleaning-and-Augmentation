@@ -1,0 +1,21 @@
+{
+  "enabled": false,
+  "attempted_automation_id": "Automation_57f764ab18448191b362496500da4fb1",
+  "reason": "too_many_active_automations",
+  "current_count": 10,
+  "plan_limit": 10,
+  "recorded_at": "2026-11-20T17:51:22.339347+00:00",
+  "training_affected": false,
+  "packaging_watcher_running": true,
+  "last_checked_at": "2026-11-21T16:14:07.400373+00:00",
+  "last_interruption": {
+    "run": "baseline-0-LightGCN-s2",
+    "last_logged_epoch": 61,
+    "recovery_epoch": 59,
+    "resumed_at_epoch": 60,
+    "rng_optimizer_sampler_restored": true,
+    "attempt": 2,
+    "cause": "unknown; no live processes at audit",
+    "user_report_prepared": true
+  }
+}

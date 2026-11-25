@@ -1,0 +1,20 @@
+[
+  {
+    "backbone": "BPR",
+    "checkpoint": "BPR-Nov-23-2026_23-17-50.pth",
+    "bytes": 163783803,
+    "sha256": "3d479abcd2a1ccef989f7e865caee23f32ea09e5bd66ec4b2b028fe3cd1f46e2",
+    "local_path": "/workspace/cds_baseline_A/additional_seeds/runs/baseline-0-BPR-s3/recbole_ckpt/BPR-Nov-23-2026_23-17-50.pth",
+    "release_asset_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/amazon-cds-and-vinyl-session-A-seed3/session-A-seed3-BPR-best.pth",
+    "topk_asset_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/amazon-cds-and-vinyl-session-A-seed3/session-A-seed3-BPR-topk.csv.gz"
+  },
+  {
+    "backbone": "LightGCN",
+    "checkpoint": "LightGCN-Nov-24-2026_04-40-00.pth",
+    "bytes": 218375827,
+    "sha256": "920e2f171c7e07d86cfd6c6004635ede8300e4f7def8ae0d37299185abb238ee",
+    "local_path": "/workspace/cds_baseline_A/additional_seeds/runs/baseline-0-LightGCN-s3/recbole_ckpt/LightGCN-Nov-24-2026_04-40-00.pth",
+    "release_asset_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/amazon-cds-and-vinyl-session-A-seed3/session-A-seed3-LightGCN-best.pth",
+    "topk_asset_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/amazon-cds-and-vinyl-session-A-seed3/session-A-seed3-LightGCN-topk.csv.gz"
+  }
+]

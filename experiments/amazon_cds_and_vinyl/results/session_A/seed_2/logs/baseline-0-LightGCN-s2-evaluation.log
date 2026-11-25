@@ -1,0 +1,6 @@
+
+COMMAND ["/workspace/cds_baseline_A/venv/bin/python", "/workspace/cds_baseline_A/code/method-coserec_code_only/method_coserec/src/evaluate.py", "--data", "/workspace/cds_baseline_A/data/amazon_cds_and_vinyl", "--run", "/workspace/cds_baseline_A/additional_seeds/runs/baseline-0-LightGCN-s2", "--results", "/workspace/cds_baseline_A/additional_seeds/results/baseline-0-LightGCN-s2.csv", "--ks", "10", "20", "50"]
+              run_name backbone   method  seed  recall@10  ndcg@10   arp@10  gini@10  coverage@10  tail_recall@10  recall@20  ndcg@20  arp@20  gini@20  coverage@20  tail_recall@20  recall@50  ndcg@50  arp@50  gini@50  coverage@50  tail_recall@50
+baseline-0-LightGCN-s2 LightGCN baseline     2     0.0489   0.0267 108.1847   0.9014       0.5212          0.0127     0.0717   0.0324 96.7429   0.8749       0.6774          0.0203     0.1120   0.0404 82.2142   0.8292       0.8708          0.0369
+
+appended to /workspace/cds_baseline_A/additional_seeds/results/baseline-0-LightGCN-s2.csv (1 rows total)

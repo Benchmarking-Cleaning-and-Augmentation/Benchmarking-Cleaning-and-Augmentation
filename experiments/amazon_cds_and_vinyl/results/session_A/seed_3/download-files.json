@@ -1,0 +1,148 @@
+[
+  {
+    "backbone": "BPR",
+    "path": "BPR/BPR-Nov-23-2026_23-17-50.pth",
+    "local_path": "/workspace/experiments/amazon_cds_and_vinyl/results/session_A_downloads/seed_3/BPR/BPR-Nov-23-2026_23-17-50.pth",
+    "bytes": 163783803,
+    "sha256": "3d479abcd2a1ccef989f7e865caee23f32ea09e5bd66ec4b2b028fe3cd1f46e2",
+    "parts": [
+      {
+        "path": "BPR/parts/BPR-Nov-23-2026_23-17-50.pth.part001",
+        "bytes": 25165824,
+        "sha256": "5c02305ed23eb50244ed7866f0f2c1eb655735acaac978846ecdf2e12e82a4bb"
+      },
+      {
+        "path": "BPR/parts/BPR-Nov-23-2026_23-17-50.pth.part002",
+        "bytes": 25165824,
+        "sha256": "a33c8d96dc7ff0d2fef98744755d220bcbdc1dae88e3296857d47aee93329f7b"
+      },
+      {
+        "path": "BPR/parts/BPR-Nov-23-2026_23-17-50.pth.part003",
+        "bytes": 25165824,
+        "sha256": "4ff7f2b186f2ead25ce10d78b99c7b02c5b0db83d2b4e9eb4a3eeee3221044c5"
+      },
+      {
+        "path": "BPR/parts/BPR-Nov-23-2026_23-17-50.pth.part004",
+        "bytes": 25165824,
+        "sha256": "a7b7b86c38fb6710aa09e632b95b2fadd86d87870725d81dd4324bdedf9f6142"
+      },
+      {
+        "path": "BPR/parts/BPR-Nov-23-2026_23-17-50.pth.part005",
+        "bytes": 25165824,
+        "sha256": "1e7c2417845e21b4c24948ef11069b9b24c84dd6de1faacfd041d3d4b62f9999"
+      },
+      {
+        "path": "BPR/parts/BPR-Nov-23-2026_23-17-50.pth.part006",
+        "bytes": 25165824,
+        "sha256": "a0049a9e265b67228569ee99fca89f43166e9d46a2fa78007da491586ef81122"
+      },
+      {
+        "path": "BPR/parts/BPR-Nov-23-2026_23-17-50.pth.part007",
+        "bytes": 12788859,
+        "sha256": "599093646122d8741a6731fe2e8c093b0a3b38f27494259797b5bd4f4013a1c6"
+      }
+    ]
+  },
+  {
+    "backbone": "BPR",
+    "path": "BPR/topk.csv.gz",
+    "local_path": "/workspace/experiments/amazon_cds_and_vinyl/results/session_A_downloads/seed_3/BPR/topk.csv.gz",
+    "bytes": 57472614,
+    "sha256": "93a3e1392cca390a75a345f9411339fb6c903b4f6e446f2c3bf6bdc7103247f1",
+    "parts": [
+      {
+        "path": "BPR/parts/topk.csv.gz.part001",
+        "bytes": 25165824,
+        "sha256": "47a608b47fb9d321cfda43192b52d0984eb2c839a2b92a1d8bc45ff151d1968e"
+      },
+      {
+        "path": "BPR/parts/topk.csv.gz.part002",
+        "bytes": 25165824,
+        "sha256": "6f045ab363d662959b96e344d2fe26839f2656b53404182dadd89312aff35eb1"
+      },
+      {
+        "path": "BPR/parts/topk.csv.gz.part003",
+        "bytes": 7140966,
+        "sha256": "a2baee2ec120ef25252619cfd4178afd7ced996f38c67d59283aba19b1fe830f"
+      }
+    ]
+  },
+  {
+    "backbone": "LightGCN",
+    "path": "LightGCN/LightGCN-Nov-24-2026_04-40-00.pth",
+    "local_path": "/workspace/experiments/amazon_cds_and_vinyl/results/session_A_downloads/seed_3/LightGCN/LightGCN-Nov-24-2026_04-40-00.pth",
+    "bytes": 218375827,
+    "sha256": "920e2f171c7e07d86cfd6c6004635ede8300e4f7def8ae0d37299185abb238ee",
+    "parts": [
+      {
+        "path": "LightGCN/parts/LightGCN-Nov-24-2026_04-40-00.pth.part001",
+        "bytes": 25165824,
+        "sha256": "38e58b46d2f0bd2d255a9ad12640938f6574730d20a14d84bde369574b3209d5"
+      },
+      {
+        "path": "LightGCN/parts/LightGCN-Nov-24-2026_04-40-00.pth.part002",
+        "bytes": 25165824,
+        "sha256": "080badfaec94fa06fc104e4ea58cc1b0cc12016428c2b3c20d788331b58f551b"
+      },
+      {
+        "path": "LightGCN/parts/LightGCN-Nov-24-2026_04-40-00.pth.part003",
+        "bytes": 25165824,
+        "sha256": "cc70052aed99ee70d942dc07487bcc6a7217fd8bb05cdcc3f90100e081457988"
+      },
+      {
+        "path": "LightGCN/parts/LightGCN-Nov-24-2026_04-40-00.pth.part004",
+        "bytes": 25165824,
+        "sha256": "8aeca3f3b508804a82170739359618a7fba44312f45e630a98ffce45f19b7e34"
+      },
+      {
+        "path": "LightGCN/parts/LightGCN-Nov-24-2026_04-40-00.pth.part005",
+        "bytes": 25165824,
+        "sha256": "61d32ec3eb59e9d3631b1bf4b29c1c6fcfffee38f3fd3384481befd894952406"
+      },
+      {
+        "path": "LightGCN/parts/LightGCN-Nov-24-2026_04-40-00.pth.part006",
+        "bytes": 25165824,
+        "sha256": "c3cf7eea146d21469a71a4ef62d91bf593a086cb367ca16910bd4a73454127e9"
+      },
+      {
+        "path": "LightGCN/parts/LightGCN-Nov-24-2026_04-40-00.pth.part007",
+        "bytes": 25165824,
+        "sha256": "ed67de5eb3218f595b8b55153881a120791c5ef6c38417512e074505e7bd04e4"
+      },
+      {
+        "path": "LightGCN/parts/LightGCN-Nov-24-2026_04-40-00.pth.part008",
+        "bytes": 25165824,
+        "sha256": "01972d57957717e05f0c7f41825f13c6da820db014641bd616bda8d1c49a3ae2"
+      },
+      {
+        "path": "LightGCN/parts/LightGCN-Nov-24-2026_04-40-00.pth.part009",
+        "bytes": 17049235,
+        "sha256": "20321ad10085b55ddab69a1e8126f92f1f127e6a7ebb758e834442a902528686"
+      }
+    ]
+  },
+  {
+    "backbone": "LightGCN",
+    "path": "LightGCN/topk.csv.gz",
+    "local_path": "/workspace/experiments/amazon_cds_and_vinyl/results/session_A_downloads/seed_3/LightGCN/topk.csv.gz",
+    "bytes": 57456629,
+    "sha256": "4b289001f6425422445ea56fd22c3d1193e8b64c7bed2eb66d9dae71d019c5b7",
+    "parts": [
+      {
+        "path": "LightGCN/parts/topk.csv.gz.part001",
+        "bytes": 25165824,
+        "sha256": "bb8afba6d2b5306934a76f8560203e125d560f0b8c9a246dbda537518362954a"
+      },
+      {
+        "path": "LightGCN/parts/topk.csv.gz.part002",
+        "bytes": 25165824,
+        "sha256": "2bf86d7b454ea04759136ec283b179d5ba294bf4f29a472c00a51d34cb1bb452"
+      },
+      {
+        "path": "LightGCN/parts/topk.csv.gz.part003",
+        "bytes": 7124981,
+        "sha256": "f5e85d4c555e288eb640f6bccbcf2f1d79783bc76810da710a5b1fb689ee6aaa"
+      }
+    ]
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "BPR": {
+    "checkpoint": {
+      "epoch": 289,
+      "best_valid_score": 0.0359,
+      "backbone": "BPR"
+    },
+    "checkpoint_sha256": "3d479abcd2a1ccef989f7e865caee23f32ea09e5bd66ec4b2b028fe3cd1f46e2",
+    "restoration_log_filename": "BPR-Nov-23-2026_23-17-50.pth",
+    "topk": {
+      "sha256": "0b6a996f4abe567c2a9ba3a419221aede294e3a402ec874158dabc7189951c19",
+      "rows": 6193800,
+      "users": 123876,
+      "items_per_user": 50,
+      "all_users_match_test": true,
+      "all_items_in_original_catalogue": true,
+      "ranks_and_unique_items_verified": true
+    }
+  },
+  "LightGCN": {
+    "checkpoint": {
+      "epoch": 224,
+      "best_valid_score": 0.0444,
+      "backbone": "LightGCN"
+    },
+    "checkpoint_sha256": "920e2f171c7e07d86cfd6c6004635ede8300e4f7def8ae0d37299185abb238ee",
+    "restoration_log_filename": "LightGCN-Nov-24-2026_04-40-00.pth",
+    "topk": {
+      "sha256": "a66bc129e3e64043c4ae551d68bdaba072792c4fac49214d3ff73c39cd977fe7",
+      "rows": 6193800,
+      "users": 123876,
+      "items_per_user": 50,
+      "all_users_match_test": true,
+      "all_items_in_original_catalogue": true,
+      "ranks_and_unique_items_verified": true
+    }
+  }
+}

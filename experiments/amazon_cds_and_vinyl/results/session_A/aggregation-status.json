@@ -1,0 +1,45 @@
+{
+  "status": "aggregated_all_six_successful",
+  "n_seeds_per_backbone": 3,
+  "ddof": 1,
+  "decimal_precision": 50,
+  "sources": [
+    {
+      "seed": 1,
+      "backbone": "BPR",
+      "source": "/workspace/cds_baseline_A/execution/results/baseline-0-BPR-s1.csv",
+      "state": "completed"
+    },
+    {
+      "seed": 1,
+      "backbone": "LightGCN",
+      "source": "/workspace/cds_baseline_A/execution/results/baseline-0-LightGCN-s1.csv",
+      "state": "completed"
+    },
+    {
+      "seed": 2,
+      "backbone": "BPR",
+      "source": "/workspace/cds_baseline_A/additional_seeds/results/baseline-0-BPR-s2.csv",
+      "state": "completed"
+    },
+    {
+      "seed": 2,
+      "backbone": "LightGCN",
+      "source": "/workspace/cds_baseline_A/additional_seeds/results/baseline-0-LightGCN-s2.csv",
+      "state": "completed"
+    },
+    {
+      "seed": 3,
+      "backbone": "BPR",
+      "source": "/workspace/cds_baseline_A/additional_seeds/results/baseline-0-BPR-s3.csv",
+      "state": "completed"
+    },
+    {
+      "seed": 3,
+      "backbone": "LightGCN",
+      "source": "/workspace/cds_baseline_A/additional_seeds/results/baseline-0-LightGCN-s3.csv",
+      "state": "completed"
+    }
+  ],
+  "github_upload_status": "pending_authentication_and_publication"
+}
