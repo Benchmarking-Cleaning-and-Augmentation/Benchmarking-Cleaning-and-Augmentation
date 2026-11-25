@@ -1,0 +1,75 @@
+{
+  "train.csv": {
+    "bytes": 75616420,
+    "sha256": "2df6c4204f2f70349ceb8533814aaed30243b4ebca585aec6d9e5600354cf602",
+    "columns": [
+      "user_id",
+      "item_id",
+      "rating",
+      "timestamp"
+    ],
+    "rows": 1305012
+  },
+  "valid.csv": {
+    "bytes": 7181535,
+    "sha256": "c0809026e1f2a14d9c9adeb3377a88235bcb9e1e939ea86409c1be2aa002b8e9",
+    "columns": [
+      "user_id",
+      "item_id",
+      "rating",
+      "timestamp"
+    ],
+    "rows": 123876
+  },
+  "test.csv": {
+    "bytes": 7182293,
+    "sha256": "bf067e07953a1aa9fa57b793e57e866e44a17fa16597c7ed793fdfcdf2bbece3",
+    "columns": [
+      "user_id",
+      "item_id",
+      "rating",
+      "timestamp"
+    ],
+    "rows": 123876
+  },
+  "item_stats.csv": {
+    "bytes": 2170967,
+    "sha256": "ddb624d1bab6c1e276609ff6868b4d3647442f57375813facffd629c9036cd66",
+    "columns": [
+      "item_id",
+      "train_count",
+      "pop_rank",
+      "group"
+    ],
+    "rows": 89370
+  },
+  "meta.json": {
+    "bytes": 810,
+    "sha256": "e8e8efb5831483283314c7bcc59f0593f460d29eec79e7f4dcb9f509a8abda17",
+    "content": {
+      "source_train": "/workspace/scratch/32db32e5119b/upload/CDs_and_Vinyl.train.csv.gz",
+      "source_valid": "/workspace/scratch/32db32e5119b/upload/CDs_and_Vinyl.valid.csv.gz",
+      "source_test": "/workspace/scratch/32db32e5119b/upload/CDs_and_Vinyl.test.csv.gz",
+      "presplit": true,
+      "split": "leave_last_out_given",
+      "k_core": 0,
+      "partition": "two",
+      "min_rating": 0.0,
+      "seed": null,
+      "n_interactions_kept": 1552764,
+      "n_users": 123876,
+      "n_items": 89370,
+      "density": 0.00014025763844386678,
+      "n_train": 1305012,
+      "n_valid": 123876,
+      "n_test": 123876,
+      "n_test_items_per_user_mean": 1.0,
+      "n_items_head": 17874,
+      "n_items_mid": 0,
+      "n_items_tail": 71496,
+      "tail_share_of_train_interactions": 0.4121793516074948,
+      "n_test_interactions_on_tail": 55392,
+      "n_users_with_tail_test_item": 55392
+    }
+  }
+}

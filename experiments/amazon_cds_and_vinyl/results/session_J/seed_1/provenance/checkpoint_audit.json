@@ -1,0 +1,22 @@
+{
+  "path": "/workspace/j_coserec_sasrec/runs/coserec-5pct-SASRec-s1/recbole_ckpt/SASRec-Nov-16-2026_06-11-09.pth",
+  "bytes": 69926679,
+  "sha256": "8d71952e8d83b754227b7f0987f14439ed1fe50363366789321f2f74108b8b1a",
+  "epoch_zero_based": 19,
+  "cur_step": 0,
+  "best_valid_score": 0.0544,
+  "optimizer_present": true,
+  "rng_state_saved": false,
+  "configuration": {
+    "model": "SASRec",
+    "seed": "1",
+    "device": "cpu",
+    "epochs": "300",
+    "eval_step": "5",
+    "stopping_step": "4",
+    "train_batch_size": "2048",
+    "eval_batch_size": "4096",
+    "valid_metric": "NDCG@20",
+    "benchmark_filename": "['train', 'valid', 'test']"
+  }
+}

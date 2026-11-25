@@ -1,0 +1,9 @@
+{
+  "generated_utc": "2026-11-24T02:23:53.976629+00:00",
+  "logged_training_seconds_all_attempts": 464792.14,
+  "logged_validation_seconds_all_attempts": 2573.32,
+  "wall_seconds_since_initial_start": 705206.13089,
+  "initial_start_utc": "2026-11-15T22:10:06.478090+00:00",
+  "observed_or_finished_utc": "2026-11-24T02:03:32.608980+00:00",
+  "notes": "Logged durations include replayed epochs 20 and 21 and exclude the unfinished current epoch. Wall time includes downtime; these are not continuous training times."
+}

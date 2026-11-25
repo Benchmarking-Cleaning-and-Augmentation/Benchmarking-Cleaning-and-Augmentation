@@ -1,0 +1,9 @@
+{
+  "original_rows_preserved_in_order": true,
+  "added_rows": 65251,
+  "removed_rows": 0,
+  "added_unique_pairs": 65251,
+  "heldout_leaked_pairs": 0,
+  "added_pairs_already_in_train": 0,
+  "timestamps_in_user_training_span": true
+}

@@ -1,0 +1,17 @@
+{
+  "loaded_utc": "2026-11-16T17:27:11.014512+00:00",
+  "attempt": 1,
+  "source_checkpoint": "/workspace/j_coserec_sasrec/recovery/original-best-epoch19.pth",
+  "checkpoint_epoch_zero_based": 19,
+  "next_epoch_zero_based": 20,
+  "best_valid_score": 0.0544,
+  "cur_step": 0,
+  "model_weights_verified_equal": true,
+  "optimizer_restored": true,
+  "optimizer_state_entries": 36,
+  "configuration_differences": {},
+  "token_mapping_sha256": "3fd31d3042467d901aa15fa4f731f166267e38a1db72e5cfe85f138ac23cf727",
+  "rng_and_loader_states_restored": false,
+  "rng_limitation": "Original checkpoint has no RNG states. RNGs and loader generators are seed-1 initialized by the unchanged backbone entry point; equivalence to uninterrupted training cannot be guaranteed.",
+  "source_files_modified": false
+}

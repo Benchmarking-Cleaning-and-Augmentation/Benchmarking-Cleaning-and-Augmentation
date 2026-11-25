@@ -1,0 +1,17 @@
+{
+  "loaded_utc": "2026-11-20T17:45:18.904209+00:00",
+  "attempt": 3,
+  "source_checkpoint": "/workspace/j_coserec_sasrec/recovery/latest_resume.pth",
+  "checkpoint_epoch_zero_based": 76,
+  "next_epoch_zero_based": 77,
+  "best_valid_score": 0.0567,
+  "cur_step": 0,
+  "model_weights_verified_equal": true,
+  "optimizer_restored": true,
+  "optimizer_state_entries": 36,
+  "configuration_differences": {},
+  "token_mapping_sha256": "3fd31d3042467d901aa15fa4f731f166267e38a1db72e5cfe85f138ac23cf727",
+  "rng_and_loader_states_restored": true,
+  "rng_limitation": null,
+  "source_files_modified": false
+}

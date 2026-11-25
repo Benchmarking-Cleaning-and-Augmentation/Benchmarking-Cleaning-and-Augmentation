@@ -1,0 +1,22 @@
+{
+  "backbone": "SASRec",
+  "state": "completed",
+  "seed": 1,
+  "epochs_max": 300,
+  "eval_step": 5,
+  "stopping_step": 4,
+  "valid_metric": "NDCG@20",
+  "topk": 50,
+  "ks": [
+    10,
+    20,
+    50
+  ],
+  "device": "cpu",
+  "train_batch_size": 2048,
+  "eval_batch_size": 4096,
+  "export_batch": 512,
+  "best_epoch_zero_based": 169,
+  "best_valid_ndcg20": 0.0575,
+  "resumed": true
+}

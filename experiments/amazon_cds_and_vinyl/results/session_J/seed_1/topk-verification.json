@@ -1,0 +1,10 @@
+{
+  "users": 123876,
+  "rows": 6193800,
+  "ranks_per_user": 50,
+  "all_expected_test_users": true,
+  "catalogue_membership_verified": true,
+  "unique_recommendations_per_user": true,
+  "sha256": "90d630236ad1bbccc42881eae3bc0a0ac8a5be97954b32401a84f0266c2b0d30",
+  "bytes": 265218737
+}

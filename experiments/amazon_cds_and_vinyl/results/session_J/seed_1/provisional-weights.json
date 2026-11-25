@@ -1,0 +1,9 @@
+[
+  {
+    "backbone": "SASRec",
+    "checkpoint": "resumed-best.pth",
+    "bytes": 69924365,
+    "sha256": "48c8fce7f6d3ec459275f840df1f90b4048a9f30033adef057c56ffbd5ddbe72",
+    "local_path": "/workspace/j_coserec_sasrec/runs/coserec-5pct-SASRec-s1/recbole_ckpt/resumed-best.pth"
+  }
+]

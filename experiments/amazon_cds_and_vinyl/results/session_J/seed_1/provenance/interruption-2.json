@@ -1,0 +1,12 @@
+{
+  "observed_utc": "2026-11-18T04:39:58.584761+00:00",
+  "previous_heartbeat_utc": "2026-11-17T17:08:34.517094+00:00",
+  "last_completed_epoch_zero_based": 53,
+  "latest_checkpoint": "/workspace/j_coserec_sasrec/recovery/latest_resume.pth",
+  "last_checkpoint_saved_utc": "2026-11-17T17:06:17.817223+00:00",
+  "best_valid_score": 0.0565,
+  "original_child_present": false,
+  "old_boot_id": "e03b5fce-4e91-4538-a033-3c037d92bc50",
+  "current_boot_id": "6ea09b63-3531-4bca-9097-93f12f7ab3df",
+  "diagnosis": "Training and supervisor processes disappeared across a runtime boot change. Exact runtime shutdown cause is unavailable. Continuing from the latest saved epoch including RNG states under the existing continuation request."
+}

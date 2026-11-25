@@ -1,0 +1,213 @@
+{
+  "session": "J",
+  "dataset": "amazon_cds_and_vinyl",
+  "state": "completed",
+  "generated_utc": "2026-11-24T02:23:53.976629+00:00",
+  "planned": 1,
+  "completed": 1,
+  "running": 0,
+  "failed": 0,
+  "interrupted": 0,
+  "runs": {
+    "coserec-5pct-SASRec-s1": {
+      "backbone": "SASRec",
+      "state": "completed",
+      "current_epoch_zero_based": 194,
+      "last_completed_epoch_zero_based": 194,
+      "best_epoch_zero_based": 169,
+      "best_valid_ndcg20": 0.0575,
+      "heartbeat_utc": "2026-11-24T02:03:24.703857+00:00",
+      "pid": 11765,
+      "final_test_available": true,
+      "rng_continuation_limitation": true
+    }
+  },
+  "raw_status": {
+    "task": "J",
+    "dataset": "CDs_and_Vinyl",
+    "method": "coserec",
+    "sub_frac": 0,
+    "backbone": "SASRec",
+    "planned": 1,
+    "new": 1,
+    "reused": 0,
+    "state": "completed",
+    "started_utc": "2026-11-15T22:10:06.478090+00:00",
+    "device": "cpu",
+    "seed": 1,
+    "budget_frac": 0.05,
+    "epochs_max": 300,
+    "eval_step": 5,
+    "stopping_step": 4,
+    "valid_metric": "NDCG@20",
+    "topk": 50,
+    "ks": [
+      10,
+      20,
+      50
+    ],
+    "train_batch_size": 2048,
+    "eval_batch_size": 4096,
+    "export_batch": 512,
+    "dataset_reduced": false,
+    "configuration_reduced": false,
+    "edit_accounting": {
+      "method": "coserec",
+      "direction": "add",
+      "budget_requested": 65251,
+      "n_edits_actual": 65251,
+      "n_train_before": 1305012,
+      "n_train_after": 1370263,
+      "seed": 1,
+      "data_dir": "/workspace/j_coserec_sasrec/inputs/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl",
+      "operator": "insert",
+      "similarity": "cooccurrence_cosine",
+      "top_n": 20,
+      "sub_frac": 0.0,
+      "user_weighting": "history_length",
+      "stamp": "adjacent"
+    },
+    "edited_train_sha256": "8ac3f60c5bff1922e8e7e8bee3b84a3b5ee80e13f005a1a447319a2b3935243d",
+    "stage": "evaluation",
+    "stage_started_utc": "2026-11-24T02:02:54.694925+00:00",
+    "command": [
+      "/workspace/j_coserec_sasrec/.venv/bin/python",
+      "/workspace/j_coserec_sasrec/inputs/method-coserec_code_only/method_coserec/src/evaluate.py",
+      "--data",
+      "/workspace/j_coserec_sasrec/inputs/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl",
+      "--run",
+      "/workspace/j_coserec_sasrec/runs/coserec-5pct-SASRec-s1",
+      "--results",
+      "/workspace/j_coserec_sasrec/deliverables/coserec-5pct-SASRec-s1-test.csv",
+      "--ks",
+      "10",
+      "20",
+      "50"
+    ],
+    "child_pid": 11765,
+    "interruption_detected_utc": "2026-11-20T17:43:48.433898+00:00",
+    "last_resource_sample_utc": "2026-11-18T19:10:31.422048+00:00",
+    "last_completed_epoch_zero_based": 76,
+    "completed_epochs": 77,
+    "best_valid_score": 0.0567,
+    "best_epoch_zero_based": 74,
+    "failure_reason": null,
+    "exit_code": 0,
+    "original_input_hashes_unchanged": true,
+    "final_test_csv_available": true,
+    "topk_available": true,
+    "recovery_history": [
+      {
+        "attempt": 1,
+        "requested_action": "User explicitly requested continuation",
+        "started_utc": "2026-11-16T17:25:23.001745+00:00",
+        "source_checkpoint": "/workspace/j_coserec_sasrec/recovery/original-best-epoch19.pth",
+        "source_sha256": "8d71952e8d83b754227b7f0987f14439ed1fe50363366789321f2f74108b8b1a",
+        "source_adapter_sha256": "9194afc17764cde33e8764aecb378a7bd9b62d9bf43093727c2d6b163667aadd",
+        "rng_note": "Original checkpoint did not save RNG state; this continuation is disclosed as resumed. Future epoch snapshots preserve RNG and loader generators.",
+        "source_files_unchanged": true,
+        "settings_reduced": false
+      },
+      {
+        "attempt": 2,
+        "requested_action": "User explicitly requested continuation",
+        "started_utc": "2026-11-18T04:39:58.908155+00:00",
+        "source_checkpoint": "/workspace/j_coserec_sasrec/recovery/latest_resume.pth",
+        "source_sha256": "fa0be1310794ba44fe1e0f39b64cd0a379b5b07d73963ff6129c2bba91e0fc23",
+        "source_adapter_sha256": "9194afc17764cde33e8764aecb378a7bd9b62d9bf43093727c2d6b163667aadd",
+        "rng_note": "Original checkpoint did not save RNG state; this continuation is disclosed as resumed. Future epoch snapshots preserve RNG and loader generators.",
+        "source_files_unchanged": true,
+        "settings_reduced": false
+      },
+      {
+        "attempt": 3,
+        "requested_action": "User explicitly requested continuation",
+        "started_utc": "2026-11-20T17:43:48.913911+00:00",
+        "source_checkpoint": "/workspace/j_coserec_sasrec/recovery/latest_resume.pth",
+        "source_sha256": "5ea28eaa093c57b657714439118ed7591748bcd910d647a4c53fe3f7c9fdc351",
+        "source_adapter_sha256": "9194afc17764cde33e8764aecb378a7bd9b62d9bf43093727c2d6b163667aadd",
+        "rng_note": "Original checkpoint did not save RNG state; this continuation is disclosed as resumed. Future epoch snapshots preserve RNG and loader generators.",
+        "source_files_unchanged": true,
+        "settings_reduced": false
+      }
+    ],
+    "recovery_attempt": 3,
+    "recovery_started_utc": "2026-11-20T17:43:49.036535+00:00",
+    "supervisor_pid": 1017,
+    "boot_id": "cb7fa7f1-3899-410a-857d-eb850d3a099b",
+    "heartbeat_utc": "2026-11-24T02:03:24.703857+00:00",
+    "resume_progress": {
+      "state": "training_and_export_completed",
+      "next_epoch_zero_based": 77,
+      "last_completed_epoch_zero_based": 194,
+      "best_valid_score": 0.0575,
+      "checkpoint_loaded": true,
+      "updated_utc": "2026-11-24T02:02:50.893446+00:00",
+      "attempt": 3,
+      "completed_epochs_on_current_trajectory": 195,
+      "cur_step": 5,
+      "latest_checkpoint": "/workspace/j_coserec_sasrec/recovery/latest_resume.pth",
+      "latest_checkpoint_saved_utc": "2026-11-24T02:01:19.901898+00:00",
+      "current_epoch_zero_based": 194
+    },
+    "stages": {
+      "resume-3-training": {
+        "exit_code": 0,
+        "finished_utc": "2026-11-24T02:02:54.691332+00:00",
+        "log": "/workspace/j_coserec_sasrec/logs/resume-3-training.log",
+        "memory_events_before": {
+          "low": "0",
+          "high": "0",
+          "max": "0",
+          "oom": "0",
+          "oom_kill": "0",
+          "oom_group_kill": "0"
+        },
+        "memory_events_after": {
+          "low": "0",
+          "high": "0",
+          "max": "0",
+          "oom": "0",
+          "oom_kill": "0",
+          "oom_group_kill": "0"
+        }
+      },
+      "resume-3-evaluation": {
+        "exit_code": 0,
+        "finished_utc": "2026-11-24T02:03:32.607622+00:00",
+        "log": "/workspace/j_coserec_sasrec/logs/resume-3-evaluation.log",
+        "memory_events_before": {
+          "low": "0",
+          "high": "0",
+          "max": "0",
+          "oom": "0",
+          "oom_kill": "0",
+          "oom_group_kill": "0"
+        },
+        "memory_events_after": {
+          "low": "0",
+          "high": "0",
+          "max": "0",
+          "oom": "0",
+          "oom_kill": "0",
+          "oom_group_kill": "0"
+        }
+      }
+    },
+    "finished_utc": "2026-11-24T02:03:32.608980+00:00"
+  },
+  "resume_progress": {
+    "state": "training_and_export_completed",
+    "next_epoch_zero_based": 77,
+    "last_completed_epoch_zero_based": 194,
+    "best_valid_score": 0.0575,
+    "checkpoint_loaded": true,
+    "updated_utc": "2026-11-24T02:02:50.893446+00:00",
+    "attempt": 3,
+    "completed_epochs_on_current_trajectory": 195,
+    "cur_step": 5,
+    "latest_checkpoint": "/workspace/j_coserec_sasrec/recovery/latest_resume.pth",
+    "latest_checkpoint_saved_utc": "2026-11-24T02:01:19.901898+00:00",
+    "current_epoch_zero_based": 194
+  }
+}

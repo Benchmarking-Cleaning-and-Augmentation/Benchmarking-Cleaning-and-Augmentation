@@ -1,0 +1,25 @@
+{
+  "reference_archive": "youngmin_protocol_only.zip",
+  "archive_sha256": "b683e80ecaf8de1356d5a7b58ae42f295a942f9acb943cf9bd5a10f54af94f10",
+  "archive_entries": [
+    "youngmin/experiments/baby_products/README.md",
+    "youngmin/experiments/baby_products/apply_methods.py",
+    "youngmin/experiments/baby_products/run_experiments.py",
+    "youngmin/experiments/baby_products/sources.json"
+  ],
+  "referenced_files_sha256": {
+    "README.md": "2dff465a0af58a172a378705f6b70505913e53ff50c3980ae4fa80c40695300a",
+    "apply_methods.py": "0308f8657988c4150ef89b89907cc3a3733cf60ad5072863c8cc5a80df30fbab",
+    "run_experiments.py": "c75b682661aceae520d6e8d334f697f017e6fb0675142228b185286d4018e496",
+    "sources.json": "e547cc006ff97956b72efcf36ff1e9ac521a7a9ff1ddf12193b2b4b9259d473b"
+  },
+  "rules_applied": [
+    "J = CoSeRec insert-only × SASRec",
+    "fixed method/coserec common backbone/evaluation code",
+    "seed 1; budget 5%; sub_frac 0; CPU; 300 epochs; eval_step 5; stopping_step 4",
+    "completed means successful evaluation, not a checkpoint or PID alone",
+    "retain manifests, provenance, logs and training-status; preserve original metric precision"
+  ],
+  "dataset_override_from_user": "Use original attached CDS & Vinyl data; train=1305012; requested edits=65251, replacing the Baby Products counts in the reference.",
+  "result_schema_source": "User-specified session folder and weights.json array keys. The ZIP README references session_D, but its actual result directory and weights.json are not included."
+}

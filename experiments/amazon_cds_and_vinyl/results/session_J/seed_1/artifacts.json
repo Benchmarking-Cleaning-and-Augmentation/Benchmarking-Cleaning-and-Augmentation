@@ -1,0 +1,56 @@
+[
+  {
+    "role": "top50_best_checkpoint",
+    "file": "/workspace/downloads/session_J/SASRec-best.pth",
+    "source": "/workspace/j_coserec_sasrec/runs/coserec-5pct-SASRec-s1/recbole_ckpt/resumed-best.pth",
+    "sha256": "48c8fce7f6d3ec459275f840df1f90b4048a9f30033adef057c56ffbd5ddbe72",
+    "bytes": 69924365,
+    "parts": [
+      {
+        "file": "/workspace/downloads/session_J/SASRec-best.pth.part-001",
+        "bytes": 20971520,
+        "sha256": "6e78d5a979f595ebe4a7e1101c51b24d0a5d2680fb1c3ed8edf97e0b494ca808"
+      },
+      {
+        "file": "/workspace/downloads/session_J/SASRec-best.pth.part-002",
+        "bytes": 20971520,
+        "sha256": "134c8399f9522a6eb2946f53ceb07c50b4a46785db5f6aaf1cc2303351eb39a1"
+      },
+      {
+        "file": "/workspace/downloads/session_J/SASRec-best.pth.part-003",
+        "bytes": 20971520,
+        "sha256": "12c8110722956a7947641944276b0273f41ea5e593c7c843946726a6422396ff"
+      },
+      {
+        "file": "/workspace/downloads/session_J/SASRec-best.pth.part-004",
+        "bytes": 7009805,
+        "sha256": "fe3566e478e512248a8830f1ce4625b6d72d0e04c06878ce767c5fbd3475b74b"
+      }
+    ]
+  },
+  {
+    "role": "top50",
+    "file": "/workspace/downloads/session_J/SASRec-topk.csv",
+    "sha256": "90d630236ad1bbccc42881eae3bc0a0ac8a5be97954b32401a84f0266c2b0d30",
+    "bytes": 265218737,
+    "gzip": "/workspace/downloads/session_J/SASRec-topk.csv.gz",
+    "gzip_sha256": "452244513cbf8602f8cf6c8e9842c7b8c504b3d82333d6d2d36ad66299445853",
+    "parts": [
+      {
+        "file": "/workspace/downloads/session_J/SASRec-topk.csv.gz.part-001",
+        "bytes": 20971520,
+        "sha256": "18479a96f1782248f0f6b93f8b9bb93808d0fb29fa1a11a039f1fb92b3526212"
+      },
+      {
+        "file": "/workspace/downloads/session_J/SASRec-topk.csv.gz.part-002",
+        "bytes": 20971520,
+        "sha256": "87d101dace99560a51820ead52b9fa41df1155c6450b34e7ba818c8ecd2752c6"
+      },
+      {
+        "file": "/workspace/downloads/session_J/SASRec-topk.csv.gz.part-003",
+        "bytes": 9067618,
+        "sha256": "f51a01a22ae618b4d93f421b508090d1a8ce96f165f20d52f25aa00d178f1eca"
+      }
+    ]
+  }
+]

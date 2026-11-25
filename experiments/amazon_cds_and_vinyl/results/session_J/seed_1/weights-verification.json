@@ -1,0 +1,11 @@
+{
+  "epoch": 169,
+  "best_valid_score": 0.0575,
+  "seed": 1,
+  "backbone": "SASRec",
+  "verified_top50_restore_log": true,
+  "restored_filename": "resumed-best.pth",
+  "restored_epoch": 169,
+  "manifest_best_epoch": 169,
+  "downloaded_checkpoint_sha256": "48c8fce7f6d3ec459275f840df1f90b4048a9f30033adef057c56ffbd5ddbe72"
+}

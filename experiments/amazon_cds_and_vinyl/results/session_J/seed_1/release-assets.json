@@ -1,0 +1,21 @@
+{
+  "publication_status": "prepared_not_uploaded",
+  "repository": "Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation",
+  "branch": "yeji",
+  "tag": "session-j-cds-coserec-sasrec-seed1-20261125",
+  "release_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/session-j-cds-coserec-sasrec-seed1-20261125",
+  "assets": [
+    {
+      "file": "SASRec-best.pth",
+      "bytes": 69924365,
+      "sha256": "48c8fce7f6d3ec459275f840df1f90b4048a9f30033adef057c56ffbd5ddbe72",
+      "url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/session-j-cds-coserec-sasrec-seed1-20261125/SASRec-best.pth"
+    },
+    {
+      "file": "SASRec-topk.csv.gz",
+      "bytes": 51010658,
+      "sha256": "452244513cbf8602f8cf6c8e9842c7b8c504b3d82333d6d2d36ad66299445853",
+      "url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/session-j-cds-coserec-sasrec-seed1-20261125/SASRec-topk.csv.gz"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "observed_utc": "2026-11-20T17:43:48.433898+00:00",
+  "previous_heartbeat_utc": "2026-11-18T19:10:31.422048+00:00",
+  "last_completed_epoch_zero_based": 76,
+  "latest_checkpoint": "/workspace/j_coserec_sasrec/recovery/latest_resume.pth",
+  "last_checkpoint_saved_utc": "2026-11-18T19:09:02.949641+00:00",
+  "best_valid_score": 0.0567,
+  "best_epoch_zero_based": 74,
+  "old_boot_id": "6ea09b63-3531-4bca-9097-93f12f7ab3df",
+  "current_boot_id": "cb7fa7f1-3899-410a-857d-eb850d3a099b",
+  "diagnosis": "Original training and supervisor are absent and runtime boot ID changed. Exact shutdown cause unavailable. Continuing from the latest saved epoch under the existing continuation request."
+}

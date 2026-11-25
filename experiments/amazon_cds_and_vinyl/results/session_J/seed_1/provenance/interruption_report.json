@@ -1,0 +1,156 @@
+{
+  "observed_utc": "2026-11-16T17:21:01.698784+00:00",
+  "last_resource_sample_utc": "2026-11-16T10:02:44.232927+00:00",
+  "last_resource_sample_memory_events": {
+    "low": "0",
+    "high": "0",
+    "max": "0",
+    "oom": "0",
+    "oom_kill": "0",
+    "oom_group_kill": "0"
+  },
+  "last_resource_sample_memory_bytes": 11928805376,
+  "current_boot_id": "e03b5fce-4e91-4538-a033-3c037d92bc50",
+  "current_uptime_seconds": 476.62,
+  "original_training_pid_present": false,
+  "original_supervisor_pid_present": false,
+  "completed_epochs": [
+    {
+      "epoch_zero_based": 0,
+      "seconds": 2014.06,
+      "train_loss": 6578.3671
+    },
+    {
+      "epoch_zero_based": 1,
+      "seconds": 1882.88,
+      "train_loss": 6148.6093
+    },
+    {
+      "epoch_zero_based": 2,
+      "seconds": 1873.42,
+      "train_loss": 5803.0217
+    },
+    {
+      "epoch_zero_based": 3,
+      "seconds": 1811.38,
+      "train_loss": 5569.9975
+    },
+    {
+      "epoch_zero_based": 4,
+      "seconds": 1815.28,
+      "train_loss": 5416.5512
+    },
+    {
+      "epoch_zero_based": 5,
+      "seconds": 1795.31,
+      "train_loss": 5302.8656
+    },
+    {
+      "epoch_zero_based": 6,
+      "seconds": 1828.85,
+      "train_loss": 5217.8248
+    },
+    {
+      "epoch_zero_based": 7,
+      "seconds": 1795.32,
+      "train_loss": 5153.0446
+    },
+    {
+      "epoch_zero_based": 8,
+      "seconds": 1716.02,
+      "train_loss": 5102.633
+    },
+    {
+      "epoch_zero_based": 9,
+      "seconds": 1759.38,
+      "train_loss": 5061.641
+    },
+    {
+      "epoch_zero_based": 10,
+      "seconds": 1927.09,
+      "train_loss": 5028.7212
+    },
+    {
+      "epoch_zero_based": 11,
+      "seconds": 1906.95,
+      "train_loss": 5001.585
+    },
+    {
+      "epoch_zero_based": 12,
+      "seconds": 1839.36,
+      "train_loss": 4976.3224
+    },
+    {
+      "epoch_zero_based": 13,
+      "seconds": 1802.42,
+      "train_loss": 4957.4349
+    },
+    {
+      "epoch_zero_based": 14,
+      "seconds": 1880.74,
+      "train_loss": 4939.9982
+    },
+    {
+      "epoch_zero_based": 15,
+      "seconds": 1813.89,
+      "train_loss": 4923.384
+    },
+    {
+      "epoch_zero_based": 16,
+      "seconds": 1893.02,
+      "train_loss": 4909.4058
+    },
+    {
+      "epoch_zero_based": 17,
+      "seconds": 1952.4,
+      "train_loss": 4896.2681
+    },
+    {
+      "epoch_zero_based": 18,
+      "seconds": 1847.94,
+      "train_loss": 4884.2466
+    },
+    {
+      "epoch_zero_based": 19,
+      "seconds": 1948.0,
+      "train_loss": 4873.7347
+    },
+    {
+      "epoch_zero_based": 20,
+      "seconds": 1971.4,
+      "train_loss": 4863.761
+    },
+    {
+      "epoch_zero_based": 21,
+      "seconds": 1911.99,
+      "train_loss": 4855.3336
+    }
+  ],
+  "validations": [
+    {
+      "epoch_zero_based": 4,
+      "ndcg_at_20": 0.0434
+    },
+    {
+      "epoch_zero_based": 9,
+      "ndcg_at_20": 0.052
+    },
+    {
+      "epoch_zero_based": 14,
+      "ndcg_at_20": 0.0538
+    },
+    {
+      "epoch_zero_based": 19,
+      "ndcg_at_20": 0.0544
+    }
+  ],
+  "diagnosis": "Original training and supervisor processes are absent. Runtime boot is more recent than the training log. Evidence is consistent with a runtime restart; exact shutdown cause is unavailable. No OOM event had been recorded in the last retained resource sample.",
+  "recovery_constraints": "Attached fixed run_backbone.py has no training-resume CLI; export_only bypasses remaining training and cannot establish completion. The retained best checkpoint saves model and optimizer but no RNG states; seamless deterministic continuation cannot be certified. No resumed or shortened run has been substituted.",
+  "original_input_hashes_unchanged": {
+    "train.csv": true,
+    "valid.csv": true,
+    "test.csv": true,
+    "item_stats.csv": true,
+    "meta.json": true
+  }
+}

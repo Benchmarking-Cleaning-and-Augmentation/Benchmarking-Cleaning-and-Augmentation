@@ -1,0 +1,6 @@
+{
+  "epoch": 169,
+  "best_valid_score": 0.0575,
+  "seed": 1,
+  "backbone": "SASRec"
+}
