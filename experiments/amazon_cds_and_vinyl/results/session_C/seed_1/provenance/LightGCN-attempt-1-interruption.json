@@ -1,0 +1,39 @@
+{
+  "state": "interrupted",
+  "run_dir": "/workspace/cds_random_add_C/runs/random_add-5pct-LightGCN-s1",
+  "log": "/workspace/cds_random_add_C/logs/LightGCN.log",
+  "test_csv": "/workspace/cds_random_add_C/results/LightGCN_test.csv",
+  "started_at_utc": "2026-11-16T01:27:17.784152+00:00",
+  "phase_started_at_utc": "2026-11-16T01:27:17.784206+00:00",
+  "commands": [
+    [
+      "/workspace/venvs/recsys/bin/python",
+      "/workspace/cds_random_add_C/code/method_coserec/src/run_backbone.py",
+      "--data",
+      "/workspace/inputs/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl",
+      "--run",
+      "/workspace/cds_random_add_C/runs/random_add-5pct-LightGCN-s1",
+      "--backbone",
+      "LightGCN",
+      "--seed",
+      "1",
+      "--topk",
+      "50",
+      "--config",
+      "/workspace/cds_random_add_C/code/method_coserec/config/lightgcn.yaml",
+      "--device",
+      "cpu",
+      "--epochs",
+      "300",
+      "--eval_step",
+      "5",
+      "--stopping_step",
+      "4"
+    ]
+  ],
+  "pid": 1318,
+  "detected_at_utc": "2026-11-16T17:24:16.789120+00:00",
+  "last_completed_training_epoch_zero_based": 40,
+  "last_completed_validation_epoch_zero_based": 39,
+  "reason": "No queue/training process remains. No exit code or traceback was recorded. Current host uptime indicates a restart; exact interruption cause is unconfirmed."
+}

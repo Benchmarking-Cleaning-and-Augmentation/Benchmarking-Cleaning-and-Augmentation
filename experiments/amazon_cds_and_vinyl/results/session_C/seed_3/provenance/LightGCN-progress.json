@@ -1,0 +1,18 @@
+{
+  "pid": 2335,
+  "seed": 3,
+  "backbone": "LightGCN",
+  "state": "training_and_export_completed",
+  "heartbeat_at_utc": "2026-11-25T22:23:00.876297+00:00",
+  "rss_kib": 2723400,
+  "current_epoch": 239,
+  "epoch_started_at_utc": "2026-11-25T22:06:30.737445+00:00",
+  "last_completed_training_epoch": 239,
+  "last_safe_epoch": 239,
+  "last_safe_boundary": "validation_complete",
+  "latest_checkpoint": "/workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-LightGCN-s3/recovery/latest.pth",
+  "latest_checkpoint_at_utc": "2026-11-25T22:22:26.849736+00:00",
+  "best_valid_score": 0.0395,
+  "best_checkpoint_path": "/workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-LightGCN-s3/recovery/best.pth",
+  "finished_at_utc": "2026-11-25T22:23:03.236945+00:00"
+}

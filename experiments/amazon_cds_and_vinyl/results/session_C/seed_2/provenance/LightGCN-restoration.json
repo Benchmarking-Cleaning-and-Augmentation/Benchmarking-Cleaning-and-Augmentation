@@ -1,0 +1,7 @@
+{
+  "at_utc": "2026-11-23T06:30:29.200963+00:00",
+  "checkpoint": "/workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-LightGCN-s2/recovery/latest.pth",
+  "source_epoch": 197,
+  "next_epoch": 198,
+  "model_optimizer_early_stopping_and_rng_restored": true
+}

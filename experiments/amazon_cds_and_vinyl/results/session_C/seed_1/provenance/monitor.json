@@ -1,0 +1,19 @@
+{
+  "automation_id": "Automation_82835114220c8191bbae969abce170aa",
+  "enabled": false,
+  "timing_mode": "condition_watch",
+  "polling": "hourly",
+  "timezone": "Asia/Seoul",
+  "notify_on": [
+    "interrupted",
+    "failed",
+    "completed",
+    "original_environment_unavailable"
+  ],
+  "instant_delivery_guaranteed": false,
+  "local_heartbeat_interval_seconds": 30,
+  "notification_limitation": "External condition checks are limited to hourly. Whole-environment shutdown also stops in-environment watchers.",
+  "original_environment_id": "ccarenv_b64_Y2NhcmVudl83YjY5YmNiYWE4YmM4MTkxOTI3N2M3N2VjOWVmMzg5MA",
+  "disabled_at_utc": "2026-11-18T23:08:39.587372+00:00",
+  "reason": "Both backbones completed; final artifacts verified and completion report prepared."
+}

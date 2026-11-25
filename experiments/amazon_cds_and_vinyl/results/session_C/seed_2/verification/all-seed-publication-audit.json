@@ -1,0 +1,22 @@
+[
+  {
+    "seed": 2,
+    "backbone": "BPR",
+    "best_epoch": 89,
+    "best_valid_score": 0.0298,
+    "checkpoint_sha256": "b3ca62e285cb5eb59fe8fce0ac48a369ae4deec4e644f63ff40de78ee71703c8",
+    "topk_sha256": "cfb2e690c2588ae3cd607f4e7bb9280e997ba62bfed90f185e9a8ce6f630ee4a",
+    "topk_rows": 6193800,
+    "exit_code": 0
+  },
+  {
+    "seed": 2,
+    "backbone": "LightGCN",
+    "best_epoch": 204,
+    "best_valid_score": 0.0391,
+    "checkpoint_sha256": "396200b1207f2ac244cce0262770bafc29ac6f3f8dacc42a1343a40307711115",
+    "topk_sha256": "dd06440d27c7055bcf78c7111d4ee152915a92b9d12f4d54a9d4d8892bf767e2",
+    "topk_rows": 6193800,
+    "exit_code": 0
+  }
+]

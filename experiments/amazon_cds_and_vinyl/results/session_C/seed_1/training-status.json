@@ -20,18 +20,60 @@
   ],
   "queue_state": "completed",
   "started_at_utc": "2026-11-15T21:57:14.697327+00:00",
-  "updated_at_utc": "2026-11-18T22:47:37.501345+00:00",
-  "recovery_started_at_utc": "2026-11-16T17:24:16.791270+00:00",
-  "unique_conditions": 2,
-  "extra_training_attempts_due_to_interruption": 1,
-  "session_export_detected_interruption": false,
-  "resume_policy": "continue saved model, optimizer and stopping state; total max epochs stays 300",
-  "resume_started_at_utc": "2026-11-17T08:03:36.506543+00:00",
-  "backbones": [
-    "LightGCN"
-  ],
-  "scope": "seed 1 LightGCN only; BPR publication deferred",
   "runs": {
+    "BPR": {
+      "state": "completed",
+      "run_dir": "/workspace/cds_random_add_C/runs/random_add-5pct-BPR-s1",
+      "log": "/workspace/cds_random_add_C/logs/BPR.log",
+      "test_csv": "/workspace/cds_random_add_C/results/BPR_test.csv",
+      "started_at_utc": "2026-11-15T21:57:21.086874+00:00",
+      "phase_started_at_utc": "2026-11-16T01:26:20.816232+00:00",
+      "commands": [
+        [
+          "/workspace/venvs/recsys/bin/python",
+          "/workspace/cds_random_add_C/code/method_coserec/src/run_backbone.py",
+          "--data",
+          "/workspace/inputs/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl",
+          "--run",
+          "/workspace/cds_random_add_C/runs/random_add-5pct-BPR-s1",
+          "--backbone",
+          "BPR",
+          "--seed",
+          "1",
+          "--topk",
+          "50",
+          "--config",
+          "/workspace/cds_random_add_C/code/method_coserec/config/bpr.yaml",
+          "--device",
+          "cpu",
+          "--epochs",
+          "300",
+          "--eval_step",
+          "5",
+          "--stopping_step",
+          "4"
+        ],
+        [
+          "/workspace/venvs/recsys/bin/python",
+          "/workspace/cds_random_add_C/code/method_coserec/src/evaluate.py",
+          "--data",
+          "/workspace/inputs/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl",
+          "--run",
+          "/workspace/cds_random_add_C/runs/random_add-5pct-BPR-s1",
+          "--results",
+          "/workspace/cds_random_add_C/results/BPR_test.csv",
+          "--ks",
+          "10",
+          "20",
+          "50"
+        ]
+      ],
+      "pid": 1314,
+      "exit_code": 0,
+      "phase_finished_at_utc": "2026-11-16T01:26:44.728751+00:00",
+      "completed_at_utc": "2026-11-16T01:26:44.729190+00:00",
+      "topk_sha256": "fc2a658b5bee369268b2c0f47ab337271eb927f7b171231dc9055f17b3de143f"
+    },
     "LightGCN": {
       "state": "completed",
       "attempt": 3,
@@ -92,6 +134,7 @@
       "topk_sha256": "4a90b17ed0e75661bcd3a84f6a744d6f302e6912069bb02b391d6b243a46c424"
     }
   },
+  "updated_at_utc": "2026-11-18T22:47:37.501345+00:00",
   "interrupted_attempts": [
     {
       "backbone": "LightGCN",
@@ -175,5 +218,11 @@
       "last_completed_validation_epoch_zero_based": 44,
       "reason": "Training and recovery processes are absent. No terminal exit code or traceback is present; exact cause and interruption time are unknown."
     }
-  ]
+  ],
+  "recovery_started_at_utc": "2026-11-16T17:24:16.791270+00:00",
+  "unique_conditions": 2,
+  "extra_training_attempts_due_to_interruption": 1,
+  "session_export_detected_interruption": false,
+  "resume_policy": "continue saved model, optimizer and stopping state; total max epochs stays 300",
+  "resume_started_at_utc": "2026-11-17T08:03:36.506543+00:00"
 }

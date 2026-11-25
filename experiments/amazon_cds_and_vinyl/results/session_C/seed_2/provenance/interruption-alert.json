@@ -1,0 +1,10 @@
+{
+  "at_utc": "2026-11-21T13:38:13.466603+00:00",
+  "run": "seed2_LightGCN",
+  "source_epoch": 78,
+  "resume_epoch": 79,
+  "checkpoint": "/workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-LightGCN-s2/recovery/latest.pth",
+  "rng_state_available": true,
+  "last_heartbeat_at_utc": "2026-11-21T11:12:15.674722+00:00",
+  "cause": "unconfirmed"
+}

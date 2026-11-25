@@ -1,0 +1,22 @@
+[
+  {
+    "backbone": "BPR",
+    "sha256": "fc2a658b5bee369268b2c0f47ab337271eb927f7b171231dc9055f17b3de143f",
+    "local_path": "/workspace/downloads/session_C/BPR_topk.csv",
+    "compressed_local_path": "/workspace/downloads/session_C/BPR_topk.csv.gz",
+    "users": 123876,
+    "topk": 50,
+    "rows": 6193800,
+    "bytes": 265218737
+  },
+  {
+    "backbone": "LightGCN",
+    "sha256": "4a90b17ed0e75661bcd3a84f6a744d6f302e6912069bb02b391d6b243a46c424",
+    "local_path": "/workspace/downloads/session_C/LightGCN_topk.csv",
+    "compressed_local_path": "/workspace/downloads/session_C/LightGCN_topk.csv.gz",
+    "users": 123876,
+    "topk": 50,
+    "rows": 6193800,
+    "bytes": 265218737
+  }
+]

@@ -1,0 +1,192 @@
+{
+  "source_commit_claims_from_supplied_sources_json": {
+    "yunji": "2749d9c41892b3c949f1f69b6b93e79577bf6ec0",
+    "yeji": "9a6af506111f0dec3421f71347b54ed6cbe58610",
+    "method/coserec": "9cf11dda8828b9aabf1a92ebcd8284789b05da2e"
+  },
+  "commit_verification": "Supplied ZIP snapshots have no .git; source commit identities cannot be independently verified. Exact supplied code is used unchanged and SHA-256 recorded.",
+  "source_files_sha256": {
+    "method_coserec/run_grid.py": "2b3cc8a29c0c8b7be8992c0c0ac50a1a4072dfbc15b47d0363123752efbd5391",
+    "method_coserec/requirements.txt": "5124265577d6c521d9797018bfbbd2e33666d252db8dd1153f753a0d0cbdc4ab",
+    "method_coserec/requirements-runtime.txt": "f2589aa28aa4ad56dd1b73a4158af33c879c51dc0f02f538fea0c5258c58bf8e",
+    "method_coserec/src/evaluate.py": "de457467ad23ad239e95208dbb2334b40c657d1d09a669a518a29833a268b407",
+    "method_coserec/src/intervene.py": "9053ca9f552eadd382b03cf1403b42f45c1c38d7be32170f0ae9fce58ddbcb92",
+    "method_coserec/src/sequences.py": "48a80aac6413a2c38610ca921fbbcaa89cc457adfedede023b1891a77a8d6e71",
+    "method_coserec/src/metrics.py": "b495dc7441857e1e393cc4bb6b1e20f26201146b30d3b47952ce147d19e89362",
+    "method_coserec/src/run_backbone.py": "246b6c64c6e8776ea76b25e9d1f22984c6e124ce62f0eb3aaeee2fcbb9011622",
+    "method_coserec/src/_compat.py": "375fbab0d2f1e541be3c553e25fa35f2089a5696cd825bfc3ef47f25d1565b10",
+    "method_coserec/config/bpr.yaml": "6b4122ffd7b7cc6c74ac34e04427b694dc54b40aa3f77d42783f34e37293891d",
+    "method_coserec/config/sasrec.yaml": "c42db96cd254cae5a80c00c5d1dd28dee2da0c4410fd1d2b8dced0363e237e10",
+    "method_coserec/config/lightgcn.yaml": "112c70590207f8f7bf0cd52d0f82a975dba8c1e2bd7e7db0219f89ca5776b9e1",
+    "method_coserec/src/interventions/__init__.py": "2d373dc89216a3b70f8b3be6efe41a8fd1009e69f6b27b00010e3d015117ba62",
+    "method_coserec/src/interventions/coserec.py": "bf59a32c8adaa8bbc6991d36519cecd9d8f747409f90bd76c04bb1a1f384e8c4",
+    "method_coserec/src/interventions/contract.py": "0af5b841bd7b772c1e2fce672dac45919cb324a109817bfe3fd465d3500bd729",
+    "method_coserec/src/interventions/coserec_insert.py": "f1fd6a9ac1e7b745de56f4f48b2bdd8f7573d7974d110dda35d1275ba839d9d4",
+    "yunji/src/intervene.py": "9053ca9f552eadd382b03cf1403b42f45c1c38d7be32170f0ae9fce58ddbcb92",
+    "yunji/src/interventions/__init__.py": "2d373dc89216a3b70f8b3be6efe41a8fd1009e69f6b27b00010e3d015117ba62",
+    "yunji/src/interventions/contract.py": "0af5b841bd7b772c1e2fce672dac45919cb324a109817bfe3fd465d3500bd729",
+    "yunji/src/interventions/__pycache__/contract.cpython-312.pyc": "faf9684dcf76697a0d8b07e687ccc42d1fbc4b9316eeff692008a9b5ebc7a963"
+  },
+  "attached_archive_inventory": [
+    {
+      "name": "youngmin_protocol_only.zip",
+      "sha256": "b683e80ecaf8de1356d5a7b58ae42f295a942f9acb943cf9bd5a10f54af94f10",
+      "members": [
+        "youngmin/experiments/baby_products/README.md",
+        "youngmin/experiments/baby_products/apply_methods.py",
+        "youngmin/experiments/baby_products/run_experiments.py",
+        "youngmin/experiments/baby_products/sources.json"
+      ]
+    },
+    {
+      "name": "hsd_prepared_video_games.zip",
+      "sha256": "266cd7952f6c7d6c060be77eba3c0bebf8d7384b962597e75d3362c4db682a27",
+      "members": [
+        "train_edited.csv",
+        "manifest.json"
+      ]
+    },
+    {
+      "name": "CDs_and_Vinyl_benchmark_data.zip",
+      "sha256": "30fa68b6e7b61926404ff16a8e2fe9fa72762fe598573564b118246c6b385ff4",
+      "members": [
+        "amazon_cds_and_vinyl/",
+        "amazon_cds_and_vinyl/item_stats.csv",
+        "amazon_cds_and_vinyl/meta.json",
+        "amazon_cds_and_vinyl/temporal_signal.json",
+        "amazon_cds_and_vinyl/test.csv",
+        "amazon_cds_and_vinyl/train.csv",
+        "amazon_cds_and_vinyl/valid.csv"
+      ]
+    },
+    {
+      "name": "method-coserec_code_only.zip",
+      "sha256": "f8ca421251dcaf7046d2bf44e6dd25b6344b9cad69acac066fa5d44442a02c5d",
+      "members": [
+        "method_coserec/config/bpr.yaml",
+        "method_coserec/config/lightgcn.yaml",
+        "method_coserec/config/sasrec.yaml",
+        "method_coserec/requirements-runtime.txt",
+        "method_coserec/requirements.txt",
+        "method_coserec/run_grid.py",
+        "method_coserec/src/_compat.py",
+        "method_coserec/src/evaluate.py",
+        "method_coserec/src/intervene.py",
+        "method_coserec/src/interventions/__init__.py",
+        "method_coserec/src/interventions/contract.py",
+        "method_coserec/src/interventions/coserec.py",
+        "method_coserec/src/interventions/coserec_insert.py",
+        "method_coserec/src/metrics.py",
+        "method_coserec/src/run_backbone.py",
+        "method_coserec/src/sequences.py"
+      ]
+    },
+    {
+      "name": "yunji_code_only.zip",
+      "sha256": "1279546447edef835e1228ee25bb85d59e9943b302bd83a8a8106073062a92ae",
+      "members": [
+        "yunji/src/intervene.py",
+        "yunji/src/interventions/__init__.py",
+        "yunji/src/interventions/contract.py"
+      ]
+    },
+    {
+      "name": "Benchmarking-Cleaning-and-Augmentation-yeji-hsd (1).zip",
+      "sha256": "e06f984562f09216cbd8b8d02eb6e7b1b2d8d1309290559244bf7267ba0676df",
+      "members": [
+        "Benchmarking-Cleaning-and-Augmentation-yeji/",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/.gitignore",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/CONTRIBUTING.md",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/README.md",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/check_reference.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/check_temporal_signal.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/config/",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/config/bpr.yaml",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/config/lightgcn.yaml",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/config/sasrec.yaml",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/data/",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/data/.gitkeep",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/notebooks/",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/notebooks/pipeline.ipynb",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/notebooks/verify_colab.ipynb",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/reference/",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/reference/ml1m_seed1.json",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/requirements-runtime.txt",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/requirements.txt",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/results/",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/results/.gitkeep",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/run_grid.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/runs/",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/runs/.gitkeep",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/src/",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/src/_compat.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/src/evaluate.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/src/intervene.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/src/interventions/",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/src/interventions/__init__.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/src/interventions/_template.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/src/interventions/contract.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/src/interventions/uniform_prune.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/src/metrics.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/src/prepare_data.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/src/prepare_presplit.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/src/run_backbone.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/src/sequences.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/tests/",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/tests/smoke_pipeline.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/tests/test_compat.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/tests/test_contract.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/tests/test_loaders.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/tests/test_metrics.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/tests/test_presplit.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/tests/test_sequences.py",
+        "Benchmarking-Cleaning-and-Augmentation-yeji/src/interventions/hsd.py"
+      ]
+    }
+  ],
+  "reuse_audit": {
+    "BPR": "new: no CDS final test CSV/checkpoint/config-matched results in attachments",
+    "LightGCN": "new: no CDS final test CSV/checkpoint/config-matched results in attachments",
+    "hsd_prepared_video_games": "not reusable: Video Games rather than CDS; hsd/remove rather than random_add; different train count and budget; no final test CSV"
+  },
+  "intervention_command": [
+    "python",
+    "code/yunji/src/intervene.py",
+    "--data",
+    "/workspace/inputs/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl",
+    "--method",
+    "random_add",
+    "--budget_frac",
+    "0.05",
+    "--seed",
+    "1"
+  ],
+  "thread_settings": {
+    "OMP_NUM_THREADS": 4,
+    "OPENBLAS_NUM_THREADS": 4,
+    "MKL_NUM_THREADS": 4
+  },
+  "runtime_cpu_quota": 4,
+  "runtime_memory_limit_bytes": 17179869184,
+  "batch_settings": {
+    "train_batch_size": 2048,
+    "eval_batch_size": 4096,
+    "export_batch": 512
+  },
+  "configuration_changes": "Only explicitly requested overrides: device cpu, epochs 300, eval_step 5, stopping_step 4. No source or YAML edits.",
+  "additional_seeds": [
+    2,
+    3
+  ],
+  "new_training_conditions": 4,
+  "reused_training_conditions": 0,
+  "seed_policy": "Each seed controls both its original yunji random_add and both backbone training/evaluation runs.",
+  "order": [
+    "seed2_BPR",
+    "seed2_LightGCN",
+    "seed3_BPR",
+    "seed3_LightGCN"
+  ],
+  "recovery_policy": "First epoch onward: atomic model/optimizer/early-stop/RNG/loader snapshots; unchanged original run_backbone.py/evaluate.py/YAML executed via wrapper.",
+  "seed1_preservation_file": "/workspace/cds_random_add_C/additional_seeds/seed1-preservation.json"
+}

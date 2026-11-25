@@ -1,0 +1,9 @@
+{
+  "notification_automation_enabled": false,
+  "automation_reenable_error": "too_many_active_automations",
+  "current_count": 10,
+  "plan_limit": 10,
+  "local_heartbeat_seconds": 30,
+  "local_watchdog": "watch_queue.py",
+  "warning": "Local watchdog cannot send a user notification and stops if the whole environment stops."
+}

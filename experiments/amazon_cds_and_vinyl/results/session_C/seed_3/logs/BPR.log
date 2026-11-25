@@ -1,0 +1,554 @@
+
+COMMAND ["/workspace/venvs/recsys/bin/python", "/workspace/cds_random_add_C/additional_seeds/backbone_entry.py", "--data", "/workspace/inputs/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl", "--run", "/workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3", "--backbone", "BPR", "--seed", "3", "--config", "/workspace/cds_random_add_C/code/method_coserec/config/bpr.yaml", "--device", "cpu", "--epochs", "300", "--eval_step", "5", "--stopping_step", "4", "--topk", "50"]
+RecBole 1.2.1 shims applied -> numpy 2.3.5: restored 21 removed alias(es) | scipy 1.17.0: restored dok_matrix._update
+pandas 2.2.3: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+command line args [--data /workspace/inputs/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl --run /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3 --backbone BPR --seed 3 --config /workspace/cds_random_add_C/code/method_coserec/config/bpr.yaml --device cpu --epochs 300 --eval_step 5 --stopping_step 4 --topk 50] will not be used in RecBole
+/workspace/venvs/recsys/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:648: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=0, inplace=True)
+/workspace/venvs/recsys/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:650: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=feat[field].mean(), inplace=True)
+23 Nov 20:42    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'uniform', 'sample_num': 1, 'alpha': 1.0, 'dynamic': False, 'candidate_num': 0}]
+23 Nov 20:42    INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+FRESH seed=3 backbone=BPR epoch=0; original training settings
+/workspace/venvs/recsys/lib/python3.12/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler(enabled=self.enable_scaler)
+23 Nov 20:42    INFO  epoch 0 training [time: 28.48s, train loss: 459.7829]
+23 Nov 20:43    INFO  epoch 1 training [time: 27.02s, train loss: 386.4202]
+23 Nov 20:43    INFO  epoch 2 training [time: 25.71s, train loss: 294.0356]
+23 Nov 20:44    INFO  epoch 3 training [time: 25.85s, train loss: 232.1940]
+23 Nov 20:44    INFO  epoch 4 training [time: 26.49s, train loss: 189.3810]
+23 Nov 20:48    INFO  epoch 4 evaluating [time: 231.96s, valid_score: 0.015300]
+23 Nov 20:48    INFO  valid result: 
+ndcg@20 : 0.0153
+23 Nov 20:48    INFO  Saving current: /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/best.pth
+23 Nov 20:48    INFO  epoch 5 training [time: 23.86s, train loss: 158.4517]
+23 Nov 20:49    INFO  epoch 6 training [time: 26.70s, train loss: 135.1378]
+23 Nov 20:49    INFO  epoch 7 training [time: 27.32s, train loss: 116.1151]
+23 Nov 20:50    INFO  epoch 8 training [time: 26.14s, train loss: 100.6156]
+23 Nov 20:50    INFO  epoch 9 training [time: 25.90s, train loss: 87.8156]
+23 Nov 20:54    INFO  epoch 9 evaluating [time: 228.28s, valid_score: 0.019000]
+23 Nov 20:54    INFO  valid result: 
+ndcg@20 : 0.019
+23 Nov 20:54    INFO  Saving current: /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/best.pth
+23 Nov 20:54    INFO  epoch 10 training [time: 26.43s, train loss: 76.9917]
+23 Nov 20:55    INFO  epoch 11 training [time: 25.99s, train loss: 67.8269]
+23 Nov 20:55    INFO  epoch 12 training [time: 27.37s, train loss: 60.0767]
+23 Nov 20:56    INFO  epoch 13 training [time: 27.26s, train loss: 53.1087]
+23 Nov 20:56    INFO  epoch 14 training [time: 24.91s, train loss: 47.4862]
+23 Nov 21:00    INFO  epoch 14 evaluating [time: 231.77s, valid_score: 0.021400]
+23 Nov 21:00    INFO  valid result: 
+ndcg@20 : 0.0214
+23 Nov 21:00    INFO  Saving current: /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/best.pth
+23 Nov 21:00    INFO  epoch 15 training [time: 27.56s, train loss: 42.5087]
+23 Nov 21:01    INFO  epoch 16 training [time: 28.00s, train loss: 38.2071]
+23 Nov 21:01    INFO  epoch 17 training [time: 26.95s, train loss: 34.5061]
+23 Nov 21:02    INFO  epoch 18 training [time: 29.80s, train loss: 31.4176]
+23 Nov 21:02    INFO  epoch 19 training [time: 29.69s, train loss: 28.6005]
+23 Nov 21:06    INFO  epoch 19 evaluating [time: 236.75s, valid_score: 0.022800]
+23 Nov 21:06    INFO  valid result: 
+ndcg@20 : 0.0228
+23 Nov 21:06    INFO  Saving current: /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/best.pth
+23 Nov 21:07    INFO  epoch 20 training [time: 27.34s, train loss: 26.0967]
+23 Nov 21:07    INFO  epoch 21 training [time: 27.35s, train loss: 23.8504]
+23 Nov 21:08    INFO  epoch 22 training [time: 27.25s, train loss: 22.0932]
+23 Nov 21:08    INFO  epoch 23 training [time: 29.42s, train loss: 20.3641]
+23 Nov 21:09    INFO  epoch 24 training [time: 29.82s, train loss: 18.9838]
+23 Nov 21:13    INFO  epoch 24 evaluating [time: 245.02s, valid_score: 0.024000]
+23 Nov 21:13    INFO  valid result: 
+ndcg@20 : 0.024
+23 Nov 21:13    INFO  Saving current: /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/best.pth
+23 Nov 21:13    INFO  epoch 25 training [time: 31.26s, train loss: 17.5213]
+23 Nov 21:14    INFO  epoch 26 training [time: 30.64s, train loss: 16.4994]
+23 Nov 21:14    INFO  epoch 27 training [time: 29.31s, train loss: 15.5526]
+23 Nov 21:15    INFO  epoch 28 training [time: 29.79s, train loss: 14.3496]
+23 Nov 21:15    INFO  epoch 29 training [time: 28.54s, train loss: 13.5380]
+23 Nov 21:19    INFO  epoch 29 evaluating [time: 237.81s, valid_score: 0.025300]
+23 Nov 21:19    INFO  valid result: 
+ndcg@20 : 0.0253
+23 Nov 21:19    INFO  Saving current: /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/best.pth
+23 Nov 21:20    INFO  epoch 30 training [time: 27.52s, train loss: 12.8583]
+23 Nov 21:20    INFO  epoch 31 training [time: 27.90s, train loss: 12.1001]
+23 Nov 21:20    INFO  epoch 32 training [time: 26.83s, train loss: 11.5392]
+23 Nov 21:21    INFO  epoch 33 training [time: 29.81s, train loss: 11.0164]
+23 Nov 21:21    INFO  epoch 34 training [time: 27.75s, train loss: 10.4072]
+23 Nov 21:26    INFO  epoch 34 evaluating [time: 248.99s, valid_score: 0.026200]
+23 Nov 21:26    INFO  valid result: 
+ndcg@20 : 0.0262
+23 Nov 21:26    INFO  Saving current: /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/best.pth
+23 Nov 21:26    INFO  epoch 35 training [time: 29.11s, train loss: 9.8715]
+23 Nov 21:27    INFO  epoch 36 training [time: 28.28s, train loss: 9.5824]
+23 Nov 21:27    INFO  epoch 37 training [time: 26.37s, train loss: 8.9651]
+23 Nov 21:27    INFO  epoch 38 training [time: 26.90s, train loss: 8.7048]
+23 Nov 21:28    INFO  epoch 39 training [time: 27.95s, train loss: 8.3493]
+23 Nov 21:32    INFO  epoch 39 evaluating [time: 245.44s, valid_score: 0.026800]
+23 Nov 21:32    INFO  valid result: 
+ndcg@20 : 0.0268
+23 Nov 21:32    INFO  Saving current: /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/best.pth
+23 Nov 21:32    INFO  epoch 40 training [time: 27.97s, train loss: 7.9639]
+23 Nov 21:33    INFO  epoch 41 training [time: 28.57s, train loss: 7.7523]
+23 Nov 21:33    INFO  epoch 42 training [time: 30.80s, train loss: 7.4088]
+23 Nov 21:34    INFO  epoch 43 training [time: 28.94s, train loss: 7.1534]
+23 Nov 21:34    INFO  epoch 44 training [time: 29.90s, train loss: 6.9041]
+23 Nov 21:38    INFO  epoch 44 evaluating [time: 242.72s, valid_score: 0.027300]
+23 Nov 21:38    INFO  valid result: 
+ndcg@20 : 0.0273
+23 Nov 21:38    INFO  Saving current: /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/best.pth
+23 Nov 21:39    INFO  epoch 45 training [time: 28.83s, train loss: 6.6688]
+23 Nov 21:39    INFO  epoch 46 training [time: 26.76s, train loss: 6.4143]
+23 Nov 21:40    INFO  epoch 47 training [time: 26.36s, train loss: 6.2047]
+23 Nov 21:40    INFO  epoch 48 training [time: 29.19s, train loss: 5.9521]
+23 Nov 21:41    INFO  epoch 49 training [time: 29.29s, train loss: 5.8161]
+23 Nov 21:45    INFO  epoch 49 evaluating [time: 248.16s, valid_score: 0.027700]
+23 Nov 21:45    INFO  valid result: 
+ndcg@20 : 0.0277
+23 Nov 21:45    INFO  Saving current: /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/best.pth
+23 Nov 21:45    INFO  epoch 50 training [time: 27.63s, train loss: 5.5577]
+23 Nov 21:46    INFO  epoch 51 training [time: 29.20s, train loss: 5.4779]
+23 Nov 21:46    INFO  epoch 52 training [time: 27.61s, train loss: 5.3598]
+23 Nov 21:47    INFO  epoch 53 training [time: 28.09s, train loss: 5.1332]
+23 Nov 21:47    INFO  epoch 54 training [time: 26.88s, train loss: 5.0805]
+23 Nov 21:51    INFO  epoch 54 evaluating [time: 240.70s, valid_score: 0.028000]
+23 Nov 21:51    INFO  valid result: 
+ndcg@20 : 0.028
+23 Nov 21:51    INFO  Saving current: /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/best.pth
+23 Nov 21:52    INFO  epoch 55 training [time: 30.50s, train loss: 4.8360]
+23 Nov 21:52    INFO  epoch 56 training [time: 29.52s, train loss: 4.8098]
+23 Nov 21:53    INFO  epoch 57 training [time: 31.11s, train loss: 4.6069]
+23 Nov 21:53    INFO  epoch 58 training [time: 28.95s, train loss: 4.5778]
+23 Nov 21:54    INFO  epoch 59 training [time: 30.38s, train loss: 4.4690]
+23 Nov 21:58    INFO  epoch 59 evaluating [time: 243.21s, valid_score: 0.028300]
+23 Nov 21:58    INFO  valid result: 
+ndcg@20 : 0.0283
+23 Nov 21:58    INFO  Saving current: /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/best.pth
+23 Nov 21:58    INFO  epoch 60 training [time: 30.27s, train loss: 4.4007]
+23 Nov 21:59    INFO  epoch 61 training [time: 29.35s, train loss: 4.2928]
+23 Nov 21:59    INFO  epoch 62 training [time: 30.69s, train loss: 4.1615]
+23 Nov 22:00    INFO  epoch 63 training [time: 29.70s, train loss: 4.0997]
+23 Nov 22:00    INFO  epoch 64 training [time: 32.73s, train loss: 3.9776]
+23 Nov 22:04    INFO  epoch 64 evaluating [time: 234.07s, valid_score: 0.028300]
+23 Nov 22:04    INFO  valid result: 
+ndcg@20 : 0.0283
+23 Nov 22:04    INFO  Saving current: /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/best.pth
+23 Nov 22:05    INFO  epoch 65 training [time: 30.56s, train loss: 3.8921]
+23 Nov 22:05    INFO  epoch 66 training [time: 28.20s, train loss: 3.7916]
+23 Nov 22:06    INFO  epoch 67 training [time: 28.69s, train loss: 3.7213]
+23 Nov 22:06    INFO  epoch 68 training [time: 26.86s, train loss: 3.6755]
+23 Nov 22:07    INFO  epoch 69 training [time: 27.40s, train loss: 3.6154]
+23 Nov 22:11    INFO  epoch 69 evaluating [time: 233.92s, valid_score: 0.028700]
+23 Nov 22:11    INFO  valid result: 
+ndcg@20 : 0.0287
+23 Nov 22:11    INFO  Saving current: /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/best.pth
+23 Nov 22:11    INFO  epoch 70 training [time: 29.24s, train loss: 3.6072]
+23 Nov 22:12    INFO  epoch 71 training [time: 28.04s, train loss: 3.4990]
+23 Nov 22:12    INFO  epoch 72 training [time: 27.04s, train loss: 3.4754]
+23 Nov 22:12    INFO  epoch 73 training [time: 28.51s, train loss: 3.3676]
+23 Nov 22:13    INFO  epoch 74 training [time: 28.41s, train loss: 3.3484]
+23 Nov 22:17    INFO  epoch 74 evaluating [time: 251.71s, valid_score: 0.028900]
+23 Nov 22:17    INFO  valid result: 
+ndcg@20 : 0.0289
+23 Nov 22:17    INFO  Saving current: /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/best.pth
+23 Nov 22:18    INFO  epoch 75 training [time: 27.57s, train loss: 3.2309]
+23 Nov 22:18    INFO  epoch 76 training [time: 27.16s, train loss: 3.2000]
+23 Nov 22:19    INFO  epoch 77 training [time: 28.32s, train loss: 3.1610]
+23 Nov 22:19    INFO  epoch 78 training [time: 28.49s, train loss: 3.1545]
+23 Nov 22:19    INFO  epoch 79 training [time: 28.66s, train loss: 3.0402]
+23 Nov 22:24    INFO  epoch 79 evaluating [time: 245.26s, valid_score: 0.029100]
+23 Nov 22:24    INFO  valid result: 
+ndcg@20 : 0.0291
+23 Nov 22:24    INFO  Saving current: /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/best.pth
+23 Nov 22:24    INFO  epoch 80 training [time: 30.36s, train loss: 3.0448]
+23 Nov 22:25    INFO  epoch 81 training [time: 29.09s, train loss: 3.0276]
+23 Nov 22:25    INFO  epoch 82 training [time: 28.20s, train loss: 2.9002]
+23 Nov 22:25    INFO  epoch 83 training [time: 26.31s, train loss: 2.8627]
+23 Nov 22:26    INFO  epoch 84 training [time: 26.73s, train loss: 2.8508]
+23 Nov 22:30    INFO  epoch 84 evaluating [time: 231.88s, valid_score: 0.029100]
+23 Nov 22:30    INFO  valid result: 
+ndcg@20 : 0.0291
+23 Nov 22:30    INFO  Saving current: /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/best.pth
+23 Nov 22:30    INFO  epoch 85 training [time: 27.13s, train loss: 2.7682]
+23 Nov 22:31    INFO  epoch 86 training [time: 26.36s, train loss: 2.7772]
+23 Nov 22:31    INFO  epoch 87 training [time: 28.49s, train loss: 2.6808]
+23 Nov 22:32    INFO  epoch 88 training [time: 27.45s, train loss: 2.6677]
+23 Nov 22:32    INFO  epoch 89 training [time: 27.00s, train loss: 2.7025]
+23 Nov 22:36    INFO  epoch 89 evaluating [time: 237.22s, valid_score: 0.029300]
+23 Nov 22:36    INFO  valid result: 
+ndcg@20 : 0.0293
+23 Nov 22:36    INFO  Saving current: /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/best.pth
+23 Nov 22:37    INFO  epoch 90 training [time: 31.01s, train loss: 2.6654]
+23 Nov 22:37    INFO  epoch 91 training [time: 29.11s, train loss: 2.6103]
+23 Nov 22:37    INFO  epoch 92 training [time: 26.06s, train loss: 2.5064]
+23 Nov 22:38    INFO  epoch 93 training [time: 30.26s, train loss: 2.5545]
+23 Nov 22:38    INFO  epoch 94 training [time: 28.93s, train loss: 2.5304]
+23 Nov 22:42    INFO  epoch 94 evaluating [time: 236.49s, valid_score: 0.029600]
+23 Nov 22:42    INFO  valid result: 
+ndcg@20 : 0.0296
+23 Nov 22:42    INFO  Saving current: /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/best.pth
+23 Nov 22:43    INFO  epoch 95 training [time: 31.12s, train loss: 2.4853]
+23 Nov 22:43    INFO  epoch 96 training [time: 27.99s, train loss: 2.4280]
+23 Nov 22:44    INFO  epoch 97 training [time: 28.79s, train loss: 2.3992]
+23 Nov 22:44    INFO  epoch 98 training [time: 28.01s, train loss: 2.3559]
+23 Nov 22:45    INFO  epoch 99 training [time: 26.65s, train loss: 2.3943]
+23 Nov 22:49    INFO  epoch 99 evaluating [time: 233.80s, valid_score: 0.029500]
+23 Nov 22:49    INFO  valid result: 
+ndcg@20 : 0.0295
+23 Nov 22:49    INFO  epoch 100 training [time: 30.99s, train loss: 2.3375]
+23 Nov 22:50    INFO  epoch 101 training [time: 28.46s, train loss: 2.3039]
+23 Nov 22:50    INFO  epoch 102 training [time: 28.48s, train loss: 2.2866]
+23 Nov 22:51    INFO  epoch 103 training [time: 30.24s, train loss: 2.2054]
+23 Nov 22:51    INFO  epoch 104 training [time: 27.45s, train loss: 2.2314]
+23 Nov 22:55    INFO  epoch 104 evaluating [time: 237.84s, valid_score: 0.029800]
+23 Nov 22:55    INFO  valid result: 
+ndcg@20 : 0.0298
+23 Nov 22:55    INFO  Saving current: /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/best.pth
+23 Nov 22:56    INFO  epoch 105 training [time: 27.92s, train loss: 2.1680]
+23 Nov 22:56    INFO  epoch 106 training [time: 27.77s, train loss: 2.0996]
+23 Nov 22:56    INFO  epoch 107 training [time: 28.56s, train loss: 2.1262]
+23 Nov 22:57    INFO  epoch 108 training [time: 30.11s, train loss: 2.1679]
+23 Nov 22:57    INFO  epoch 109 training [time: 28.04s, train loss: 2.1602]
+23 Nov 23:01    INFO  epoch 109 evaluating [time: 236.47s, valid_score: 0.029700]
+23 Nov 23:01    INFO  valid result: 
+ndcg@20 : 0.0297
+23 Nov 23:02    INFO  epoch 110 training [time: 28.29s, train loss: 2.0590]
+23 Nov 23:02    INFO  epoch 111 training [time: 25.44s, train loss: 2.0338]
+23 Nov 23:03    INFO  epoch 112 training [time: 29.86s, train loss: 2.0441]
+23 Nov 23:03    INFO  epoch 113 training [time: 27.15s, train loss: 1.9654]
+23 Nov 23:04    INFO  epoch 114 training [time: 28.36s, train loss: 2.0546]
+23 Nov 23:08    INFO  epoch 114 evaluating [time: 234.32s, valid_score: 0.029700]
+23 Nov 23:08    INFO  valid result: 
+ndcg@20 : 0.0297
+23 Nov 23:08    INFO  epoch 115 training [time: 27.09s, train loss: 2.0074]
+23 Nov 23:09    INFO  epoch 116 training [time: 28.06s, train loss: 1.9774]
+23 Nov 23:09    INFO  epoch 117 training [time: 29.99s, train loss: 1.9333]
+23 Nov 23:09    INFO  epoch 118 training [time: 27.18s, train loss: 1.9149]
+23 Nov 23:10    INFO  epoch 119 training [time: 27.89s, train loss: 1.9164]
+23 Nov 23:14    INFO  epoch 119 evaluating [time: 237.12s, valid_score: 0.029800]
+23 Nov 23:14    INFO  valid result: 
+ndcg@20 : 0.0298
+23 Nov 23:14    INFO  Saving current: /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/best.pth
+23 Nov 23:14    INFO  epoch 120 training [time: 27.36s, train loss: 1.9327]
+23 Nov 23:15    INFO  epoch 121 training [time: 27.92s, train loss: 1.8802]
+23 Nov 23:15    INFO  epoch 122 training [time: 29.48s, train loss: 1.8692]
+23 Nov 23:16    INFO  epoch 123 training [time: 27.97s, train loss: 1.8274]
+23 Nov 23:16    INFO  epoch 124 training [time: 29.35s, train loss: 1.8329]
+23 Nov 23:20    INFO  epoch 124 evaluating [time: 245.01s, valid_score: 0.029700]
+23 Nov 23:20    INFO  valid result: 
+ndcg@20 : 0.0297
+23 Nov 23:21    INFO  epoch 125 training [time: 28.86s, train loss: 1.7460]
+23 Nov 23:21    INFO  epoch 126 training [time: 31.64s, train loss: 1.8213]
+23 Nov 23:22    INFO  epoch 127 training [time: 28.98s, train loss: 1.8359]
+23 Nov 23:22    INFO  epoch 128 training [time: 26.50s, train loss: 1.7883]
+23 Nov 23:23    INFO  epoch 129 training [time: 27.51s, train loss: 1.7805]
+23 Nov 23:27    INFO  epoch 129 evaluating [time: 237.67s, valid_score: 0.030000]
+23 Nov 23:27    INFO  valid result: 
+ndcg@20 : 0.03
+23 Nov 23:27    INFO  Saving current: /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/best.pth
+23 Nov 23:27    INFO  epoch 130 training [time: 27.04s, train loss: 1.7924]
+23 Nov 23:28    INFO  epoch 131 training [time: 29.38s, train loss: 1.7022]
+23 Nov 23:28    INFO  epoch 132 training [time: 28.04s, train loss: 1.7149]
+23 Nov 23:29    INFO  epoch 133 training [time: 28.18s, train loss: 1.7135]
+23 Nov 23:29    INFO  epoch 134 training [time: 27.94s, train loss: 1.7549]
+23 Nov 23:33    INFO  epoch 134 evaluating [time: 238.14s, valid_score: 0.030000]
+23 Nov 23:33    INFO  valid result: 
+ndcg@20 : 0.03
+23 Nov 23:33    INFO  Saving current: /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/best.pth
+23 Nov 23:33    INFO  epoch 135 training [time: 27.14s, train loss: 1.6983]
+23 Nov 23:34    INFO  epoch 136 training [time: 26.87s, train loss: 1.6676]
+23 Nov 23:34    INFO  epoch 137 training [time: 28.03s, train loss: 1.6342]
+23 Nov 23:35    INFO  epoch 138 training [time: 28.22s, train loss: 1.6738]
+23 Nov 23:35    INFO  epoch 139 training [time: 28.05s, train loss: 1.6626]
+23 Nov 23:39    INFO  epoch 139 evaluating [time: 240.77s, valid_score: 0.030100]
+23 Nov 23:39    INFO  valid result: 
+ndcg@20 : 0.0301
+23 Nov 23:39    INFO  Saving current: /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/best.pth
+23 Nov 23:40    INFO  epoch 140 training [time: 27.13s, train loss: 1.6587]
+23 Nov 23:40    INFO  epoch 141 training [time: 28.43s, train loss: 1.6073]
+23 Nov 23:41    INFO  epoch 142 training [time: 26.99s, train loss: 1.6511]
+23 Nov 23:41    INFO  epoch 143 training [time: 27.32s, train loss: 1.6254]
+23 Nov 23:42    INFO  epoch 144 training [time: 27.85s, train loss: 1.6734]
+23 Nov 23:46    INFO  epoch 144 evaluating [time: 234.36s, valid_score: 0.030100]
+23 Nov 23:46    INFO  valid result: 
+ndcg@20 : 0.0301
+23 Nov 23:46    INFO  Saving current: /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/best.pth
+23 Nov 23:46    INFO  epoch 145 training [time: 28.51s, train loss: 1.5787]
+23 Nov 23:46    INFO  epoch 146 training [time: 28.21s, train loss: 1.5637]
+23 Nov 23:47    INFO  epoch 147 training [time: 28.11s, train loss: 1.5105]
+23 Nov 23:47    INFO  epoch 148 training [time: 29.68s, train loss: 1.5752]
+23 Nov 23:48    INFO  epoch 149 training [time: 29.58s, train loss: 1.5603]
+23 Nov 23:52    INFO  epoch 149 evaluating [time: 243.26s, valid_score: 0.030000]
+23 Nov 23:52    INFO  valid result: 
+ndcg@20 : 0.03
+23 Nov 23:52    INFO  epoch 150 training [time: 28.43s, train loss: 1.5714]
+23 Nov 23:53    INFO  epoch 151 training [time: 28.34s, train loss: 1.4957]
+23 Nov 23:53    INFO  epoch 152 training [time: 30.57s, train loss: 1.4416]
+23 Nov 23:54    INFO  epoch 153 training [time: 28.71s, train loss: 1.5333]
+23 Nov 23:54    INFO  epoch 154 training [time: 29.61s, train loss: 1.4746]
+23 Nov 23:59    INFO  epoch 154 evaluating [time: 251.04s, valid_score: 0.030100]
+23 Nov 23:59    INFO  valid result: 
+ndcg@20 : 0.0301
+23 Nov 23:59    INFO  Saving current: /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/best.pth
+23 Nov 23:59    INFO  epoch 155 training [time: 29.71s, train loss: 1.4396]
+24 Nov 00:00    INFO  epoch 156 training [time: 29.46s, train loss: 1.5663]
+24 Nov 00:00    INFO  epoch 157 training [time: 31.21s, train loss: 1.4875]
+24 Nov 00:01    INFO  epoch 158 training [time: 29.44s, train loss: 1.4487]
+24 Nov 00:01    INFO  epoch 159 training [time: 28.42s, train loss: 1.4366]
+24 Nov 00:05    INFO  epoch 159 evaluating [time: 255.68s, valid_score: 0.030200]
+24 Nov 00:05    INFO  valid result: 
+ndcg@20 : 0.0302
+24 Nov 00:05    INFO  Saving current: /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/best.pth
+24 Nov 00:06    INFO  epoch 160 training [time: 30.64s, train loss: 1.4158]
+24 Nov 00:06    INFO  epoch 161 training [time: 31.15s, train loss: 1.4291]
+24 Nov 00:07    INFO  epoch 162 training [time: 30.37s, train loss: 1.4644]
+24 Nov 00:07    INFO  epoch 163 training [time: 32.78s, train loss: 1.4116]
+24 Nov 00:08    INFO  epoch 164 training [time: 34.78s, train loss: 1.3895]
+24 Nov 00:12    INFO  epoch 164 evaluating [time: 253.32s, valid_score: 0.030400]
+24 Nov 00:12    INFO  valid result: 
+ndcg@20 : 0.0304
+24 Nov 00:12    INFO  Saving current: /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/best.pth
+24 Nov 00:13    INFO  epoch 165 training [time: 30.22s, train loss: 1.4370]
+24 Nov 00:13    INFO  epoch 166 training [time: 30.97s, train loss: 1.3902]
+24 Nov 00:14    INFO  epoch 167 training [time: 29.68s, train loss: 1.3262]
+24 Nov 00:14    INFO  epoch 168 training [time: 30.87s, train loss: 1.3396]
+24 Nov 00:15    INFO  epoch 169 training [time: 31.15s, train loss: 1.3281]
+24 Nov 00:19    INFO  epoch 169 evaluating [time: 246.55s, valid_score: 0.030200]
+24 Nov 00:19    INFO  valid result: 
+ndcg@20 : 0.0302
+24 Nov 00:19    INFO  epoch 170 training [time: 31.53s, train loss: 1.3945]
+24 Nov 00:20    INFO  epoch 171 training [time: 31.29s, train loss: 1.3711]
+24 Nov 00:20    INFO  epoch 172 training [time: 30.00s, train loss: 1.3378]
+24 Nov 00:21    INFO  epoch 173 training [time: 32.54s, train loss: 1.3943]
+24 Nov 00:22    INFO  epoch 174 training [time: 31.44s, train loss: 1.3131]
+24 Nov 00:26    INFO  epoch 174 evaluating [time: 259.90s, valid_score: 0.030300]
+24 Nov 00:26    INFO  valid result: 
+ndcg@20 : 0.0303
+24 Nov 00:26    INFO  epoch 175 training [time: 32.61s, train loss: 1.3527]
+24 Nov 00:27    INFO  epoch 176 training [time: 32.11s, train loss: 1.3159]
+24 Nov 00:27    INFO  epoch 177 training [time: 29.36s, train loss: 1.2905]
+24 Nov 00:28    INFO  epoch 178 training [time: 29.39s, train loss: 1.3400]
+24 Nov 00:28    INFO  epoch 179 training [time: 29.36s, train loss: 1.3110]
+24 Nov 00:33    INFO  epoch 179 evaluating [time: 250.00s, valid_score: 0.030200]
+24 Nov 00:33    INFO  valid result: 
+ndcg@20 : 0.0302
+24 Nov 00:33    INFO  epoch 180 training [time: 29.56s, train loss: 1.2941]
+24 Nov 00:34    INFO  epoch 181 training [time: 28.43s, train loss: 1.2830]
+24 Nov 00:34    INFO  epoch 182 training [time: 27.56s, train loss: 1.3192]
+24 Nov 00:34    INFO  epoch 183 training [time: 27.56s, train loss: 1.2914]
+24 Nov 00:35    INFO  epoch 184 training [time: 27.53s, train loss: 1.2459]
+24 Nov 00:39    INFO  epoch 184 evaluating [time: 241.97s, valid_score: 0.030200]
+24 Nov 00:39    INFO  valid result: 
+ndcg@20 : 0.0302
+24 Nov 00:39    INFO  epoch 185 training [time: 27.95s, train loss: 1.2663]
+24 Nov 00:40    INFO  epoch 186 training [time: 28.11s, train loss: 1.3559]
+24 Nov 00:40    INFO  epoch 187 training [time: 29.65s, train loss: 1.2863]
+24 Nov 00:41    INFO  epoch 188 training [time: 29.25s, train loss: 1.2006]
+24 Nov 00:41    INFO  epoch 189 training [time: 27.61s, train loss: 1.2108]
+24 Nov 00:45    INFO  epoch 189 evaluating [time: 240.13s, valid_score: 0.030400]
+24 Nov 00:45    INFO  valid result: 
+ndcg@20 : 0.0304
+24 Nov 00:45    INFO  Saving current: /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/best.pth
+24 Nov 00:46    INFO  epoch 190 training [time: 29.79s, train loss: 1.2769]
+24 Nov 00:46    INFO  epoch 191 training [time: 28.61s, train loss: 1.2504]
+24 Nov 00:47    INFO  epoch 192 training [time: 28.87s, train loss: 1.2795]
+24 Nov 00:47    INFO  epoch 193 training [time: 28.35s, train loss: 1.2644]
+24 Nov 00:48    INFO  epoch 194 training [time: 29.25s, train loss: 1.2192]
+24 Nov 00:52    INFO  epoch 194 evaluating [time: 245.10s, valid_score: 0.030400]
+24 Nov 00:52    INFO  valid result: 
+ndcg@20 : 0.0304
+24 Nov 00:52    INFO  Saving current: /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/best.pth
+24 Nov 00:52    INFO  epoch 195 training [time: 28.09s, train loss: 1.2167]
+24 Nov 00:53    INFO  epoch 196 training [time: 28.01s, train loss: 1.2573]
+24 Nov 00:53    INFO  epoch 197 training [time: 30.29s, train loss: 1.2090]
+24 Nov 00:54    INFO  epoch 198 training [time: 31.94s, train loss: 1.2633]
+24 Nov 00:54    INFO  epoch 199 training [time: 27.51s, train loss: 1.1825]
+24 Nov 00:58    INFO  epoch 199 evaluating [time: 238.81s, valid_score: 0.030200]
+24 Nov 00:58    INFO  valid result: 
+ndcg@20 : 0.0302
+24 Nov 00:59    INFO  epoch 200 training [time: 28.23s, train loss: 1.2194]
+24 Nov 00:59    INFO  epoch 201 training [time: 31.07s, train loss: 1.2386]
+24 Nov 01:00    INFO  epoch 202 training [time: 29.99s, train loss: 1.2219]
+24 Nov 01:00    INFO  epoch 203 training [time: 30.45s, train loss: 1.2056]
+24 Nov 01:01    INFO  epoch 204 training [time: 31.72s, train loss: 1.1766]
+24 Nov 01:05    INFO  epoch 204 evaluating [time: 248.92s, valid_score: 0.030400]
+24 Nov 01:05    INFO  valid result: 
+ndcg@20 : 0.0304
+24 Nov 01:05    INFO  Saving current: /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/best.pth
+24 Nov 01:05    INFO  epoch 205 training [time: 27.94s, train loss: 1.2024]
+24 Nov 01:06    INFO  epoch 206 training [time: 28.99s, train loss: 1.1664]
+24 Nov 01:06    INFO  epoch 207 training [time: 29.40s, train loss: 1.2097]
+24 Nov 01:07    INFO  epoch 208 training [time: 30.59s, train loss: 1.1476]
+24 Nov 01:07    INFO  epoch 209 training [time: 30.69s, train loss: 1.1215]
+24 Nov 01:11    INFO  epoch 209 evaluating [time: 245.63s, valid_score: 0.030400]
+24 Nov 01:11    INFO  valid result: 
+ndcg@20 : 0.0304
+24 Nov 01:11    INFO  Saving current: /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/best.pth
+24 Nov 01:12    INFO  epoch 210 training [time: 31.17s, train loss: 1.1653]
+24 Nov 01:12    INFO  epoch 211 training [time: 28.89s, train loss: 1.1350]
+24 Nov 01:13    INFO  epoch 212 training [time: 29.54s, train loss: 1.1462]
+24 Nov 01:13    INFO  epoch 213 training [time: 30.14s, train loss: 1.1114]
+24 Nov 01:14    INFO  epoch 214 training [time: 28.79s, train loss: 1.1129]
+24 Nov 01:18    INFO  epoch 214 evaluating [time: 248.46s, valid_score: 0.030400]
+24 Nov 01:18    INFO  valid result: 
+ndcg@20 : 0.0304
+24 Nov 01:18    INFO  Saving current: /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/best.pth
+24 Nov 01:19    INFO  epoch 215 training [time: 28.25s, train loss: 1.1576]
+24 Nov 01:19    INFO  epoch 216 training [time: 29.05s, train loss: 1.1333]
+24 Nov 01:20    INFO  epoch 217 training [time: 28.42s, train loss: 1.1104]
+24 Nov 01:20    INFO  epoch 218 training [time: 30.39s, train loss: 1.1187]
+24 Nov 01:21    INFO  epoch 219 training [time: 28.50s, train loss: 1.1010]
+24 Nov 01:25    INFO  epoch 219 evaluating [time: 256.51s, valid_score: 0.030200]
+24 Nov 01:25    INFO  valid result: 
+ndcg@20 : 0.0302
+24 Nov 01:25    INFO  epoch 220 training [time: 29.15s, train loss: 1.1284]
+24 Nov 01:26    INFO  epoch 221 training [time: 28.04s, train loss: 1.1268]
+24 Nov 01:26    INFO  epoch 222 training [time: 28.89s, train loss: 1.1256]
+24 Nov 01:27    INFO  epoch 223 training [time: 30.42s, train loss: 1.0851]
+24 Nov 01:27    INFO  epoch 224 training [time: 28.98s, train loss: 1.0651]
+24 Nov 01:31    INFO  epoch 224 evaluating [time: 234.23s, valid_score: 0.030100]
+24 Nov 01:31    INFO  valid result: 
+ndcg@20 : 0.0301
+24 Nov 01:32    INFO  epoch 225 training [time: 28.68s, train loss: 1.0884]
+24 Nov 01:32    INFO  epoch 226 training [time: 30.15s, train loss: 1.1252]
+24 Nov 01:33    INFO  epoch 227 training [time: 27.20s, train loss: 1.0925]
+24 Nov 01:33    INFO  epoch 228 training [time: 28.37s, train loss: 1.1301]
+24 Nov 01:34    INFO  epoch 229 training [time: 29.44s, train loss: 1.0606]
+24 Nov 01:38    INFO  epoch 229 evaluating [time: 245.97s, valid_score: 0.030200]
+24 Nov 01:38    INFO  valid result: 
+ndcg@20 : 0.0302
+24 Nov 01:38    INFO  epoch 230 training [time: 30.40s, train loss: 1.0503]
+24 Nov 01:39    INFO  epoch 231 training [time: 28.26s, train loss: 1.0184]
+24 Nov 01:39    INFO  epoch 232 training [time: 30.20s, train loss: 1.1147]
+24 Nov 01:40    INFO  epoch 233 training [time: 26.90s, train loss: 1.0883]
+24 Nov 01:40    INFO  epoch 234 training [time: 27.34s, train loss: 1.0343]
+24 Nov 01:44    INFO  epoch 234 evaluating [time: 237.45s, valid_score: 0.030300]
+24 Nov 01:44    INFO  valid result: 
+ndcg@20 : 0.0303
+24 Nov 01:44    INFO  epoch 235 training [time: 28.48s, train loss: 1.0626]
+24 Nov 01:45    INFO  epoch 236 training [time: 29.03s, train loss: 1.1189]
+24 Nov 01:45    INFO  epoch 237 training [time: 27.89s, train loss: 1.0425]
+24 Nov 01:46    INFO  epoch 238 training [time: 29.09s, train loss: 1.0204]
+24 Nov 01:46    INFO  epoch 239 training [time: 30.35s, train loss: 1.0541]
+24 Nov 01:50    INFO  epoch 239 evaluating [time: 244.31s, valid_score: 0.030400]
+24 Nov 01:50    INFO  valid result: 
+ndcg@20 : 0.0304
+24 Nov 01:50    INFO  Saving current: /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/best.pth
+24 Nov 01:51    INFO  epoch 240 training [time: 28.94s, train loss: 1.0513]
+24 Nov 01:51    INFO  epoch 241 training [time: 26.20s, train loss: 1.0012]
+24 Nov 01:52    INFO  epoch 242 training [time: 27.96s, train loss: 1.0621]
+24 Nov 01:52    INFO  epoch 243 training [time: 27.95s, train loss: 0.9999]
+24 Nov 01:53    INFO  epoch 244 training [time: 27.76s, train loss: 1.0150]
+24 Nov 01:57    INFO  epoch 244 evaluating [time: 235.59s, valid_score: 0.030500]
+24 Nov 01:57    INFO  valid result: 
+ndcg@20 : 0.0305
+24 Nov 01:57    INFO  Saving current: /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/best.pth
+24 Nov 01:57    INFO  epoch 245 training [time: 27.39s, train loss: 1.0160]
+24 Nov 01:58    INFO  epoch 246 training [time: 28.32s, train loss: 1.0783]
+24 Nov 01:58    INFO  epoch 247 training [time: 28.60s, train loss: 0.9952]
+24 Nov 01:59    INFO  epoch 248 training [time: 27.45s, train loss: 1.0484]
+24 Nov 01:59    INFO  epoch 249 training [time: 27.82s, train loss: 1.0434]
+24 Nov 02:03    INFO  epoch 249 evaluating [time: 244.02s, valid_score: 0.030400]
+24 Nov 02:03    INFO  valid result: 
+ndcg@20 : 0.0304
+24 Nov 02:04    INFO  epoch 250 training [time: 31.27s, train loss: 1.0282]
+24 Nov 02:04    INFO  epoch 251 training [time: 29.47s, train loss: 1.0895]
+24 Nov 02:05    INFO  epoch 252 training [time: 27.14s, train loss: 1.0394]
+24 Nov 02:05    INFO  epoch 253 training [time: 30.66s, train loss: 1.0185]
+24 Nov 02:06    INFO  epoch 254 training [time: 31.00s, train loss: 0.9536]
+24 Nov 02:10    INFO  epoch 254 evaluating [time: 245.69s, valid_score: 0.030400]
+24 Nov 02:10    INFO  valid result: 
+ndcg@20 : 0.0304
+24 Nov 02:10    INFO  epoch 255 training [time: 28.53s, train loss: 0.9821]
+24 Nov 02:11    INFO  epoch 256 training [time: 26.96s, train loss: 0.9300]
+24 Nov 02:11    INFO  epoch 257 training [time: 27.19s, train loss: 0.9436]
+24 Nov 02:12    INFO  epoch 258 training [time: 28.49s, train loss: 0.9771]
+24 Nov 02:12    INFO  epoch 259 training [time: 29.01s, train loss: 1.0187]
+24 Nov 02:16    INFO  epoch 259 evaluating [time: 234.95s, valid_score: 0.030300]
+24 Nov 02:16    INFO  valid result: 
+ndcg@20 : 0.0303
+24 Nov 02:16    INFO  epoch 260 training [time: 28.21s, train loss: 1.0158]
+24 Nov 02:17    INFO  epoch 261 training [time: 28.57s, train loss: 1.0052]
+24 Nov 02:17    INFO  epoch 262 training [time: 28.81s, train loss: 0.9987]
+24 Nov 02:18    INFO  epoch 263 training [time: 30.52s, train loss: 0.9759]
+24 Nov 02:18    INFO  epoch 264 training [time: 31.74s, train loss: 0.9498]
+24 Nov 02:22    INFO  epoch 264 evaluating [time: 235.32s, valid_score: 0.030400]
+24 Nov 02:22    INFO  valid result: 
+ndcg@20 : 0.0304
+24 Nov 02:23    INFO  epoch 265 training [time: 32.72s, train loss: 0.9706]
+24 Nov 02:23    INFO  epoch 266 training [time: 30.35s, train loss: 1.0145]
+24 Nov 02:24    INFO  epoch 267 training [time: 29.65s, train loss: 0.9576]
+24 Nov 02:24    INFO  epoch 268 training [time: 30.27s, train loss: 1.0057]
+24 Nov 02:25    INFO  epoch 269 training [time: 31.84s, train loss: 0.9857]
+24 Nov 02:29    INFO  epoch 269 evaluating [time: 246.05s, valid_score: 0.030500]
+24 Nov 02:29    INFO  valid result: 
+ndcg@20 : 0.0305
+24 Nov 02:29    INFO  Saving current: /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/best.pth
+24 Nov 02:30    INFO  epoch 270 training [time: 28.65s, train loss: 1.0083]
+24 Nov 02:30    INFO  epoch 271 training [time: 27.09s, train loss: 1.0209]
+24 Nov 02:30    INFO  epoch 272 training [time: 28.12s, train loss: 0.9600]
+24 Nov 02:31    INFO  epoch 273 training [time: 27.41s, train loss: 0.9838]
+24 Nov 02:31    INFO  epoch 274 training [time: 26.88s, train loss: 0.9092]
+24 Nov 02:35    INFO  epoch 274 evaluating [time: 245.71s, valid_score: 0.030400]
+24 Nov 02:35    INFO  valid result: 
+ndcg@20 : 0.0304
+24 Nov 02:36    INFO  epoch 275 training [time: 27.70s, train loss: 0.9849]
+24 Nov 02:36    INFO  epoch 276 training [time: 27.39s, train loss: 0.9369]
+24 Nov 02:37    INFO  epoch 277 training [time: 26.15s, train loss: 0.9238]
+24 Nov 02:37    INFO  epoch 278 training [time: 27.76s, train loss: 0.9483]
+24 Nov 02:38    INFO  epoch 279 training [time: 26.46s, train loss: 0.9266]
+24 Nov 02:42    INFO  epoch 279 evaluating [time: 233.82s, valid_score: 0.030600]
+24 Nov 02:42    INFO  valid result: 
+ndcg@20 : 0.0306
+24 Nov 02:42    INFO  Saving current: /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/best.pth
+24 Nov 02:42    INFO  epoch 280 training [time: 26.56s, train loss: 0.9698]
+24 Nov 02:42    INFO  epoch 281 training [time: 27.84s, train loss: 0.9054]
+24 Nov 02:43    INFO  epoch 282 training [time: 29.57s, train loss: 0.9686]
+24 Nov 02:43    INFO  epoch 283 training [time: 28.79s, train loss: 1.0321]
+24 Nov 02:44    INFO  epoch 284 training [time: 28.83s, train loss: 0.9718]
+24 Nov 02:48    INFO  epoch 284 evaluating [time: 230.86s, valid_score: 0.030300]
+24 Nov 02:48    INFO  valid result: 
+ndcg@20 : 0.0303
+24 Nov 02:48    INFO  epoch 285 training [time: 28.11s, train loss: 0.9141]
+24 Nov 02:49    INFO  epoch 286 training [time: 27.37s, train loss: 0.9315]
+24 Nov 02:49    INFO  epoch 287 training [time: 26.00s, train loss: 0.9200]
+24 Nov 02:50    INFO  epoch 288 training [time: 27.12s, train loss: 0.9000]
+24 Nov 02:50    INFO  epoch 289 training [time: 27.07s, train loss: 0.9474]
+24 Nov 02:54    INFO  epoch 289 evaluating [time: 232.78s, valid_score: 0.030400]
+24 Nov 02:54    INFO  valid result: 
+ndcg@20 : 0.0304
+24 Nov 02:54    INFO  epoch 290 training [time: 28.66s, train loss: 0.9364]
+24 Nov 02:55    INFO  epoch 291 training [time: 25.71s, train loss: 0.8801]
+24 Nov 02:55    INFO  epoch 292 training [time: 26.18s, train loss: 0.8850]
+24 Nov 02:56    INFO  epoch 293 training [time: 26.56s, train loss: 0.8932]
+24 Nov 02:56    INFO  epoch 294 training [time: 25.30s, train loss: 0.9091]
+24 Nov 03:00    INFO  epoch 294 evaluating [time: 229.99s, valid_score: 0.030400]
+24 Nov 03:00    INFO  valid result: 
+ndcg@20 : 0.0304
+24 Nov 03:00    INFO  epoch 295 training [time: 27.80s, train loss: 0.8674]
+24 Nov 03:01    INFO  epoch 296 training [time: 26.16s, train loss: 0.9182]
+24 Nov 03:01    INFO  epoch 297 training [time: 27.13s, train loss: 0.9178]
+24 Nov 03:02    INFO  epoch 298 training [time: 26.21s, train loss: 0.8869]
+24 Nov 03:02    INFO  epoch 299 training [time: 26.07s, train loss: 0.9200]
+24 Nov 03:06    INFO  epoch 299 evaluating [time: 228.64s, valid_score: 0.030300]
+24 Nov 03:06    INFO  valid result: 
+ndcg@20 : 0.0303
+restored the best validation epoch (279) from best.pth
+top-50 lists for 123876 users -> /workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/topk.csv
+best validation NDCG@20: 0.0306
+
+EXIT_CODE 0
+
+COMMAND ["/workspace/venvs/recsys/bin/python", "/workspace/cds_random_add_C/code/method_coserec/src/evaluate.py", "--data", "/workspace/inputs/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl", "--run", "/workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3", "--results", "/workspace/cds_random_add_C/additional_seeds/results/seed3_BPR_test.csv", "--ks", "10", "20", "50"]
+              run_name backbone     method  seed  recall@10  ndcg@10  arp@10  gini@10  coverage@10  tail_recall@10  recall@20  ndcg@20  arp@20  gini@20  coverage@20  tail_recall@20  recall@50  ndcg@50  arp@50  gini@50  coverage@50  tail_recall@50
+random_add-5pct-BPR-s3      BPR random_add     3     0.0333   0.0181 86.5244   0.8294       0.7159          0.0084     0.0499   0.0222 80.1588   0.8022       0.8484          0.0132     0.0827   0.0287 71.4366   0.7611       0.9572          0.0240
+
+appended to /workspace/cds_random_add_C/additional_seeds/results/seed3_BPR_test.csv (1 rows total)
+
+EXIT_CODE 0

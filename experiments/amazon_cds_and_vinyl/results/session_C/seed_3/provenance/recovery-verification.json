@@ -1,0 +1,9 @@
+{
+  "backbone": "BPR",
+  "seed": 2,
+  "checkpoint_epoch": 3,
+  "config_matches_requested": true,
+  "model_and_optimizer_saved": true,
+  "python_numpy_torch_and_loader_generator_round_trip_verified": true,
+  "checkpoint": "/workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s2/recovery/latest.pth"
+}

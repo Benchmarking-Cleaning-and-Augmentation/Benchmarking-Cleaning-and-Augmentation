@@ -1,0 +1,18 @@
+{
+  "pid": 1787,
+  "seed": 3,
+  "backbone": "BPR",
+  "state": "training_and_export_completed",
+  "heartbeat_at_utc": "2026-11-23T19:07:01.883411+00:00",
+  "rss_kib": 2681524,
+  "current_epoch": 299,
+  "epoch_started_at_utc": "2026-11-23T19:02:16.387308+00:00",
+  "last_completed_training_epoch": 299,
+  "last_safe_epoch": 299,
+  "last_safe_boundary": "validation_complete",
+  "latest_checkpoint": "/workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/latest.pth",
+  "latest_checkpoint_at_utc": "2026-11-23T19:06:31.098347+00:00",
+  "best_valid_score": 0.0306,
+  "best_checkpoint_path": "/workspace/cds_random_add_C/additional_seeds/runs/random_add-5pct-BPR-s3/recovery/best.pth",
+  "finished_at_utc": "2026-11-23T19:07:10.779767+00:00"
+}

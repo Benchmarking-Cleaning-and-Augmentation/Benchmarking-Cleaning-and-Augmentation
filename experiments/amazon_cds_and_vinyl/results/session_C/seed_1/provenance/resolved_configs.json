@@ -1,0 +1,109 @@
+{
+  "BPR": {
+    "model": "BPR",
+    "dataset": "bench",
+    "benchmark_filename": [
+      "train",
+      "valid",
+      "test"
+    ],
+    "seed": 1,
+    "reproducibility": true,
+    "device": "cpu",
+    "epochs": 300,
+    "eval_step": 5,
+    "stopping_step": 4,
+    "metrics": [
+      "NDCG"
+    ],
+    "valid_metric": "NDCG@20",
+    "topk": [
+      20
+    ],
+    "eval_args": {
+      "split": {
+        "RS": [
+          0.8,
+          0.1,
+          0.1
+        ]
+      },
+      "order": "TO",
+      "group_by": "user",
+      "mode": {
+        "valid": "full",
+        "test": "full"
+      }
+    },
+    "embedding_size": 64,
+    "learning_rate": 0.001,
+    "train_batch_size": 2048,
+    "eval_batch_size": 4096,
+    "reg_weight": 1e-05,
+    "train_neg_sample_args": {
+      "distribution": "uniform",
+      "sample_num": 1,
+      "alpha": 1.0,
+      "dynamic": false,
+      "candidate_num": 0
+    },
+    "repeatable": false,
+    "rm_dup_inter": null,
+    "user_inter_num_interval": "[0,inf)",
+    "item_inter_num_interval": "[0,inf)"
+  },
+  "LightGCN": {
+    "model": "LightGCN",
+    "dataset": "bench",
+    "benchmark_filename": [
+      "train",
+      "valid",
+      "test"
+    ],
+    "seed": 1,
+    "reproducibility": true,
+    "device": "cpu",
+    "epochs": 300,
+    "eval_step": 5,
+    "stopping_step": 4,
+    "metrics": [
+      "NDCG"
+    ],
+    "valid_metric": "NDCG@20",
+    "topk": [
+      20
+    ],
+    "eval_args": {
+      "split": {
+        "RS": [
+          0.8,
+          0.1,
+          0.1
+        ]
+      },
+      "order": "TO",
+      "group_by": "user",
+      "mode": {
+        "valid": "full",
+        "test": "full"
+      }
+    },
+    "embedding_size": 64,
+    "learning_rate": 0.001,
+    "train_batch_size": 2048,
+    "eval_batch_size": 4096,
+    "reg_weight": 0.0001,
+    "train_neg_sample_args": {
+      "distribution": "uniform",
+      "sample_num": 1,
+      "alpha": 1.0,
+      "dynamic": false,
+      "candidate_num": 0
+    },
+    "repeatable": false,
+    "rm_dup_inter": null,
+    "user_inter_num_interval": "[0,inf)",
+    "item_inter_num_interval": "[0,inf)",
+    "n_layers": 2
+  }
+}

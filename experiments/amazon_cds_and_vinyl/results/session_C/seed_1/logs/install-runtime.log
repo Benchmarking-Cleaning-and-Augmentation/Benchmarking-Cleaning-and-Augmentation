@@ -1,0 +1,81 @@
+WARNING: The directory '/home/agent/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Requirement already satisfied: numpy>=2.0 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from -r /workspace/inputs/method-coserec_code_only/method_coserec/requirements-runtime.txt (line 27)) (2.3.5)
+Requirement already satisfied: pandas>=2.0 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from -r /workspace/inputs/method-coserec_code_only/method_coserec/requirements-runtime.txt (line 32)) (2.2.3)
+Requirement already satisfied: scipy>=1.10 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from -r /workspace/inputs/method-coserec_code_only/method_coserec/requirements-runtime.txt (line 34)) (1.17.0)
+Requirement already satisfied: scikit-learn>=1.2 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from -r /workspace/inputs/method-coserec_code_only/method_coserec/requirements-runtime.txt (line 35)) (1.8.0)
+Requirement already satisfied: torch in ./venvs/recsys/lib/python3.12/site-packages (from -r /workspace/inputs/method-coserec_code_only/method_coserec/requirements-runtime.txt (line 36)) (2.15.0+cpu)
+Collecting tqdm>=4.65 (from -r /workspace/inputs/method-coserec_code_only/method_coserec/requirements-runtime.txt (line 37))
+  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Requirement already satisfied: pyyaml>=6.0 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from -r /workspace/inputs/method-coserec_code_only/method_coserec/requirements-runtime.txt (line 38)) (6.0.3)
+Collecting colorlog (from -r /workspace/inputs/method-coserec_code_only/method_coserec/requirements-runtime.txt (line 42))
+  Downloading colorlog-6.12.0-py3-none-any.whl.metadata (11 kB)
+Collecting colorama (from -r /workspace/inputs/method-coserec_code_only/method_coserec/requirements-runtime.txt (line 43))
+  Downloading colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+Collecting tensorboard>=2.13 (from -r /workspace/inputs/method-coserec_code_only/method_coserec/requirements-runtime.txt (line 44))
+  Downloading tensorboard-2.21.0-py3-none-any.whl.metadata (1.8 kB)
+Collecting texttable (from -r /workspace/inputs/method-coserec_code_only/method_coserec/requirements-runtime.txt (line 45))
+  Downloading texttable-1.7.3-py2.py3-none-any.whl.metadata (10.0 kB)
+Collecting pytest>=7.4 (from -r /workspace/inputs/method-coserec_code_only/method_coserec/requirements-runtime.txt (line 47))
+  Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+Requirement already satisfied: python-dateutil>=2.8.2 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from pandas>=2.0->-r /workspace/inputs/method-coserec_code_only/method_coserec/requirements-runtime.txt (line 32)) (4.0.0)
+Requirement already satisfied: pytz>=2020.1 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from pandas>=2.0->-r /workspace/inputs/method-coserec_code_only/method_coserec/requirements-runtime.txt (line 32)) (2026.6)
+Requirement already satisfied: tzdata>=2022.7 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from pandas>=2.0->-r /workspace/inputs/method-coserec_code_only/method_coserec/requirements-runtime.txt (line 32)) (2026.6)
+Requirement already satisfied: joblib>=1.3.0 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from scikit-learn>=1.2->-r /workspace/inputs/method-coserec_code_only/method_coserec/requirements-runtime.txt (line 35)) (1.5.3)
+Requirement already satisfied: threadpoolctl>=3.2.0 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from scikit-learn>=1.2->-r /workspace/inputs/method-coserec_code_only/method_coserec/requirements-runtime.txt (line 35)) (3.6.0)
+Requirement already satisfied: filelock in ./venvs/recsys/lib/python3.12/site-packages (from torch->-r /workspace/inputs/method-coserec_code_only/method_coserec/requirements-runtime.txt (line 36)) (4.2.4)
+Requirement already satisfied: typing-extensions>=4.13.0 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from torch->-r /workspace/inputs/method-coserec_code_only/method_coserec/requirements-runtime.txt (line 36)) (4.16.0)
+Requirement already satisfied: setuptools>=77.0.3 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from torch->-r /workspace/inputs/method-coserec_code_only/method_coserec/requirements-runtime.txt (line 36)) (84.2.1)
+Requirement already satisfied: sympy>=1.13.3 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from torch->-r /workspace/inputs/method-coserec_code_only/method_coserec/requirements-runtime.txt (line 36)) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in ./venvs/recsys/lib/python3.12/site-packages (from torch->-r /workspace/inputs/method-coserec_code_only/method_coserec/requirements-runtime.txt (line 36)) (3.7)
+Requirement already satisfied: jinja2 in ./venvs/recsys/lib/python3.12/site-packages (from torch->-r /workspace/inputs/method-coserec_code_only/method_coserec/requirements-runtime.txt (line 36)) (3.1.6)
+Requirement already satisfied: fsspec>=0.8.5 in ./venvs/recsys/lib/python3.12/site-packages (from torch->-r /workspace/inputs/method-coserec_code_only/method_coserec/requirements-runtime.txt (line 36)) (2026.9.0)
+Collecting absl-py>=0.4 (from tensorboard>=2.13->-r /workspace/inputs/method-coserec_code_only/method_coserec/requirements-runtime.txt (line 44))
+  Downloading absl_py-2.5.1-py3-none-any.whl.metadata (3.3 kB)
+Collecting grpcio<2.0,>=1.74.0 (from tensorboard>=2.13->-r /workspace/inputs/method-coserec_code_only/method_coserec/requirements-runtime.txt (line 44))
+  Downloading grpcio-1.85.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.8 kB)
+Collecting markdown>=2.6.8 (from tensorboard>=2.13->-r /workspace/inputs/method-coserec_code_only/method_coserec/requirements-runtime.txt (line 44))
+  Downloading markdown-3.11.3-py3-none-any.whl.metadata (5.1 kB)
+Requirement already satisfied: packaging in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from tensorboard>=2.13->-r /workspace/inputs/method-coserec_code_only/method_coserec/requirements-runtime.txt (line 44)) (26.3)
+Requirement already satisfied: pillow in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from tensorboard>=2.13->-r /workspace/inputs/method-coserec_code_only/method_coserec/requirements-runtime.txt (line 44)) (13.0.0)
+Collecting protobuf<8.0.0,>=6.31.1 (from tensorboard>=2.13->-r /workspace/inputs/method-coserec_code_only/method_coserec/requirements-runtime.txt (line 44))
+  Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl.metadata (595 bytes)
+Collecting tensorboard-data-server<0.8.0,>=0.7.0 (from tensorboard>=2.13->-r /workspace/inputs/method-coserec_code_only/method_coserec/requirements-runtime.txt (line 44))
+  Downloading tensorboard_data_server-0.7.2-py3-none-manylinux_2_31_x86_64.whl.metadata (1.1 kB)
+Collecting werkzeug>=1.0.1 (from tensorboard>=2.13->-r /workspace/inputs/method-coserec_code_only/method_coserec/requirements-runtime.txt (line 44))
+  Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+Collecting iniconfig>=2 (from pytest>=7.4->-r /workspace/inputs/method-coserec_code_only/method_coserec/requirements-runtime.txt (line 47))
+  Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting pluggy<2,>=1.6 (from pytest>=7.4->-r /workspace/inputs/method-coserec_code_only/method_coserec/requirements-runtime.txt (line 47))
+  Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Requirement already satisfied: pygments>=2.15 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from pytest>=7.4->-r /workspace/inputs/method-coserec_code_only/method_coserec/requirements-runtime.txt (line 47)) (2.21.0)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from sympy>=1.13.3->torch->-r /workspace/inputs/method-coserec_code_only/method_coserec/requirements-runtime.txt (line 36)) (1.3.0)
+Requirement already satisfied: markupsafe>=2.1.1 in ./venvs/recsys/lib/python3.12/site-packages (from werkzeug>=1.0.1->tensorboard>=2.13->-r /workspace/inputs/method-coserec_code_only/method_coserec/requirements-runtime.txt (line 44)) (3.0.3)
+Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+Downloading colorlog-6.12.0-py3-none-any.whl (12 kB)
+Downloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+Downloading tensorboard-2.21.0-py3-none-any.whl (5.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.5/5.5 MB 22.3 MB/s eta 0:00:00
+Downloading texttable-1.7.3-py2.py3-none-any.whl (10 kB)
+Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+Downloading absl_py-2.5.1-py3-none-any.whl (137 kB)
+Downloading grpcio-1.85.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (7.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.4/7.4 MB 21.9 MB/s eta 0:00:00
+Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Downloading markdown-3.11.3-py3-none-any.whl (116 kB)
+Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl (343 kB)
+Downloading tensorboard_data_server-0.7.2-py3-none-manylinux_2_31_x86_64.whl (6.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.6/6.6 MB 22.2 MB/s eta 0:00:00
+Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+Installing collected packages: texttable, werkzeug, tqdm, tensorboard-data-server, protobuf, pluggy, markdown, iniconfig, grpcio, colorlog, colorama, absl-py, tensorboard, pytest
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+recbole 1.2.1 requires plotly>=4.0.0, which is not installed.
+recbole 1.2.1 requires ray<=2.6.3,>=1.13.0, which is not installed.
+recbole 1.2.1 requires tabulate>=0.8.10, which is not installed.
+recbole 1.2.1 requires thop>=0.1.1.post2207130030, which is not installed.
+recbole 1.2.1 requires colorama==0.4.4, but you have colorama 0.4.6 which is incompatible.
+recbole 1.2.1 requires colorlog==4.7.2, but you have colorlog 6.12.0 which is incompatible.
+Successfully installed absl-py-2.5.1 colorama-0.4.6 colorlog-6.12.0 grpcio-1.85.1 iniconfig-2.3.1 markdown-3.11.3 pluggy-1.7.0 protobuf-7.36.2 pytest-9.2.0 tensorboard-2.21.0 tensorboard-data-server-0.7.2 texttable-1.7.3 tqdm-4.70.1 werkzeug-3.1.9
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip

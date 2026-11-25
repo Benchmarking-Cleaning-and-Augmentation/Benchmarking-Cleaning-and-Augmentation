@@ -1,0 +1,5 @@
+WARNING: The directory '/home/agent/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+START BPR 2026-11-15T21:57:21.086914+00:00
+COMPLETED BPR 2026-11-16T01:27:17.779155+00:00
+START LightGCN 2026-11-16T01:27:17.784191+00:00
+RESTART LightGCN from scratch, unchanged settings 2026-11-16T17:24:16.791794+00:00
