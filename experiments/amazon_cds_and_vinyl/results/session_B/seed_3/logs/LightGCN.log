@@ -1,0 +1,477 @@
+
+START 2026-11-24T08:36:17.299790+00:00 ["/workspace/venvs/recsys/bin/python", "/workspace/results/random_drop_B_seeds23/tools/backbone_entry.py", "--data", "/workspace/inputs/data/amazon_cds_and_vinyl", "--run", "/workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3", "--backbone", "LightGCN", "--seed", "3", "--device", "cpu", "--epochs", "300", "--eval_step", "5", "--stopping_step", "4", "--topk", "50", "--config", "/workspace/inputs/method-coserec_code_only/method_coserec/config/lightgcn.yaml"]
+RecBole 1.2.1 shims applied -> numpy 2.3.5: restored 21 removed alias(es) | scipy 1.17.0: restored dok_matrix._update
+pandas 2.2.3: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+command line args [--data /workspace/inputs/data/amazon_cds_and_vinyl --run /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3 --backbone LightGCN --seed 3 --device cpu --epochs 300 --eval_step 5 --stopping_step 4 --topk 50 --config /workspace/inputs/method-coserec_code_only/method_coserec/config/lightgcn.yaml] will not be used in RecBole
+/workspace/venvs/recsys/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:648: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=0, inplace=True)
+/workspace/venvs/recsys/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:650: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=feat[field].mean(), inplace=True)
+24 Nov 16:36    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'uniform', 'sample_num': 1, 'alpha': 1.0, 'dynamic': False, 'candidate_num': 0}]
+24 Nov 16:36    INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+/workspace/venvs/recsys/lib/python3.12/site-packages/recbole/model/general_recommender/lightgcn.py:125: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_new.cpp:668.)
+  SparseL = torch.sparse.FloatTensor(i, data, torch.Size(L.shape))
+TRAINING START: epoch 0 seed 3 resumed False
+/workspace/venvs/recsys/lib/python3.12/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler(enabled=self.enable_scaler)
+24 Nov 16:46    INFO  epoch 0 training [time: 567.81s, train loss: 304.7507]
+24 Nov 16:55    INFO  epoch 1 training [time: 563.21s, train loss: 184.3695]
+24 Nov 17:04    INFO  epoch 2 training [time: 555.51s, train loss: 150.5852]
+24 Nov 17:13    INFO  epoch 3 training [time: 546.18s, train loss: 131.5720]
+24 Nov 17:23    INFO  epoch 4 training [time: 573.95s, train loss: 117.8599]
+24 Nov 17:27    INFO  epoch 4 evaluating [time: 232.88s, valid_score: 0.012800]
+24 Nov 17:27    INFO  valid result: 
+ndcg@20 : 0.0128
+24 Nov 17:27    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+24 Nov 17:37    INFO  epoch 5 training [time: 594.87s, train loss: 106.9840]
+24 Nov 17:47    INFO  epoch 6 training [time: 587.91s, train loss: 98.4650]
+24 Nov 17:57    INFO  epoch 7 training [time: 599.11s, train loss: 90.6332]
+24 Nov 18:07    INFO  epoch 8 training [time: 607.83s, train loss: 84.2713]
+24 Nov 18:16    INFO  epoch 9 training [time: 582.94s, train loss: 78.8869]
+24 Nov 18:20    INFO  epoch 9 evaluating [time: 242.88s, valid_score: 0.016300]
+24 Nov 18:20    INFO  valid result: 
+ndcg@20 : 0.0163
+24 Nov 18:20    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+24 Nov 18:31    INFO  epoch 10 training [time: 607.44s, train loss: 73.1134]
+24 Nov 18:41    INFO  epoch 11 training [time: 632.86s, train loss: 69.1330]
+24 Nov 18:51    INFO  epoch 12 training [time: 604.72s, train loss: 65.0360]
+24 Nov 19:01    INFO  epoch 13 training [time: 606.62s, train loss: 61.2191]
+24 Nov 19:12    INFO  epoch 14 training [time: 621.41s, train loss: 57.6429]
+24 Nov 19:16    INFO  epoch 14 evaluating [time: 229.08s, valid_score: 0.019100]
+24 Nov 19:16    INFO  valid result: 
+ndcg@20 : 0.0191
+24 Nov 19:16    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+24 Nov 19:26    INFO  epoch 15 training [time: 599.95s, train loss: 54.5505]
+24 Nov 19:36    INFO  epoch 16 training [time: 634.29s, train loss: 51.7010]
+24 Nov 19:47    INFO  epoch 17 training [time: 627.84s, train loss: 49.1706]
+24 Nov 19:57    INFO  epoch 18 training [time: 611.66s, train loss: 46.6917]
+24 Nov 20:07    INFO  epoch 19 training [time: 599.96s, train loss: 44.3595]
+24 Nov 20:11    INFO  epoch 19 evaluating [time: 237.38s, valid_score: 0.021300]
+24 Nov 20:11    INFO  valid result: 
+ndcg@20 : 0.0213
+24 Nov 20:11    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+24 Nov 20:21    INFO  epoch 20 training [time: 610.22s, train loss: 42.4287]
+24 Nov 20:31    INFO  epoch 21 training [time: 604.52s, train loss: 40.7153]
+24 Nov 20:41    INFO  epoch 22 training [time: 612.15s, train loss: 38.6067]
+24 Nov 20:52    INFO  epoch 23 training [time: 620.07s, train loss: 37.1542]
+24 Nov 21:02    INFO  epoch 24 training [time: 624.92s, train loss: 35.6205]
+24 Nov 21:06    INFO  epoch 24 evaluating [time: 254.12s, valid_score: 0.023400]
+24 Nov 21:06    INFO  valid result: 
+ndcg@20 : 0.0234
+24 Nov 21:06    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+24 Nov 21:17    INFO  epoch 25 training [time: 627.89s, train loss: 33.9415]
+24 Nov 21:27    INFO  epoch 26 training [time: 634.60s, train loss: 32.9140]
+24 Nov 21:38    INFO  epoch 27 training [time: 646.37s, train loss: 31.4078]
+24 Nov 21:49    INFO  epoch 28 training [time: 650.87s, train loss: 30.2604]
+24 Nov 21:59    INFO  epoch 29 training [time: 624.48s, train loss: 29.2722]
+24 Nov 22:03    INFO  epoch 29 evaluating [time: 240.85s, valid_score: 0.025200]
+24 Nov 22:03    INFO  valid result: 
+ndcg@20 : 0.0252
+24 Nov 22:03    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+24 Nov 22:14    INFO  epoch 30 training [time: 623.93s, train loss: 28.2399]
+24 Nov 22:24    INFO  epoch 31 training [time: 627.77s, train loss: 26.9969]
+24 Nov 22:35    INFO  epoch 32 training [time: 639.77s, train loss: 26.0946]
+24 Nov 22:45    INFO  epoch 33 training [time: 629.86s, train loss: 25.2137]
+24 Nov 22:56    INFO  epoch 34 training [time: 624.86s, train loss: 24.4446]
+24 Nov 23:00    INFO  epoch 34 evaluating [time: 245.58s, valid_score: 0.026800]
+24 Nov 23:00    INFO  valid result: 
+ndcg@20 : 0.0268
+24 Nov 23:00    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+24 Nov 23:10    INFO  epoch 35 training [time: 625.99s, train loss: 23.8638]
+24 Nov 23:21    INFO  epoch 36 training [time: 634.26s, train loss: 23.0359]
+24 Nov 23:31    INFO  epoch 37 training [time: 634.49s, train loss: 22.0278]
+24 Nov 23:42    INFO  epoch 38 training [time: 633.14s, train loss: 21.3584]
+24 Nov 23:53    INFO  epoch 39 training [time: 636.80s, train loss: 20.9160]
+24 Nov 23:57    INFO  epoch 39 evaluating [time: 252.92s, valid_score: 0.028200]
+24 Nov 23:57    INFO  valid result: 
+ndcg@20 : 0.0282
+24 Nov 23:57    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+25 Nov 00:07    INFO  epoch 40 training [time: 638.06s, train loss: 20.4906]
+25 Nov 00:18    INFO  epoch 41 training [time: 631.19s, train loss: 19.7445]
+25 Nov 00:28    INFO  epoch 42 training [time: 632.48s, train loss: 18.9452]
+25 Nov 00:39    INFO  epoch 43 training [time: 618.46s, train loss: 18.6316]
+25 Nov 00:49    INFO  epoch 44 training [time: 620.97s, train loss: 18.0512]
+25 Nov 00:53    INFO  epoch 44 evaluating [time: 252.61s, valid_score: 0.029300]
+25 Nov 00:53    INFO  valid result: 
+ndcg@20 : 0.0293
+25 Nov 00:53    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+25 Nov 01:04    INFO  epoch 45 training [time: 650.60s, train loss: 17.3667]
+25 Nov 01:14    INFO  epoch 46 training [time: 613.59s, train loss: 17.0181]
+25 Nov 01:25    INFO  epoch 47 training [time: 622.94s, train loss: 16.7180]
+25 Nov 01:35    INFO  epoch 48 training [time: 614.41s, train loss: 16.1714]
+25 Nov 01:46    INFO  epoch 49 training [time: 628.11s, train loss: 15.6494]
+25 Nov 01:50    INFO  epoch 49 evaluating [time: 253.55s, valid_score: 0.030600]
+25 Nov 01:50    INFO  valid result: 
+ndcg@20 : 0.0306
+25 Nov 01:50    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+25 Nov 02:00    INFO  epoch 50 training [time: 627.01s, train loss: 15.0794]
+25 Nov 02:11    INFO  epoch 51 training [time: 628.19s, train loss: 14.8377]
+25 Nov 02:21    INFO  epoch 52 training [time: 646.52s, train loss: 14.4721]
+25 Nov 02:32    INFO  epoch 53 training [time: 628.50s, train loss: 13.9362]
+25 Nov 02:42    INFO  epoch 54 training [time: 600.75s, train loss: 13.8628]
+25 Nov 02:46    INFO  epoch 54 evaluating [time: 245.78s, valid_score: 0.031700]
+25 Nov 02:46    INFO  valid result: 
+ndcg@20 : 0.0317
+25 Nov 02:46    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+25 Nov 02:56    INFO  epoch 55 training [time: 607.03s, train loss: 13.4494]
+25 Nov 03:07    INFO  epoch 56 training [time: 625.67s, train loss: 13.1021]
+25 Nov 03:17    INFO  epoch 57 training [time: 604.50s, train loss: 12.7469]
+25 Nov 03:27    INFO  epoch 58 training [time: 602.54s, train loss: 12.4460]
+25 Nov 03:37    INFO  epoch 59 training [time: 606.35s, train loss: 12.3884]
+25 Nov 03:41    INFO  epoch 59 evaluating [time: 250.58s, valid_score: 0.032700]
+25 Nov 03:41    INFO  valid result: 
+ndcg@20 : 0.0327
+25 Nov 03:41    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+25 Nov 03:51    INFO  epoch 60 training [time: 623.30s, train loss: 12.0736]
+25 Nov 04:02    INFO  epoch 61 training [time: 629.81s, train loss: 11.5930]
+25 Nov 04:12    INFO  epoch 62 training [time: 593.52s, train loss: 11.5431]
+25 Nov 04:21    INFO  epoch 63 training [time: 583.91s, train loss: 11.1035]
+25 Nov 04:31    INFO  epoch 64 training [time: 590.10s, train loss: 10.8202]
+25 Nov 04:35    INFO  epoch 64 evaluating [time: 232.72s, valid_score: 0.033500]
+25 Nov 04:35    INFO  valid result: 
+ndcg@20 : 0.0335
+25 Nov 04:35    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+25 Nov 04:45    INFO  epoch 65 training [time: 602.98s, train loss: 10.7476]
+25 Nov 04:55    INFO  epoch 66 training [time: 568.93s, train loss: 10.4353]
+25 Nov 05:04    INFO  epoch 67 training [time: 579.57s, train loss: 10.1467]
+25 Nov 05:14    INFO  epoch 68 training [time: 600.34s, train loss: 9.9021]
+25 Nov 05:24    INFO  epoch 69 training [time: 605.00s, train loss: 9.6937]
+25 Nov 05:28    INFO  epoch 69 evaluating [time: 239.32s, valid_score: 0.034200]
+25 Nov 05:28    INFO  valid result: 
+ndcg@20 : 0.0342
+25 Nov 05:28    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+25 Nov 05:38    INFO  epoch 70 training [time: 592.71s, train loss: 9.5746]
+25 Nov 05:48    INFO  epoch 71 training [time: 596.59s, train loss: 9.2493]
+25 Nov 05:58    INFO  epoch 72 training [time: 597.39s, train loss: 9.2086]
+25 Nov 06:08    INFO  epoch 73 training [time: 581.27s, train loss: 8.9827]
+25 Nov 06:18    INFO  epoch 74 training [time: 576.54s, train loss: 8.8532]
+25 Nov 06:21    INFO  epoch 74 evaluating [time: 230.97s, valid_score: 0.035300]
+25 Nov 06:21    INFO  valid result: 
+ndcg@20 : 0.0353
+25 Nov 06:21    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+25 Nov 06:31    INFO  epoch 75 training [time: 583.68s, train loss: 8.5594]
+25 Nov 06:41    INFO  epoch 76 training [time: 585.24s, train loss: 8.5808]
+25 Nov 06:51    INFO  epoch 77 training [time: 597.97s, train loss: 8.3472]
+25 Nov 07:01    INFO  epoch 78 training [time: 578.42s, train loss: 8.0785]
+25 Nov 07:10    INFO  epoch 79 training [time: 591.38s, train loss: 8.0373]
+25 Nov 07:14    INFO  epoch 79 evaluating [time: 227.27s, valid_score: 0.036000]
+25 Nov 07:14    INFO  valid result: 
+ndcg@20 : 0.036
+25 Nov 07:14    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+25 Nov 07:24    INFO  epoch 80 training [time: 566.22s, train loss: 7.7533]
+25 Nov 07:33    INFO  epoch 81 training [time: 587.24s, train loss: 7.5667]
+25 Nov 07:43    INFO  epoch 82 training [time: 605.68s, train loss: 7.4477]
+25 Nov 07:53    INFO  epoch 83 training [time: 598.53s, train loss: 7.4132]
+25 Nov 08:03    INFO  epoch 84 training [time: 598.97s, train loss: 7.1260]
+25 Nov 08:07    INFO  epoch 84 evaluating [time: 224.55s, valid_score: 0.036600]
+25 Nov 08:07    INFO  valid result: 
+ndcg@20 : 0.0366
+25 Nov 08:07    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+25 Nov 08:17    INFO  epoch 85 training [time: 582.09s, train loss: 6.9875]
+25 Nov 08:27    INFO  epoch 86 training [time: 582.10s, train loss: 7.0562]
+25 Nov 08:36    INFO  epoch 87 training [time: 584.36s, train loss: 6.8438]
+25 Nov 08:46    INFO  epoch 88 training [time: 599.15s, train loss: 6.7437]
+25 Nov 08:56    INFO  epoch 89 training [time: 583.23s, train loss: 6.6338]
+25 Nov 09:00    INFO  epoch 89 evaluating [time: 243.99s, valid_score: 0.037200]
+25 Nov 09:00    INFO  valid result: 
+ndcg@20 : 0.0372
+25 Nov 09:00    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+25 Nov 09:10    INFO  epoch 90 training [time: 592.85s, train loss: 6.5852]
+25 Nov 09:19    INFO  epoch 91 training [time: 568.24s, train loss: 6.4590]
+25 Nov 09:29    INFO  epoch 92 training [time: 563.82s, train loss: 6.3837]
+25 Nov 09:38    INFO  epoch 93 training [time: 570.03s, train loss: 6.1192]
+25 Nov 09:48    INFO  epoch 94 training [time: 583.30s, train loss: 6.0606]
+25 Nov 09:52    INFO  epoch 94 evaluating [time: 229.82s, valid_score: 0.037900]
+25 Nov 09:52    INFO  valid result: 
+ndcg@20 : 0.0379
+25 Nov 09:52    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+25 Nov 10:02    INFO  epoch 95 training [time: 596.00s, train loss: 5.9159]
+25 Nov 10:12    INFO  epoch 96 training [time: 593.06s, train loss: 5.8189]
+25 Nov 10:21    INFO  epoch 97 training [time: 572.44s, train loss: 5.7549]
+25 Nov 10:31    INFO  epoch 98 training [time: 597.84s, train loss: 5.6100]
+25 Nov 10:41    INFO  epoch 99 training [time: 579.95s, train loss: 5.6288]
+25 Nov 10:45    INFO  epoch 99 evaluating [time: 234.30s, valid_score: 0.038300]
+25 Nov 10:45    INFO  valid result: 
+ndcg@20 : 0.0383
+25 Nov 10:45    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+25 Nov 10:55    INFO  epoch 100 training [time: 589.55s, train loss: 5.3886]
+25 Nov 11:04    INFO  epoch 101 training [time: 579.32s, train loss: 5.3550]
+25 Nov 11:14    INFO  epoch 102 training [time: 564.60s, train loss: 5.2426]
+25 Nov 11:23    INFO  epoch 103 training [time: 583.01s, train loss: 5.1774]
+25 Nov 11:33    INFO  epoch 104 training [time: 580.00s, train loss: 5.2509]
+25 Nov 11:37    INFO  epoch 104 evaluating [time: 228.08s, valid_score: 0.038600]
+25 Nov 11:37    INFO  valid result: 
+ndcg@20 : 0.0386
+25 Nov 11:37    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+25 Nov 11:47    INFO  epoch 105 training [time: 579.82s, train loss: 4.9678]
+25 Nov 11:56    INFO  epoch 106 training [time: 582.53s, train loss: 4.9420]
+25 Nov 12:06    INFO  epoch 107 training [time: 607.49s, train loss: 4.8172]
+25 Nov 12:16    INFO  epoch 108 training [time: 593.56s, train loss: 4.9231]
+25 Nov 12:26    INFO  epoch 109 training [time: 589.47s, train loss: 4.6486]
+25 Nov 12:30    INFO  epoch 109 evaluating [time: 227.61s, valid_score: 0.039100]
+25 Nov 12:30    INFO  valid result: 
+ndcg@20 : 0.0391
+25 Nov 12:30    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+25 Nov 12:40    INFO  epoch 110 training [time: 581.10s, train loss: 4.7110]
+25 Nov 12:49    INFO  epoch 111 training [time: 587.83s, train loss: 4.6864]
+25 Nov 12:59    INFO  epoch 112 training [time: 569.33s, train loss: 4.6288]
+25 Nov 13:09    INFO  epoch 113 training [time: 592.85s, train loss: 4.3710]
+25 Nov 13:19    INFO  epoch 114 training [time: 595.48s, train loss: 4.4752]
+25 Nov 13:23    INFO  epoch 114 evaluating [time: 233.89s, valid_score: 0.039500]
+25 Nov 13:23    INFO  valid result: 
+ndcg@20 : 0.0395
+25 Nov 13:23    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+25 Nov 13:32    INFO  epoch 115 training [time: 573.14s, train loss: 4.3436]
+25 Nov 13:42    INFO  epoch 116 training [time: 588.64s, train loss: 4.2478]
+25 Nov 13:52    INFO  epoch 117 training [time: 607.61s, train loss: 4.2671]
+25 Nov 14:02    INFO  epoch 118 training [time: 593.53s, train loss: 4.1053]
+25 Nov 14:12    INFO  epoch 119 training [time: 599.56s, train loss: 4.0643]
+25 Nov 14:16    INFO  epoch 119 evaluating [time: 242.92s, valid_score: 0.039700]
+25 Nov 14:16    INFO  valid result: 
+ndcg@20 : 0.0397
+25 Nov 14:16    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+25 Nov 14:26    INFO  epoch 120 training [time: 598.10s, train loss: 3.9003]
+25 Nov 14:36    INFO  epoch 121 training [time: 590.84s, train loss: 3.9424]
+25 Nov 14:46    INFO  epoch 122 training [time: 580.49s, train loss: 3.8628]
+25 Nov 14:56    INFO  epoch 123 training [time: 608.20s, train loss: 3.8720]
+25 Nov 15:06    INFO  epoch 124 training [time: 613.26s, train loss: 3.7803]
+25 Nov 15:10    INFO  epoch 124 evaluating [time: 239.68s, valid_score: 0.039900]
+25 Nov 15:10    INFO  valid result: 
+ndcg@20 : 0.0399
+25 Nov 15:10    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+25 Nov 15:20    INFO  epoch 125 training [time: 595.70s, train loss: 3.7723]
+25 Nov 15:30    INFO  epoch 126 training [time: 610.57s, train loss: 3.6727]
+25 Nov 15:40    INFO  epoch 127 training [time: 593.45s, train loss: 3.5964]
+25 Nov 15:50    INFO  epoch 128 training [time: 611.94s, train loss: 3.5642]
+25 Nov 16:00    INFO  epoch 129 training [time: 589.21s, train loss: 3.5362]
+25 Nov 16:04    INFO  epoch 129 evaluating [time: 232.51s, valid_score: 0.040300]
+25 Nov 16:04    INFO  valid result: 
+ndcg@20 : 0.0403
+25 Nov 16:04    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+25 Nov 16:14    INFO  epoch 130 training [time: 594.38s, train loss: 3.5833]
+25 Nov 16:24    INFO  epoch 131 training [time: 609.23s, train loss: 3.4831]
+25 Nov 16:34    INFO  epoch 132 training [time: 625.49s, train loss: 3.4387]
+25 Nov 16:45    INFO  epoch 133 training [time: 634.70s, train loss: 3.3516]
+25 Nov 16:55    INFO  epoch 134 training [time: 636.75s, train loss: 3.4040]
+25 Nov 17:00    INFO  epoch 134 evaluating [time: 253.07s, valid_score: 0.040500]
+25 Nov 17:00    INFO  valid result: 
+ndcg@20 : 0.0405
+25 Nov 17:00    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+25 Nov 17:10    INFO  epoch 135 training [time: 610.73s, train loss: 3.3160]
+25 Nov 17:20    INFO  epoch 136 training [time: 611.32s, train loss: 3.2437]
+25 Nov 17:30    INFO  epoch 137 training [time: 595.99s, train loss: 3.2286]
+25 Nov 17:40    INFO  epoch 138 training [time: 591.52s, train loss: 3.1699]
+25 Nov 17:50    INFO  epoch 139 training [time: 596.81s, train loss: 3.1437]
+25 Nov 17:54    INFO  epoch 139 evaluating [time: 232.14s, valid_score: 0.040800]
+25 Nov 17:54    INFO  valid result: 
+ndcg@20 : 0.0408
+25 Nov 17:54    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+25 Nov 18:04    INFO  epoch 140 training [time: 607.00s, train loss: 3.1693]
+25 Nov 18:14    INFO  epoch 141 training [time: 589.57s, train loss: 3.0314]
+25 Nov 18:24    INFO  epoch 142 training [time: 612.40s, train loss: 2.9687]
+25 Nov 18:34    INFO  epoch 143 training [time: 612.60s, train loss: 2.9749]
+25 Nov 18:44    INFO  epoch 144 training [time: 605.39s, train loss: 2.9382]
+25 Nov 18:48    INFO  epoch 144 evaluating [time: 249.94s, valid_score: 0.041100]
+25 Nov 18:48    INFO  valid result: 
+ndcg@20 : 0.0411
+25 Nov 18:48    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+25 Nov 18:59    INFO  epoch 145 training [time: 623.30s, train loss: 2.9488]
+25 Nov 19:09    INFO  epoch 146 training [time: 604.43s, train loss: 2.8793]
+25 Nov 19:19    INFO  epoch 147 training [time: 638.55s, train loss: 2.9015]
+25 Nov 19:30    INFO  epoch 148 training [time: 607.10s, train loss: 2.8047]
+25 Nov 19:40    INFO  epoch 149 training [time: 600.94s, train loss: 2.8894]
+25 Nov 19:44    INFO  epoch 149 evaluating [time: 245.15s, valid_score: 0.041100]
+25 Nov 19:44    INFO  valid result: 
+ndcg@20 : 0.0411
+25 Nov 19:44    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+25 Nov 19:54    INFO  epoch 150 training [time: 594.15s, train loss: 2.8834]
+25 Nov 20:03    INFO  epoch 151 training [time: 595.36s, train loss: 2.7576]
+25 Nov 20:13    INFO  epoch 152 training [time: 590.44s, train loss: 2.7001]
+25 Nov 20:23    INFO  epoch 153 training [time: 585.61s, train loss: 2.7544]
+25 Nov 20:33    INFO  epoch 154 training [time: 605.16s, train loss: 2.6132]
+25 Nov 20:37    INFO  epoch 154 evaluating [time: 237.78s, valid_score: 0.041300]
+25 Nov 20:37    INFO  valid result: 
+ndcg@20 : 0.0413
+25 Nov 20:37    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+25 Nov 20:47    INFO  epoch 155 training [time: 603.40s, train loss: 2.7030]
+25 Nov 20:58    INFO  epoch 156 training [time: 621.26s, train loss: 2.5263]
+25 Nov 21:08    INFO  epoch 157 training [time: 618.28s, train loss: 2.5517]
+25 Nov 21:18    INFO  epoch 158 training [time: 600.29s, train loss: 2.4814]
+25 Nov 21:28    INFO  epoch 159 training [time: 603.53s, train loss: 2.6333]
+25 Nov 21:32    INFO  epoch 159 evaluating [time: 248.80s, valid_score: 0.041300]
+25 Nov 21:32    INFO  valid result: 
+ndcg@20 : 0.0413
+25 Nov 21:32    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+25 Nov 21:42    INFO  epoch 160 training [time: 621.49s, train loss: 2.4908]
+25 Nov 21:53    INFO  epoch 161 training [time: 613.79s, train loss: 2.4636]
+25 Nov 22:03    INFO  epoch 162 training [time: 648.16s, train loss: 2.4705]
+25 Nov 22:14    INFO  epoch 163 training [time: 614.01s, train loss: 2.3787]
+25 Nov 22:24    INFO  epoch 164 training [time: 639.96s, train loss: 2.4001]
+25 Nov 22:29    INFO  epoch 164 evaluating [time: 251.32s, valid_score: 0.041500]
+25 Nov 22:29    INFO  valid result: 
+ndcg@20 : 0.0415
+25 Nov 22:29    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+25 Nov 22:40    INFO  epoch 165 training [time: 669.51s, train loss: 2.4674]
+25 Nov 22:50    INFO  epoch 166 training [time: 643.73s, train loss: 2.3535]
+25 Nov 23:01    INFO  epoch 167 training [time: 617.00s, train loss: 2.3774]
+25 Nov 23:11    INFO  epoch 168 training [time: 638.92s, train loss: 2.3459]
+25 Nov 23:22    INFO  epoch 169 training [time: 617.37s, train loss: 2.2850]
+25 Nov 23:26    INFO  epoch 169 evaluating [time: 244.45s, valid_score: 0.041700]
+25 Nov 23:26    INFO  valid result: 
+ndcg@20 : 0.0417
+25 Nov 23:26    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+25 Nov 23:36    INFO  epoch 170 training [time: 636.23s, train loss: 2.3012]
+25 Nov 23:46    INFO  epoch 171 training [time: 608.94s, train loss: 2.2721]
+25 Nov 23:57    INFO  epoch 172 training [time: 633.22s, train loss: 2.2494]
+26 Nov 00:07    INFO  epoch 173 training [time: 616.57s, train loss: 2.1715]
+26 Nov 00:18    INFO  epoch 174 training [time: 616.23s, train loss: 2.1710]
+26 Nov 00:22    INFO  epoch 174 evaluating [time: 242.72s, valid_score: 0.041800]
+26 Nov 00:22    INFO  valid result: 
+ndcg@20 : 0.0418
+26 Nov 00:22    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+26 Nov 00:32    INFO  epoch 175 training [time: 628.02s, train loss: 2.1198]
+26 Nov 00:43    INFO  epoch 176 training [time: 637.65s, train loss: 2.0925]
+26 Nov 00:53    INFO  epoch 177 training [time: 621.11s, train loss: 2.0940]
+26 Nov 01:03    INFO  epoch 178 training [time: 612.53s, train loss: 2.0806]
+26 Nov 01:13    INFO  epoch 179 training [time: 594.96s, train loss: 2.0636]
+26 Nov 01:17    INFO  epoch 179 evaluating [time: 234.87s, valid_score: 0.042000]
+26 Nov 01:17    INFO  valid result: 
+ndcg@20 : 0.042
+26 Nov 01:17    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+26 Nov 01:27    INFO  epoch 180 training [time: 615.56s, train loss: 2.0596]
+26 Nov 01:38    INFO  epoch 181 training [time: 606.64s, train loss: 2.0951]
+26 Nov 01:48    INFO  epoch 182 training [time: 612.87s, train loss: 2.0359]
+26 Nov 01:58    INFO  epoch 183 training [time: 600.41s, train loss: 1.9749]
+26 Nov 02:08    INFO  epoch 184 training [time: 599.26s, train loss: 1.9412]
+26 Nov 02:12    INFO  epoch 184 evaluating [time: 239.47s, valid_score: 0.042200]
+26 Nov 02:12    INFO  valid result: 
+ndcg@20 : 0.0422
+26 Nov 02:12    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+26 Nov 02:22    INFO  epoch 185 training [time: 601.23s, train loss: 1.9342]
+26 Nov 02:32    INFO  epoch 186 training [time: 596.63s, train loss: 1.9463]
+26 Nov 02:42    INFO  epoch 187 training [time: 608.13s, train loss: 1.9586]
+26 Nov 02:52    INFO  epoch 188 training [time: 596.26s, train loss: 1.8774]
+26 Nov 03:02    INFO  epoch 189 training [time: 597.97s, train loss: 1.9040]
+26 Nov 03:06    INFO  epoch 189 evaluating [time: 233.70s, valid_score: 0.042300]
+26 Nov 03:06    INFO  valid result: 
+ndcg@20 : 0.0423
+26 Nov 03:06    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+26 Nov 03:15    INFO  epoch 190 training [time: 592.52s, train loss: 1.7612]
+26 Nov 03:25    INFO  epoch 191 training [time: 578.96s, train loss: 1.8107]
+26 Nov 03:35    INFO  epoch 192 training [time: 590.14s, train loss: 1.8082]
+26 Nov 03:45    INFO  epoch 193 training [time: 592.56s, train loss: 1.8962]
+26 Nov 03:54    INFO  epoch 194 training [time: 575.22s, train loss: 1.8549]
+26 Nov 03:58    INFO  epoch 194 evaluating [time: 227.68s, valid_score: 0.042200]
+26 Nov 03:58    INFO  valid result: 
+ndcg@20 : 0.0422
+26 Nov 04:08    INFO  epoch 195 training [time: 604.69s, train loss: 1.8165]
+26 Nov 04:18    INFO  epoch 196 training [time: 591.87s, train loss: 1.7787]
+26 Nov 04:28    INFO  epoch 197 training [time: 600.87s, train loss: 1.7560]
+26 Nov 04:38    INFO  epoch 198 training [time: 603.37s, train loss: 1.7921]
+26 Nov 04:48    INFO  epoch 199 training [time: 611.72s, train loss: 1.7040]
+26 Nov 04:53    INFO  epoch 199 evaluating [time: 248.51s, valid_score: 0.042400]
+26 Nov 04:53    INFO  valid result: 
+ndcg@20 : 0.0424
+26 Nov 04:53    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+26 Nov 05:02    INFO  epoch 200 training [time: 589.70s, train loss: 1.7333]
+26 Nov 05:12    INFO  epoch 201 training [time: 580.15s, train loss: 1.7306]
+26 Nov 05:22    INFO  epoch 202 training [time: 574.62s, train loss: 1.6843]
+26 Nov 05:31    INFO  epoch 203 training [time: 579.51s, train loss: 1.6824]
+26 Nov 05:41    INFO  epoch 204 training [time: 590.87s, train loss: 1.6404]
+26 Nov 05:45    INFO  epoch 204 evaluating [time: 240.45s, valid_score: 0.042300]
+26 Nov 05:45    INFO  valid result: 
+ndcg@20 : 0.0423
+26 Nov 05:55    INFO  epoch 205 training [time: 593.38s, train loss: 1.6731]
+26 Nov 06:05    INFO  epoch 206 training [time: 579.60s, train loss: 1.6311]
+26 Nov 06:14    INFO  epoch 207 training [time: 584.53s, train loss: 1.6814]
+26 Nov 06:25    INFO  epoch 208 training [time: 601.61s, train loss: 1.5972]
+26 Nov 06:35    INFO  epoch 209 training [time: 612.97s, train loss: 1.6300]
+26 Nov 06:39    INFO  epoch 209 evaluating [time: 231.42s, valid_score: 0.042400]
+26 Nov 06:39    INFO  valid result: 
+ndcg@20 : 0.0424
+26 Nov 06:39    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+26 Nov 06:48    INFO  epoch 210 training [time: 576.01s, train loss: 1.5866]
+26 Nov 06:58    INFO  epoch 211 training [time: 565.05s, train loss: 1.5727]
+26 Nov 07:07    INFO  epoch 212 training [time: 561.44s, train loss: 1.6509]
+26 Nov 07:16    INFO  epoch 213 training [time: 560.77s, train loss: 1.5140]
+26 Nov 07:26    INFO  epoch 214 training [time: 578.22s, train loss: 1.5002]
+26 Nov 07:30    INFO  epoch 214 evaluating [time: 226.49s, valid_score: 0.042400]
+26 Nov 07:30    INFO  valid result: 
+ndcg@20 : 0.0424
+26 Nov 07:30    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+26 Nov 07:39    INFO  epoch 215 training [time: 578.75s, train loss: 1.5225]
+26 Nov 07:49    INFO  epoch 216 training [time: 570.99s, train loss: 1.5456]
+26 Nov 07:59    INFO  epoch 217 training [time: 580.56s, train loss: 1.4600]
+26 Nov 08:09    INFO  epoch 218 training [time: 598.26s, train loss: 1.5471]
+26 Nov 08:18    INFO  epoch 219 training [time: 591.53s, train loss: 1.5064]
+26 Nov 08:22    INFO  epoch 219 evaluating [time: 237.24s, valid_score: 0.042400]
+26 Nov 08:22    INFO  valid result: 
+ndcg@20 : 0.0424
+26 Nov 08:22    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+26 Nov 08:32    INFO  epoch 220 training [time: 587.73s, train loss: 1.4527]
+26 Nov 08:42    INFO  epoch 221 training [time: 588.76s, train loss: 1.4510]
+26 Nov 08:52    INFO  epoch 222 training [time: 591.71s, train loss: 1.4287]
+26 Nov 09:01    INFO  epoch 223 training [time: 579.30s, train loss: 1.4026]
+26 Nov 09:11    INFO  epoch 224 training [time: 578.35s, train loss: 1.4830]
+26 Nov 09:15    INFO  epoch 224 evaluating [time: 238.87s, valid_score: 0.042700]
+26 Nov 09:15    INFO  valid result: 
+ndcg@20 : 0.0427
+26 Nov 09:15    INFO  Saving current: /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth
+26 Nov 09:25    INFO  epoch 225 training [time: 584.35s, train loss: 1.4110]
+26 Nov 09:35    INFO  epoch 226 training [time: 596.83s, train loss: 1.3988]
+26 Nov 09:45    INFO  epoch 227 training [time: 600.38s, train loss: 1.4500]
+26 Nov 09:55    INFO  epoch 228 training [time: 602.94s, train loss: 1.4305]
+26 Nov 10:04    INFO  epoch 229 training [time: 578.21s, train loss: 1.4548]
+26 Nov 10:08    INFO  epoch 229 evaluating [time: 226.72s, valid_score: 0.042600]
+26 Nov 10:08    INFO  valid result: 
+ndcg@20 : 0.0426
+26 Nov 10:18    INFO  epoch 230 training [time: 585.79s, train loss: 1.4674]
+26 Nov 10:28    INFO  epoch 231 training [time: 590.47s, train loss: 1.4083]
+26 Nov 10:38    INFO  epoch 232 training [time: 592.48s, train loss: 1.4305]
+26 Nov 10:47    INFO  epoch 233 training [time: 583.16s, train loss: 1.3535]
+26 Nov 10:57    INFO  epoch 234 training [time: 584.97s, train loss: 1.3639]
+26 Nov 11:01    INFO  epoch 234 evaluating [time: 235.08s, valid_score: 0.042600]
+26 Nov 11:01    INFO  valid result: 
+ndcg@20 : 0.0426
+26 Nov 11:11    INFO  epoch 235 training [time: 582.78s, train loss: 1.3454]
+26 Nov 11:21    INFO  epoch 236 training [time: 589.43s, train loss: 1.3589]
+26 Nov 11:30    INFO  epoch 237 training [time: 583.33s, train loss: 1.2732]
+26 Nov 11:40    INFO  epoch 238 training [time: 585.78s, train loss: 1.2966]
+26 Nov 11:50    INFO  epoch 239 training [time: 567.54s, train loss: 1.3500]
+26 Nov 11:53    INFO  epoch 239 evaluating [time: 231.33s, valid_score: 0.042500]
+26 Nov 11:53    INFO  valid result: 
+ndcg@20 : 0.0425
+26 Nov 12:03    INFO  epoch 240 training [time: 571.64s, train loss: 1.2946]
+26 Nov 12:13    INFO  epoch 241 training [time: 586.31s, train loss: 1.3091]
+26 Nov 12:22    INFO  epoch 242 training [time: 572.86s, train loss: 1.2100]
+26 Nov 12:32    INFO  epoch 243 training [time: 576.15s, train loss: 1.2839]
+26 Nov 12:41    INFO  epoch 244 training [time: 570.47s, train loss: 1.2464]
+26 Nov 12:45    INFO  epoch 244 evaluating [time: 231.58s, valid_score: 0.042500]
+26 Nov 12:45    INFO  valid result: 
+ndcg@20 : 0.0425
+26 Nov 12:55    INFO  epoch 245 training [time: 575.07s, train loss: 1.3091]
+26 Nov 13:05    INFO  epoch 246 training [time: 580.37s, train loss: 1.2829]
+26 Nov 13:14    INFO  epoch 247 training [time: 584.76s, train loss: 1.2670]
+26 Nov 13:24    INFO  epoch 248 training [time: 572.61s, train loss: 1.2469]
+26 Nov 13:33    INFO  epoch 249 training [time: 564.60s, train loss: 1.2647]
+26 Nov 13:37    INFO  epoch 249 evaluating [time: 229.98s, valid_score: 0.042500]
+26 Nov 13:37    INFO  valid result: 
+ndcg@20 : 0.0425
+26 Nov 13:37    INFO  Finished training, best eval result in epoch 224
+restored the best validation epoch (224) from LightGCN-s3-best.pth
+top-50 lists for 123876 users -> /workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/topk.csv
+best validation NDCG@20: 0.0427
+                    run_name backbone      method  seed  recall@10  ndcg@10   arp@10  gini@10  coverage@10  tail_recall@10  recall@20  ndcg@20  arp@20  gini@20  coverage@20  tail_recall@20  recall@50  ndcg@50  arp@50  gini@50  coverage@50  tail_recall@50
+random_drop-5pct-LightGCN-s3 LightGCN random_drop     3     0.0476   0.0260 110.8381   0.9076       0.5044          0.0112     0.0704   0.0317 98.9581   0.8821       0.6575          0.0186     0.1117   0.0399 84.0067   0.8379       0.8522          0.0349
+
+appended to /workspace/results/random_drop_B_seeds23/results/random_drop-5pct-LightGCN-s3.csv (1 rows total)

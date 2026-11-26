@@ -1,0 +1,18 @@
+[
+  {
+    "backbone": "BPR",
+    "checkpoint": "random_drop-BPR-seed3-best-epoch189.pth",
+    "bytes": 163811599,
+    "sha256": "6fa7011a3c7b0ea01c876bab2ce8f14a60a7c07b4f28f0368474f1020580652d",
+    "local_path": "/workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-BPR-s3/recbole_ckpt/BPR-s3-best.pth",
+    "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/cds-vinyl-session-b-seed3-20261123/random_drop-BPR-seed3-best-epoch189.pth"
+  },
+  {
+    "backbone": "LightGCN",
+    "checkpoint": "random_drop-LightGCN-seed3-best-epoch224.pth",
+    "bytes": 218403699,
+    "sha256": "783d0cc94dd5b506d99118859521b0a62e8a929526a9f7ec8839e242e56b5e6d",
+    "local_path": "/workspace/results/random_drop_B_seeds23/runs/random_drop-5pct-LightGCN-s3/recbole_ckpt/LightGCN-s3-best.pth",
+    "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/cds-vinyl-session-b-seed3-20261123/random_drop-LightGCN-seed3-best-epoch224.pth"
+  }
+]
