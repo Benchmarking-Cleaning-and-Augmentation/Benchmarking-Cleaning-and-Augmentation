@@ -1,0 +1,28 @@
+[
+  {
+    "seed": 2,
+    "backbone": "BPR",
+    "checkpoint_epoch": 139,
+    "checkpoint_seed": 2,
+    "checkpoint_sha256": "1a391e1a196aa8e896610864d976074eeca0035de52481047f042d56b8ce7671",
+    "topk_sha256": "e5afd67ff2ae59125e778b5985ecf2c3296afd343fbb1a3fbdb2c694cd134753",
+    "topk_gzip_sha256": "a0de2b93cd834f82b89dd310ec459bbeb0879e7c303f3aca0d3e1bce89297119",
+    "edited_train_sha256": "9df12bce7e506ce2453dbc4e7e8d903f9b33b4f32698f9594fb75ebff68d93c7",
+    "log_sha256": "d21411f0abe7282ce6dd28c09e3e0ff3f7ac38ed4805e39d340a31ecc15d03bd",
+    "manifest_sha256": "b1c777c754793ca3b6acea64964c1514877692e1e95f70603fc3984e9ef3b9ff",
+    "best_checkpoint_restoration_verified": true
+  },
+  {
+    "seed": 2,
+    "backbone": "LightGCN",
+    "checkpoint_epoch": 264,
+    "checkpoint_seed": 2,
+    "checkpoint_sha256": "68b59ab2841f5aa9f42fe56805c82cb9a16ac630bddf58f551ebfad46ec98744",
+    "topk_sha256": "a1b36fda150026d97f7cf6ce32b3dd2b02b1a1e97d48d4d731c365537ef1f381",
+    "topk_gzip_sha256": "bec35c9a4aeede5d686a3444bd7ca66f92cae12c09dc5179a77768e07c4df220",
+    "edited_train_sha256": "9df12bce7e506ce2453dbc4e7e8d903f9b33b4f32698f9594fb75ebff68d93c7",
+    "log_sha256": "889fcc30e0edc15e3dad7da67cd495f148559266e68c469c15534af750fe7183",
+    "manifest_sha256": "4173ff9805fc21fdb7a1458aa42f4c041bb0d124f0bb80d1d24029a00936361a",
+    "best_checkpoint_restoration_verified": true
+  }
+]

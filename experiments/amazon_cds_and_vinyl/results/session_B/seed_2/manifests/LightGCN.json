@@ -1,0 +1,27 @@
+{
+  "method": "random_drop",
+  "direction": "remove",
+  "budget_requested": 65251,
+  "n_edits_actual": 65251,
+  "n_train_before": 1305012,
+  "n_train_after": 1239761,
+  "seed": 2,
+  "data_dir": "/workspace/inputs/data/amazon_cds_and_vinyl",
+  "edited_train_sha256": "9df12bce7e506ce2453dbc4e7e8d903f9b33b4f32698f9594fb75ebff68d93c7",
+  "run_name": "random_drop-5pct-LightGCN-s2",
+  "backbone": "LightGCN",
+  "backbone_seed": 2,
+  "topk_exported": 50,
+  "epochs_configured": 300,
+  "eval_step": 5,
+  "stopping_step": 4,
+  "best_epoch": 264,
+  "best_valid_score": 0.0427,
+  "best_valid_result": {
+    "ndcg@20": 0.0427
+  },
+  "n_duplicate_pairs_in_train": 0,
+  "embedding_size": 64,
+  "learning_rate": 0.001,
+  "max_item_list_length": null
+}

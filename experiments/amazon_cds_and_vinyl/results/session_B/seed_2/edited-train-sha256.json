@@ -1,0 +1,11 @@
+{
+  "seed": 2,
+  "sha256": "9df12bce7e506ce2453dbc4e7e8d903f9b33b4f32698f9594fb75ebff68d93c7",
+  "rows": 1239761,
+  "n_edits_requested": 65251,
+  "n_edits_applied": 65251,
+  "by_backbone": {
+    "BPR": "9df12bce7e506ce2453dbc4e7e8d903f9b33b4f32698f9594fb75ebff68d93c7",
+    "LightGCN": "9df12bce7e506ce2453dbc4e7e8d903f9b33b4f32698f9594fb75ebff68d93c7"
+  }
+}
