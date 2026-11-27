@@ -9,13 +9,14 @@ compared with the unchanged-data LightGCN of the same pipeline and seeds:
     bonwoo (this branch)       llard_head_drop, head_random_drop,        own baseline runs
                                consensus_drop, teacher_tail_add,
                                consensus_swap
-    youngmin (Baby Products)   uniform_prune, random_add, repeat_add,    youngmin baseline
+    youngmin (Baby Products)   uniform_prune, random_add,                youngmin baseline
                                coserec (insert only)
     yeji (CDs and Vinyl)       uniform_prune, random_add (seeds 1-3),    yeji baseline
-                               repeat_add, coserec (seed 1)
+                               coserec insert (seed 1)
     esther (LLMRec)            llmrec                                    team RecBole LightGCN
-    progress report (seed 1)   uniform_prune, coserec_insert,            as reported
-                               coserec_mixed on ML-1M and Video Games
+    bonwoo, seed 1 (paper)     random_add, uniform_prune, coserec_insert bonwoo seed-1 baseline
+                               on ML-1M and Video Games
+    (repeat_add is collected but not shown in the paper tables.)
 
 History mask. ML-1M has 16.5 test items per user, and the team export masks
 the EDITED train, which favours additions and penalises removals (see
@@ -26,9 +27,10 @@ were re-scored with src/metrics.py (llard/results/paper/inputs/llmrec_*_rescored
 and reproduce Esther's numbers. On the Amazon datasets (one test item per
 user) the two masks differ by about 0.1 % of Recall (checked on Video Games and
 on the Baby Products uniform pruning lists), so official numbers are used. The
-seed-1 ML-1M cells of the progress report (random pruning, CoSeRec) could not
-be re-scored: there are no lists for them, and the CoSeRec checkpoint does not
-load with a regenerated edit. They are flagged in the tables.
+seed-1 ML-1M cells of the progress report (random pruning, CoSeRec Insert)
+could not be re-scored (no lists, and the CoSeRec checkpoint does not load
+with a regenerated edit), so they were trained again with seed 1 and
+re-scored. CoSeRec Insert+Substitute is no longer reported.
 
     python llard/analysis/paper_collect.py [--paper ../../DS535-AX512-2026F-Team-8]
 """
@@ -58,12 +60,10 @@ METHODS = [
     ("llard_head_drop", "remove", "LLaRD head drop"),
     ("consensus_drop", "remove", r"LLaRD+GCN head drop \textbf{(Ours)}"),
     ("random_add", "add", r"Random add $+5\%$"),
-    ("repeat_add", "add", r"Repeat add $+5\%$"),
     ("coserec_insert", "add", "CoSeRec (Insert)"),
-    ("coserec_mixed", "add", "CoSeRec (Ins+Sub)"),
+    ("llmrec", "add", r"LLMRec$^\dagger$"),
     ("teacher_tail_add", "add", r"LLaRD+GCN tail add \textbf{(Ours)}"),
     ("consensus_swap", "both", r"LLaRD+GCN head-to-tail swap \textbf{(Ours)}"),
-    ("llmrec", "model", r"LLMRec$^\dagger$"),
 ]
 
 
@@ -119,12 +119,18 @@ def seed_rows() -> pd.DataFrame:
         rec["aplt@20"] = s1[(s1.dataset == ds) & (s1.run == "llmrec-lightgcn-s1")]["aplt@20"].iloc[0]
         add(ds, "llmrec", 0, "esther", rec, note="3-seed mean, APLT seed 1")
 
-    # progress report seed 1: CoSeRec Ins+Sub full metrics from the A100 csv (official mask)
-    cos = pd.read_csv(INP / "coserec_mlvg_seed1.csv")
-    cos = cos[cos.backbone == "LightGCN"]
-    for _, r in cos.iterrows():
-        m = "baseline" if r.method == "baseline" else "coserec_mixed"
-        add(r.dataset, m, 1, "progress", r, note="seed 1, official mask")
+    # bonwoo, seed-1 runs added for the paper (llard/scripts/paper_extra.sbatch):
+    # ML-1M random_add, uniform_prune, coserec_insert re-scored with the original
+    # mask, Video Games random_add official. Compared with the bonwoo seed-1 baseline.
+    extra = INP / "bonwoo_extra"
+    f = extra / "fixed_mask_ml1m_paper_extra.csv"
+    if f.exists():
+        fm = pd.read_csv(f)
+        for _, r in fm[fm["mask"] == "original"].drop_duplicates("run", keep="last").iterrows():
+            add("ml1m", r.run.split("-")[0], 1, "bonwoo", r)
+    for f in sorted(extra.glob("amazon_*__grid-*.csv")):
+        ds, name = f.name.split("__")
+        add(ds, name.split("-")[1], 1, "bonwoo", pd.read_csv(f).iloc[-1])
     return pd.DataFrame(rows)
 
 
@@ -146,10 +152,12 @@ def summarise(df: pd.DataFrame) -> pd.DataFrame:
         row.update({f"d_{k}": 100 * (m[k] / b[k] - 1) for k in METRICS})
         out.append(row)
     s = pd.DataFrame(out)
-    # Recall / Tail-Recall changes that exist only in the progress report (seed 1)
+    # Recall / Tail-Recall changes that exist only in the progress report (seed 1),
+    # used only where no run of our own exists (Video Games random pruning and CoSeRec).
     rep = pd.read_csv(INP / "progress_report_table2.csv")
+    have = set(zip(s.dataset, s.method))
     for _, r in rep.iterrows():
-        if r.method in ("uniform_prune", "coserec_insert"):
+        if r.method in ("uniform_prune", "coserec_insert") and (r.dataset, r.method) not in have:
             s = pd.concat([s, pd.DataFrame([{
                 "dataset": r.dataset, "method": r.method, "source": "progress", "seeds": 1,
                 "note": "seed 1, progress report, official mask",
@@ -161,7 +169,8 @@ def summarise(df: pd.DataFrame) -> pd.DataFrame:
 def fmt(v, best=None, second=None):
     if pd.isna(v):
         return ""
-    t = f"${v:+.1f}$"
+    v = 0.0 if v == 0 else v  # no "-0.0"
+    t = f"${v:+.1f}$" if v else "$0.0$"
     if best is not None and v == best:
         t = r"$\mathbf{" + f"{v:+.1f}" + "}$"
     elif second is not None and v == second:
@@ -174,16 +183,11 @@ def cell(s, ds, m, k, rank=None):
     if r.empty or pd.isna(r.iloc[0].get(f"d_{k}")):
         return ""
     v = r.iloc[0][f"d_{k}"]
-    multi = r.iloc[0].seeds >= 3
-    txt = fmt(round(v, 1), *(rank if rank and multi else (None, None)))
-    if r.iloc[0].seeds == 1:  # the mark goes inside the same math group
-        txt = txt[:-1] + (r"^{\ddagger}$" if ds == "ml1m" and r.iloc[0].source == "progress" else r"^{\ast}$")
-    return txt
+    return fmt(round(v, 1), *(rank or (None, None)))
 
 
 def ranks(s, ds, k, lower_better=False):
-    # Only three-seed cells compete for bold (best) and italic (second).
-    v = sorted({round(x, 1) for x in s[(s.dataset == ds) & (s.seeds >= 3)][f"d_{k}"].dropna()}, reverse=not lower_better)
+    v = sorted({round(x, 1) for x in s[s.dataset == ds][f"d_{k}"].dropna()}, reverse=not lower_better)
     return (v[0] if v else None, v[1] if len(v) > 1 else None)
 
 
@@ -199,14 +203,15 @@ def table_main(s) -> str:
     return "\n".join(lines) + "\n"
 
 
-BIAS = [("aplt@20", False), ("coverage@20", False), ("gini@20", True), ("arp@20", True)]
+SHARE = [("aplt@20", False), ("arp@20", True)]      # tail share
+BREADTH = [("coverage@20", False), ("gini@20", True)]  # catalog breadth
 
 
-def table_bias(s) -> str:
+def table_bias(s, metrics) -> str:
     lines = []
     base = []
     mine = s[s.source == "bonwoo"]
-    for k, _ in BIAS:
+    for k, _ in metrics:
         for ds in DATASETS:
             b = mine[mine.dataset == ds][f"base_{k}"].iloc[0]
             base.append(f"{b:.1f}" if k == "arp@20" else f"{b:.3f}")
@@ -217,9 +222,7 @@ def table_bias(s) -> str:
         if group and g != group:
             lines.append(r"\midrule")
         group = g
-        cells = [cell(s, ds, m, k, ranks(s, ds, k, low)) for k, low in BIAS for ds in DATASETS]
-        if not any(cells):
-            continue
+        cells = [cell(s, ds, m, k, ranks(s, ds, k, low)) for k, low in metrics for ds in DATASETS]
         lines.append(f"{label} & " + " & ".join(cells) + r" \\")
     return "\n".join(lines) + "\n"
 
@@ -234,7 +237,9 @@ def main() -> None:
     df.to_csv(OUT / "lightgcn_seed_rows.csv", index=False)
     s.to_csv(OUT / "lightgcn_summary.csv", index=False)
     (OUT / "table_main_rows.tex").write_text(table_main(s))
-    (OUT / "table_bias_rows.tex").write_text(table_bias(s))
+    (OUT / "table_share_rows.tex").write_text(table_bias(s, SHARE))
+    (OUT / "table_breadth_rows.tex").write_text(table_bias(s, BREADTH))
+    (OUT / "table_bias_rows.tex").unlink(missing_ok=True)
     points = {m: {ds: [round(r["d_recall@20"], 1), round(r["d_tail_recall@20"], 1), int(r.seeds)]
                   for ds in DATASETS for _, r in s[(s.dataset == ds) & (s.method == m)].iterrows()}
               for m, _, _ in METHODS}
@@ -244,7 +249,7 @@ def main() -> None:
     if a.paper:
         p = Path(a.paper)
         (p / "tables").mkdir(exist_ok=True)
-        for f in ("table_main_rows.tex", "table_bias_rows.tex"):
+        for f in ("table_main_rows.tex", "table_share_rows.tex", "table_breadth_rows.tex"):
             (p / "tables" / f).write_text((OUT / f).read_text())
         (p / "fig_plane_points.json").write_text((OUT / "fig_plane_points.json").read_text())
 

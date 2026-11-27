@@ -246,20 +246,76 @@ LLM 신호(LLaRD knowledge)와 기준 LightGCN(teacher)이 둘 다 동의할 때
 - 표: `llard/analysis/consensus_collect_3seed.py` → `results/consensus/lightgcn_3seed_summary.md`. 결과 사본은 `llard/results/consensus/`에 있습니다 (`results/`는 git에서 제외됨).
 - ML-1M은 원본 train + valid를 이미 본 아이템으로 가리고 다시 채점한 값을 씁니다 (`llard/analysis/fixed_mask_eval.py`). 팀 파이프라인은 편집된 train으로 가리기 때문에, 추가 방법은 유리하고 제거 방법은 불리해집니다. Amazon은 유저당 test 아이템이 1개라 차이가 거의 없어서 공식 값을 씁니다.
 
-## 논문 표와 그림 (Table 2, Table 3, Figure 1)
+## 논문 표와 그림 (Table 2, 3, 4, Figure 1)
 
-`llard/analysis/paper_collect.py`가 팀원 브랜치 결과를 모아 LightGCN 기준 표를 만듭니다. 각 방법은 같은 파이프라인, 같은 seed의 baseline과 비교하고, 변화율은 seed 평균끼리의 비율입니다.
+`llard/analysis/paper_collect.py`가 팀원 브랜치 결과를 모아 LightGCN 기준 표를 만듭니다. 논문(paper repo 커밋 e52e47a)의 숫자는 모두 이 스크립트 출력입니다.
 
-| 출처 | 방법 | 비교 기준 |
+```bash
+python llard/analysis/paper_collect.py   # llard/results/paper/ 에 csv, tex 행, 그림 좌표
+```
+
+- 출력: `lightgcn_summary.csv` (방법별 변화율), `lightgcn_seed_rows.csv` (seed별 원값), `table_main_rows.tex` (Table 2, Recall과 Tail-Recall), `table_share_rows.tex` (Table 3, APLT와 ARP), `table_breadth_rows.tex` (Table 4, Coverage와 Gini), `fig_plane_points.json` (Figure 1).
+- 입력 사본: `llard/results/paper/inputs/`. 다른 브랜치 파일을 그대로 복사한 것과, 제가 다시 채점하거나 새로 돌린 값입니다.
+- 변화율은 같은 파이프라인, 같은 seed의 baseline 대비이고, seed 평균끼리의 비율입니다.
+- 표 행 순서: 제거(Random −5 %, Head random drop, LLaRD head drop, LLaRD+GCN head drop), 추가(Random add, CoSeRec Insert, LLMRec, LLaRD+GCN tail add), 둘 다(LLaRD+GCN head-to-tail swap).
+
+## 팀원 결과에 대해 바꾼 점 (follow-up 메모)
+
+논문 표를 만들면서 팀원 브랜치의 결과, 비교 기준, 채점 방식을 아래처럼 바꾸거나 다시 만들었습니다. 각자 확인하고, 다르게 하고 싶은 부분은 알려 주세요.
+
+### 1. 채점 기준: 원본 mask (모든 사람 해당)
+
+- 팀 export(`src/run_backbone.py`)는 test 채점 때 **편집된** train + valid를 가립니다. 추가 방법은 자기가 넣은 아이템을 가려서 유리하고, 제거 방법은 지운 아이템이 다시 후보가 되어 불리합니다.
+- ML-1M(유저당 test 16.5개)에서는 이 차이가 큽니다. 그래서 논문의 ML-1M 데이터 편집 결과는 모두 체크포인트를 다시 불러 **원본** train + valid로 가리고 채점했습니다 (`llard/analysis/fixed_mask_eval.py`).
+- Amazon(유저당 test 1개)은 차이가 Recall 0.1 % 수준이라 공식 값을 씁니다. Video Games 전체와 Baby uniform_prune 목록으로 확인했습니다.
+- 팀 코드(`run_backbone.py`)는 바꾸지 않았습니다. 팀 공통 기준을 원본 mask로 바꿀지는 팀 결정이 필요합니다.
+
+ML-1M Recall 변화율(%)이 mask에 따라 이렇게 달라집니다.
+
+| 방법 | 편집 mask (공식) | 원본 mask (논문) |
 | --- | --- | --- |
-| bonwoo (이 브랜치) | LLaRD head drop, head random drop, LLaRD+GCN 3종 | 내 baseline |
-| youngmin (Baby Products) | uniform_prune, random_add, repeat_add, CoSeRec (insert) | youngmin baseline |
-| yeji (CDs and Vinyl) | uniform_prune, random_add (seed 1-3), repeat_add, CoSeRec (seed 1) | yeji baseline |
-| esther (LLMRec) | LLMRec | 팀 RecBole LightGCN |
-| progress report (seed 1) | ML-1M, Video Games의 Random −5 %, CoSeRec | 보고서 값 |
+| Random −5 % (uniform_prune, seed 1) | −7.6 | −2.9 |
+| Random add +5 % (seed 1) | −6.9 | −7.2 |
+| CoSeRec Insert (seed 1) | +1.8 | −1.7 |
+| Head random drop | −7.4 | −1.2 |
+| LLaRD head drop | −5.9 | −2.2 |
+| LLaRD+GCN tail add | +2.5 | −4.9 |
+| LLaRD+GCN head-to-tail swap | +3.1 | −5.0 |
 
-- 입력 사본: `llard/results/paper/inputs/` (다른 브랜치 파일을 그대로 복사).
-- 출력: `llard/results/paper/lightgcn_summary.csv`, `table_main_rows.tex`, `table_bias_rows.tex`, `fig_plane_points.json`.
-- ML-1M: 내 run은 원본 train + valid mask로 다시 채점한 값. LLMRec은 원래 원본 mask를 쓰고, 추천 목록을 팀 지표 코드로 다시 채점해 Esther 값과 일치함을 확인했습니다 (`llmrec_*_rescored.csv`).
-- Amazon: 두 mask 차이가 Recall 0.1 % 정도라 공식 값을 씁니다 (Video Games, Baby uniform_prune 목록으로 확인).
-- progress report의 ML-1M seed 1 값(Random −5 %, CoSeRec)은 추천 목록이 없어 다시 채점하지 못했습니다. CoSeRec 체크포인트는 다시 만든 편집 데이터와 id가 맞지 않았습니다. 표에서 ‡로 표시합니다.
+### 2. Youngmin (CoSeRec, Baby Products, 브랜치 `youngmin` 5356b6f)
+
+- Baby의 baseline, uniform_prune, random_add, coserec(insert only)는 `experiments/baby_products/results_by_combo/*/LightGCN/seed{1,2,3}/metrics.csv` 공식 값을 그대로 씁니다. Youngmin baseline과 비교합니다.
+- top-50 목록을 팀 지표 코드로 다시 채점해 metrics.csv와 같음을 확인했습니다.
+- random_drop은 uniform_prune과 같은 규칙이라 표에서 뺐습니다. Random −5 % 행은 uniform_prune입니다.
+- repeat_add는 수집만 하고 표에서 뺐습니다.
+- **ML-1M과 Video Games의 CoSeRec 값을 바꿨습니다.** progress report의 CoSeRec(Insert) 값(ML-1M +2.8 / −3.7, VG −2.6 / +5.1)은 원본 결과 파일이 어느 브랜치에도 없어서 다시 채점할 수 없었습니다. 그래서 `method/coserec`(9cf11dd)의 `coserec_insert.py`로 seed 1을 새로 학습했습니다 (`llard/scripts/paper_extra.sbatch`). 새 값은 ML-1M −1.7 / −8.1 (원본 mask), VG −1.7 / +0.7입니다.
+- CoSeRec Insert+Substitute 행은 논문에서 뺐습니다. A100 체크포인트(`artifacts/coserec-a100-ckpt`)는 seed 1로 다시 만든 편집 데이터와 id가 맞지 않아(top-50 일치 0.4 %) 원본 mask 재채점에 실패했습니다.
+
+### 3. Yeji (uniform random pruning, CDs and Vinyl, 브랜치 `yeji` 799c784)
+
+- CDs는 `experiments/amazon_cds_and_vinyl/results/session_*/` 값을 씁니다. session A baseline, C random_add, E uniform_prune는 seed 1~3이고, F coserec는 seed 1입니다. Yeji baseline과 비교합니다.
+- session B random_drop과 D repeat_add는 표에서 뺐습니다.
+- **ML-1M과 Video Games의 Random −5 % 값을 바꿨습니다.** progress report 값(ML-1M −6.0 / −17.8, VG −4.4 / +6.8)도 원본 파일이 없어서, yeji 브랜치의 `uniform_prune.py`로 seed 1을 새로 학습했습니다. 새 값은 ML-1M −2.9 / −11.7 (원본 mask), VG −4.4 / +5.9입니다.
+- random add도 ML-1M과 VG에는 결과가 없어 팀 기본 `random_add`로 seed 1을 새로 돌렸습니다 (ML-1M −7.2 / −10.3, VG −5.3 / −10.8).
+
+### 4. Esther (LLMRec, 브랜치 `esther` dfd2f4a)
+
+- **비교 기준을 바꿨습니다.** 예전 논문 표는 "LightGCN (ours)" 대비였습니다. 지금은 Esther가 팀 벤치마크용으로 추가한 "LightGCN (team)", 즉 팀 RecBole LightGCN 대비입니다. Recall과 Tail-Recall 변화율이 크게 달라졌습니다 (ML-1M +4.5 / −34.6 → +0.7 / −14.5).
+- 추천 목록을 팀 지표 코드(`src/metrics.py`)로 다시 채점했습니다. Esther 값과 소수 넷째 자리까지 일치합니다. 이 과정에서 APLT를 새로 계산했습니다.
+- ML-1M과 VG는 서버의 로컬 목록(`esther/LLMRec/results/*_final_llmrec_s{1,2,3}_top50.npz`)으로 seed 1~3을 다시 채점했습니다. Baby와 CDs는 Esther의 3-seed 평균을 쓰고, APLT만 브랜치에 있는 seed 1 목록 값입니다. seed 2, 3 목록을 받으면 3-seed APLT로 바꿀 수 있습니다.
+- 재채점 값: `inputs/llmrec_mlvg_rescored.csv`, `inputs/llmrec_s1_rescored.csv`.
+
+### 5. 이 브랜치에 넣은 팀원 코드 사본
+
+seed 1 재학습에 쓰려고 팀원 브랜치의 방법 코드를 그대로 복사했습니다. 내용은 바꾸지 않았습니다.
+
+| 파일 | 원본 |
+| --- | --- |
+| `src/interventions/coserec.py`, `coserec_insert.py` | `method/coserec` 9cf11dd |
+| `src/interventions/uniform_prune.py` | `yeji` 799c784 |
+
+### 6. 아직 남은 확인 사항
+
+- seed 1뿐인 칸: ML-1M과 VG의 Random −5 %, Random add, CoSeRec Insert, 그리고 CDs의 CoSeRec Insert. 논문 표에는 seed 표기를 빼고 Protocol 문단에 한 문장으로 적었습니다.
+- Esther: Baby와 CDs의 seed 2, 3 추천 목록 (3-seed APLT용).
+- 팀: 공통 채점 기준을 원본 mask로 바꿀지 결정.

@@ -1,13 +1,13 @@
 {
  "uniform_prune": {
   "ml1m": [
-   -6.0,
-   -17.8,
+   -2.9,
+   -11.7,
    1
   ],
   "amazon_video_games": [
    -4.4,
-   6.8,
+   5.9,
    1
   ],
   "amazon_cds_and_vinyl": [
@@ -88,6 +88,16 @@
   ]
  },
  "random_add": {
+  "ml1m": [
+   -7.2,
+   -10.3,
+   1
+  ],
+  "amazon_video_games": [
+   -5.3,
+   -10.8,
+   1
+  ],
   "amazon_cds_and_vinyl": [
    -9.8,
    -16.5,
@@ -99,27 +109,15 @@
    3
   ]
  },
- "repeat_add": {
-  "amazon_cds_and_vinyl": [
-   1.2,
-   3.9,
-   1
-  ],
-  "amazon_baby_products": [
-   0.7,
-   15.4,
-   3
-  ]
- },
  "coserec_insert": {
   "ml1m": [
-   2.8,
-   -3.7,
+   -1.7,
+   -8.1,
    1
   ],
   "amazon_video_games": [
-   -2.6,
-   5.1,
+   -1.7,
+   0.7,
    1
   ],
   "amazon_cds_and_vinyl": [
@@ -133,16 +131,26 @@
    3
   ]
  },
- "coserec_mixed": {
+ "llmrec": {
   "ml1m": [
-   0.2,
-   -3.9,
-   1
+   0.7,
+   -14.5,
+   3
   ],
   "amazon_video_games": [
-   -1.9,
-   6.2,
-   1
+   1.8,
+   -22.5,
+   3
+  ],
+  "amazon_cds_and_vinyl": [
+   -0.4,
+   -13.1,
+   3
+  ],
+  "amazon_baby_products": [
+   6.7,
+   -49.7,
+   3
   ]
  },
  "teacher_tail_add": {
@@ -186,28 +194,6 @@
   "amazon_baby_products": [
    -0.8,
    50.6,
-   3
-  ]
- },
- "llmrec": {
-  "ml1m": [
-   0.7,
-   -14.5,
-   3
-  ],
-  "amazon_video_games": [
-   1.8,
-   -22.5,
-   3
-  ],
-  "amazon_cds_and_vinyl": [
-   -0.4,
-   -13.1,
-   3
-  ],
-  "amazon_baby_products": [
-   6.7,
-   -49.7,
    3
   ]
  }
