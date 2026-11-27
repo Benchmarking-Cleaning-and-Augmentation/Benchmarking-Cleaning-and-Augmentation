@@ -316,6 +316,6 @@ seed 1 재학습에 쓰려고 팀원 브랜치의 방법 코드를 그대로 복
 
 ### 6. 아직 남은 확인 사항
 
-- seed 1뿐인 칸: ML-1M과 VG의 Random −5 %, Random add, CoSeRec Insert, 그리고 CDs의 CoSeRec Insert. 논문 표에는 seed 표기를 빼고 Protocol 문단에 한 문장으로 적었습니다.
+- seed 1뿐인 칸: ML-1M과 VG의 Random −5 %, Random add, CoSeRec Insert, 그리고 CDs의 CoSeRec Insert. 논문에는 seed 수를 적지 않았습니다 (본문, 표 모두).
 - Esther: Baby와 CDs의 seed 2, 3 추천 목록 (3-seed APLT용).
 - 팀: 공통 채점 기준을 원본 mask로 바꿀지 결정.
