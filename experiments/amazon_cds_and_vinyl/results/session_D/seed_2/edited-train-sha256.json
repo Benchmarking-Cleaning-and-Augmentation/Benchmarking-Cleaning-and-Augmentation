@@ -1,0 +1,14 @@
+[
+  {
+    "backbone": "BPR",
+    "sha256": "88d36ea93bf58c87a154963cf3b29533bc2d3fae896285a198aa0110421ac93a",
+    "local_path": "/workspace/repeat_add_D/additional_seeds/runs/repeat_add-5pct-BPR-s2/train_edited.csv",
+    "bytes": 79397223
+  },
+  {
+    "backbone": "LightGCN",
+    "sha256": "88d36ea93bf58c87a154963cf3b29533bc2d3fae896285a198aa0110421ac93a",
+    "local_path": "/workspace/repeat_add_D/additional_seeds/runs/repeat_add-5pct-LightGCN-s2/train_edited.csv",
+    "bytes": 79397223
+  }
+]

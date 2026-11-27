@@ -1,0 +1,50 @@
+[
+  {
+    "backbone": "BPR",
+    "checkpoint": "/workspace/repeat_add_D/runs/repeat_add-5pct-BPR-s1/recbole_ckpt/BPR-Nov-16-2026_05-59-35.pth",
+    "checkpoint_epoch": 154,
+    "manifest_best_epoch": 154,
+    "best_valid_score": 0.0351,
+    "restoration_log": [
+      "154",
+      "BPR-Nov-16-2026_05-59-35.pth"
+    ],
+    "topk_sha256": "707e49aa5a73ea3371dddb7bf1decb4500f2a0fbfae92f6e71fc39e7fafbbbb6",
+    "download_checkpoint": "/workspace/downloads/CDS_repeat_add_D_BPR_best.pth",
+    "settings": {
+      "seed": "1",
+      "epochs": "300",
+      "eval_step": "5",
+      "stopping_step": "4",
+      "valid_metric": "NDCG@20",
+      "train_batch_size": "2048",
+      "eval_batch_size": "4096",
+      "device": "cpu",
+      "benchmark_filename": "['train', 'valid', 'test']"
+    }
+  },
+  {
+    "backbone": "LightGCN",
+    "checkpoint": "/workspace/repeat_add_D/runs/repeat_add-5pct-LightGCN-s1/recbole_ckpt/LightGCN-Nov-17-2026_01-27-02.pth",
+    "checkpoint_epoch": 204,
+    "manifest_best_epoch": 204,
+    "best_valid_score": 0.0447,
+    "restoration_log": [
+      "204",
+      "LightGCN-Nov-17-2026_01-27-02.pth"
+    ],
+    "topk_sha256": "a55e4091512274416832e23b14154db33a2117ceefd591b78585dd328a4aa51f",
+    "download_checkpoint": "/workspace/downloads/CDS_repeat_add_D_LightGCN_best.pth",
+    "settings": {
+      "seed": "1",
+      "epochs": "300",
+      "eval_step": "5",
+      "stopping_step": "4",
+      "valid_metric": "NDCG@20",
+      "train_batch_size": "2048",
+      "eval_batch_size": "4096",
+      "device": "cpu",
+      "benchmark_filename": "['train', 'valid', 'test']"
+    }
+  }
+]

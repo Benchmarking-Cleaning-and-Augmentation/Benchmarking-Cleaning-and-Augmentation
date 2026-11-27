@@ -1,0 +1,2 @@
+RESUME {"source": "/workspace/tmpjv28p9dm/ckpt/recovery_latest.pth", "source_epoch": 1, "resume_epoch": 2, "optimizer_restored": true, "cur_step": 0, "best_valid_score": -Infinity, "rng_restored": true, "limitation": null, "best_checkpoint_path": "/workspace/tmpjv28p9dm/ckpt/best-resumed.pth"}
+PASS: fresh recovery with no best checkpoint; model/optimizer/RNG restoration; next epoch=2; seed2 config preserved.

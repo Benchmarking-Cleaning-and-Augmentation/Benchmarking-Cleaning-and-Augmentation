@@ -1,0 +1,13 @@
+{
+  "verified_utc": "2026-11-20T00:27:04.064694+00:00",
+  "completed_backbones": [
+    "BPR",
+    "LightGCN"
+  ],
+  "metrics_exact_csv_strings": true,
+  "checkpoint_download_hashes": true,
+  "topk_gzip_roundtrip_hashes": true,
+  "original_inputs_unchanged": true,
+  "original_source_files_unchanged": true,
+  "shared_edited_train_sha256": "1b1db6bf447784297f36d6dba8bd9884ea498aa85242317ec796915ab4eae93c"
+}

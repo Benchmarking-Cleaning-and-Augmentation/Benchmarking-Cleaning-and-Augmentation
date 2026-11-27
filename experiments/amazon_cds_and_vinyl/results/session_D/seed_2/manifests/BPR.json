@@ -1,0 +1,26 @@
+{
+  "method": "repeat_add",
+  "direction": "add",
+  "budget_requested": 65251,
+  "n_edits_actual": 65251,
+  "n_train_before": 1305012,
+  "n_train_after": 1370263,
+  "seed": 2,
+  "data_dir": "/workspace/repeat_add_D/cds/amazon_cds_and_vinyl",
+  "run_name": "repeat_add-5pct-BPR-s2",
+  "backbone": "BPR",
+  "backbone_seed": 2,
+  "topk_exported": 50,
+  "epochs_configured": 300,
+  "eval_step": 5,
+  "stopping_step": 4,
+  "best_epoch": 179,
+  "best_valid_score": 0.0351,
+  "best_valid_result": {
+    "ndcg@20": 0.0351
+  },
+  "n_duplicate_pairs_in_train": 65251,
+  "embedding_size": 64,
+  "learning_rate": 0.001,
+  "max_item_list_length": null
+}

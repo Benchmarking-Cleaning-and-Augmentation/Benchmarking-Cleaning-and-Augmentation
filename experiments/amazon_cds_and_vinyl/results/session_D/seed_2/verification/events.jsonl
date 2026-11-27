@@ -1,0 +1,12 @@
+{"id": 1795196723882064991, "utc": "2026-11-20T17:45:23.882066+00:00", "type": "started", "key": "BPR-s2", "attempt": 1, "checkpoint": null}
+{"id": 1795196803464263090, "utc": "2026-11-20T17:46:43.464264+00:00", "type": "failed", "key": "BPR-s2", "attempt": 1, "exit_code": 1}
+{"id": 1795196926596627279, "utc": "2026-11-20T17:48:46.596628+00:00", "type": "interrupted", "key": "BPR-s2", "attempt": 1, "prior_state": "failed"}
+{"id": 1795196926596754977, "utc": "2026-11-20T17:48:46.596755+00:00", "type": "recovery_started", "key": "BPR-s2", "attempt": 2, "checkpoint": null}
+{"id": 1795228701567327179, "utc": "2026-11-21T02:38:21.567329+00:00", "type": "completed", "key": "BPR-s2", "attempt": 2}
+{"id": 1795228710310289712, "utc": "2026-11-21T02:38:30.310290+00:00", "type": "started", "key": "LightGCN-s2", "attempt": 1, "checkpoint": null}
+{"id": 1795479994479116174, "utc": "2026-11-24T00:26:34.479117+00:00", "type": "completed", "key": "LightGCN-s2", "attempt": 1}
+{"id": 1795480001715948224, "utc": "2026-11-24T00:26:41.715949+00:00", "type": "started", "key": "BPR-s3", "attempt": 1, "checkpoint": null}
+{"id": 1795510600857548089, "utc": "2026-11-24T08:56:40.857550+00:00", "type": "completed", "key": "BPR-s3", "attempt": 1}
+{"id": 1795510610500613003, "utc": "2026-11-24T08:56:50.500613+00:00", "type": "started", "key": "LightGCN-s3", "attempt": 1, "checkpoint": null}
+{"id": 1795764926881292345, "utc": "2026-11-27T07:35:26.881295+00:00", "type": "completed", "key": "LightGCN-s3", "attempt": 1}
+{"id": 1795764945627340708, "utc": "2026-11-27T07:35:45.627342+00:00", "type": "queue_completed"}

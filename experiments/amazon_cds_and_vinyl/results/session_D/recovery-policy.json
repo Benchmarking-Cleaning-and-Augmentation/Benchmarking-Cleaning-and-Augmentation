@@ -1,0 +1,12 @@
+{
+  "requested": "Resume interrupted experiment from saved checkpoint; notify on further interruption.",
+  "original_protocol_default": "Unfinished training restarts at epoch 0; superseded by explicit user request to continue.",
+  "recovery_wrapper": "resume_backbone.py",
+  "supervisor": "supervise_D.py",
+  "poll_seconds": 30,
+  "absence_confirmations": 3,
+  "notification_automation": "Automation_c4268c1d57808191a19220a317431174",
+  "notification_frequency": "hourly condition check; immediate delivery not guaranteed",
+  "rng_limitation": "Original running process saves best checkpoints without RNG. First recovery restores model/optimizer/early-stop; seed 1 RNG/loader reinitialization. Subsequent recovery snapshots preserve RNG and available loader generators.",
+  "active_training_untouched": true
+}

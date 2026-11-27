@@ -1,0 +1,11 @@
+{
+  "key": "BPR-s2",
+  "attempt": 1,
+  "last_complete_epoch": 0,
+  "cause": "NameError: loader_rng was scoped inside resume-only branch of additional recovery wrapper",
+  "fixed": true,
+  "recovery_checkpoint": null,
+  "restart": "from epoch 0 with seed 2, original inputs and settings; no successful recovery checkpoint existed",
+  "validation": "recovery-check.log: fresh checkpoint and model/optimizer/RNG restoration passed",
+  "log": "/workspace/repeat_add_D/additional_seeds/logs/BPR-s2.attempt1.log"
+}

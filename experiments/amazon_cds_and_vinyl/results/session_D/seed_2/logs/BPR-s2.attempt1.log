@@ -1,0 +1,50 @@
+
+COMMAND ["/workspace/repeat_add_D/venv/bin/python", "/workspace/repeat_add_D/backbone_with_recovery.py", "--data", "/workspace/repeat_add_D/cds/amazon_cds_and_vinyl", "--run", "/workspace/repeat_add_D/additional_seeds/runs/repeat_add-5pct-BPR-s2", "--backbone", "BPR", "--seed", "2", "--topk", "50", "--config", "/workspace/repeat_add_D/coserec/method_coserec/config/bpr.yaml", "--device", "cpu", "--epochs", "300", "--eval_step", "5", "--stopping_step", "4"]
+RecBole 1.2.1 shims applied -> numpy 2.5.5: restored 22 removed alias(es) | scipy 1.18.1: restored dok_matrix._update
+pandas 3.1.1: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+command line args [--data /workspace/repeat_add_D/cds/amazon_cds_and_vinyl --run /workspace/repeat_add_D/additional_seeds/runs/repeat_add-5pct-BPR-s2 --backbone BPR --seed 2 --topk 50 --config /workspace/repeat_add_D/coserec/method_coserec/config/bpr.yaml --device cpu --epochs 300 --eval_step 5 --stopping_step 4] will not be used in RecBole
+/workspace/repeat_add_D/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:648: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/docs/dev/user_guide/migration.html#copy-on-write-cow
+  feat[field].fillna(value=0, inplace=True)
+/workspace/repeat_add_D/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:650: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/docs/dev/user_guide/migration.html#copy-on-write-cow
+  feat[field].fillna(value=feat[field].mean(), inplace=True)
+/workspace/repeat_add_D/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:2202: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:208.)
+  new_data[k] = torch.LongTensor(value)
+21 Nov 01:45    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'uniform', 'sample_num': 1, 'alpha': 1.0, 'dynamic': False, 'candidate_num': 0}]
+21 Nov 01:45    INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+/workspace/repeat_add_D/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler(enabled=self.enable_scaler)
+21 Nov 01:46    INFO  epoch 0 training [time: 49.89s, train loss: 457.8574]
+Traceback (most recent call last):
+  File "/workspace/repeat_add_D/backbone_with_recovery.py", line 74, in <module>
+    runpy.run_path(str(CODE/'src/run_backbone.py'),run_name='__main__')
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/repeat_add_D/coserec/method_coserec/src/run_backbone.py", line 671, in <module>
+    main()
+  File "/workspace/repeat_add_D/coserec/method_coserec/src/run_backbone.py", line 583, in main
+    best_valid_score, _ = trainer.fit(
+                          ^^^^^^^^^^^^
+  File "/workspace/repeat_add_D/backbone_with_recovery.py", line 70, in fit
+    result=original_fit(self,train_data,valid_data,verbose,saved,show_progress,callback)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/repeat_add_D/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py", line 439, in fit
+    train_loss = self._train_epoch(
+                 ^^^^^^^^^^^^^^^^^^
+  File "/workspace/repeat_add_D/backbone_with_recovery.py", line 61, in epoch
+    recovery(last[0]);result=old_epoch(data,idx,*a,**kw);last[0]=idx;return result
+    ^^^^^^^^^^^^^^^^^
+  File "/workspace/repeat_add_D/backbone_with_recovery.py", line 54, in recovery
+    state={'config':self.config,'epoch':epoch,'cur_step':self.cur_step,'best_valid_score':self.best_valid_score,'best_valid_result':self.best_valid_result,'state_dict':self.model.state_dict(),'other_parameter':self.model.other_parameter(),'optimizer':self.optimizer.state_dict(),'best_checkpoint_path':str(protected) if protected else None,'recovery_rng':{'python':random.getstate(),'numpy':np.random.get_state(),'torch':torch.get_rng_state(),'train_loader':loader_rng(train_data),'valid_loader':loader_rng(valid_data)},'resume_limitation':limitation or c.get('resume_limitation')}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                          ^^^^^^^^^^
+NameError: cannot access free variable 'loader_rng' where it is not associated with a value in enclosing scope

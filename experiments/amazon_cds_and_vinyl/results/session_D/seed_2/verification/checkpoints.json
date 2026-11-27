@@ -1,0 +1,22 @@
+[
+  {
+    "backbone": "BPR",
+    "epoch": 179,
+    "best_valid_score": 0.0351,
+    "checkpoint": "/workspace/repeat_add_D/additional_seeds/runs/repeat_add-5pct-BPR-s2/recbole_ckpt/BPR-Nov-21-2026_01-49-13.pth",
+    "restoration_log": [
+      "179",
+      "BPR-Nov-21-2026_01-49-13.pth"
+    ]
+  },
+  {
+    "backbone": "LightGCN",
+    "epoch": 219,
+    "best_valid_score": 0.0444,
+    "checkpoint": "/workspace/repeat_add_D/additional_seeds/runs/repeat_add-5pct-LightGCN-s2/recbole_ckpt/LightGCN-Nov-21-2026_10-38-56.pth",
+    "restoration_log": [
+      "219",
+      "LightGCN-Nov-21-2026_10-38-56.pth"
+    ]
+  }
+]

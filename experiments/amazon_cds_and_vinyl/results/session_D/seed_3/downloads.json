@@ -1,0 +1,44 @@
+[
+  {
+    "backbone": "BPR",
+    "kind": "checkpoint",
+    "path": "/workspace/downloads/CDS_repeat_add_D_BPR_s3_best.pth",
+    "sha256": "2cd1beeb2ef476493a12a8b9186ce1957e98c41b03677e74a9e1f1bce00c6a6e",
+    "bytes": 163783803,
+    "seed": 3,
+    "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/untagged-b744d6c9763183ece38c/CDS_repeat_add_D_BPR_s3_best.pth",
+    "github_sha256_verified": true
+  },
+  {
+    "backbone": "BPR",
+    "kind": "topk_gzip",
+    "path": "/workspace/downloads/CDS_repeat_add_D_BPR_s3_topk.csv.gz",
+    "sha256": "cb99f52ff86e2e2d137e37dd3a9f69a53c1e19ef6a61342b44f6fddb28031cd0",
+    "uncompressed_sha256": "c64bb2c7c3a2bab7329e0a8f88d27659d9630088c57bcb7ba8338f4e50177deb",
+    "seed": 3,
+    "bytes": 57427431,
+    "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/untagged-b744d6c9763183ece38c/CDS_repeat_add_D_BPR_s3_topk.csv.gz",
+    "github_sha256_verified": true
+  },
+  {
+    "backbone": "LightGCN",
+    "kind": "checkpoint",
+    "path": "/workspace/downloads/CDS_repeat_add_D_LightGCN_s3_best.pth",
+    "sha256": "86531b8c7dfa51a1513babeafe23b55fe8f4002218831090abb3aacc3d5cf3fe",
+    "bytes": 218375827,
+    "seed": 3,
+    "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/untagged-b744d6c9763183ece38c/CDS_repeat_add_D_LightGCN_s3_best.pth",
+    "github_sha256_verified": true
+  },
+  {
+    "backbone": "LightGCN",
+    "kind": "topk_gzip",
+    "path": "/workspace/downloads/CDS_repeat_add_D_LightGCN_s3_topk.csv.gz",
+    "sha256": "7b05b58594112425949a67f70b11fdafd1f68f0d3731d6e26e75b6698de4b816",
+    "uncompressed_sha256": "2db470971b595e8f7d0edff557e1481167645d917ac0e0f844a0c804b8db427e",
+    "seed": 3,
+    "bytes": 57505979,
+    "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/untagged-b744d6c9763183ece38c/CDS_repeat_add_D_LightGCN_s3_topk.csv.gz",
+    "github_sha256_verified": true
+  }
+]
