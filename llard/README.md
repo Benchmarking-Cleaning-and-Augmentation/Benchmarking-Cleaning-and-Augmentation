@@ -229,3 +229,19 @@ bash llard/scripts/finalize.sbatch
 - 편향 감소가 가장 뚜렷한 조합은 ML-1M LightGCN과 Video Games SASRec입니다.
 - baseline보다 Recall이 높아진 조합은 없습니다.
 - seed 하나의 결과이므로, 작은 차이는 seed 2·3으로 확인해야 합니다.
+
+## LLaRD+GCN 데이터 편집 (코드 이름 `consensus_*`)
+
+LLM 신호(LLaRD knowledge)와 기준 LightGCN(teacher)이 둘 다 동의할 때만 학습 데이터를 고칩니다. 표에는 아래 이름을 쓰고, 코드와 파일에는 처음 정한 이름이 그대로 남아 있습니다.
+
+| 표 이름 | 코드 이름 (`--methods`, 결과 파일, run 폴더) | 하는 일 |
+| --- | --- | --- |
+| LLaRD+GCN head drop | `consensus_drop` | head 상호작용 중 LLM이 noise로 보고 teacher도 그 유저 학습 아이템의 하위 절반으로 보는 것만 지움 (최대 5 %) |
+| LLaRD+GCN tail add | `teacher_tail_add` | 위에서 지울 수만큼 유저마다 teacher 상위 tail 아이템을 추가 (지우지는 않음). LLM cosine이 유저 중앙값보다 낮은 아이템은 제외 |
+| LLaRD+GCN head-to-tail swap | `consensus_swap` | 위 두 가지를 함께. 지운 head 상호작용 자리에 tail 아이템을 넣음 (같은 시간과 평점) |
+
+- teacher: 같은 seed의 baseline LightGCN 체크포인트. `llard/teacher_scores.py --dataset <ds> --seed <s>`가 `data/<ds>/llard/teacher_s<s>/`에 점수를 씁니다.
+- 방법 코드: `src/interventions/_consensus.py`와 이를 부르는 `consensus_drop.py`, `teacher_tail_add.py`, `consensus_swap.py`.
+- 3-seed 실험은 LightGCN만 돌렸습니다 (teacher가 LightGCN). BPR와 SASRec은 seed 1 결과만 있습니다.
+- 표: `llard/analysis/consensus_collect_3seed.py` → `results/consensus/lightgcn_3seed_summary.md`. 결과 사본은 `llard/results/consensus/`에 있습니다 (`results/`는 git에서 제외됨).
+- ML-1M은 원본 train + valid를 이미 본 아이템으로 가리고 다시 채점한 값을 씁니다 (`llard/analysis/fixed_mask_eval.py`). 팀 파이프라인은 편집된 train으로 가리기 때문에, 추가 방법은 유리하고 제거 방법은 불리해집니다. Amazon은 유저당 test 아이템이 1개라 차이가 거의 없어서 공식 값을 씁니다.

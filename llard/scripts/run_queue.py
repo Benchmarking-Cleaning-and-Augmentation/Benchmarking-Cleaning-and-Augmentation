@@ -95,6 +95,15 @@ def main() -> None:
             print(name, "::", " && ".join(" ".join(c[1:]) for c in cmds))
         return
 
+    # A job requeued while it wrote topk.csv leaves a cut file, and run_grid.py
+    # then skips the run without scoring it. topk.csv without its results file
+    # means exactly that, so set the file aside (not deleted) and train again.
+    for _, _, (topk, results) in todo:
+        if topk.exists() and not results.exists():
+            aside = topk.with_name(f"topk.partial-{time.strftime('%Y%m%d_%H%M%S')}.csv")
+            topk.rename(aside)
+            print(f"{topk} has no results file, moved to {aside.name} and training again", flush=True)
+
     logs = ROOT / "logs" / "llard" / "queue"
     logs.mkdir(parents=True, exist_ok=True)
     work: queue.Queue = queue.Queue()
