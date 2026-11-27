@@ -15,28 +15,28 @@
   },
   {
     "backbone": "BPR",
-    "checkpoint": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/untagged-b744d6c9763183ece38c/CDS_repeat_add_D_BPR_s2_best.pth",
+    "checkpoint": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/cds-repeat-add-session-D-seeds-2-3/CDS_repeat_add_D_BPR_s2_best.pth",
     "bytes": 163783803,
     "sha256": "7e2752cd2ecd430d3b6a779a43e3652e14fb7a3d9324f674cd8954ab1e4ffe39",
     "local_path": "/workspace/repeat_add_D/additional_seeds/runs/repeat_add-5pct-BPR-s2/recbole_ckpt/BPR-Nov-21-2026_01-49-13.pth"
   },
   {
     "backbone": "LightGCN",
-    "checkpoint": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/untagged-b744d6c9763183ece38c/CDS_repeat_add_D_LightGCN_s2_best.pth",
+    "checkpoint": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/cds-repeat-add-session-D-seeds-2-3/CDS_repeat_add_D_LightGCN_s2_best.pth",
     "bytes": 218375827,
     "sha256": "3811f13b3cc520fc542f540645f6d664ad009e45aeb966ab64215d31cdda7da4",
     "local_path": "/workspace/repeat_add_D/additional_seeds/runs/repeat_add-5pct-LightGCN-s2/recbole_ckpt/LightGCN-Nov-21-2026_10-38-56.pth"
   },
   {
     "backbone": "BPR",
-    "checkpoint": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/untagged-b744d6c9763183ece38c/CDS_repeat_add_D_BPR_s3_best.pth",
+    "checkpoint": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/cds-repeat-add-session-D-seeds-2-3/CDS_repeat_add_D_BPR_s3_best.pth",
     "bytes": 163783803,
     "sha256": "2cd1beeb2ef476493a12a8b9186ce1957e98c41b03677e74a9e1f1bce00c6a6e",
     "local_path": "/workspace/repeat_add_D/additional_seeds/runs/repeat_add-5pct-BPR-s3/recbole_ckpt/BPR-Nov-24-2026_08-27-05.pth"
   },
   {
     "backbone": "LightGCN",
-    "checkpoint": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/untagged-b744d6c9763183ece38c/CDS_repeat_add_D_LightGCN_s3_best.pth",
+    "checkpoint": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/cds-repeat-add-session-D-seeds-2-3/CDS_repeat_add_D_LightGCN_s3_best.pth",
     "bytes": 218375827,
     "sha256": "86531b8c7dfa51a1513babeafe23b55fe8f4002218831090abb3aacc3d5cf3fe",
     "local_path": "/workspace/repeat_add_D/additional_seeds/runs/repeat_add-5pct-LightGCN-s3/recbole_ckpt/LightGCN-Nov-24-2026_16-57-26.pth"
