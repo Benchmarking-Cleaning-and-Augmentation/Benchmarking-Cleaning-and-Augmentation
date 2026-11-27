@@ -245,3 +245,21 @@ LLM 신호(LLaRD knowledge)와 기준 LightGCN(teacher)이 둘 다 동의할 때
 - 3-seed 실험은 LightGCN만 돌렸습니다 (teacher가 LightGCN). BPR와 SASRec은 seed 1 결과만 있습니다.
 - 표: `llard/analysis/consensus_collect_3seed.py` → `results/consensus/lightgcn_3seed_summary.md`. 결과 사본은 `llard/results/consensus/`에 있습니다 (`results/`는 git에서 제외됨).
 - ML-1M은 원본 train + valid를 이미 본 아이템으로 가리고 다시 채점한 값을 씁니다 (`llard/analysis/fixed_mask_eval.py`). 팀 파이프라인은 편집된 train으로 가리기 때문에, 추가 방법은 유리하고 제거 방법은 불리해집니다. Amazon은 유저당 test 아이템이 1개라 차이가 거의 없어서 공식 값을 씁니다.
+
+## 논문 표와 그림 (Table 2, Table 3, Figure 1)
+
+`llard/analysis/paper_collect.py`가 팀원 브랜치 결과를 모아 LightGCN 기준 표를 만듭니다. 각 방법은 같은 파이프라인, 같은 seed의 baseline과 비교하고, 변화율은 seed 평균끼리의 비율입니다.
+
+| 출처 | 방법 | 비교 기준 |
+| --- | --- | --- |
+| bonwoo (이 브랜치) | LLaRD head drop, head random drop, LLaRD+GCN 3종 | 내 baseline |
+| youngmin (Baby Products) | uniform_prune, random_add, repeat_add, CoSeRec (insert) | youngmin baseline |
+| yeji (CDs and Vinyl) | uniform_prune, random_add (seed 1-3), repeat_add, CoSeRec (seed 1) | yeji baseline |
+| esther (LLMRec) | LLMRec | 팀 RecBole LightGCN |
+| progress report (seed 1) | ML-1M, Video Games의 Random −5 %, CoSeRec | 보고서 값 |
+
+- 입력 사본: `llard/results/paper/inputs/` (다른 브랜치 파일을 그대로 복사).
+- 출력: `llard/results/paper/lightgcn_summary.csv`, `table_main_rows.tex`, `table_bias_rows.tex`, `fig_plane_points.json`.
+- ML-1M: 내 run은 원본 train + valid mask로 다시 채점한 값. LLMRec은 원래 원본 mask를 쓰고, 추천 목록을 팀 지표 코드로 다시 채점해 Esther 값과 일치함을 확인했습니다 (`llmrec_*_rescored.csv`).
+- Amazon: 두 mask 차이가 Recall 0.1 % 정도라 공식 값을 씁니다 (Video Games, Baby uniform_prune 목록으로 확인).
+- progress report의 ML-1M seed 1 값(Random −5 %, CoSeRec)은 추천 목록이 없어 다시 채점하지 못했습니다. CoSeRec 체크포인트는 다시 만든 편집 데이터와 id가 맞지 않았습니다. 표에서 ‡로 표시합니다.
