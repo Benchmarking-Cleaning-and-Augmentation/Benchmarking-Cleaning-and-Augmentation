@@ -1,0 +1,9 @@
+{
+  "epoch_completed": 50,
+  "seed": 2,
+  "valid_score": 0.0606,
+  "best_valid_score": 0.0608,
+  "cur_step": 11,
+  "fit_active_seconds": 44699.6646341,
+  "training_complete": true
+}

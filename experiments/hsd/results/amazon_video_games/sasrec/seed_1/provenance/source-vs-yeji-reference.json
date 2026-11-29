@@ -1,0 +1,54 @@
+{
+  "reference_commit": "b473b6d560a6ea62e7663c5b63d0a4ad752084c7",
+  "files": {
+    "config/sasrec.yaml": {
+      "executed_sha256": "c42db96cd254cae5a80c00c5d1dd28dee2da0c4410fd1d2b8dced0363e237e10",
+      "yeji_reference_sha256": "c42db96cd254cae5a80c00c5d1dd28dee2da0c4410fd1d2b8dced0363e237e10",
+      "present_in_reference": true,
+      "identical": true
+    },
+    "src/run_backbone.py": {
+      "executed_sha256": "08671a641c020e0d42e75c36f4a07e5b94abd46e62234432476c521c546d4913",
+      "yeji_reference_sha256": "08671a641c020e0d42e75c36f4a07e5b94abd46e62234432476c521c546d4913",
+      "present_in_reference": true,
+      "identical": true
+    },
+    "src/evaluate.py": {
+      "executed_sha256": "de457467ad23ad239e95208dbb2334b40c657d1d09a669a518a29833a268b407",
+      "yeji_reference_sha256": "de457467ad23ad239e95208dbb2334b40c657d1d09a669a518a29833a268b407",
+      "present_in_reference": true,
+      "identical": true
+    },
+    "src/metrics.py": {
+      "executed_sha256": "b495dc7441857e1e393cc4bb6b1e20f26201146b30d3b47952ce147d19e89362",
+      "yeji_reference_sha256": "b495dc7441857e1e393cc4bb6b1e20f26201146b30d3b47952ce147d19e89362",
+      "present_in_reference": true,
+      "identical": true
+    },
+    "src/sequences.py": {
+      "executed_sha256": "01a3f269722254d23295a6ed49ff3775530c1eac07fc894a387fada5236354c2",
+      "yeji_reference_sha256": "01a3f269722254d23295a6ed49ff3775530c1eac07fc894a387fada5236354c2",
+      "present_in_reference": true,
+      "identical": true
+    },
+    "src/_compat.py": {
+      "executed_sha256": "375fbab0d2f1e541be3c553e25fa35f2089a5696cd825bfc3ef47f25d1565b10",
+      "yeji_reference_sha256": "375fbab0d2f1e541be3c553e25fa35f2089a5696cd825bfc3ef47f25d1565b10",
+      "present_in_reference": true,
+      "identical": true
+    },
+    "src/interventions/hsd.py": {
+      "executed_sha256": "ae29c8b3d73782ed6c2bad7178868bef2fe3957143e2da7a0a59dd2cec6dc065",
+      "yeji_reference_sha256": null,
+      "present_in_reference": false,
+      "identical": false
+    },
+    "src/interventions/contract.py": {
+      "executed_sha256": "0af5b841bd7b772c1e2fce672dac45919cb324a109817bfe3fd465d3500bd729",
+      "yeji_reference_sha256": "0af5b841bd7b772c1e2fce672dac45919cb324a109817bfe3fd465d3500bd729",
+      "present_in_reference": true,
+      "identical": true
+    }
+  },
+  "execution_source": "uploaded archive; remote code is not substituted"
+}

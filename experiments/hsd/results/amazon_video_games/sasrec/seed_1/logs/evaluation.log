@@ -1,0 +1,4 @@
+                 run_name backbone method  seed  recall@10  ndcg@10   arp@10  gini@10  coverage@10  tail_recall@10  recall@20  ndcg@20   arp@20  gini@20  coverage@20  tail_recall@20  recall@50  ndcg@50   arp@50  gini@50  coverage@50  tail_recall@50
+video_games_hsd_sasrec_s1   SASRec    hsd     1     0.0988   0.0560 326.4400   0.9157       0.5767          0.0250     0.1417   0.0668 288.9313   0.8985       0.6817          0.0398     0.2169   0.0817 239.9921   0.8673       0.8129          0.0680
+
+appended to /workspace/video_games_experiment/video_games_hsd_sasrec_s1.csv (1 rows total)

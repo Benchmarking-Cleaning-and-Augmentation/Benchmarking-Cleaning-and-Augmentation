@@ -1,0 +1,68 @@
+{
+  "started_at_utc": "2026-11-15T20:47:21.783480+00:00",
+  "steps": [
+    {
+      "name": "hsd_reuse",
+      "command": [
+        "/workspace/video_games_experiment/.venv/bin/python",
+        "src/interventions/hsd.py",
+        "--data",
+        "/workspace/video_games_experiment/amazon_video_games",
+        "--out",
+        "/workspace/video_games_experiment/Benchmarking-Cleaning-and-Augmentation-yeji/runs/video_games_hsd_sasrec_s1",
+        "--budget_frac",
+        "0.05",
+        "--seed",
+        "1",
+        "--reuse_from",
+        "/workspace/video_games_experiment/hsd_prepared"
+      ],
+      "elapsed_seconds": 3.527033969999991,
+      "returncode": 0
+    },
+    {
+      "name": "training_export",
+      "command": [
+        "/workspace/video_games_experiment/.venv/bin/python",
+        "src/run_backbone.py",
+        "--data",
+        "/workspace/video_games_experiment/amazon_video_games",
+        "--run",
+        "/workspace/video_games_experiment/Benchmarking-Cleaning-and-Augmentation-yeji/runs/video_games_hsd_sasrec_s1",
+        "--config",
+        "config/sasrec.yaml",
+        "--backbone",
+        "SASRec",
+        "--seed",
+        "1",
+        "--device",
+        "cpu",
+        "--topk",
+        "50"
+      ],
+      "elapsed_seconds": 20800.186679015,
+      "returncode": 0
+    },
+    {
+      "name": "evaluation",
+      "command": [
+        "/workspace/video_games_experiment/.venv/bin/python",
+        "src/evaluate.py",
+        "--data",
+        "/workspace/video_games_experiment/amazon_video_games",
+        "--run",
+        "/workspace/video_games_experiment/Benchmarking-Cleaning-and-Augmentation-yeji/runs/video_games_hsd_sasrec_s1",
+        "--ks",
+        "10",
+        "20",
+        "50",
+        "--results",
+        "/workspace/video_games_experiment/video_games_hsd_sasrec_s1.csv"
+      ],
+      "elapsed_seconds": 11.967745261001255,
+      "returncode": 0
+    }
+  ],
+  "elapsed_seconds": 20815.683698242,
+  "finished_at_utc": "2026-11-16T02:34:17.467657+00:00"
+}

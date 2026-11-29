@@ -1,0 +1,92 @@
+{
+  "release_tag": "hsd-amazon_video_games-sasrec-s2",
+  "release_id": 462565745,
+  "all_assets_verified": true,
+  "assets": [
+    {
+      "name": "SASRec-best.pth",
+      "bytes": 20962313,
+      "sha256_original": "18ee64103dc17961a5d8aff9178009afca358a290bd75ab9fbe86ab0f3fb59c4",
+      "sha256_downloaded": "18ee64103dc17961a5d8aff9178009afca358a290bd75ab9fbe86ab0f3fb59c4",
+      "matched": true,
+      "github_asset_id": 809405668,
+      "api_reported_digest": "sha256:18ee64103dc17961a5d8aff9178009afca358a290bd75ab9fbe86ab0f3fb59c4",
+      "download_verification_method": "authenticated gh release download after upload; draft verified before publication",
+      "verified_utc": "2026-11-29T18:27:02.238164+00:00"
+    },
+    {
+      "name": "reproduction.tar.gz",
+      "bytes": 2022076,
+      "sha256_original": "0126ba4933b8c210b2ad95b708ebbbc6b25ba58b893c98ca441e6b7230d877b9",
+      "sha256_downloaded": "0126ba4933b8c210b2ad95b708ebbbc6b25ba58b893c98ca441e6b7230d877b9",
+      "matched": true,
+      "github_asset_id": 809405671,
+      "api_reported_digest": "sha256:0126ba4933b8c210b2ad95b708ebbbc6b25ba58b893c98ca441e6b7230d877b9",
+      "download_verification_method": "authenticated gh release download after upload; draft verified before publication",
+      "verified_utc": "2026-11-29T18:27:02.240441+00:00"
+    },
+    {
+      "name": "resolved-training-config.json",
+      "bytes": 3468,
+      "sha256_original": "98d3b9650ddc362d3ace0cda630bcee8f0b321cfcc690ad858b7f866b1b09044",
+      "sha256_downloaded": "98d3b9650ddc362d3ace0cda630bcee8f0b321cfcc690ad858b7f866b1b09044",
+      "matched": true,
+      "github_asset_id": 809405675,
+      "api_reported_digest": "sha256:98d3b9650ddc362d3ace0cda630bcee8f0b321cfcc690ad858b7f866b1b09044",
+      "download_verification_method": "authenticated gh release download after upload; draft verified before publication",
+      "verified_utc": "2026-11-29T18:27:02.240496+00:00"
+    },
+    {
+      "name": "sasrec.yaml",
+      "bytes": 1506,
+      "sha256_original": "c42db96cd254cae5a80c00c5d1dd28dee2da0c4410fd1d2b8dced0363e237e10",
+      "sha256_downloaded": "c42db96cd254cae5a80c00c5d1dd28dee2da0c4410fd1d2b8dced0363e237e10",
+      "matched": true,
+      "github_asset_id": 809405673,
+      "api_reported_digest": "sha256:c42db96cd254cae5a80c00c5d1dd28dee2da0c4410fd1d2b8dced0363e237e10",
+      "download_verification_method": "authenticated gh release download after upload; draft verified before publication",
+      "verified_utc": "2026-11-29T18:27:02.240524+00:00"
+    },
+    {
+      "name": "topk.csv.gz",
+      "bytes": 39492432,
+      "sha256_original": "e8b915dcd86abad1567a7d0e93fd574de4005f8f905b72afb7409458f8b7e399",
+      "sha256_downloaded": "e8b915dcd86abad1567a7d0e93fd574de4005f8f905b72afb7409458f8b7e399",
+      "matched": true,
+      "github_asset_id": 809405669,
+      "api_reported_digest": "sha256:e8b915dcd86abad1567a7d0e93fd574de4005f8f905b72afb7409458f8b7e399",
+      "download_verification_method": "authenticated gh release download after upload; draft verified before publication",
+      "verified_utc": "2026-11-29T18:27:02.268927+00:00",
+      "uncompressed_sha256_original": "759ccb2ef381d57a61883f075824882735631c6e997eae22e7fc6fea8e790a5b",
+      "uncompressed_sha256_downloaded": "759ccb2ef381d57a61883f075824882735631c6e997eae22e7fc6fea8e790a5b",
+      "uncompressed_bytes": 202889663,
+      "uncompressed_matched": true
+    },
+    {
+      "name": "train_edited.csv.gz",
+      "bytes": 9753518,
+      "sha256_original": "0c07edade8956e28607c2aa01721d1efe45187c7f5722cc16a7c6fed3abe4613",
+      "sha256_downloaded": "0c07edade8956e28607c2aa01721d1efe45187c7f5722cc16a7c6fed3abe4613",
+      "matched": true,
+      "github_asset_id": 809405700,
+      "api_reported_digest": "sha256:0c07edade8956e28607c2aa01721d1efe45187c7f5722cc16a7c6fed3abe4613",
+      "download_verification_method": "authenticated gh release download after upload; draft verified before publication",
+      "verified_utc": "2026-11-29T18:27:02.276213+00:00",
+      "uncompressed_sha256_original": "4b4af59271a24bf022478c2796f118d02bd3b2ff5a4b2f81e8d77cfc68fdb7c6",
+      "uncompressed_sha256_downloaded": "4b4af59271a24bf022478c2796f118d02bd3b2ff5a4b2f81e8d77cfc68fdb7c6",
+      "uncompressed_bytes": 34439131,
+      "uncompressed_matched": true
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 506,
+      "sha256_original": "2223da71124697fcdea52b90e382fd4f007d7c706c36875aba30274326aabc33",
+      "sha256_downloaded": "2223da71124697fcdea52b90e382fd4f007d7c706c36875aba30274326aabc33",
+      "matched": true,
+      "github_asset_id": 809405699,
+      "api_reported_digest": "sha256:2223da71124697fcdea52b90e382fd4f007d7c706c36875aba30274326aabc33",
+      "download_verification_method": "authenticated gh release download after upload; draft verified before publication",
+      "verified_utc": "2026-11-29T18:27:02.276301+00:00"
+    }
+  ]
+}

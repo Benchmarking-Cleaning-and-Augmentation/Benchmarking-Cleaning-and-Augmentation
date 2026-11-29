@@ -1,0 +1,1 @@
+PASS: ordinary and protected SASRec give identical checkpoints and top-K; interruption/recovery also gives identical checkpoints and top-K.

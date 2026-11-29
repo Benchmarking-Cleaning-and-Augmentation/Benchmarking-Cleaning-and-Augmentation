@@ -1,0 +1,15 @@
+{
+  "seed": 2,
+  "checkpoint": "/workspace/video_games_experiment/Benchmarking-Cleaning-and-Augmentation-yeji/runs/video_games_hsd_sasrec_s2/recbole_ckpt/SASRec-Nov-17-2026_01-16-37.pth",
+  "checkpoint_sha256": "18ee64103dc17961a5d8aff9178009afca358a290bd75ab9fbe86ab0f3fb59c4",
+  "checkpoint_epoch_zero_based": 38,
+  "best_valid_score": 0.0608,
+  "topk_original_sha256": "759ccb2ef381d57a61883f075824882735631c6e997eae22e7fc6fea8e790a5b",
+  "topk_replayed_sha256": "759ccb2ef381d57a61883f075824882735631c6e997eae22e7fc6fea8e790a5b",
+  "byte_identical": true,
+  "rows": 4738100,
+  "users": 94762,
+  "k": 50,
+  "token_mapping_sha256": "0b8062d78bc1c679d13101fadfd0a5e8225262ee375bc2cef6431b8054a4de10",
+  "elapsed_seconds": 53.749164638000366
+}

@@ -1,0 +1,21 @@
+{
+  "SASRec": {
+    "local_path": "/workspace/video_games_experiment/Benchmarking-Cleaning-and-Augmentation-yeji/runs/video_games_hsd_sasrec_s2/train_edited.csv",
+    "sha256": "4b4af59271a24bf022478c2796f118d02bd3b2ff5a4b2f81e8d77cfc68fdb7c6",
+    "bytes": 34439131,
+    "hsd_seed": 1,
+    "backbone_seed": 2,
+    "shared_by_backbone_seeds": [
+      1,
+      2,
+      3
+    ],
+    "budget_requested": 31253,
+    "budget_frac_requested": "0.05",
+    "n_edits_actual": 31253,
+    "n_train_before": 625062,
+    "n_train_after": 593809,
+    "actual_deletion_fraction": "0.04999984001587042565377514551",
+    "actual_deletion_percent": "4.999984001587042565377514551"
+  }
+}

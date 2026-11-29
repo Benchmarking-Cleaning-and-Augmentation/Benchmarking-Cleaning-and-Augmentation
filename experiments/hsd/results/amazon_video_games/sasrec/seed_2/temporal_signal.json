@@ -1,0 +1,19 @@
+{
+  "n_users": 94762,
+  "n_interactions": 814586,
+  "tied_consecutive_share": 8.474293716241748e-05,
+  "distinct_timestamps_per_user_median": 6.0,
+  "interactions_per_user_median": 6.0,
+  "distinct_over_interactions_median": 1.0,
+  "burst_share": 0.0,
+  "burst_min": 5,
+  "train_per_user_median": 4.0,
+  "train_per_user_mean": 6.5961250290200715,
+  "train_per_user_p95": 17.0,
+  "train_per_user_max": 471,
+  "share_of_users_with_under_5_train": 0.5131170722441485,
+  "share_of_users_with_under_10_train": 0.8530423587513982,
+  "pre_test_history_median": 5.0,
+  "pre_test_history_p95": 18.0,
+  "suggested_max_item_list_length": 18
+}

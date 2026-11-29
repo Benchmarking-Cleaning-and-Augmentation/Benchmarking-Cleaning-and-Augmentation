@@ -1,0 +1,18 @@
+[
+  {
+    "backbone": "SASRec",
+    "role": "recommendation_backbone",
+    "checkpoint": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_video_games-sasrec-s3/SASRec-best.pth",
+    "bytes": 20962313,
+    "sha256": "4128e69d17a4e0c9462cc4f69abefa785325d549c5ce95ef06b9ccb5d7ad32a1",
+    "local_path": "/workspace/video_games_experiment/Benchmarking-Cleaning-and-Augmentation-yeji/runs/video_games_hsd_sasrec_s3/recbole_ckpt/SASRec-Nov-17-2026_15-49-09.pth",
+    "original_filename": "SASRec-Nov-17-2026_15-49-09.pth",
+    "best_epoch_zero_based": 16,
+    "best_epoch_one_based": 17,
+    "hsd_seed": 1,
+    "backbone_seed": 3,
+    "used_for_top50_verified_by_byte_identical_replay": true,
+    "verified_after_download": true,
+    "github_asset_id": 809405942
+  }
+]

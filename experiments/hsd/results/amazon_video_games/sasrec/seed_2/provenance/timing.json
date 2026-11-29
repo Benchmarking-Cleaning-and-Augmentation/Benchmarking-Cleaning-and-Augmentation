@@ -1,0 +1,86 @@
+{
+  "backbone_seed": 2,
+  "hsd_seed": 1,
+  "started_at_utc": "2026-11-16T17:16:01.415547+00:00",
+  "state": "completed",
+  "steps": [
+    {
+      "name": "hsd_reuse",
+      "command": [
+        "/workspace/video_games_experiment/.venv/bin/python",
+        "src/interventions/hsd.py",
+        "--data",
+        "/workspace/video_games_experiment/amazon_video_games",
+        "--out",
+        "/workspace/video_games_experiment/Benchmarking-Cleaning-and-Augmentation-yeji/runs/video_games_hsd_sasrec_s2",
+        "--budget_frac",
+        "0.05",
+        "--seed",
+        "1",
+        "--reuse_from",
+        "/workspace/video_games_experiment/hsd_prepared"
+      ],
+      "elapsed_seconds": 3.8639468739997938,
+      "returncode": 0,
+      "log": "/workspace/video_games_experiment/hsd_reuse_s2.log"
+    },
+    {
+      "name": "training_export",
+      "command": [
+        "/workspace/video_games_experiment/.venv/bin/python",
+        "/workspace/video_games_experiment/crash_safe_backbone.py",
+        "--data",
+        "/workspace/video_games_experiment/amazon_video_games",
+        "--run",
+        "/workspace/video_games_experiment/Benchmarking-Cleaning-and-Augmentation-yeji/runs/video_games_hsd_sasrec_s2",
+        "--config",
+        "config/sasrec.yaml",
+        "--backbone",
+        "SASRec",
+        "--seed",
+        "2",
+        "--device",
+        "cpu",
+        "--topk",
+        "50"
+      ],
+      "elapsed_seconds": 44768.371945783,
+      "current_attempt_seconds": 10233.152775298,
+      "prior_completed_fit_seconds": 34535.219170485,
+      "returncode": 0,
+      "log": "/workspace/video_games_experiment/training_export_s2.log",
+      "timing_scope": "completed fitting from prior sessions plus current full training/export invocation; excludes lost partial epochs and prior preprocessing"
+    },
+    {
+      "name": "evaluation",
+      "command": [
+        "/workspace/video_games_experiment/.venv/bin/python",
+        "src/evaluate.py",
+        "--data",
+        "/workspace/video_games_experiment/amazon_video_games",
+        "--run",
+        "/workspace/video_games_experiment/Benchmarking-Cleaning-and-Augmentation-yeji/runs/video_games_hsd_sasrec_s2",
+        "--ks",
+        "10",
+        "20",
+        "50",
+        "--results",
+        "/workspace/video_games_experiment/video_games_hsd_sasrec_s2.csv"
+      ],
+      "elapsed_seconds": 13.607542452999041,
+      "current_attempt_seconds": 13.607542452999041,
+      "prior_completed_fit_seconds": 0.0,
+      "returncode": 0,
+      "log": "/workspace/video_games_experiment/evaluation_s2.log"
+    }
+  ],
+  "run_dir": "/workspace/video_games_experiment/Benchmarking-Cleaning-and-Augmentation-yeji/runs/video_games_hsd_sasrec_s2",
+  "results_csv": "/workspace/video_games_experiment/video_games_hsd_sasrec_s2.csv",
+  "elapsed_seconds": 44785.84343511,
+  "resumed_at_utc": [
+    "2026-11-17T04:57:45.451644+00:00"
+  ],
+  "finished_at_utc": "2026-11-17T07:48:32.495151+00:00",
+  "verified": true,
+  "results_sha256": "a48836e9c706b125b9b095dfd682fafc5612ebf09495b56b8237a5d9556870cd"
+}

@@ -1,0 +1,4 @@
+                 run_name backbone method  seed  recall@10  ndcg@10   arp@10  gini@10  coverage@10  tail_recall@10  recall@20  ndcg@20   arp@20  gini@20  coverage@20  tail_recall@20  recall@50  ndcg@50   arp@50  gini@50  coverage@50  tail_recall@50
+video_games_hsd_sasrec_s2   SASRec    hsd     1     0.0996   0.0564 317.4866   0.8789       0.7598          0.0288     0.1429   0.0673 283.9523   0.8654       0.8440          0.0433     0.2179   0.0821 239.4354   0.8376       0.9271          0.0727
+
+appended to /workspace/hsd_github_upload/audit/recomputed_s2.csv (1 rows total)

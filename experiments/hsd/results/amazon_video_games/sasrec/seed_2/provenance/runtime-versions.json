@@ -1,0 +1,14 @@
+{
+  "torch": "2.15.0+cpu",
+  "recbole": "1.2.1",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "scipy": "1.17.0",
+  "scikit-learn": "1.8.0",
+  "PyYAML": "6.0.3",
+  "tqdm": "4.70.1",
+  "tensorboard": "2.21.0",
+  "colorlog": "6.12.0",
+  "colorama": "0.4.6",
+  "texttable": "1.7.3"
+}

@@ -1,0 +1,69 @@
+{
+  "verified_scope": {
+    "dataset": "amazon_video_games",
+    "backbone": "sasrec",
+    "completed_seeds": [
+      1,
+      2,
+      3
+    ]
+  },
+  "other_conditions": [
+    {
+      "dataset": "ml1m",
+      "backbone": "bpr",
+      "verification_status": "unconfirmed_in_this_chat",
+      "reason": "no corresponding local result CSV/manifest/checkpoint in this chat workspace; not uploaded or aggregated"
+    },
+    {
+      "dataset": "ml1m",
+      "backbone": "lightgcn",
+      "verification_status": "unconfirmed_in_this_chat",
+      "reason": "no corresponding local result CSV/manifest/checkpoint in this chat workspace; not uploaded or aggregated"
+    },
+    {
+      "dataset": "ml1m",
+      "backbone": "sasrec",
+      "verification_status": "unconfirmed_in_this_chat",
+      "reason": "no corresponding local result CSV/manifest/checkpoint in this chat workspace; not uploaded or aggregated"
+    },
+    {
+      "dataset": "amazon_video_games",
+      "backbone": "bpr",
+      "verification_status": "unconfirmed_in_this_chat",
+      "reason": "no corresponding local result CSV/manifest/checkpoint in this chat workspace; not uploaded or aggregated"
+    },
+    {
+      "dataset": "amazon_video_games",
+      "backbone": "lightgcn",
+      "verification_status": "unconfirmed_in_this_chat",
+      "reason": "no corresponding local result CSV/manifest/checkpoint in this chat workspace; not uploaded or aggregated"
+    },
+    {
+      "dataset": "amazon_cds_and_vinyl",
+      "backbone": "bpr",
+      "verification_status": "unconfirmed_in_this_chat",
+      "reason": "no corresponding local result CSV/manifest/checkpoint in this chat workspace; not uploaded or aggregated"
+    },
+    {
+      "dataset": "amazon_cds_and_vinyl",
+      "backbone": "lightgcn",
+      "verification_status": "unconfirmed_in_this_chat",
+      "reason": "no corresponding local result CSV/manifest/checkpoint in this chat workspace; not uploaded or aggregated"
+    },
+    {
+      "dataset": "amazon_cds_and_vinyl",
+      "backbone": "sasrec",
+      "verification_status": "unconfirmed_in_this_chat",
+      "reason": "no corresponding local result CSV/manifest/checkpoint in this chat workspace; not uploaded or aggregated"
+    }
+  ],
+  "running_training_processes_at_audit": [],
+  "hsd_model_weights": "not_provided",
+  "historical_training_code_git_commit": "unconfirmed",
+  "remote_yeji_format_reference": {
+    "branch": "yeji",
+    "commit": "b473b6d560a6ea62e7663c5b63d0a4ad752084c7",
+    "sample_path": "experiments/amazon_cds_and_vinyl/results/session_H/seed_2"
+  }
+}
