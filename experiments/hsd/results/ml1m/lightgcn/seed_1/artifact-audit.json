@@ -1,0 +1,177 @@
+{
+  "dataset": "ml1m",
+  "backbone": "LightGCN",
+  "hsd_seed": 1,
+  "backbone_seed": 1,
+  "checkpoint": "/workspace/ml1m_hsd_experiment/runs/ml1m_hsd_lightgcn_s1/recbole_ckpt/LightGCN-Nov-17-2026_02-39-13.pth",
+  "checkpoint_sha256": "5cebfe602fbaff76f3bf278012465598036fedac9eecad55dbfb7f71474a23ac",
+  "checkpoint_bytes": 9694803,
+  "best_epoch_zero_based": 108,
+  "best_valid_score": 0.0945,
+  "trained_epochs": 120,
+  "edited_train_sha256": "9c722bbae08521ebf9644a76aea599a52f00b012d74b477875fff0e930db7bd8",
+  "original_data_sha256": {
+    "train.csv": "083b2f0007ee67d31bc5e617b805ccb2bf3d42b4f87884e3bbdd38f781e28fa8",
+    "valid.csv": "5e64703f381e0d84466dad8273a541fb13d33679e10972df7a5ba193acc02d7c",
+    "test.csv": "a7b7647890a53c093dff85c0973d7acb7e62dd88b64be603af75123cbb68de56",
+    "item_stats.csv": "bdb5175d47cad6f2d08e9c0c0ab6809b5ab77b65cc0e182dca29cca41f727287"
+  },
+  "topk_sha256": "bd9c11e1ceee637d337e3b598c875facac217bbcb02496c566bce006f00b1a49",
+  "n_users": 6040,
+  "n_topk_rows": 302000,
+  "checkpoint_topk_reexport_byte_identical": true,
+  "all_test_metrics_recomputed_match": true,
+  "original_atomic_splits_match": true,
+  "train_success": true,
+  "recommendation_success": true,
+  "evaluation_success": true,
+  "hsd_reuse_verified": true,
+  "hsd_model_weights_available": false,
+  "timing": {
+    "started_utc": "2026-11-16T17:38:59.488801+00:00",
+    "cpu_threads": 4,
+    "stages": {
+      "hsd_reuse": {
+        "command": [
+          "/workspace/ml1m_hsd_experiment/.venv/bin/python",
+          "src/interventions/hsd.py",
+          "--data",
+          "/workspace/ml1m_hsd_experiment/original/ml1m",
+          "--out",
+          "/workspace/ml1m_hsd_experiment/runs/ml1m_hsd_lightgcn_s1",
+          "--budget_frac",
+          "0.05",
+          "--seed",
+          "1",
+          "--reuse_from",
+          "/workspace/ml1m_hsd_experiment/prepared"
+        ],
+        "seconds": 4.3897987249999915,
+        "exit_code": 0
+      },
+      "train_and_export": {
+        "command": [
+          "/workspace/ml1m_hsd_experiment/.venv/bin/python",
+          "src/run_backbone.py",
+          "--data",
+          "/workspace/ml1m_hsd_experiment/original/ml1m",
+          "--run",
+          "/workspace/ml1m_hsd_experiment/runs/ml1m_hsd_lightgcn_s1",
+          "--config",
+          "config/lightgcn.yaml",
+          "--backbone",
+          "LightGCN",
+          "--seed",
+          "1",
+          "--device",
+          "cpu",
+          "--topk",
+          "50"
+        ],
+        "seconds": 7590.488865366,
+        "exit_code": 0
+      },
+      "evaluate": {
+        "command": [
+          "/workspace/ml1m_hsd_experiment/.venv/bin/python",
+          "src/evaluate.py",
+          "--data",
+          "/workspace/ml1m_hsd_experiment/original/ml1m",
+          "--run",
+          "/workspace/ml1m_hsd_experiment/runs/ml1m_hsd_lightgcn_s1",
+          "--ks",
+          "10",
+          "20",
+          "50",
+          "--results",
+          "/workspace/ml1m_hsd_experiment/ml1m_hsd_lightgcn_s1.csv"
+        ],
+        "seconds": 1.0855130419995476,
+        "exit_code": 0
+      }
+    },
+    "elapsed_seconds": 7595.96881455,
+    "finished_utc": "2026-11-16T19:45:35.457612+00:00"
+  },
+  "effective_config": {
+    "model": "LightGCN",
+    "dataset": "bench",
+    "seed": 1,
+    "device": "cpu",
+    "use_gpu": true,
+    "embedding_size": 64,
+    "n_layers": 2,
+    "reg_weight": 0.0001,
+    "learning_rate": 0.001,
+    "train_batch_size": 2048,
+    "eval_batch_size": 4096,
+    "epochs": 300,
+    "stopping_step": 10,
+    "eval_step": 1,
+    "valid_metric": "NDCG@20",
+    "valid_metric_bigger": true,
+    "metrics": [
+      "NDCG"
+    ],
+    "topk": [
+      20
+    ],
+    "eval_args": {
+      "split": {
+        "RS": [
+          0.8,
+          0.1,
+          0.1
+        ]
+      },
+      "order": "TO",
+      "group_by": "user",
+      "mode": {
+        "valid": "full",
+        "test": "full"
+      }
+    },
+    "benchmark_filename": [
+      "train",
+      "valid",
+      "test"
+    ],
+    "train_neg_sample_args": {
+      "distribution": "uniform",
+      "sample_num": 1,
+      "alpha": 1.0,
+      "dynamic": false,
+      "candidate_num": 0
+    },
+    "reproducibility": true,
+    "weight_decay": 0.0,
+    "learner": "adam",
+    "enable_amp": false,
+    "enable_scaler": false,
+    "loss_decimal_place": 4,
+    "metric_decimal_place": 4,
+    "USER_ID_FIELD": "user_id",
+    "ITEM_ID_FIELD": "item_id",
+    "RATING_FIELD": "rating",
+    "TIME_FIELD": "timestamp",
+    "load_col": {
+      "inter": [
+        "user_id",
+        "item_id",
+        "rating",
+        "timestamp"
+      ]
+    },
+    "data_path": "/workspace/ml1m_hsd_experiment/runs/ml1m_hsd_lightgcn_s1/recbole_data/bench",
+    "checkpoint_dir": "/workspace/ml1m_hsd_experiment/runs/ml1m_hsd_lightgcn_s1/recbole_ckpt",
+    "save_dataset": false,
+    "save_dataloaders": false,
+    "repeatable": false,
+    "shuffle": true,
+    "field_separator": "\t",
+    "seq_separator": " ",
+    "train_data_step": null,
+    "eval_data_step": null
+  },
+  "checked_utc": "2026-11-29T18:12:45.751959+00:00"
+}

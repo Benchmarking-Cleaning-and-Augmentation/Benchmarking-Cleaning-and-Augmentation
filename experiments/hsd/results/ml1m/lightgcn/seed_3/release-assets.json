@@ -1,0 +1,58 @@
+{
+  "tag": "hsd-ml1m-lightgcn-s3",
+  "release_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/hsd-ml1m-lightgcn-s3",
+  "assets": [
+    {
+      "name": "LightGCN-Nov-17-2026_15-44-00.pth",
+      "asset_id": 809388983,
+      "bytes": 9694803,
+      "sha256": "130addab4ca7b4958daef4a328edc852ff1c4d5224f8ef8f4e286947af9d8d9e",
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-ml1m-lightgcn-s3/LightGCN-Nov-17-2026_15-44-00.pth",
+      "download_verified": true,
+      "download_sha256": "130addab4ca7b4958daef4a328edc852ff1c4d5224f8ef8f4e286947af9d8d9e",
+      "upload_status": "uploaded_and_download_verified",
+      "verified_utc": "2026-11-29T18:21:17.971845+00:00",
+      "uncompressed_sha256": null,
+      "existing_asset_reused": false
+    },
+    {
+      "name": "reproduction.zip",
+      "asset_id": 809389092,
+      "bytes": 219845,
+      "sha256": "34bcac3be5f000951e11e5ed801d070a8b2a371d6c4581d42167ee585676a08a",
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-ml1m-lightgcn-s3/reproduction.zip",
+      "download_verified": true,
+      "download_sha256": "34bcac3be5f000951e11e5ed801d070a8b2a371d6c4581d42167ee585676a08a",
+      "upload_status": "uploaded_and_download_verified",
+      "verified_utc": "2026-11-29T18:21:20.407448+00:00",
+      "uncompressed_sha256": null,
+      "existing_asset_reused": false
+    },
+    {
+      "name": "topk.csv.gz",
+      "asset_id": 809389229,
+      "bytes": 1269405,
+      "sha256": "dd8a6f0397aadeb522fa8317f82ea60dcb333da56c756921d2eda758079a79fc",
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-ml1m-lightgcn-s3/topk.csv.gz",
+      "download_verified": true,
+      "download_sha256": "dd8a6f0397aadeb522fa8317f82ea60dcb333da56c756921d2eda758079a79fc",
+      "upload_status": "uploaded_and_download_verified",
+      "verified_utc": "2026-11-29T18:21:23.636498+00:00",
+      "uncompressed_sha256": "88a5f0395290f6081a531fce40ecfa4c2307909a05b02d4573b1477adfaba7cc",
+      "existing_asset_reused": false
+    },
+    {
+      "name": "train_edited.csv.gz",
+      "asset_id": 809389429,
+      "bytes": 3932242,
+      "sha256": "9cd59f4b210f92c6268d113fbdfa47deb117011dc1099891a9f6110cd9eb02b6",
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-ml1m-lightgcn-s3/train_edited.csv.gz",
+      "download_verified": true,
+      "download_sha256": "9cd59f4b210f92c6268d113fbdfa47deb117011dc1099891a9f6110cd9eb02b6",
+      "upload_status": "uploaded_and_download_verified",
+      "verified_utc": "2026-11-29T18:21:26.481145+00:00",
+      "uncompressed_sha256": "9c722bbae08521ebf9644a76aea599a52f00b012d74b477875fff0e930db7bd8",
+      "existing_asset_reused": false
+    }
+  ]
+}

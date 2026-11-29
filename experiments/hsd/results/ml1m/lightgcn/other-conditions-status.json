@@ -1,0 +1,273 @@
+{
+  "scope": "User-reported overall progress is retained as a claim; only this chat workspace is independently verified.",
+  "conditions": [
+    {
+      "dataset": "ml1m",
+      "backbone": "bpr",
+      "backbone_seed": 1,
+      "local_status": "unverified_not_present_in_this_chat_workspace",
+      "upload_status": "not_scheduled_no_local_evidence",
+      "running_process_observed": false,
+      "user_reported_status": "completed",
+      "continuation_status": "cannot_monitor_or_resume_from_this_chat: no matching local CSV, manifest, logs, checkpoint or live trainer"
+    },
+    {
+      "dataset": "ml1m",
+      "backbone": "bpr",
+      "backbone_seed": 2,
+      "local_status": "unverified_not_present_in_this_chat_workspace",
+      "upload_status": "not_scheduled_no_local_evidence",
+      "running_process_observed": false,
+      "user_reported_status": "completed",
+      "continuation_status": "cannot_monitor_or_resume_from_this_chat: no matching local CSV, manifest, logs, checkpoint or live trainer"
+    },
+    {
+      "dataset": "ml1m",
+      "backbone": "bpr",
+      "backbone_seed": 3,
+      "local_status": "unverified_not_present_in_this_chat_workspace",
+      "upload_status": "not_scheduled_no_local_evidence",
+      "running_process_observed": false,
+      "user_reported_status": "completed",
+      "continuation_status": "cannot_monitor_or_resume_from_this_chat: no matching local CSV, manifest, logs, checkpoint or live trainer"
+    },
+    {
+      "dataset": "ml1m",
+      "backbone": "lightgcn",
+      "backbone_seed": 1,
+      "local_status": "completed_verified",
+      "upload_status": "pending_authentication",
+      "running_process_observed": false,
+      "user_reported_status": "completed"
+    },
+    {
+      "dataset": "ml1m",
+      "backbone": "lightgcn",
+      "backbone_seed": 2,
+      "local_status": "completed_verified",
+      "upload_status": "pending_authentication",
+      "running_process_observed": false,
+      "user_reported_status": "completed"
+    },
+    {
+      "dataset": "ml1m",
+      "backbone": "lightgcn",
+      "backbone_seed": 3,
+      "local_status": "completed_verified",
+      "upload_status": "pending_authentication",
+      "running_process_observed": false,
+      "user_reported_status": "completed"
+    },
+    {
+      "dataset": "ml1m",
+      "backbone": "sasrec",
+      "backbone_seed": 1,
+      "local_status": "unverified_not_present_in_this_chat_workspace",
+      "upload_status": "not_scheduled_no_local_evidence",
+      "running_process_observed": false,
+      "user_reported_status": "completed",
+      "continuation_status": "cannot_monitor_or_resume_from_this_chat: no matching local CSV, manifest, logs, checkpoint or live trainer"
+    },
+    {
+      "dataset": "ml1m",
+      "backbone": "sasrec",
+      "backbone_seed": 2,
+      "local_status": "unverified_not_present_in_this_chat_workspace",
+      "upload_status": "not_scheduled_no_local_evidence",
+      "running_process_observed": false,
+      "user_reported_status": "completed",
+      "continuation_status": "cannot_monitor_or_resume_from_this_chat: no matching local CSV, manifest, logs, checkpoint or live trainer"
+    },
+    {
+      "dataset": "ml1m",
+      "backbone": "sasrec",
+      "backbone_seed": 3,
+      "local_status": "unverified_not_present_in_this_chat_workspace",
+      "upload_status": "not_scheduled_no_local_evidence",
+      "running_process_observed": false,
+      "user_reported_status": "seed_3_in_progress",
+      "continuation_status": "cannot_monitor_or_resume_from_this_chat: no matching local CSV, manifest, logs, checkpoint or live trainer"
+    },
+    {
+      "dataset": "amazon_video_games",
+      "backbone": "bpr",
+      "backbone_seed": 1,
+      "local_status": "unverified_not_present_in_this_chat_workspace",
+      "upload_status": "not_scheduled_no_local_evidence",
+      "running_process_observed": false,
+      "user_reported_status": "completed",
+      "continuation_status": "cannot_monitor_or_resume_from_this_chat: no matching local CSV, manifest, logs, checkpoint or live trainer"
+    },
+    {
+      "dataset": "amazon_video_games",
+      "backbone": "bpr",
+      "backbone_seed": 2,
+      "local_status": "unverified_not_present_in_this_chat_workspace",
+      "upload_status": "not_scheduled_no_local_evidence",
+      "running_process_observed": false,
+      "user_reported_status": "completed",
+      "continuation_status": "cannot_monitor_or_resume_from_this_chat: no matching local CSV, manifest, logs, checkpoint or live trainer"
+    },
+    {
+      "dataset": "amazon_video_games",
+      "backbone": "bpr",
+      "backbone_seed": 3,
+      "local_status": "unverified_not_present_in_this_chat_workspace",
+      "upload_status": "not_scheduled_no_local_evidence",
+      "running_process_observed": false,
+      "user_reported_status": "completed",
+      "continuation_status": "cannot_monitor_or_resume_from_this_chat: no matching local CSV, manifest, logs, checkpoint or live trainer"
+    },
+    {
+      "dataset": "amazon_video_games",
+      "backbone": "lightgcn",
+      "backbone_seed": 1,
+      "local_status": "unverified_not_present_in_this_chat_workspace",
+      "upload_status": "not_scheduled_no_local_evidence",
+      "running_process_observed": false,
+      "user_reported_status": "completed",
+      "continuation_status": "cannot_monitor_or_resume_from_this_chat: no matching local CSV, manifest, logs, checkpoint or live trainer"
+    },
+    {
+      "dataset": "amazon_video_games",
+      "backbone": "lightgcn",
+      "backbone_seed": 2,
+      "local_status": "unverified_not_present_in_this_chat_workspace",
+      "upload_status": "not_scheduled_no_local_evidence",
+      "running_process_observed": false,
+      "user_reported_status": "completed",
+      "continuation_status": "cannot_monitor_or_resume_from_this_chat: no matching local CSV, manifest, logs, checkpoint or live trainer"
+    },
+    {
+      "dataset": "amazon_video_games",
+      "backbone": "lightgcn",
+      "backbone_seed": 3,
+      "local_status": "unverified_not_present_in_this_chat_workspace",
+      "upload_status": "not_scheduled_no_local_evidence",
+      "running_process_observed": false,
+      "user_reported_status": "completed",
+      "continuation_status": "cannot_monitor_or_resume_from_this_chat: no matching local CSV, manifest, logs, checkpoint or live trainer"
+    },
+    {
+      "dataset": "amazon_video_games",
+      "backbone": "sasrec",
+      "backbone_seed": 1,
+      "local_status": "unverified_not_present_in_this_chat_workspace",
+      "upload_status": "not_scheduled_no_local_evidence",
+      "running_process_observed": false,
+      "user_reported_status": "completed",
+      "continuation_status": "cannot_monitor_or_resume_from_this_chat: no matching local CSV, manifest, logs, checkpoint or live trainer"
+    },
+    {
+      "dataset": "amazon_video_games",
+      "backbone": "sasrec",
+      "backbone_seed": 2,
+      "local_status": "unverified_not_present_in_this_chat_workspace",
+      "upload_status": "not_scheduled_no_local_evidence",
+      "running_process_observed": false,
+      "user_reported_status": "completed",
+      "continuation_status": "cannot_monitor_or_resume_from_this_chat: no matching local CSV, manifest, logs, checkpoint or live trainer"
+    },
+    {
+      "dataset": "amazon_video_games",
+      "backbone": "sasrec",
+      "backbone_seed": 3,
+      "local_status": "unverified_not_present_in_this_chat_workspace",
+      "upload_status": "not_scheduled_no_local_evidence",
+      "running_process_observed": false,
+      "user_reported_status": "completed",
+      "continuation_status": "cannot_monitor_or_resume_from_this_chat: no matching local CSV, manifest, logs, checkpoint or live trainer"
+    },
+    {
+      "dataset": "amazon_cds_and_vinyl",
+      "backbone": "bpr",
+      "backbone_seed": 1,
+      "local_status": "unverified_not_present_in_this_chat_workspace",
+      "upload_status": "not_scheduled_no_local_evidence",
+      "running_process_observed": false,
+      "user_reported_status": "completed",
+      "continuation_status": "cannot_monitor_or_resume_from_this_chat: no matching local CSV, manifest, logs, checkpoint or live trainer"
+    },
+    {
+      "dataset": "amazon_cds_and_vinyl",
+      "backbone": "bpr",
+      "backbone_seed": 2,
+      "local_status": "unverified_not_present_in_this_chat_workspace",
+      "upload_status": "not_scheduled_no_local_evidence",
+      "running_process_observed": false,
+      "user_reported_status": "completed",
+      "continuation_status": "cannot_monitor_or_resume_from_this_chat: no matching local CSV, manifest, logs, checkpoint or live trainer"
+    },
+    {
+      "dataset": "amazon_cds_and_vinyl",
+      "backbone": "bpr",
+      "backbone_seed": 3,
+      "local_status": "unverified_not_present_in_this_chat_workspace",
+      "upload_status": "not_scheduled_no_local_evidence",
+      "running_process_observed": false,
+      "user_reported_status": "completed",
+      "continuation_status": "cannot_monitor_or_resume_from_this_chat: no matching local CSV, manifest, logs, checkpoint or live trainer"
+    },
+    {
+      "dataset": "amazon_cds_and_vinyl",
+      "backbone": "lightgcn",
+      "backbone_seed": 1,
+      "local_status": "unverified_not_present_in_this_chat_workspace",
+      "upload_status": "not_scheduled_no_local_evidence",
+      "running_process_observed": false,
+      "user_reported_status": "completed",
+      "continuation_status": "cannot_monitor_or_resume_from_this_chat: no matching local CSV, manifest, logs, checkpoint or live trainer"
+    },
+    {
+      "dataset": "amazon_cds_and_vinyl",
+      "backbone": "lightgcn",
+      "backbone_seed": 2,
+      "local_status": "unverified_not_present_in_this_chat_workspace",
+      "upload_status": "not_scheduled_no_local_evidence",
+      "running_process_observed": false,
+      "user_reported_status": "completed",
+      "continuation_status": "cannot_monitor_or_resume_from_this_chat: no matching local CSV, manifest, logs, checkpoint or live trainer"
+    },
+    {
+      "dataset": "amazon_cds_and_vinyl",
+      "backbone": "lightgcn",
+      "backbone_seed": 3,
+      "local_status": "unverified_not_present_in_this_chat_workspace",
+      "upload_status": "not_scheduled_no_local_evidence",
+      "running_process_observed": false,
+      "user_reported_status": "seed_3_in_progress",
+      "continuation_status": "cannot_monitor_or_resume_from_this_chat: no matching local CSV, manifest, logs, checkpoint or live trainer"
+    },
+    {
+      "dataset": "amazon_cds_and_vinyl",
+      "backbone": "sasrec",
+      "backbone_seed": 1,
+      "local_status": "unverified_not_present_in_this_chat_workspace",
+      "upload_status": "not_scheduled_no_local_evidence",
+      "running_process_observed": false,
+      "user_reported_status": "completed",
+      "continuation_status": "cannot_monitor_or_resume_from_this_chat: no matching local CSV, manifest, logs, checkpoint or live trainer"
+    },
+    {
+      "dataset": "amazon_cds_and_vinyl",
+      "backbone": "sasrec",
+      "backbone_seed": 2,
+      "local_status": "unverified_not_present_in_this_chat_workspace",
+      "upload_status": "not_scheduled_no_local_evidence",
+      "running_process_observed": false,
+      "user_reported_status": "completed",
+      "continuation_status": "cannot_monitor_or_resume_from_this_chat: no matching local CSV, manifest, logs, checkpoint or live trainer"
+    },
+    {
+      "dataset": "amazon_cds_and_vinyl",
+      "backbone": "sasrec",
+      "backbone_seed": 3,
+      "local_status": "unverified_not_present_in_this_chat_workspace",
+      "upload_status": "not_scheduled_no_local_evidence",
+      "running_process_observed": false,
+      "user_reported_status": "seed_3_in_progress",
+      "continuation_status": "cannot_monitor_or_resume_from_this_chat: no matching local CSV, manifest, logs, checkpoint or live trainer"
+    }
+  ],
+  "no_running_training_process_observed_in_this_workspace": true
+}

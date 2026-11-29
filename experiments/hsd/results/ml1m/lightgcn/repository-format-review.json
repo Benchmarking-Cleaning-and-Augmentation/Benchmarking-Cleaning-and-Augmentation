@@ -1,0 +1,295 @@
+{
+  "branch": "yeji",
+  "inspected_commit": "4e974b5b63475dcbdb15226a7267b09a5c01baeb",
+  "sessions_reviewed": [
+    {
+      "session": "A",
+      "folder": "experiments/amazon_cds_and_vinyl/results/session_A/seed_1",
+      "files": [
+        "README.md",
+        "data-meta.json",
+        "data-sha256.json",
+        "edited-train-sha256.json",
+        "logs",
+        "manifests",
+        "metrics.csv",
+        "provenance",
+        "training-status.json",
+        "weights.json"
+      ]
+    },
+    {
+      "session": "B",
+      "folder": "experiments/amazon_cds_and_vinyl/results/session_B/seed_1",
+      "files": [
+        "README.md",
+        "data-meta.json",
+        "data-sha256.json",
+        "edited-train-sha256.json",
+        "logs",
+        "manifests",
+        "metrics.csv",
+        "provenance",
+        "training-status.json",
+        "weights.json"
+      ]
+    },
+    {
+      "session": "C",
+      "folder": "experiments/amazon_cds_and_vinyl/results/session_C/seed_1",
+      "files": [
+        "README.md",
+        "data-meta.json",
+        "data-sha256.json",
+        "downloads.json",
+        "edited-train-sha256.json",
+        "logs",
+        "manifests",
+        "metrics.csv",
+        "protocol",
+        "provenance",
+        "topk-files.json",
+        "training-status.json",
+        "verification",
+        "weights.json"
+      ]
+    },
+    {
+      "session": "D",
+      "folder": "experiments/amazon_cds_and_vinyl/results/session_D/seed_1",
+      "files": [
+        "README.md",
+        "collect_session_D.py",
+        "data-meta.json",
+        "data-sha256.json",
+        "data_integrity.json",
+        "downloads.json",
+        "edited-train-sha256.json",
+        "environment.txt",
+        "input_audit.json",
+        "interruption-events.jsonl",
+        "logs",
+        "manifests",
+        "metrics.csv",
+        "provenance.json",
+        "recovery-policy.json",
+        "resume-wrapper-check.log",
+        "resume_backbone.py",
+        "reuse_audit.json",
+        "supervise_D.py",
+        "training-status.json",
+        "verification",
+        "weights.json"
+      ]
+    },
+    {
+      "session": "E",
+      "folder": "experiments/amazon_cds_and_vinyl/results/session_E/seed_1",
+      "files": [
+        "README.md",
+        "SHA256SUMS",
+        "checkpoint-verification.json",
+        "config",
+        "data-meta.json",
+        "data-sha256.json",
+        "edited-train-sha256.json",
+        "environment-freeze.txt",
+        "logs",
+        "manifests",
+        "metrics.csv",
+        "protocol",
+        "provenance.json",
+        "recovery",
+        "release-assets.json",
+        "resolved-configs.json",
+        "seed-verification.json",
+        "timings.json",
+        "training-status.json",
+        "weights.json"
+      ]
+    },
+    {
+      "session": "F",
+      "folder": "experiments/amazon_cds_and_vinyl/results/session_F/seed_1",
+      "files": [
+        "README.md",
+        "data-meta.json",
+        "data-sha256.json",
+        "downloads.json",
+        "edited-train-sha256.json",
+        "logs",
+        "manifests",
+        "metrics.csv",
+        "training-status.json",
+        "verification",
+        "weights.json"
+      ]
+    },
+    {
+      "session": "G",
+      "folder": "experiments/amazon_cds_and_vinyl/results/session_G/seed_1",
+      "files": [
+        "README.md",
+        "checkpoint-verification.json",
+        "data-meta.json",
+        "data-sha256.json",
+        "downloads.json",
+        "edited-train-sha256.json",
+        "logs",
+        "manifests",
+        "metrics.csv",
+        "provenance",
+        "publication-verification.json",
+        "timing.json",
+        "training-status.json",
+        "weights.json"
+      ]
+    },
+    {
+      "session": "H",
+      "folder": "experiments/amazon_cds_and_vinyl/results/session_H/seed_1",
+      "files": [
+        "README.md",
+        "SHA256SUMS.txt",
+        "checkpoint-inspection.json",
+        "data-meta.json",
+        "data-sha256.json",
+        "downloads.json",
+        "edited-train-sha256.json",
+        "logs",
+        "manifests",
+        "metrics.csv",
+        "notification-config.json",
+        "partial-checkpoints.json",
+        "provenance",
+        "release-links.json",
+        "seed-verification.json",
+        "training-status.json",
+        "weights.json"
+      ]
+    },
+    {
+      "session": "I",
+      "folder": "experiments/amazon_cds_and_vinyl/results/session_I/seed_1",
+      "files": [
+        "README.md",
+        "checksums.json",
+        "data-meta.json",
+        "data-sha256.json",
+        "edited-train-sha256.json",
+        "manifests",
+        "metrics.csv",
+        "partial-checkpoints.json",
+        "protocol",
+        "protocol-reference.json",
+        "provenance.json",
+        "publication-verification.json",
+        "timing.json",
+        "topk-verification.json",
+        "training-status.json",
+        "weights.json"
+      ]
+    },
+    {
+      "session": "J",
+      "folder": "experiments/amazon_cds_and_vinyl/results/session_J/seed_1",
+      "files": [
+        "DOWNLOADS.md",
+        "README.md",
+        "artifacts.json",
+        "checksums.json",
+        "config",
+        "data-meta.json",
+        "data-sha256.json",
+        "edited-train-sha256.json",
+        "github-publication-verification.json",
+        "manifests",
+        "metrics.csv",
+        "missing-files.json",
+        "provenance",
+        "provisional-checkpoint-info.json",
+        "provisional-weights.json",
+        "release-assets.json",
+        "timing.json",
+        "topk-verification.json",
+        "training-status.json",
+        "weights-verification.json",
+        "weights.json"
+      ]
+    },
+    {
+      "session": "K",
+      "folder": "experiments/amazon_cds_and_vinyl/results/session_K/seed_1",
+      "files": [
+        "README.md",
+        "data-meta.json",
+        "data-sha256.json",
+        "diagnostics",
+        "edited-train-sha256.json",
+        "logs",
+        "manifests",
+        "metrics.csv",
+        "missing-files.json",
+        "provenance",
+        "training-status.json",
+        "weights.json"
+      ]
+    },
+    {
+      "session": "L",
+      "folder": "experiments/amazon_cds_and_vinyl/results/session_L/seed_1",
+      "files": [
+        "DOWNLOADS.md",
+        "README.md",
+        "data-meta.json",
+        "data-sha256.json",
+        "download-files.json",
+        "edited-train-sha256.json",
+        "manifests",
+        "metrics.csv",
+        "provenance",
+        "training-status.json",
+        "weights.json"
+      ]
+    }
+  ],
+  "adopted_structure": [
+    "README.md",
+    "metrics.csv",
+    "weights.json as JSON array",
+    "data-meta.json",
+    "data-sha256.json",
+    "edited-train-sha256.json",
+    "training-status.json",
+    "logs/",
+    "manifests/",
+    "provenance/"
+  ],
+  "code_comparison": {
+    "src/interventions/hsd.py": {
+      "execution_sha256": "ae29c8b3d73782ed6c2bad7178868bef2fe3957143e2da7a0a59dd2cec6dc065",
+      "remote_sha256": null,
+      "status": "not_present_in_remote"
+    },
+    "src/run_backbone.py": {
+      "execution_sha256": "08671a641c020e0d42e75c36f4a07e5b94abd46e62234432476c521c546d4913",
+      "remote_sha256": "08671a641c020e0d42e75c36f4a07e5b94abd46e62234432476c521c546d4913",
+      "status": "identical"
+    },
+    "src/evaluate.py": {
+      "execution_sha256": "de457467ad23ad239e95208dbb2334b40c657d1d09a669a518a29833a268b407",
+      "remote_sha256": "de457467ad23ad239e95208dbb2334b40c657d1d09a669a518a29833a268b407",
+      "status": "identical"
+    },
+    "src/metrics.py": {
+      "execution_sha256": "b495dc7441857e1e393cc4bb6b1e20f26201146b30d3b47952ce147d19e89362",
+      "remote_sha256": "b495dc7441857e1e393cc4bb6b1e20f26201146b30d3b47952ce147d19e89362",
+      "status": "identical"
+    },
+    "config/lightgcn.yaml": {
+      "execution_sha256": "112c70590207f8f7bf0cd52d0f82a975dba8c1e2bd7e7db0219f89ca5776b9e1",
+      "remote_sha256": "112c70590207f8f7bf0cd52d0f82a975dba8c1e2bd7e7db0219f89ca5776b9e1",
+      "status": "identical"
+    }
+  }
+}

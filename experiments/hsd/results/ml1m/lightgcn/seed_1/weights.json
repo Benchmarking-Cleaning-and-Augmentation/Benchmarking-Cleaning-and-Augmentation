@@ -1,0 +1,21 @@
+[
+  {
+    "backbone": "LightGCN",
+    "checkpoint": "LightGCN-Nov-17-2026_02-39-13.pth",
+    "bytes": 9694803,
+    "sha256": "5cebfe602fbaff76f3bf278012465598036fedac9eecad55dbfb7f71474a23ac",
+    "local_path": "/workspace/ml1m_hsd_experiment/runs/ml1m_hsd_lightgcn_s1/recbole_ckpt/LightGCN-Nov-17-2026_02-39-13.pth",
+    "role": "recommendation_backbone",
+    "hsd_seed": 1,
+    "backbone_seed": 1,
+    "best_epoch_zero_based": 108,
+    "used_for_top50": true,
+    "release_tag": "hsd-ml1m-lightgcn-s1",
+    "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-ml1m-lightgcn-s1/LightGCN-Nov-17-2026_02-39-13.pth",
+    "upload_status": "uploaded_and_download_verified",
+    "download_verified": true,
+    "release_asset_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-ml1m-lightgcn-s1/LightGCN-Nov-17-2026_02-39-13.pth",
+    "release_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/hsd-ml1m-lightgcn-s1",
+    "topk_asset_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-ml1m-lightgcn-s1/topk.csv.gz"
+  }
+]

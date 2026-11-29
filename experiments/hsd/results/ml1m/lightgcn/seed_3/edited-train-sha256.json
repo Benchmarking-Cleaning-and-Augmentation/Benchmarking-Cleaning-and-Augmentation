@@ -1,0 +1,21 @@
+[
+  {
+    "file": "train_edited.csv",
+    "sha256": "9c722bbae08521ebf9644a76aea599a52f00b012d74b477875fff0e930db7bd8",
+    "bytes": 16385047,
+    "rows": 759735,
+    "hsd_seed": 1,
+    "shared_by_backbone_seeds": [
+      1,
+      2,
+      3
+    ],
+    "source_prepared_sha256": "9c722bbae08521ebf9644a76aea599a52f00b012d74b477875fff0e930db7bd8",
+    "backbone": "LightGCN",
+    "seed": 3,
+    "backbone_seed": 3,
+    "requested_edits": 39986,
+    "actual_edits": 39986,
+    "local_path": "/workspace/ml1m_hsd_experiment/runs/ml1m_hsd_lightgcn_s3/train_edited.csv"
+  }
+]

@@ -1,0 +1,66 @@
+{
+  "started_utc": "2026-11-16T17:38:59.488801+00:00",
+  "cpu_threads": 4,
+  "stages": {
+    "hsd_reuse": {
+      "command": [
+        "/workspace/ml1m_hsd_experiment/.venv/bin/python",
+        "src/interventions/hsd.py",
+        "--data",
+        "/workspace/ml1m_hsd_experiment/original/ml1m",
+        "--out",
+        "/workspace/ml1m_hsd_experiment/runs/ml1m_hsd_lightgcn_s1",
+        "--budget_frac",
+        "0.05",
+        "--seed",
+        "1",
+        "--reuse_from",
+        "/workspace/ml1m_hsd_experiment/prepared"
+      ],
+      "seconds": 4.3897987249999915,
+      "exit_code": 0
+    },
+    "train_and_export": {
+      "command": [
+        "/workspace/ml1m_hsd_experiment/.venv/bin/python",
+        "src/run_backbone.py",
+        "--data",
+        "/workspace/ml1m_hsd_experiment/original/ml1m",
+        "--run",
+        "/workspace/ml1m_hsd_experiment/runs/ml1m_hsd_lightgcn_s1",
+        "--config",
+        "config/lightgcn.yaml",
+        "--backbone",
+        "LightGCN",
+        "--seed",
+        "1",
+        "--device",
+        "cpu",
+        "--topk",
+        "50"
+      ],
+      "seconds": 7590.488865366,
+      "exit_code": 0
+    },
+    "evaluate": {
+      "command": [
+        "/workspace/ml1m_hsd_experiment/.venv/bin/python",
+        "src/evaluate.py",
+        "--data",
+        "/workspace/ml1m_hsd_experiment/original/ml1m",
+        "--run",
+        "/workspace/ml1m_hsd_experiment/runs/ml1m_hsd_lightgcn_s1",
+        "--ks",
+        "10",
+        "20",
+        "50",
+        "--results",
+        "/workspace/ml1m_hsd_experiment/ml1m_hsd_lightgcn_s1.csv"
+      ],
+      "seconds": 1.0855130419995476,
+      "exit_code": 0
+    }
+  },
+  "elapsed_seconds": 7595.96881455,
+  "finished_utc": "2026-11-16T19:45:35.457612+00:00"
+}

@@ -1,0 +1,45 @@
+{
+  "dataset": "ml1m",
+  "backbone": "LightGCN",
+  "hsd_seed": 1,
+  "backbone_seed": 3,
+  "status": "completed",
+  "training": {
+    "status": "succeeded",
+    "exit_code": 0,
+    "epochs_completed": 151
+  },
+  "recommendation_export": {
+    "status": "succeeded",
+    "exit_code": 0,
+    "k": 50,
+    "users": 6040,
+    "rows": 302000,
+    "checkpoint_reexport_byte_identical": true
+  },
+  "final_evaluation": {
+    "status": "succeeded",
+    "exit_code": 0,
+    "ks": [
+      10,
+      20,
+      50
+    ],
+    "recomputed_metrics_match": true
+  },
+  "best_epoch_zero_based": 139,
+  "best_valid_score": 0.0953,
+  "hsd_reuse": {
+    "status": "succeeded",
+    "source_generation_seed": 1,
+    "backbone_training_seed": 3
+  },
+  "upload": {
+    "status": "assets_uploaded_and_download_verified",
+    "release_tag": "hsd-ml1m-lightgcn-s3",
+    "release_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/hsd-ml1m-lightgcn-s3",
+    "download_and_hash_verification": "all_assets_match",
+    "verified_utc": "2026-11-29T18:21:26.484767+00:00"
+  },
+  "observed_utc": "2026-11-29T18:20:48.249134+00:00"
+}

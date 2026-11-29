@@ -1,0 +1,19 @@
+{
+  "comparable": true,
+  "n_seeds": 3,
+  "backbone_seeds": [
+    1,
+    2,
+    3
+  ],
+  "hsd_seed": 1,
+  "shared_edited_train_sha256": "9c722bbae08521ebf9644a76aea599a52f00b012d74b477875fff0e930db7bd8",
+  "fixed_original_splits_and_popularity": true,
+  "effective_model_and_evaluation_settings_identical_except_seed_and_output_paths": true,
+  "differences": [
+    "backbone random seed",
+    "output/checkpoint paths",
+    "best epoch and realized training duration"
+  ],
+  "scope": "variation in backbone training with one fixed HSD edit; not independent HSD seed runs"
+}

@@ -1,0 +1,18 @@
+{
+  "train.csv": {
+    "sha256": "083b2f0007ee67d31bc5e617b805ccb2bf3d42b4f87884e3bbdd38f781e28fa8",
+    "bytes": 17246410
+  },
+  "valid.csv": {
+    "sha256": "5e64703f381e0d84466dad8273a541fb13d33679e10972df7a5ba193acc02d7c",
+    "bytes": 2161674
+  },
+  "test.csv": {
+    "sha256": "a7b7647890a53c093dff85c0973d7acb7e62dd88b64be603af75123cbb68de56",
+    "bytes": 2172576
+  },
+  "item_stats.csv": {
+    "sha256": "bdb5175d47cad6f2d08e9c0c0ab6809b5ab77b65cc0e182dca29cca41f727287",
+    "bytes": 61113
+  }
+}

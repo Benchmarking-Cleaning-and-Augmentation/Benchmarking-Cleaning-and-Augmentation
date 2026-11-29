@@ -1,0 +1,80 @@
+{
+  "model": "LightGCN",
+  "dataset": "bench",
+  "seed": 1,
+  "device": "cpu",
+  "use_gpu": true,
+  "embedding_size": 64,
+  "n_layers": 2,
+  "reg_weight": 0.0001,
+  "learning_rate": 0.001,
+  "train_batch_size": 2048,
+  "eval_batch_size": 4096,
+  "epochs": 300,
+  "stopping_step": 10,
+  "eval_step": 1,
+  "valid_metric": "NDCG@20",
+  "valid_metric_bigger": true,
+  "metrics": [
+    "NDCG"
+  ],
+  "topk": [
+    20
+  ],
+  "eval_args": {
+    "split": {
+      "RS": [
+        0.8,
+        0.1,
+        0.1
+      ]
+    },
+    "order": "TO",
+    "group_by": "user",
+    "mode": {
+      "valid": "full",
+      "test": "full"
+    }
+  },
+  "benchmark_filename": [
+    "train",
+    "valid",
+    "test"
+  ],
+  "train_neg_sample_args": {
+    "distribution": "uniform",
+    "sample_num": 1,
+    "alpha": 1.0,
+    "dynamic": false,
+    "candidate_num": 0
+  },
+  "reproducibility": true,
+  "weight_decay": 0.0,
+  "learner": "adam",
+  "enable_amp": false,
+  "enable_scaler": false,
+  "loss_decimal_place": 4,
+  "metric_decimal_place": 4,
+  "USER_ID_FIELD": "user_id",
+  "ITEM_ID_FIELD": "item_id",
+  "RATING_FIELD": "rating",
+  "TIME_FIELD": "timestamp",
+  "load_col": {
+    "inter": [
+      "user_id",
+      "item_id",
+      "rating",
+      "timestamp"
+    ]
+  },
+  "data_path": "/workspace/ml1m_hsd_experiment/runs/ml1m_hsd_lightgcn_s1/recbole_data/bench",
+  "checkpoint_dir": "/workspace/ml1m_hsd_experiment/runs/ml1m_hsd_lightgcn_s1/recbole_ckpt",
+  "save_dataset": false,
+  "save_dataloaders": false,
+  "repeatable": false,
+  "shuffle": true,
+  "field_separator": "\t",
+  "seq_separator": " ",
+  "train_data_step": null,
+  "eval_data_step": null
+}
