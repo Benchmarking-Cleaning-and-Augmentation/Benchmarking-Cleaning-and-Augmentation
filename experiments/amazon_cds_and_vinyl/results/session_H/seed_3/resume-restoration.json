@@ -1,0 +1,13 @@
+{
+  "source": "/workspace/experiment_h/additional_seeds/seed_3/runs/repeat_add-5pct-SASRec-s3/recbole_ckpt/latest-resume.pth",
+  "source_sha256": "9a1a4cf438b2a4ce145b44692e256ddc951a47c920b95e9ba48f7c7bdcf991ff",
+  "checkpoint_epoch": 24,
+  "next_epoch": 25,
+  "model_restored": true,
+  "optimizer_restored": true,
+  "cur_step": 0,
+  "best_valid_score": 0.0556,
+  "rng_restored": true,
+  "rng_limitation": null,
+  "fixed_source_sha256": "246b6c64c6e8776ea76b25e9d1f22984c6e124ce62f0eb3aaeee2fcbb9011622"
+}

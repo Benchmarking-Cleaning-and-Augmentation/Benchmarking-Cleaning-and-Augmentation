@@ -1,0 +1,15 @@
+{
+  "verified_utc": "2026-11-29T05:09:52.254588+00:00",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "all_training_and_test_success": true,
+  "ddof": 1,
+  "input_csv_sha256": {
+    "1": "04ec733f497c2fcd167d5aa4927d38635c484597e6902d09c3799b63113b5174",
+    "2": "21fc4d53d348344c34ee66b5f9119b945bdaa80036c5a65bc285849b98ada000",
+    "3": "64cf830371a402dd0f309edb3723cbd58373f996f1d52c041c6deb457b6b855f"
+  }
+}

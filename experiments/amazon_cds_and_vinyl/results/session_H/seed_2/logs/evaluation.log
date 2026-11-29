@@ -1,0 +1,6 @@
+
+COMMAND ["/workspace/experiment_h/venv/bin/python", "/workspace/experiment_h/inputs/method-coserec_code_only/method_coserec/src/evaluate.py", "--data", "/workspace/experiment_h/inputs/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl", "--run", "/workspace/experiment_h/additional_seeds/seed_2/runs/repeat_add-5pct-SASRec-s2", "--results", "/workspace/experiment_h/additional_seeds/seed_2/test.csv", "--ks", "10", "20", "50"]
+                 run_name backbone     method  seed  recall@10  ndcg@10  arp@10  gini@10  coverage@10  tail_recall@10  recall@20  ndcg@20  arp@20  gini@20  coverage@20  tail_recall@20  recall@50  ndcg@50  arp@50  gini@50  coverage@50  tail_recall@50
+repeat_add-5pct-SASRec-s2   SASRec repeat_add     2     0.1022   0.0616 67.1819   0.7379       0.8728          0.0488     0.1350   0.0699 66.7143   0.7297       0.9425          0.0643     0.1888   0.0805 64.3871   0.7124       0.9864          0.0923
+
+appended to /workspace/experiment_h/additional_seeds/seed_2/test.csv (1 rows total)

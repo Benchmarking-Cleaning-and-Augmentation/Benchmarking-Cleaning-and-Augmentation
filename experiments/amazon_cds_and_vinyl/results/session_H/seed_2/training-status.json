@@ -1,0 +1,49 @@
+{
+  "assignment": "H",
+  "seed": 2,
+  "state": "completed",
+  "settings": {
+    "device": "cpu",
+    "budget_frac": 0.05,
+    "epochs": 300,
+    "eval_step": 5,
+    "stopping_step": 4,
+    "valid_metric": "NDCG@20",
+    "topk": 50,
+    "ks": [
+      10,
+      20,
+      50
+    ],
+    "train_batch_size": 2048,
+    "eval_batch_size": 4096,
+    "max_item_list_length": 50,
+    "seed": 2
+  },
+  "new_runs": 1,
+  "reused_runs": 0,
+  "started_utc": "2026-11-20T17:44:24.086711+00:00",
+  "runner_pid": 10530,
+  "child_pid": null,
+  "updated_utc": "2026-11-24T11:40:49.168609+00:00",
+  "train_edited_sha256": "88d36ea93bf58c87a154963cf3b29533bc2d3fae896285a198aa0110421ac93a",
+  "training_started_utc": "2026-11-20T17:44:59.431819+00:00",
+  "command": [
+    "/workspace/experiment_h/venv/bin/python",
+    "/workspace/experiment_h/inputs/method-coserec_code_only/method_coserec/src/evaluate.py",
+    "--data",
+    "/workspace/experiment_h/inputs/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl",
+    "--run",
+    "/workspace/experiment_h/additional_seeds/seed_2/runs/repeat_add-5pct-SASRec-s2",
+    "--results",
+    "/workspace/experiment_h/additional_seeds/seed_2/test.csv",
+    "--ks",
+    "10",
+    "20",
+    "50"
+  ],
+  "log": "/workspace/experiment_h/additional_seeds/seed_2/logs/evaluation.log",
+  "last_completed_epoch": 189,
+  "exit_code": 0,
+  "finished_utc": "2026-11-24T11:40:49.168589+00:00"
+}

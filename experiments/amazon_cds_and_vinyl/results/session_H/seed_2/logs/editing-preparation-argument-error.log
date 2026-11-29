@@ -1,0 +1,5 @@
+COMMAND ["/workspace/experiment_h/venv/bin/python", "/workspace/experiment_h/inputs/yunji_code_only/yunji/src/intervene.py", "--data", "/workspace/experiment_h/inputs/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl", "--run", "/workspace/experiment_h/additional_seeds/seed_2/runs/repeat_add-5pct-SASRec-s2", "--method", "repeat_add", "--budget_frac", "0.05", "--seed", "2"]
+usage: intervene.py [-h] --data DATA --out OUT [--budget BUDGET]
+                    [--budget_frac BUDGET_FRAC] [--seed SEED] --method
+                    {baseline,random_drop,random_add,repeat_add}
+intervene.py: error: the following arguments are required: --out

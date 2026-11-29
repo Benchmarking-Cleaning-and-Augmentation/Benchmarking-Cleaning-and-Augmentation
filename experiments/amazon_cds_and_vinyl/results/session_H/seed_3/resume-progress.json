@@ -1,0 +1,10 @@
+{
+  "last_completed_epoch": 184,
+  "next_epoch": 185,
+  "cur_step": 5,
+  "best_valid_score": 0.0572,
+  "latest_checkpoint": "/workspace/experiment_h/additional_seeds/seed_3/runs/repeat_add-5pct-SASRec-s3/recbole_ckpt/latest-resume.pth",
+  "best_checkpoint": "/workspace/experiment_h/additional_seeds/seed_3/runs/repeat_add-5pct-SASRec-s3/recbole_ckpt/best.pth",
+  "updated_utc": "2026-11-29T04:30:23.172890+00:00",
+  "rng_states_saved": true
+}

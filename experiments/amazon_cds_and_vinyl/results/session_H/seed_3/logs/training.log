@@ -1,0 +1,592 @@
+
+COMMAND ["/workspace/experiment_h/venv/bin/python", "/workspace/experiment_h/additional_seeds/checkpoint_backbone.py", "--data", "/workspace/experiment_h/inputs/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl", "--run", "/workspace/experiment_h/additional_seeds/seed_3/runs/repeat_add-5pct-SASRec-s3", "--backbone", "SASRec", "--seed", "3", "--topk", "50", "--config", "/workspace/experiment_h/inputs/method-coserec_code_only/method_coserec/config/sasrec.yaml", "--device", "cpu", "--epochs", "300", "--eval_step", "5", "--stopping_step", "4"]
+RecBole 1.2.1 shims applied -> numpy 2.5.5: restored 22 removed alias(es) | scipy 1.18.1: restored dok_matrix._update
+pandas 3.1.1: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+sequence tables: train 1,246,387행  valid 123,876행  test 123,876행  (max_len=50)
+command line args [--data /workspace/experiment_h/inputs/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl --run /workspace/experiment_h/additional_seeds/seed_3/runs/repeat_add-5pct-SASRec-s3 --backbone SASRec --seed 3 --topk 50 --config /workspace/experiment_h/inputs/method-coserec_code_only/method_coserec/config/sasrec.yaml --device cpu --epochs 300 --eval_step 5 --stopping_step 4] will not be used in RecBole
+/workspace/experiment_h/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/docs/dev/user_guide/migration.html#copy-on-write-cow
+  df[field].fillna(value="", inplace=True)
+/workspace/experiment_h/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/docs/dev/user_guide/migration.html#copy-on-write-cow
+  df[field].fillna(value="", inplace=True)
+/workspace/experiment_h/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/docs/dev/user_guide/migration.html#copy-on-write-cow
+  df[field].fillna(value="", inplace=True)
+/workspace/experiment_h/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:648: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/docs/dev/user_guide/migration.html#copy-on-write-cow
+  feat[field].fillna(value=0, inplace=True)
+/workspace/experiment_h/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:2202: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:203.)
+  new_data[k] = torch.LongTensor(value)
+24 Nov 19:43    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'none', 'sample_num': 'none', 'alpha': 'none', 'dynamic': False, 'candidate_num': 0}]
+24 Nov 19:43    INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+FRESH_FIT: seed-specific model initialization; per-epoch recovery snapshots enabled
+/workspace/experiment_h/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler(enabled=self.enable_scaler)
+RESUME_SNAPSHOT epoch=0 next_epoch=1 cur_step=0
+24 Nov 20:14    INFO  epoch 0 training [time: 1873.54s, train loss: 6521.5029]
+RESUME_SNAPSHOT epoch=1 next_epoch=2 cur_step=0
+24 Nov 20:44    INFO  epoch 1 training [time: 1810.83s, train loss: 5997.3372]
+RESUME_SNAPSHOT epoch=2 next_epoch=3 cur_step=0
+24 Nov 21:16    INFO  epoch 2 training [time: 1931.55s, train loss: 5579.7854]
+RESUME_SNAPSHOT epoch=3 next_epoch=4 cur_step=0
+24 Nov 21:49    INFO  epoch 3 training [time: 1959.95s, train loss: 5331.0226]
+24 Nov 22:27    INFO  epoch 4 training [time: 2278.02s, train loss: 5172.4813]
+24 Nov 22:28    INFO  epoch 4 evaluating [time: 77.35s, valid_score: 0.047200]
+24 Nov 22:28    INFO  valid result: 
+ndcg@20 : 0.0472
+24 Nov 22:28    INFO  Saving current: /workspace/experiment_h/additional_seeds/seed_3/runs/repeat_add-5pct-SASRec-s3/recbole_ckpt/best.pth
+RESUME_SNAPSHOT epoch=4 next_epoch=5 cur_step=0
+RESUME_SNAPSHOT epoch=5 next_epoch=6 cur_step=0
+24 Nov 23:03    INFO  epoch 5 training [time: 2085.88s, train loss: 5065.4202]
+RESUME_SNAPSHOT epoch=6 next_epoch=7 cur_step=0
+24 Nov 23:35    INFO  epoch 6 training [time: 1935.88s, train loss: 4988.7172]
+RESUME_SNAPSHOT epoch=7 next_epoch=8 cur_step=0
+25 Nov 00:07    INFO  epoch 7 training [time: 1896.26s, train loss: 4932.6987]
+RESUME_SNAPSHOT epoch=8 next_epoch=9 cur_step=0
+25 Nov 00:37    INFO  epoch 8 training [time: 1839.86s, train loss: 4889.2242]
+25 Nov 01:08    INFO  epoch 9 training [time: 1856.31s, train loss: 4855.8679]
+25 Nov 01:10    INFO  epoch 9 evaluating [time: 85.09s, valid_score: 0.052600]
+25 Nov 01:10    INFO  valid result: 
+ndcg@20 : 0.0526
+25 Nov 01:10    INFO  Saving current: /workspace/experiment_h/additional_seeds/seed_3/runs/repeat_add-5pct-SASRec-s3/recbole_ckpt/best.pth
+RESUME_SNAPSHOT epoch=9 next_epoch=10 cur_step=0
+RESUME_SNAPSHOT epoch=10 next_epoch=11 cur_step=0
+25 Nov 01:43    INFO  epoch 10 training [time: 2009.61s, train loss: 4826.4450]
+RESUME_SNAPSHOT epoch=11 next_epoch=12 cur_step=0
+25 Nov 02:16    INFO  epoch 11 training [time: 1950.13s, train loss: 4804.8213]
+RESUME_SNAPSHOT epoch=12 next_epoch=13 cur_step=0
+25 Nov 02:48    INFO  epoch 12 training [time: 1942.46s, train loss: 4783.9260]
+RESUME_SNAPSHOT epoch=13 next_epoch=14 cur_step=0
+25 Nov 03:19    INFO  epoch 13 training [time: 1855.96s, train loss: 4766.8627]
+25 Nov 03:52    INFO  epoch 14 training [time: 1976.90s, train loss: 4750.5200]
+25 Nov 03:54    INFO  epoch 14 evaluating [time: 97.22s, valid_score: 0.053900]
+25 Nov 03:54    INFO  valid result: 
+ndcg@20 : 0.0539
+25 Nov 03:54    INFO  Saving current: /workspace/experiment_h/additional_seeds/seed_3/runs/repeat_add-5pct-SASRec-s3/recbole_ckpt/best.pth
+RESUME_SNAPSHOT epoch=14 next_epoch=15 cur_step=0
+RESUME_SNAPSHOT epoch=15 next_epoch=16 cur_step=0
+25 Nov 04:34    INFO  epoch 15 training [time: 2437.16s, train loss: 4737.8833]
+RESUME_SNAPSHOT epoch=16 next_epoch=17 cur_step=0
+25 Nov 05:06    INFO  epoch 16 training [time: 1880.06s, train loss: 4725.7611]
+RESUME_SNAPSHOT epoch=17 next_epoch=18 cur_step=0
+25 Nov 05:37    INFO  epoch 17 training [time: 1864.35s, train loss: 4713.5130]
+RESUME_SNAPSHOT epoch=18 next_epoch=19 cur_step=0
+25 Nov 06:09    INFO  epoch 18 training [time: 1914.91s, train loss: 4702.8903]
+25 Nov 06:39    INFO  epoch 19 training [time: 1830.05s, train loss: 4693.1994]
+25 Nov 06:40    INFO  epoch 19 evaluating [time: 57.19s, valid_score: 0.055300]
+25 Nov 06:40    INFO  valid result: 
+ndcg@20 : 0.0553
+25 Nov 06:40    INFO  Saving current: /workspace/experiment_h/additional_seeds/seed_3/runs/repeat_add-5pct-SASRec-s3/recbole_ckpt/best.pth
+RESUME_SNAPSHOT epoch=19 next_epoch=20 cur_step=0
+RESUME_SNAPSHOT epoch=20 next_epoch=21 cur_step=0
+25 Nov 07:10    INFO  epoch 20 training [time: 1784.26s, train loss: 4683.9963]
+RESUME_SNAPSHOT epoch=21 next_epoch=22 cur_step=0
+25 Nov 07:40    INFO  epoch 21 training [time: 1821.94s, train loss: 4674.8397]
+RESUME_SNAPSHOT epoch=22 next_epoch=23 cur_step=0
+25 Nov 08:10    INFO  epoch 22 training [time: 1767.33s, train loss: 4667.9808]
+RESUME_SNAPSHOT epoch=23 next_epoch=24 cur_step=0
+25 Nov 08:38    INFO  epoch 23 training [time: 1711.55s, train loss: 4660.2878]
+25 Nov 09:08    INFO  epoch 24 training [time: 1779.49s, train loss: 4654.4881]
+25 Nov 09:09    INFO  epoch 24 evaluating [time: 58.57s, valid_score: 0.055600]
+25 Nov 09:09    INFO  valid result: 
+ndcg@20 : 0.0556
+25 Nov 09:09    INFO  Saving current: /workspace/experiment_h/additional_seeds/seed_3/runs/repeat_add-5pct-SASRec-s3/recbole_ckpt/best.pth
+RESUME_SNAPSHOT epoch=24 next_epoch=25 cur_step=0
+
+COMMAND ["/workspace/experiment_h/venv/bin/python", "/workspace/experiment_h/additional_seeds/checkpoint_backbone.py", "--data", "/workspace/experiment_h/inputs/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl", "--run", "/workspace/experiment_h/additional_seeds/seed_3/runs/repeat_add-5pct-SASRec-s3", "--backbone", "SASRec", "--seed", "3", "--topk", "50", "--config", "/workspace/experiment_h/inputs/method-coserec_code_only/method_coserec/config/sasrec.yaml", "--device", "cpu", "--epochs", "300", "--eval_step", "5", "--stopping_step", "4"]
+RecBole 1.2.1 shims applied -> numpy 2.5.5: restored 22 removed alias(es) | scipy 1.18.1: restored dok_matrix._update
+pandas 3.1.1: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+sequence tables: train 1,246,387행  valid 123,876행  test 123,876행  (max_len=50)
+command line args [--data /workspace/experiment_h/inputs/CDs_and_Vinyl_benchmark_data/amazon_cds_and_vinyl --run /workspace/experiment_h/additional_seeds/seed_3/runs/repeat_add-5pct-SASRec-s3 --backbone SASRec --seed 3 --topk 50 --config /workspace/experiment_h/inputs/method-coserec_code_only/method_coserec/config/sasrec.yaml --device cpu --epochs 300 --eval_step 5 --stopping_step 4] will not be used in RecBole
+/workspace/experiment_h/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/docs/dev/user_guide/migration.html#copy-on-write-cow
+  df[field].fillna(value="", inplace=True)
+/workspace/experiment_h/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/docs/dev/user_guide/migration.html#copy-on-write-cow
+  df[field].fillna(value="", inplace=True)
+/workspace/experiment_h/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/docs/dev/user_guide/migration.html#copy-on-write-cow
+  df[field].fillna(value="", inplace=True)
+/workspace/experiment_h/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:648: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/docs/dev/user_guide/migration.html#copy-on-write-cow
+  feat[field].fillna(value=0, inplace=True)
+/workspace/experiment_h/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:2202: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:203.)
+  new_data[k] = torch.LongTensor(value)
+25 Nov 14:19    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'none', 'sample_num': 'none', 'alpha': 'none', 'dynamic': False, 'candidate_num': 0}]
+25 Nov 14:19    INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+RESUMED checkpoint_epoch=24 next_epoch=25 best_valid_score=0.0556 cur_step=0 rng_restored=True
+/workspace/experiment_h/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler(enabled=self.enable_scaler)
+RESUME_SNAPSHOT epoch=25 next_epoch=26 cur_step=0
+25 Nov 15:17    INFO  epoch 25 training [time: 3456.28s, train loss: 4646.2167]
+RESUME_SNAPSHOT epoch=26 next_epoch=27 cur_step=0
+25 Nov 16:17    INFO  epoch 26 training [time: 3631.91s, train loss: 4642.0271]
+RESUME_SNAPSHOT epoch=27 next_epoch=28 cur_step=0
+25 Nov 17:15    INFO  epoch 27 training [time: 3441.03s, train loss: 4634.7854]
+RESUME_SNAPSHOT epoch=28 next_epoch=29 cur_step=0
+25 Nov 18:09    INFO  epoch 28 training [time: 3249.34s, train loss: 4629.3442]
+25 Nov 19:00    INFO  epoch 29 training [time: 3065.98s, train loss: 4622.9601]
+25 Nov 19:01    INFO  epoch 29 evaluating [time: 70.75s, valid_score: 0.055600]
+25 Nov 19:01    INFO  valid result: 
+ndcg@20 : 0.0556
+25 Nov 19:01    INFO  Saving current: /workspace/experiment_h/additional_seeds/seed_3/runs/repeat_add-5pct-SASRec-s3/recbole_ckpt/best.pth
+RESUME_SNAPSHOT epoch=29 next_epoch=30 cur_step=0
+RESUME_SNAPSHOT epoch=30 next_epoch=31 cur_step=0
+25 Nov 19:55    INFO  epoch 30 training [time: 3233.21s, train loss: 4617.7817]
+RESUME_SNAPSHOT epoch=31 next_epoch=32 cur_step=0
+25 Nov 20:57    INFO  epoch 31 training [time: 3738.22s, train loss: 4611.9640]
+RESUME_SNAPSHOT epoch=32 next_epoch=33 cur_step=0
+25 Nov 21:45    INFO  epoch 32 training [time: 2858.79s, train loss: 4607.9330]
+RESUME_SNAPSHOT epoch=33 next_epoch=34 cur_step=0
+25 Nov 22:36    INFO  epoch 33 training [time: 3085.11s, train loss: 4602.4115]
+25 Nov 23:34    INFO  epoch 34 training [time: 3462.73s, train loss: 4597.4540]
+25 Nov 23:36    INFO  epoch 34 evaluating [time: 108.18s, valid_score: 0.055800]
+25 Nov 23:36    INFO  valid result: 
+ndcg@20 : 0.0558
+25 Nov 23:36    INFO  Saving current: /workspace/experiment_h/additional_seeds/seed_3/runs/repeat_add-5pct-SASRec-s3/recbole_ckpt/best.pth
+RESUME_SNAPSHOT epoch=34 next_epoch=35 cur_step=0
+RESUME_SNAPSHOT epoch=35 next_epoch=36 cur_step=0
+26 Nov 00:36    INFO  epoch 35 training [time: 3619.90s, train loss: 4594.2246]
+RESUME_SNAPSHOT epoch=36 next_epoch=37 cur_step=0
+26 Nov 01:35    INFO  epoch 36 training [time: 3554.40s, train loss: 4588.7861]
+RESUME_SNAPSHOT epoch=37 next_epoch=38 cur_step=0
+26 Nov 02:39    INFO  epoch 37 training [time: 3800.03s, train loss: 4585.1105]
+RESUME_SNAPSHOT epoch=38 next_epoch=39 cur_step=0
+26 Nov 03:46    INFO  epoch 38 training [time: 4020.13s, train loss: 4581.1313]
+26 Nov 04:43    INFO  epoch 39 training [time: 3421.76s, train loss: 4576.4505]
+26 Nov 04:45    INFO  epoch 39 evaluating [time: 156.69s, valid_score: 0.056100]
+26 Nov 04:45    INFO  valid result: 
+ndcg@20 : 0.0561
+26 Nov 04:45    INFO  Saving current: /workspace/experiment_h/additional_seeds/seed_3/runs/repeat_add-5pct-SASRec-s3/recbole_ckpt/best.pth
+RESUME_SNAPSHOT epoch=39 next_epoch=40 cur_step=0
+RESUME_SNAPSHOT epoch=40 next_epoch=41 cur_step=0
+26 Nov 05:44    INFO  epoch 40 training [time: 3522.80s, train loss: 4572.7022]
+RESUME_SNAPSHOT epoch=41 next_epoch=42 cur_step=0
+26 Nov 06:49    INFO  epoch 41 training [time: 3929.78s, train loss: 4570.3449]
+RESUME_SNAPSHOT epoch=42 next_epoch=43 cur_step=0
+26 Nov 07:53    INFO  epoch 42 training [time: 3814.85s, train loss: 4565.8799]
+RESUME_SNAPSHOT epoch=43 next_epoch=44 cur_step=0
+26 Nov 09:24    INFO  epoch 43 training [time: 5443.73s, train loss: 4563.0729]
+26 Nov 10:53    INFO  epoch 44 training [time: 5346.77s, train loss: 4559.7883]
+26 Nov 10:56    INFO  epoch 44 evaluating [time: 172.72s, valid_score: 0.056200]
+26 Nov 10:56    INFO  valid result: 
+ndcg@20 : 0.0562
+26 Nov 10:56    INFO  Saving current: /workspace/experiment_h/additional_seeds/seed_3/runs/repeat_add-5pct-SASRec-s3/recbole_ckpt/best.pth
+RESUME_SNAPSHOT epoch=44 next_epoch=45 cur_step=0
+RESUME_SNAPSHOT epoch=45 next_epoch=46 cur_step=0
+26 Nov 12:25    INFO  epoch 45 training [time: 5326.92s, train loss: 4556.9324]
+RESUME_SNAPSHOT epoch=46 next_epoch=47 cur_step=0
+26 Nov 13:39    INFO  epoch 46 training [time: 4446.59s, train loss: 4552.9831]
+RESUME_SNAPSHOT epoch=47 next_epoch=48 cur_step=0
+26 Nov 14:08    INFO  epoch 47 training [time: 1783.15s, train loss: 4550.6021]
+RESUME_SNAPSHOT epoch=48 next_epoch=49 cur_step=0
+26 Nov 14:39    INFO  epoch 48 training [time: 1817.34s, train loss: 4547.8085]
+26 Nov 15:12    INFO  epoch 49 training [time: 2000.86s, train loss: 4545.4470]
+26 Nov 15:13    INFO  epoch 49 evaluating [time: 82.24s, valid_score: 0.056500]
+26 Nov 15:13    INFO  valid result: 
+ndcg@20 : 0.0565
+26 Nov 15:13    INFO  Saving current: /workspace/experiment_h/additional_seeds/seed_3/runs/repeat_add-5pct-SASRec-s3/recbole_ckpt/best.pth
+RESUME_SNAPSHOT epoch=49 next_epoch=50 cur_step=0
+RESUME_SNAPSHOT epoch=50 next_epoch=51 cur_step=0
+26 Nov 15:45    INFO  epoch 50 training [time: 1894.01s, train loss: 4541.9448]
+RESUME_SNAPSHOT epoch=51 next_epoch=52 cur_step=0
+26 Nov 16:18    INFO  epoch 51 training [time: 1980.40s, train loss: 4539.3223]
+RESUME_SNAPSHOT epoch=52 next_epoch=53 cur_step=0
+26 Nov 16:50    INFO  epoch 52 training [time: 1906.96s, train loss: 4536.4916]
+RESUME_SNAPSHOT epoch=53 next_epoch=54 cur_step=0
+26 Nov 17:22    INFO  epoch 53 training [time: 1923.20s, train loss: 4535.0304]
+26 Nov 17:53    INFO  epoch 54 training [time: 1892.84s, train loss: 4533.3630]
+26 Nov 17:55    INFO  epoch 54 evaluating [time: 79.10s, valid_score: 0.056600]
+26 Nov 17:55    INFO  valid result: 
+ndcg@20 : 0.0566
+26 Nov 17:55    INFO  Saving current: /workspace/experiment_h/additional_seeds/seed_3/runs/repeat_add-5pct-SASRec-s3/recbole_ckpt/best.pth
+RESUME_SNAPSHOT epoch=54 next_epoch=55 cur_step=0
+RESUME_SNAPSHOT epoch=55 next_epoch=56 cur_step=0
+26 Nov 18:29    INFO  epoch 55 training [time: 2063.75s, train loss: 4531.5020]
+RESUME_SNAPSHOT epoch=56 next_epoch=57 cur_step=0
+26 Nov 19:03    INFO  epoch 56 training [time: 2022.49s, train loss: 4526.9792]
+RESUME_SNAPSHOT epoch=57 next_epoch=58 cur_step=0
+26 Nov 19:40    INFO  epoch 57 training [time: 2203.25s, train loss: 4525.6597]
+RESUME_SNAPSHOT epoch=58 next_epoch=59 cur_step=0
+26 Nov 20:17    INFO  epoch 58 training [time: 2244.01s, train loss: 4524.2647]
+26 Nov 20:51    INFO  epoch 59 training [time: 2036.81s, train loss: 4521.6265]
+26 Nov 20:52    INFO  epoch 59 evaluating [time: 72.10s, valid_score: 0.056500]
+26 Nov 20:52    INFO  valid result: 
+ndcg@20 : 0.0565
+RESUME_SNAPSHOT epoch=59 next_epoch=60 cur_step=1
+RESUME_SNAPSHOT epoch=60 next_epoch=61 cur_step=1
+26 Nov 21:25    INFO  epoch 60 training [time: 1956.38s, train loss: 4521.5388]
+RESUME_SNAPSHOT epoch=61 next_epoch=62 cur_step=1
+26 Nov 22:02    INFO  epoch 61 training [time: 2265.86s, train loss: 4518.0200]
+RESUME_SNAPSHOT epoch=62 next_epoch=63 cur_step=1
+26 Nov 22:36    INFO  epoch 62 training [time: 2018.98s, train loss: 4517.2319]
+RESUME_SNAPSHOT epoch=63 next_epoch=64 cur_step=1
+26 Nov 23:08    INFO  epoch 63 training [time: 1897.15s, train loss: 4513.6157]
+26 Nov 23:45    INFO  epoch 64 training [time: 2213.46s, train loss: 4512.6488]
+26 Nov 23:46    INFO  epoch 64 evaluating [time: 69.41s, valid_score: 0.056600]
+26 Nov 23:46    INFO  valid result: 
+ndcg@20 : 0.0566
+26 Nov 23:46    INFO  Saving current: /workspace/experiment_h/additional_seeds/seed_3/runs/repeat_add-5pct-SASRec-s3/recbole_ckpt/best.pth
+RESUME_SNAPSHOT epoch=64 next_epoch=65 cur_step=0
+RESUME_SNAPSHOT epoch=65 next_epoch=66 cur_step=0
+27 Nov 00:19    INFO  epoch 65 training [time: 2009.83s, train loss: 4510.0078]
+RESUME_SNAPSHOT epoch=66 next_epoch=67 cur_step=0
+27 Nov 00:53    INFO  epoch 66 training [time: 2001.87s, train loss: 4508.4361]
+RESUME_SNAPSHOT epoch=67 next_epoch=68 cur_step=0
+27 Nov 01:24    INFO  epoch 67 training [time: 1909.22s, train loss: 4507.4259]
+RESUME_SNAPSHOT epoch=68 next_epoch=69 cur_step=0
+27 Nov 01:56    INFO  epoch 68 training [time: 1890.37s, train loss: 4505.1941]
+27 Nov 02:28    INFO  epoch 69 training [time: 1942.88s, train loss: 4503.7567]
+27 Nov 02:30    INFO  epoch 69 evaluating [time: 75.63s, valid_score: 0.056700]
+27 Nov 02:30    INFO  valid result: 
+ndcg@20 : 0.0567
+27 Nov 02:30    INFO  Saving current: /workspace/experiment_h/additional_seeds/seed_3/runs/repeat_add-5pct-SASRec-s3/recbole_ckpt/best.pth
+RESUME_SNAPSHOT epoch=69 next_epoch=70 cur_step=0
+RESUME_SNAPSHOT epoch=70 next_epoch=71 cur_step=0
+27 Nov 03:00    INFO  epoch 70 training [time: 1847.35s, train loss: 4500.0935]
+RESUME_SNAPSHOT epoch=71 next_epoch=72 cur_step=0
+27 Nov 03:31    INFO  epoch 71 training [time: 1807.80s, train loss: 4500.3275]
+RESUME_SNAPSHOT epoch=72 next_epoch=73 cur_step=0
+27 Nov 04:02    INFO  epoch 72 training [time: 1905.93s, train loss: 4499.0055]
+RESUME_SNAPSHOT epoch=73 next_epoch=74 cur_step=0
+27 Nov 04:34    INFO  epoch 73 training [time: 1902.86s, train loss: 4496.9368]
+27 Nov 05:05    INFO  epoch 74 training [time: 1862.14s, train loss: 4494.9347]
+27 Nov 05:06    INFO  epoch 74 evaluating [time: 69.10s, valid_score: 0.056700]
+27 Nov 05:06    INFO  valid result: 
+ndcg@20 : 0.0567
+27 Nov 05:06    INFO  Saving current: /workspace/experiment_h/additional_seeds/seed_3/runs/repeat_add-5pct-SASRec-s3/recbole_ckpt/best.pth
+RESUME_SNAPSHOT epoch=74 next_epoch=75 cur_step=0
+RESUME_SNAPSHOT epoch=75 next_epoch=76 cur_step=0
+27 Nov 05:38    INFO  epoch 75 training [time: 1893.42s, train loss: 4493.8781]
+RESUME_SNAPSHOT epoch=76 next_epoch=77 cur_step=0
+27 Nov 06:09    INFO  epoch 76 training [time: 1845.26s, train loss: 4493.2173]
+RESUME_SNAPSHOT epoch=77 next_epoch=78 cur_step=0
+27 Nov 06:38    INFO  epoch 77 training [time: 1783.85s, train loss: 4492.6918]
+RESUME_SNAPSHOT epoch=78 next_epoch=79 cur_step=0
+27 Nov 07:08    INFO  epoch 78 training [time: 1768.74s, train loss: 4488.6179]
+27 Nov 07:37    INFO  epoch 79 training [time: 1750.89s, train loss: 4488.0675]
+27 Nov 07:38    INFO  epoch 79 evaluating [time: 72.80s, valid_score: 0.056500]
+27 Nov 07:38    INFO  valid result: 
+ndcg@20 : 0.0565
+RESUME_SNAPSHOT epoch=79 next_epoch=80 cur_step=1
+RESUME_SNAPSHOT epoch=80 next_epoch=81 cur_step=1
+27 Nov 08:07    INFO  epoch 80 training [time: 1721.37s, train loss: 4488.2593]
+RESUME_SNAPSHOT epoch=81 next_epoch=82 cur_step=1
+27 Nov 08:35    INFO  epoch 81 training [time: 1681.35s, train loss: 4485.4696]
+RESUME_SNAPSHOT epoch=82 next_epoch=83 cur_step=1
+27 Nov 09:04    INFO  epoch 82 training [time: 1748.81s, train loss: 4484.1855]
+RESUME_SNAPSHOT epoch=83 next_epoch=84 cur_step=1
+27 Nov 09:33    INFO  epoch 83 training [time: 1725.04s, train loss: 4481.9127]
+27 Nov 10:03    INFO  epoch 84 training [time: 1787.33s, train loss: 4482.1911]
+27 Nov 10:04    INFO  epoch 84 evaluating [time: 59.34s, valid_score: 0.056700]
+27 Nov 10:04    INFO  valid result: 
+ndcg@20 : 0.0567
+27 Nov 10:04    INFO  Saving current: /workspace/experiment_h/additional_seeds/seed_3/runs/repeat_add-5pct-SASRec-s3/recbole_ckpt/best.pth
+RESUME_SNAPSHOT epoch=84 next_epoch=85 cur_step=0
+RESUME_SNAPSHOT epoch=85 next_epoch=86 cur_step=0
+27 Nov 10:34    INFO  epoch 85 training [time: 1808.76s, train loss: 4481.7694]
+RESUME_SNAPSHOT epoch=86 next_epoch=87 cur_step=0
+27 Nov 11:04    INFO  epoch 86 training [time: 1847.51s, train loss: 4480.6524]
+RESUME_SNAPSHOT epoch=87 next_epoch=88 cur_step=0
+27 Nov 11:36    INFO  epoch 87 training [time: 1913.17s, train loss: 4478.6897]
+RESUME_SNAPSHOT epoch=88 next_epoch=89 cur_step=0
+27 Nov 12:07    INFO  epoch 88 training [time: 1833.95s, train loss: 4477.5190]
+27 Nov 12:37    INFO  epoch 89 training [time: 1794.17s, train loss: 4477.1655]
+27 Nov 12:38    INFO  epoch 89 evaluating [time: 66.14s, valid_score: 0.056700]
+27 Nov 12:38    INFO  valid result: 
+ndcg@20 : 0.0567
+27 Nov 12:38    INFO  Saving current: /workspace/experiment_h/additional_seeds/seed_3/runs/repeat_add-5pct-SASRec-s3/recbole_ckpt/best.pth
+RESUME_SNAPSHOT epoch=89 next_epoch=90 cur_step=0
+RESUME_SNAPSHOT epoch=90 next_epoch=91 cur_step=0
+27 Nov 13:09    INFO  epoch 90 training [time: 1841.54s, train loss: 4475.9489]
+RESUME_SNAPSHOT epoch=91 next_epoch=92 cur_step=0
+27 Nov 13:39    INFO  epoch 91 training [time: 1836.16s, train loss: 4475.5587]
+RESUME_SNAPSHOT epoch=92 next_epoch=93 cur_step=0
+27 Nov 14:11    INFO  epoch 92 training [time: 1929.62s, train loss: 4473.9107]
+RESUME_SNAPSHOT epoch=93 next_epoch=94 cur_step=0
+27 Nov 14:46    INFO  epoch 93 training [time: 2061.61s, train loss: 4471.0801]
+27 Nov 15:18    INFO  epoch 94 training [time: 1943.85s, train loss: 4471.0886]
+27 Nov 15:19    INFO  epoch 94 evaluating [time: 69.32s, valid_score: 0.056800]
+27 Nov 15:19    INFO  valid result: 
+ndcg@20 : 0.0568
+27 Nov 15:19    INFO  Saving current: /workspace/experiment_h/additional_seeds/seed_3/runs/repeat_add-5pct-SASRec-s3/recbole_ckpt/best.pth
+RESUME_SNAPSHOT epoch=94 next_epoch=95 cur_step=0
+RESUME_SNAPSHOT epoch=95 next_epoch=96 cur_step=0
+27 Nov 15:52    INFO  epoch 95 training [time: 1933.90s, train loss: 4469.5529]
+RESUME_SNAPSHOT epoch=96 next_epoch=97 cur_step=0
+27 Nov 16:23    INFO  epoch 96 training [time: 1905.78s, train loss: 4468.8593]
+RESUME_SNAPSHOT epoch=97 next_epoch=98 cur_step=0
+27 Nov 16:56    INFO  epoch 97 training [time: 1969.30s, train loss: 4467.4436]
+RESUME_SNAPSHOT epoch=98 next_epoch=99 cur_step=0
+27 Nov 17:28    INFO  epoch 98 training [time: 1936.67s, train loss: 4466.8746]
+27 Nov 17:58    INFO  epoch 99 training [time: 1757.76s, train loss: 4466.6386]
+27 Nov 17:59    INFO  epoch 99 evaluating [time: 65.18s, valid_score: 0.056900]
+27 Nov 17:59    INFO  valid result: 
+ndcg@20 : 0.0569
+27 Nov 17:59    INFO  Saving current: /workspace/experiment_h/additional_seeds/seed_3/runs/repeat_add-5pct-SASRec-s3/recbole_ckpt/best.pth
+RESUME_SNAPSHOT epoch=99 next_epoch=100 cur_step=0
+RESUME_SNAPSHOT epoch=100 next_epoch=101 cur_step=0
+27 Nov 18:29    INFO  epoch 100 training [time: 1802.96s, train loss: 4465.0435]
+RESUME_SNAPSHOT epoch=101 next_epoch=102 cur_step=0
+27 Nov 18:59    INFO  epoch 101 training [time: 1793.13s, train loss: 4463.8009]
+RESUME_SNAPSHOT epoch=102 next_epoch=103 cur_step=0
+27 Nov 19:30    INFO  epoch 102 training [time: 1874.15s, train loss: 4464.1315]
+RESUME_SNAPSHOT epoch=103 next_epoch=104 cur_step=0
+27 Nov 20:01    INFO  epoch 103 training [time: 1852.12s, train loss: 4463.0204]
+27 Nov 20:31    INFO  epoch 104 training [time: 1836.60s, train loss: 4462.0774]
+27 Nov 20:32    INFO  epoch 104 evaluating [time: 61.46s, valid_score: 0.056800]
+27 Nov 20:32    INFO  valid result: 
+ndcg@20 : 0.0568
+RESUME_SNAPSHOT epoch=104 next_epoch=105 cur_step=1
+RESUME_SNAPSHOT epoch=105 next_epoch=106 cur_step=1
+27 Nov 21:02    INFO  epoch 105 training [time: 1793.94s, train loss: 4460.9628]
+RESUME_SNAPSHOT epoch=106 next_epoch=107 cur_step=1
+27 Nov 21:32    INFO  epoch 106 training [time: 1792.07s, train loss: 4460.4969]
+RESUME_SNAPSHOT epoch=107 next_epoch=108 cur_step=1
+27 Nov 22:02    INFO  epoch 107 training [time: 1809.64s, train loss: 4459.5676]
+RESUME_SNAPSHOT epoch=108 next_epoch=109 cur_step=1
+27 Nov 22:34    INFO  epoch 108 training [time: 1867.94s, train loss: 4458.3324]
+27 Nov 23:04    INFO  epoch 109 training [time: 1838.07s, train loss: 4457.1044]
+27 Nov 23:05    INFO  epoch 109 evaluating [time: 58.20s, valid_score: 0.056800]
+27 Nov 23:05    INFO  valid result: 
+ndcg@20 : 0.0568
+RESUME_SNAPSHOT epoch=109 next_epoch=110 cur_step=2
+RESUME_SNAPSHOT epoch=110 next_epoch=111 cur_step=2
+27 Nov 23:36    INFO  epoch 110 training [time: 1854.62s, train loss: 4456.5097]
+RESUME_SNAPSHOT epoch=111 next_epoch=112 cur_step=2
+28 Nov 00:07    INFO  epoch 111 training [time: 1888.75s, train loss: 4455.2612]
+RESUME_SNAPSHOT epoch=112 next_epoch=113 cur_step=2
+28 Nov 00:37    INFO  epoch 112 training [time: 1793.35s, train loss: 4455.2861]
+RESUME_SNAPSHOT epoch=113 next_epoch=114 cur_step=2
+28 Nov 01:08    INFO  epoch 113 training [time: 1819.53s, train loss: 4455.5448]
+28 Nov 01:38    INFO  epoch 114 training [time: 1789.40s, train loss: 4453.4224]
+28 Nov 01:39    INFO  epoch 114 evaluating [time: 59.86s, valid_score: 0.057000]
+28 Nov 01:39    INFO  valid result: 
+ndcg@20 : 0.057
+28 Nov 01:39    INFO  Saving current: /workspace/experiment_h/additional_seeds/seed_3/runs/repeat_add-5pct-SASRec-s3/recbole_ckpt/best.pth
+RESUME_SNAPSHOT epoch=114 next_epoch=115 cur_step=0
+RESUME_SNAPSHOT epoch=115 next_epoch=116 cur_step=0
+28 Nov 02:08    INFO  epoch 115 training [time: 1791.59s, train loss: 4452.0538]
+RESUME_SNAPSHOT epoch=116 next_epoch=117 cur_step=0
+28 Nov 02:37    INFO  epoch 116 training [time: 1739.78s, train loss: 4452.1762]
+RESUME_SNAPSHOT epoch=117 next_epoch=118 cur_step=0
+28 Nov 03:06    INFO  epoch 117 training [time: 1735.27s, train loss: 4451.0925]
+RESUME_SNAPSHOT epoch=118 next_epoch=119 cur_step=0
+28 Nov 03:35    INFO  epoch 118 training [time: 1739.01s, train loss: 4449.1043]
+28 Nov 04:03    INFO  epoch 119 training [time: 1668.26s, train loss: 4450.1246]
+28 Nov 04:04    INFO  epoch 119 evaluating [time: 55.96s, valid_score: 0.057000]
+28 Nov 04:04    INFO  valid result: 
+ndcg@20 : 0.057
+28 Nov 04:04    INFO  Saving current: /workspace/experiment_h/additional_seeds/seed_3/runs/repeat_add-5pct-SASRec-s3/recbole_ckpt/best.pth
+RESUME_SNAPSHOT epoch=119 next_epoch=120 cur_step=0
+RESUME_SNAPSHOT epoch=120 next_epoch=121 cur_step=0
+28 Nov 04:32    INFO  epoch 120 training [time: 1687.35s, train loss: 4448.9100]
+RESUME_SNAPSHOT epoch=121 next_epoch=122 cur_step=0
+28 Nov 05:02    INFO  epoch 121 training [time: 1764.69s, train loss: 4448.3921]
+RESUME_SNAPSHOT epoch=122 next_epoch=123 cur_step=0
+28 Nov 05:31    INFO  epoch 122 training [time: 1752.90s, train loss: 4447.9923]
+RESUME_SNAPSHOT epoch=123 next_epoch=124 cur_step=0
+28 Nov 05:59    INFO  epoch 123 training [time: 1718.02s, train loss: 4447.8998]
+28 Nov 06:27    INFO  epoch 124 training [time: 1672.67s, train loss: 4444.7374]
+28 Nov 06:28    INFO  epoch 124 evaluating [time: 56.37s, valid_score: 0.056800]
+28 Nov 06:28    INFO  valid result: 
+ndcg@20 : 0.0568
+RESUME_SNAPSHOT epoch=124 next_epoch=125 cur_step=1
+RESUME_SNAPSHOT epoch=125 next_epoch=126 cur_step=1
+28 Nov 06:56    INFO  epoch 125 training [time: 1662.58s, train loss: 4445.0186]
+RESUME_SNAPSHOT epoch=126 next_epoch=127 cur_step=1
+28 Nov 07:23    INFO  epoch 126 training [time: 1625.48s, train loss: 4444.7387]
+RESUME_SNAPSHOT epoch=127 next_epoch=128 cur_step=1
+28 Nov 07:51    INFO  epoch 127 training [time: 1650.29s, train loss: 4444.0745]
+RESUME_SNAPSHOT epoch=128 next_epoch=129 cur_step=1
+28 Nov 08:18    INFO  epoch 128 training [time: 1658.41s, train loss: 4443.1249]
+28 Nov 08:47    INFO  epoch 129 training [time: 1714.11s, train loss: 4443.1860]
+28 Nov 08:48    INFO  epoch 129 evaluating [time: 61.99s, valid_score: 0.056900]
+28 Nov 08:48    INFO  valid result: 
+ndcg@20 : 0.0569
+RESUME_SNAPSHOT epoch=129 next_epoch=130 cur_step=2
+RESUME_SNAPSHOT epoch=130 next_epoch=131 cur_step=2
+28 Nov 09:16    INFO  epoch 130 training [time: 1719.61s, train loss: 4441.6791]
+RESUME_SNAPSHOT epoch=131 next_epoch=132 cur_step=2
+28 Nov 09:45    INFO  epoch 131 training [time: 1720.93s, train loss: 4442.1817]
+RESUME_SNAPSHOT epoch=132 next_epoch=133 cur_step=2
+28 Nov 10:16    INFO  epoch 132 training [time: 1879.22s, train loss: 4441.0454]
+RESUME_SNAPSHOT epoch=133 next_epoch=134 cur_step=2
+28 Nov 10:47    INFO  epoch 133 training [time: 1862.58s, train loss: 4441.2236]
+28 Nov 11:18    INFO  epoch 134 training [time: 1819.88s, train loss: 4438.8531]
+28 Nov 11:19    INFO  epoch 134 evaluating [time: 70.44s, valid_score: 0.056900]
+28 Nov 11:19    INFO  valid result: 
+ndcg@20 : 0.0569
+RESUME_SNAPSHOT epoch=134 next_epoch=135 cur_step=3
+RESUME_SNAPSHOT epoch=135 next_epoch=136 cur_step=3
+28 Nov 11:50    INFO  epoch 135 training [time: 1840.06s, train loss: 4438.8092]
+RESUME_SNAPSHOT epoch=136 next_epoch=137 cur_step=3
+28 Nov 12:20    INFO  epoch 136 training [time: 1819.44s, train loss: 4436.6805]
+RESUME_SNAPSHOT epoch=137 next_epoch=138 cur_step=3
+28 Nov 12:49    INFO  epoch 137 training [time: 1748.84s, train loss: 4438.7065]
+RESUME_SNAPSHOT epoch=138 next_epoch=139 cur_step=3
+28 Nov 13:19    INFO  epoch 138 training [time: 1763.57s, train loss: 4436.3822]
+28 Nov 13:49    INFO  epoch 139 training [time: 1828.37s, train loss: 4435.3620]
+28 Nov 13:50    INFO  epoch 139 evaluating [time: 59.89s, valid_score: 0.057100]
+28 Nov 13:50    INFO  valid result: 
+ndcg@20 : 0.0571
+28 Nov 13:50    INFO  Saving current: /workspace/experiment_h/additional_seeds/seed_3/runs/repeat_add-5pct-SASRec-s3/recbole_ckpt/best.pth
+RESUME_SNAPSHOT epoch=139 next_epoch=140 cur_step=0
+RESUME_SNAPSHOT epoch=140 next_epoch=141 cur_step=0
+28 Nov 14:23    INFO  epoch 140 training [time: 1987.22s, train loss: 4436.0311]
+RESUME_SNAPSHOT epoch=141 next_epoch=142 cur_step=0
+28 Nov 14:55    INFO  epoch 141 training [time: 1899.13s, train loss: 4435.4230]
+RESUME_SNAPSHOT epoch=142 next_epoch=143 cur_step=0
+28 Nov 15:25    INFO  epoch 142 training [time: 1832.84s, train loss: 4435.2383]
+RESUME_SNAPSHOT epoch=143 next_epoch=144 cur_step=0
+28 Nov 15:56    INFO  epoch 143 training [time: 1864.97s, train loss: 4435.1860]
+28 Nov 16:27    INFO  epoch 144 training [time: 1824.52s, train loss: 4434.6796]
+28 Nov 16:28    INFO  epoch 144 evaluating [time: 64.36s, valid_score: 0.057200]
+28 Nov 16:28    INFO  valid result: 
+ndcg@20 : 0.0572
+28 Nov 16:28    INFO  Saving current: /workspace/experiment_h/additional_seeds/seed_3/runs/repeat_add-5pct-SASRec-s3/recbole_ckpt/best.pth
+RESUME_SNAPSHOT epoch=144 next_epoch=145 cur_step=0
+RESUME_SNAPSHOT epoch=145 next_epoch=146 cur_step=0
+28 Nov 16:59    INFO  epoch 145 training [time: 1857.56s, train loss: 4433.6714]
+RESUME_SNAPSHOT epoch=146 next_epoch=147 cur_step=0
+28 Nov 17:29    INFO  epoch 146 training [time: 1828.32s, train loss: 4432.4619]
+RESUME_SNAPSHOT epoch=147 next_epoch=148 cur_step=0
+28 Nov 17:58    INFO  epoch 147 training [time: 1735.18s, train loss: 4432.0213]
+RESUME_SNAPSHOT epoch=148 next_epoch=149 cur_step=0
+28 Nov 18:29    INFO  epoch 148 training [time: 1841.09s, train loss: 4430.9069]
+28 Nov 18:59    INFO  epoch 149 training [time: 1786.93s, train loss: 4431.8720]
+28 Nov 19:00    INFO  epoch 149 evaluating [time: 59.57s, valid_score: 0.057000]
+28 Nov 19:00    INFO  valid result: 
+ndcg@20 : 0.057
+RESUME_SNAPSHOT epoch=149 next_epoch=150 cur_step=1
+RESUME_SNAPSHOT epoch=150 next_epoch=151 cur_step=1
+28 Nov 19:31    INFO  epoch 150 training [time: 1882.56s, train loss: 4428.6516]
+RESUME_SNAPSHOT epoch=151 next_epoch=152 cur_step=1
+28 Nov 20:00    INFO  epoch 151 training [time: 1705.85s, train loss: 4430.6767]
+RESUME_SNAPSHOT epoch=152 next_epoch=153 cur_step=1
+28 Nov 20:29    INFO  epoch 152 training [time: 1741.40s, train loss: 4428.9195]
+RESUME_SNAPSHOT epoch=153 next_epoch=154 cur_step=1
+28 Nov 20:57    INFO  epoch 153 training [time: 1729.09s, train loss: 4429.2618]
+28 Nov 21:26    INFO  epoch 154 training [time: 1717.59s, train loss: 4428.5522]
+28 Nov 21:27    INFO  epoch 154 evaluating [time: 61.88s, valid_score: 0.057000]
+28 Nov 21:27    INFO  valid result: 
+ndcg@20 : 0.057
+RESUME_SNAPSHOT epoch=154 next_epoch=155 cur_step=2
+RESUME_SNAPSHOT epoch=155 next_epoch=156 cur_step=2
+28 Nov 21:56    INFO  epoch 155 training [time: 1722.54s, train loss: 4427.4342]
+RESUME_SNAPSHOT epoch=156 next_epoch=157 cur_step=2
+28 Nov 22:26    INFO  epoch 156 training [time: 1814.23s, train loss: 4427.2579]
+RESUME_SNAPSHOT epoch=157 next_epoch=158 cur_step=2
+28 Nov 22:56    INFO  epoch 157 training [time: 1795.18s, train loss: 4426.3975]
+RESUME_SNAPSHOT epoch=158 next_epoch=159 cur_step=2
+28 Nov 23:26    INFO  epoch 158 training [time: 1778.44s, train loss: 4426.4686]
+28 Nov 23:56    INFO  epoch 159 training [time: 1853.21s, train loss: 4424.9696]
+28 Nov 23:58    INFO  epoch 159 evaluating [time: 70.37s, valid_score: 0.057200]
+28 Nov 23:58    INFO  valid result: 
+ndcg@20 : 0.0572
+28 Nov 23:58    INFO  Saving current: /workspace/experiment_h/additional_seeds/seed_3/runs/repeat_add-5pct-SASRec-s3/recbole_ckpt/best.pth
+RESUME_SNAPSHOT epoch=159 next_epoch=160 cur_step=0
+RESUME_SNAPSHOT epoch=160 next_epoch=161 cur_step=0
+29 Nov 00:29    INFO  epoch 160 training [time: 1875.96s, train loss: 4424.4466]
+RESUME_SNAPSHOT epoch=161 next_epoch=162 cur_step=0
+29 Nov 01:00    INFO  epoch 161 training [time: 1847.98s, train loss: 4424.0772]
+RESUME_SNAPSHOT epoch=162 next_epoch=163 cur_step=0
+29 Nov 01:29    INFO  epoch 162 training [time: 1750.86s, train loss: 4424.7077]
+RESUME_SNAPSHOT epoch=163 next_epoch=164 cur_step=0
+29 Nov 01:59    INFO  epoch 163 training [time: 1792.97s, train loss: 4422.6399]
+29 Nov 02:29    INFO  epoch 164 training [time: 1836.73s, train loss: 4424.5344]
+29 Nov 02:30    INFO  epoch 164 evaluating [time: 63.96s, valid_score: 0.056900]
+29 Nov 02:30    INFO  valid result: 
+ndcg@20 : 0.0569
+RESUME_SNAPSHOT epoch=164 next_epoch=165 cur_step=1
+RESUME_SNAPSHOT epoch=165 next_epoch=166 cur_step=1
+29 Nov 03:00    INFO  epoch 165 training [time: 1763.85s, train loss: 4422.6595]
+RESUME_SNAPSHOT epoch=166 next_epoch=167 cur_step=1
+29 Nov 03:29    INFO  epoch 166 training [time: 1735.33s, train loss: 4422.4074]
+RESUME_SNAPSHOT epoch=167 next_epoch=168 cur_step=1
+29 Nov 04:04    INFO  epoch 167 training [time: 2096.29s, train loss: 4420.4915]
+RESUME_SNAPSHOT epoch=168 next_epoch=169 cur_step=1
+29 Nov 04:34    INFO  epoch 168 training [time: 1837.20s, train loss: 4422.0178]
+29 Nov 05:04    INFO  epoch 169 training [time: 1778.99s, train loss: 4421.5103]
+29 Nov 05:05    INFO  epoch 169 evaluating [time: 62.45s, valid_score: 0.057100]
+29 Nov 05:05    INFO  valid result: 
+ndcg@20 : 0.0571
+RESUME_SNAPSHOT epoch=169 next_epoch=170 cur_step=2
+RESUME_SNAPSHOT epoch=170 next_epoch=171 cur_step=2
+29 Nov 05:35    INFO  epoch 170 training [time: 1796.25s, train loss: 4421.2109]
+RESUME_SNAPSHOT epoch=171 next_epoch=172 cur_step=2
+29 Nov 06:04    INFO  epoch 171 training [time: 1762.51s, train loss: 4420.6461]
+RESUME_SNAPSHOT epoch=172 next_epoch=173 cur_step=2
+29 Nov 06:35    INFO  epoch 172 training [time: 1815.13s, train loss: 4419.5259]
+RESUME_SNAPSHOT epoch=173 next_epoch=174 cur_step=2
+29 Nov 07:04    INFO  epoch 173 training [time: 1752.41s, train loss: 4419.1408]
+29 Nov 07:33    INFO  epoch 174 training [time: 1765.00s, train loss: 4419.1231]
+29 Nov 07:34    INFO  epoch 174 evaluating [time: 70.40s, valid_score: 0.056900]
+29 Nov 07:34    INFO  valid result: 
+ndcg@20 : 0.0569
+RESUME_SNAPSHOT epoch=174 next_epoch=175 cur_step=3
+RESUME_SNAPSHOT epoch=175 next_epoch=176 cur_step=3
+29 Nov 08:04    INFO  epoch 175 training [time: 1767.39s, train loss: 4418.1732]
+RESUME_SNAPSHOT epoch=176 next_epoch=177 cur_step=3
+29 Nov 08:32    INFO  epoch 176 training [time: 1689.90s, train loss: 4417.9237]
+RESUME_SNAPSHOT epoch=177 next_epoch=178 cur_step=3
+29 Nov 09:00    INFO  epoch 177 training [time: 1705.50s, train loss: 4418.2626]
+RESUME_SNAPSHOT epoch=178 next_epoch=179 cur_step=3
+29 Nov 09:30    INFO  epoch 178 training [time: 1760.34s, train loss: 4417.4457]
+29 Nov 09:59    INFO  epoch 179 training [time: 1754.58s, train loss: 4416.9987]
+29 Nov 10:00    INFO  epoch 179 evaluating [time: 61.17s, valid_score: 0.056700]
+29 Nov 10:00    INFO  valid result: 
+ndcg@20 : 0.0567
+RESUME_SNAPSHOT epoch=179 next_epoch=180 cur_step=4
+RESUME_SNAPSHOT epoch=180 next_epoch=181 cur_step=4
+29 Nov 10:29    INFO  epoch 180 training [time: 1726.58s, train loss: 4416.4070]
+RESUME_SNAPSHOT epoch=181 next_epoch=182 cur_step=4
+29 Nov 10:59    INFO  epoch 181 training [time: 1800.21s, train loss: 4415.1302]
+RESUME_SNAPSHOT epoch=182 next_epoch=183 cur_step=4
+29 Nov 11:30    INFO  epoch 182 training [time: 1864.90s, train loss: 4415.5887]
+RESUME_SNAPSHOT epoch=183 next_epoch=184 cur_step=4
+29 Nov 11:59    INFO  epoch 183 training [time: 1769.92s, train loss: 4415.5048]
+29 Nov 12:29    INFO  epoch 184 training [time: 1766.54s, train loss: 4415.2610]
+29 Nov 12:30    INFO  epoch 184 evaluating [time: 64.95s, valid_score: 0.056800]
+29 Nov 12:30    INFO  valid result: 
+ndcg@20 : 0.0568
+RESUME_SNAPSHOT epoch=184 next_epoch=185 cur_step=5
+29 Nov 12:30    INFO  Finished training, best eval result in epoch 159
+restored the best validation epoch (159) from best.pth
+top-50 lists for 123876 users -> /workspace/experiment_h/additional_seeds/seed_3/runs/repeat_add-5pct-SASRec-s3/topk.csv
+best validation NDCG@20: 0.0572
+
+NOTE: the training file contains 65251 duplicate (user, item) pairs. That is expected for the repeat_add control, where duplication is the intervention, but it means those interactions are effectively upweighted rather than new.

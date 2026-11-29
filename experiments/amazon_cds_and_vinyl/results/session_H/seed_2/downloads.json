@@ -1,0 +1,5 @@
+{
+  "final_weights": "/workspace/downloads/session_H/seed_2/SASRec-best-final.pth",
+  "topk_gzip": "/workspace/downloads/session_H/seed_2/SASRec-topk.csv.gz",
+  "topk_csv_sha256": "69429393aa061e206345ba174560c1cc1ce3569a6cdb316528972296695edd0d"
+}
