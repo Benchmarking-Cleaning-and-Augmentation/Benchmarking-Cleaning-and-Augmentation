@@ -1,0 +1,8 @@
+{
+  "recorded_active_seconds_lower_bound": 236751.77814538198,
+  "wall_seconds_including_interruptions": 888082.737948,
+  "hsd_reuse_seconds": 9.856587032000007,
+  "evaluation_stage_seconds": 30.008883603999493,
+  "hsd_original_fit_seconds": null,
+  "limitation": "Some interrupted partial-epoch/preprocessing time was not fully recorded; recorded active seconds is a lower bound, not exact total CPU time."
+}

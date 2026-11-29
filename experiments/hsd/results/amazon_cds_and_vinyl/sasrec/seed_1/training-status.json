@@ -1,0 +1,36 @@
+{
+  "dataset": "amazon_cds_and_vinyl",
+  "backbone": "SASRec",
+  "seed": 1,
+  "hsd_generation_seed": 1,
+  "backbone_training_seed": 1,
+  "status": "completed",
+  "training_success": true,
+  "recommendation_export_success": true,
+  "final_evaluation_success": true,
+  "verification": "passed_local",
+  "verified_utc": "2026-11-29T18:20:45.845102+00:00",
+  "best_epoch_zero_based": 67,
+  "best_valid_score": 0.0535,
+  "completed_epochs": 79,
+  "run_dir": "/workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s1",
+  "actual_device": "cpu",
+  "topk": 50,
+  "ks": [
+    10,
+    20,
+    50
+  ],
+  "n_users_ranked": 123876,
+  "timing": {
+    "recorded_active_seconds_lower_bound": 236751.77814538198,
+    "wall_seconds_including_interruptions": 888082.737948,
+    "hsd_reuse_seconds": 9.856587032000007,
+    "evaluation_stage_seconds": 30.008883603999493,
+    "hsd_original_fit_seconds": null,
+    "limitation": "Some interrupted partial-epoch/preprocessing time was not fully recorded; recorded active seconds is a lower bound, not exact total CPU time."
+  },
+  "release_status": "uploaded_and_redownload_verified",
+  "initial_resume_rng_limitation": "The first resume used an epoch-23 checkpoint without RNG state and reinitialized seed 1. Subsequent resumes restore RNG and data-loader generators. The run is not guaranteed bit-identical to an uninterrupted original seed-1 run.",
+  "release_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/hsd-amazon_cds_and_vinyl-sasrec-s1"
+}

@@ -1,0 +1,15 @@
+[
+  {
+    "backbone": "SASRec",
+    "checkpoint": "SASRec-resumed-best.pth",
+    "bytes": 69925543,
+    "sha256": "9d4586c6f44bfcb4ca6c0929894673fc0cea6a502d26eaa4f6189cfd9eed5990",
+    "local_path": "/workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s1/recbole_ckpt/SASRec-resumed-best.pth",
+    "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-sasrec-s1/SASRec-resumed-best.pth",
+    "role": "recommendation_backbone_used_for_top50",
+    "seed": 1,
+    "best_epoch_zero_based": 67,
+    "release_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/hsd-amazon_cds_and_vinyl-sasrec-s1",
+    "remote_verification": "redownload_sha256_matched"
+  }
+]

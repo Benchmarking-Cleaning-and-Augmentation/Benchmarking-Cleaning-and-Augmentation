@@ -1,0 +1,27 @@
+{
+  "verified_utc": "2026-11-27T00:19:25.527563+00:00",
+  "status": "passed",
+  "original_data_and_entrypoints_unchanged": true,
+  "prepared_edit_byte_identical": true,
+  "n_train_before": 1305012,
+  "n_train_after": 1239761,
+  "n_deleted": 65251,
+  "topk_users": 123876,
+  "topk_rows": 6193800,
+  "topk_each_user": 50,
+  "ks": [
+    10,
+    20,
+    50
+  ],
+  "best_epoch_zero_based": 67,
+  "best_epoch_one_based": 68,
+  "completed_epochs": 79,
+  "results_sha256": "4885ccd7c762f28061c36dfdb1886b832561b14ecc6d9d97d43c217fa4a505f9",
+  "recorded_active_seconds_lower_bound": 236751.77814538198,
+  "wall_seconds_including_interruptions": 888082.737948,
+  "hsd_reuse_seconds": 9.856587032000007,
+  "evaluation_stage_seconds": 30.008883603999493,
+  "timing_limitation": "Some interrupted partial-epoch/preprocessing time was not fully recorded; recorded active seconds is a lower bound, not exact total CPU time.",
+  "reproducibility_limitation": "The first resume used an epoch-23 checkpoint without RNG state and reinitialized seed 1. Subsequent resumes restore RNG and data-loader generators. The run is not guaranteed bit-identical to an uninterrupted original seed-1 run."
+}

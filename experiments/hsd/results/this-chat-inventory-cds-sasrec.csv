@@ -1,0 +1,28 @@
+dataset,backbone,seed,user_reported_status,verified_in_this_chat,note
+ml1m,bpr,1,completed,unverified,No local result CSV/manifest/log/checkpoint for this condition in this chat.
+ml1m,bpr,2,completed,unverified,No local result CSV/manifest/log/checkpoint for this condition in this chat.
+ml1m,bpr,3,completed,unverified,No local result CSV/manifest/log/checkpoint for this condition in this chat.
+ml1m,lightgcn,1,completed,unverified,No local result CSV/manifest/log/checkpoint for this condition in this chat.
+ml1m,lightgcn,2,completed,unverified,No local result CSV/manifest/log/checkpoint for this condition in this chat.
+ml1m,lightgcn,3,completed,unverified,No local result CSV/manifest/log/checkpoint for this condition in this chat.
+ml1m,sasrec,1,completed,unverified,No local result CSV/manifest/log/checkpoint for this condition in this chat.
+ml1m,sasrec,2,completed,unverified,No local result CSV/manifest/log/checkpoint for this condition in this chat.
+ml1m,sasrec,3,in_progress,unverified,No local result CSV/manifest/log/checkpoint for this condition in this chat.
+amazon_video_games,bpr,1,completed,unverified,No local result CSV/manifest/log/checkpoint for this condition in this chat.
+amazon_video_games,bpr,2,completed,unverified,No local result CSV/manifest/log/checkpoint for this condition in this chat.
+amazon_video_games,bpr,3,completed,unverified,No local result CSV/manifest/log/checkpoint for this condition in this chat.
+amazon_video_games,lightgcn,1,completed,unverified,No local result CSV/manifest/log/checkpoint for this condition in this chat.
+amazon_video_games,lightgcn,2,completed,unverified,No local result CSV/manifest/log/checkpoint for this condition in this chat.
+amazon_video_games,lightgcn,3,completed,unverified,No local result CSV/manifest/log/checkpoint for this condition in this chat.
+amazon_video_games,sasrec,1,completed,unverified,No local result CSV/manifest/log/checkpoint for this condition in this chat.
+amazon_video_games,sasrec,2,completed,unverified,No local result CSV/manifest/log/checkpoint for this condition in this chat.
+amazon_video_games,sasrec,3,completed,unverified,No local result CSV/manifest/log/checkpoint for this condition in this chat.
+amazon_cds_and_vinyl,bpr,1,completed,unverified,No local result CSV/manifest/log/checkpoint for this condition in this chat.
+amazon_cds_and_vinyl,bpr,2,completed,unverified,No local result CSV/manifest/log/checkpoint for this condition in this chat.
+amazon_cds_and_vinyl,bpr,3,completed,unverified,No local result CSV/manifest/log/checkpoint for this condition in this chat.
+amazon_cds_and_vinyl,lightgcn,1,completed,unverified,No local result CSV/manifest/log/checkpoint for this condition in this chat.
+amazon_cds_and_vinyl,lightgcn,2,completed,unverified,No local result CSV/manifest/log/checkpoint for this condition in this chat.
+amazon_cds_and_vinyl,lightgcn,3,in_progress,unverified,No local result CSV/manifest/log/checkpoint for this condition in this chat.
+amazon_cds_and_vinyl,sasrec,1,completed,completed,Local evidence takes precedence; user-wide progress is not substituted for missing files.
+amazon_cds_and_vinyl,sasrec,2,completed,hsd_training,Local evidence takes precedence; user-wide progress is not substituted for missing files.
+amazon_cds_and_vinyl,sasrec,3,in_progress,queued,Local evidence takes precedence; user-wide progress is not substituted for missing files.

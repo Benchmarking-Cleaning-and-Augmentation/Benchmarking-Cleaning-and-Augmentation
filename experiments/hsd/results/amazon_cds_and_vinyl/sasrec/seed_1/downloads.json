@@ -1,0 +1,63 @@
+{
+  "release_tag": "hsd-amazon_cds_and_vinyl-sasrec-s1",
+  "release_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/hsd-amazon_cds_and_vinyl-sasrec-s1",
+  "assets": [
+    {
+      "name": "SASRec-resumed-best.pth",
+      "asset_id": 809396878,
+      "bytes": 69925543,
+      "sha256": "9d4586c6f44bfcb4ca6c0929894673fc0cea6a502d26eaa4f6189cfd9eed5990",
+      "redownloaded_sha256": "9d4586c6f44bfcb4ca6c0929894673fc0cea6a502d26eaa4f6189cfd9eed5990",
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-sasrec-s1/SASRec-resumed-best.pth",
+      "status": "verified",
+      "existed_before_this_run": false,
+      "verified_utc": "2026-11-29T18:23:56.370605+00:00"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "asset_id": 809397334,
+      "bytes": 353,
+      "sha256": "fdeaddfc4c2807437b0c90a6193ff83563fef487f64275a6d9fffe8d86b8a569",
+      "redownloaded_sha256": "fdeaddfc4c2807437b0c90a6193ff83563fef487f64275a6d9fffe8d86b8a569",
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-sasrec-s1/SHA256SUMS.txt",
+      "status": "verified",
+      "existed_before_this_run": false,
+      "verified_utc": "2026-11-29T18:23:59.661789+00:00"
+    },
+    {
+      "name": "reproduction-config-and-code.zip",
+      "asset_id": 809397445,
+      "bytes": 60789,
+      "sha256": "4c078c3cbd938ab954735a021f34f71777cdc387f51ccaf597924605b1d28a06",
+      "redownloaded_sha256": "4c078c3cbd938ab954735a021f34f71777cdc387f51ccaf597924605b1d28a06",
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-sasrec-s1/reproduction-config-and-code.zip",
+      "status": "verified",
+      "existed_before_this_run": false,
+      "verified_utc": "2026-11-29T18:24:02.936801+00:00"
+    },
+    {
+      "name": "topk.csv.gz",
+      "asset_id": 809397560,
+      "bytes": 51502699,
+      "sha256": "a995f6c839f4bfb445f1f61112870cd5fae44184c43c15115cbcf068e752ce6c",
+      "redownloaded_sha256": "a995f6c839f4bfb445f1f61112870cd5fae44184c43c15115cbcf068e752ce6c",
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-sasrec-s1/topk.csv.gz",
+      "status": "verified",
+      "existed_before_this_run": false,
+      "verified_utc": "2026-11-29T18:24:11.787121+00:00",
+      "uncompressed_sha256": "b7920bc77b93730abc211cfe8aa0560ff954a83a36a3878e152ea02347ff4caa"
+    },
+    {
+      "name": "train_edited.csv.gz",
+      "asset_id": 809397992,
+      "bytes": 17497042,
+      "sha256": "325de3468237ce077700ba074d2c81b93593ae0a8f339251462abe8ee189682b",
+      "redownloaded_sha256": "325de3468237ce077700ba074d2c81b93593ae0a8f339251462abe8ee189682b",
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-sasrec-s1/train_edited.csv.gz",
+      "status": "verified",
+      "existed_before_this_run": false,
+      "verified_utc": "2026-11-29T18:24:19.543202+00:00",
+      "uncompressed_sha256": "c75013c5858f2c9e9bba8d0259b4d20b734352a51442ed85dd1847e09cd0eb3f"
+    }
+  ]
+}

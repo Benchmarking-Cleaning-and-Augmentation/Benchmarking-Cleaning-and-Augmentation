@@ -1,0 +1,18 @@
+{
+  "dataset": "amazon_cds_and_vinyl",
+  "backbone": "SASRec",
+  "seed": 3,
+  "hsd_generation_seed": 3,
+  "backbone_training_seed": 3,
+  "status": "queued",
+  "training_success": false,
+  "recommendation_export_success": false,
+  "final_evaluation_success": false,
+  "checked_utc": "2026-11-29T18:20:45.879245+00:00",
+  "active_stage": null,
+  "processes": [],
+  "expected_budget_frac": 0.05,
+  "actual_deletions": null,
+  "final_metrics_available": false,
+  "notes": "Do not infer completion from the user-reported overall inventory. Local CSV/manifest/log evidence is required."
+}
