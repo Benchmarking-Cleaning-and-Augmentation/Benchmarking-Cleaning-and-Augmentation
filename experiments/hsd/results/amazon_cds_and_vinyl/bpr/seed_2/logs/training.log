@@ -1,0 +1,555 @@
+RecBole 1.2.1 shims applied -> numpy 2.3.5: restored 21 removed alias(es) | scipy 1.17.0: restored dok_matrix._update
+pandas 2.2.3: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+command line args [--data /workspace/cds_experiment/original/amazon_cds_and_vinyl --run /workspace/cds_experiment/runs/cds_hsd_bpr_s2 --config config/bpr.yaml --backbone BPR --seed 2 --device cpu --topk 50 --eval_batch_size 22878976] will not be used in RecBole
+/workspace/cds_experiment/.venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:648: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=0, inplace=True)
+/workspace/cds_experiment/.venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:650: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=feat[field].mean(), inplace=True)
+17 Nov 13:56    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'uniform', 'sample_num': 1, 'alpha': 1.0, 'dynamic': False, 'candidate_num': 0}]
+17 Nov 13:56    INFO  [Evaluation]: eval_batch_size = [22878976] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+/workspace/cds_experiment/.venv/lib/python3.12/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler(enabled=self.enable_scaler)
+17 Nov 13:57    INFO  epoch 0 training [time: 48.22s, train loss: 416.2023]
+17 Nov 13:58    INFO  epoch 0 evaluating [time: 88.41s, valid_score: 0.005300]
+17 Nov 13:58    INFO  valid result: 
+ndcg@20 : 0.0053
+17 Nov 13:58    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 13:59    INFO  epoch 1 training [time: 39.27s, train loss: 348.2903]
+17 Nov 14:00    INFO  epoch 1 evaluating [time: 72.22s, valid_score: 0.010500]
+17 Nov 14:00    INFO  valid result: 
+ndcg@20 : 0.0105
+17 Nov 14:00    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 14:01    INFO  epoch 2 training [time: 32.34s, train loss: 260.4886]
+17 Nov 14:02    INFO  epoch 2 evaluating [time: 71.61s, valid_score: 0.012700]
+17 Nov 14:02    INFO  valid result: 
+ndcg@20 : 0.0127
+17 Nov 14:02    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 14:02    INFO  epoch 3 training [time: 33.18s, train loss: 202.8691]
+17 Nov 14:04    INFO  epoch 3 evaluating [time: 77.30s, valid_score: 0.014000]
+17 Nov 14:04    INFO  valid result: 
+ndcg@20 : 0.014
+17 Nov 14:04    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 14:04    INFO  epoch 4 training [time: 39.13s, train loss: 163.9037]
+17 Nov 14:06    INFO  epoch 4 evaluating [time: 73.34s, valid_score: 0.014900]
+17 Nov 14:06    INFO  valid result: 
+ndcg@20 : 0.0149
+17 Nov 14:06    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 14:06    INFO  epoch 5 training [time: 44.68s, train loss: 135.8785]
+17 Nov 14:08    INFO  epoch 5 evaluating [time: 89.20s, valid_score: 0.015900]
+17 Nov 14:08    INFO  valid result: 
+ndcg@20 : 0.0159
+17 Nov 14:08    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 14:09    INFO  epoch 6 training [time: 42.99s, train loss: 114.5129]
+17 Nov 14:10    INFO  epoch 6 evaluating [time: 87.82s, valid_score: 0.016600]
+17 Nov 14:10    INFO  valid result: 
+ndcg@20 : 0.0166
+17 Nov 14:10    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 14:11    INFO  epoch 7 training [time: 43.55s, train loss: 97.6759]
+17 Nov 14:12    INFO  epoch 7 evaluating [time: 88.62s, valid_score: 0.017400]
+17 Nov 14:12    INFO  valid result: 
+ndcg@20 : 0.0174
+17 Nov 14:12    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 14:13    INFO  epoch 8 training [time: 46.37s, train loss: 84.6194]
+17 Nov 14:14    INFO  epoch 8 evaluating [time: 86.39s, valid_score: 0.018300]
+17 Nov 14:14    INFO  valid result: 
+ndcg@20 : 0.0183
+17 Nov 14:14    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 14:15    INFO  epoch 9 training [time: 40.29s, train loss: 73.2846]
+17 Nov 14:17    INFO  epoch 9 evaluating [time: 88.76s, valid_score: 0.019000]
+17 Nov 14:17    INFO  valid result: 
+ndcg@20 : 0.019
+17 Nov 14:17    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 14:17    INFO  epoch 10 training [time: 41.29s, train loss: 64.3097]
+17 Nov 14:19    INFO  epoch 10 evaluating [time: 86.64s, valid_score: 0.019600]
+17 Nov 14:19    INFO  valid result: 
+ndcg@20 : 0.0196
+17 Nov 14:19    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 14:20    INFO  epoch 11 training [time: 63.24s, train loss: 56.4425]
+17 Nov 14:21    INFO  epoch 11 evaluating [time: 96.05s, valid_score: 0.020100]
+17 Nov 14:21    INFO  valid result: 
+ndcg@20 : 0.0201
+17 Nov 14:21    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 14:22    INFO  epoch 12 training [time: 41.65s, train loss: 49.9739]
+17 Nov 14:24    INFO  epoch 12 evaluating [time: 101.41s, valid_score: 0.020500]
+17 Nov 14:24    INFO  valid result: 
+ndcg@20 : 0.0205
+17 Nov 14:24    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 14:25    INFO  epoch 13 training [time: 43.34s, train loss: 44.4988]
+17 Nov 14:26    INFO  epoch 13 evaluating [time: 91.63s, valid_score: 0.021000]
+17 Nov 14:26    INFO  valid result: 
+ndcg@20 : 0.021
+17 Nov 14:26    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 14:27    INFO  epoch 14 training [time: 47.44s, train loss: 39.8776]
+17 Nov 14:28    INFO  epoch 14 evaluating [time: 92.55s, valid_score: 0.021400]
+17 Nov 14:28    INFO  valid result: 
+ndcg@20 : 0.0214
+17 Nov 14:28    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 14:29    INFO  epoch 15 training [time: 47.03s, train loss: 35.8152]
+17 Nov 14:31    INFO  epoch 15 evaluating [time: 95.17s, valid_score: 0.022000]
+17 Nov 14:31    INFO  valid result: 
+ndcg@20 : 0.022
+17 Nov 14:31    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 14:31    INFO  epoch 16 training [time: 41.97s, train loss: 32.4306]
+17 Nov 14:33    INFO  epoch 16 evaluating [time: 89.42s, valid_score: 0.022500]
+17 Nov 14:33    INFO  valid result: 
+ndcg@20 : 0.0225
+17 Nov 14:33    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 14:34    INFO  epoch 17 training [time: 39.69s, train loss: 29.5870]
+17 Nov 14:35    INFO  epoch 17 evaluating [time: 85.11s, valid_score: 0.023000]
+17 Nov 14:35    INFO  valid result: 
+ndcg@20 : 0.023
+17 Nov 14:35    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 14:36    INFO  epoch 18 training [time: 32.59s, train loss: 26.8115]
+17 Nov 14:37    INFO  epoch 18 evaluating [time: 76.65s, valid_score: 0.023200]
+17 Nov 14:37    INFO  valid result: 
+ndcg@20 : 0.0232
+17 Nov 14:37    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 14:37    INFO  epoch 19 training [time: 32.37s, train loss: 24.4465]
+17 Nov 14:38    INFO  epoch 19 evaluating [time: 64.83s, valid_score: 0.023400]
+17 Nov 14:38    INFO  valid result: 
+ndcg@20 : 0.0234
+17 Nov 14:38    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 14:39    INFO  epoch 20 training [time: 31.86s, train loss: 22.4839]
+17 Nov 14:40    INFO  epoch 20 evaluating [time: 85.32s, valid_score: 0.023900]
+17 Nov 14:40    INFO  valid result: 
+ndcg@20 : 0.0239
+17 Nov 14:40    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 14:41    INFO  epoch 21 training [time: 33.08s, train loss: 20.8414]
+17 Nov 14:42    INFO  epoch 21 evaluating [time: 76.25s, valid_score: 0.024400]
+17 Nov 14:42    INFO  valid result: 
+ndcg@20 : 0.0244
+17 Nov 14:42    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 14:43    INFO  epoch 22 training [time: 35.48s, train loss: 19.2583]
+17 Nov 14:44    INFO  epoch 22 evaluating [time: 82.59s, valid_score: 0.024700]
+17 Nov 14:44    INFO  valid result: 
+ndcg@20 : 0.0247
+17 Nov 14:44    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 14:45    INFO  epoch 23 training [time: 33.09s, train loss: 17.8489]
+17 Nov 14:46    INFO  epoch 23 evaluating [time: 84.98s, valid_score: 0.025100]
+17 Nov 14:46    INFO  valid result: 
+ndcg@20 : 0.0251
+17 Nov 14:46    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 14:47    INFO  epoch 24 training [time: 40.39s, train loss: 16.7062]
+17 Nov 14:48    INFO  epoch 24 evaluating [time: 90.56s, valid_score: 0.025400]
+17 Nov 14:48    INFO  valid result: 
+ndcg@20 : 0.0254
+17 Nov 14:48    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 14:49    INFO  epoch 25 training [time: 41.26s, train loss: 15.5406]
+17 Nov 14:50    INFO  epoch 25 evaluating [time: 83.83s, valid_score: 0.025700]
+17 Nov 14:50    INFO  valid result: 
+ndcg@20 : 0.0257
+17 Nov 14:50    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 14:51    INFO  epoch 26 training [time: 42.76s, train loss: 14.6009]
+17 Nov 14:53    INFO  epoch 26 evaluating [time: 91.57s, valid_score: 0.026200]
+17 Nov 14:53    INFO  valid result: 
+ndcg@20 : 0.0262
+17 Nov 14:53    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 14:53    INFO  epoch 27 training [time: 40.98s, train loss: 13.6573]
+17 Nov 14:55    INFO  epoch 27 evaluating [time: 91.59s, valid_score: 0.026300]
+17 Nov 14:55    INFO  valid result: 
+ndcg@20 : 0.0263
+17 Nov 14:55    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 14:56    INFO  epoch 28 training [time: 43.67s, train loss: 12.8896]
+17 Nov 14:57    INFO  epoch 28 evaluating [time: 90.13s, valid_score: 0.026400]
+17 Nov 14:57    INFO  valid result: 
+ndcg@20 : 0.0264
+17 Nov 14:57    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 14:58    INFO  epoch 29 training [time: 40.06s, train loss: 12.1637]
+17 Nov 14:59    INFO  epoch 29 evaluating [time: 73.14s, valid_score: 0.026700]
+17 Nov 14:59    INFO  valid result: 
+ndcg@20 : 0.0267
+17 Nov 14:59    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 15:00    INFO  epoch 30 training [time: 37.13s, train loss: 11.6275]
+17 Nov 15:01    INFO  epoch 30 evaluating [time: 69.35s, valid_score: 0.026900]
+17 Nov 15:01    INFO  valid result: 
+ndcg@20 : 0.0269
+17 Nov 15:01    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 15:01    INFO  epoch 31 training [time: 40.20s, train loss: 10.8656]
+17 Nov 15:03    INFO  epoch 31 evaluating [time: 90.76s, valid_score: 0.027200]
+17 Nov 15:03    INFO  valid result: 
+ndcg@20 : 0.0272
+17 Nov 15:03    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 15:04    INFO  epoch 32 training [time: 40.79s, train loss: 10.3461]
+17 Nov 15:05    INFO  epoch 32 evaluating [time: 88.99s, valid_score: 0.027400]
+17 Nov 15:05    INFO  valid result: 
+ndcg@20 : 0.0274
+17 Nov 15:05    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 15:06    INFO  epoch 33 training [time: 41.94s, train loss: 9.8477]
+17 Nov 15:07    INFO  epoch 33 evaluating [time: 89.01s, valid_score: 0.027600]
+17 Nov 15:07    INFO  valid result: 
+ndcg@20 : 0.0276
+17 Nov 15:07    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 15:08    INFO  epoch 34 training [time: 44.70s, train loss: 9.3995]
+17 Nov 15:10    INFO  epoch 34 evaluating [time: 89.73s, valid_score: 0.027800]
+17 Nov 15:10    INFO  valid result: 
+ndcg@20 : 0.0278
+17 Nov 15:10    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 15:10    INFO  epoch 35 training [time: 43.13s, train loss: 8.9484]
+17 Nov 15:12    INFO  epoch 35 evaluating [time: 89.42s, valid_score: 0.027800]
+17 Nov 15:12    INFO  valid result: 
+ndcg@20 : 0.0278
+17 Nov 15:12    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 15:13    INFO  epoch 36 training [time: 47.34s, train loss: 8.5605]
+17 Nov 15:14    INFO  epoch 36 evaluating [time: 105.33s, valid_score: 0.028200]
+17 Nov 15:14    INFO  valid result: 
+ndcg@20 : 0.0282
+17 Nov 15:14    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 15:15    INFO  epoch 37 training [time: 50.00s, train loss: 8.2579]
+17 Nov 15:17    INFO  epoch 37 evaluating [time: 90.23s, valid_score: 0.028300]
+17 Nov 15:17    INFO  valid result: 
+ndcg@20 : 0.0283
+17 Nov 15:17    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 15:17    INFO  epoch 38 training [time: 45.42s, train loss: 7.8387]
+17 Nov 15:19    INFO  epoch 38 evaluating [time: 90.08s, valid_score: 0.028400]
+17 Nov 15:19    INFO  valid result: 
+ndcg@20 : 0.0284
+17 Nov 15:19    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 15:20    INFO  epoch 39 training [time: 39.52s, train loss: 7.5454]
+17 Nov 15:21    INFO  epoch 39 evaluating [time: 92.11s, valid_score: 0.028600]
+17 Nov 15:21    INFO  valid result: 
+ndcg@20 : 0.0286
+17 Nov 15:21    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 15:22    INFO  epoch 40 training [time: 39.09s, train loss: 7.2658]
+17 Nov 15:23    INFO  epoch 40 evaluating [time: 90.71s, valid_score: 0.028700]
+17 Nov 15:23    INFO  valid result: 
+ndcg@20 : 0.0287
+17 Nov 15:23    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 15:24    INFO  epoch 41 training [time: 38.96s, train loss: 7.0987]
+17 Nov 15:25    INFO  epoch 41 evaluating [time: 72.77s, valid_score: 0.029100]
+17 Nov 15:25    INFO  valid result: 
+ndcg@20 : 0.0291
+17 Nov 15:25    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 15:26    INFO  epoch 42 training [time: 47.23s, train loss: 6.7029]
+17 Nov 15:27    INFO  epoch 42 evaluating [time: 91.96s, valid_score: 0.029100]
+17 Nov 15:27    INFO  valid result: 
+ndcg@20 : 0.0291
+17 Nov 15:27    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 15:28    INFO  epoch 43 training [time: 48.79s, train loss: 6.5591]
+17 Nov 15:30    INFO  epoch 43 evaluating [time: 110.52s, valid_score: 0.029100]
+17 Nov 15:30    INFO  valid result: 
+ndcg@20 : 0.0291
+17 Nov 15:30    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 15:31    INFO  epoch 44 training [time: 42.58s, train loss: 6.2367]
+17 Nov 15:33    INFO  epoch 44 evaluating [time: 117.73s, valid_score: 0.029200]
+17 Nov 15:33    INFO  valid result: 
+ndcg@20 : 0.0292
+17 Nov 15:33    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 15:34    INFO  epoch 45 training [time: 46.43s, train loss: 6.0843]
+17 Nov 15:35    INFO  epoch 45 evaluating [time: 88.04s, valid_score: 0.029300]
+17 Nov 15:35    INFO  valid result: 
+ndcg@20 : 0.0293
+17 Nov 15:35    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 15:36    INFO  epoch 46 training [time: 31.92s, train loss: 5.8456]
+17 Nov 15:37    INFO  epoch 46 evaluating [time: 91.88s, valid_score: 0.029300]
+17 Nov 15:37    INFO  valid result: 
+ndcg@20 : 0.0293
+17 Nov 15:37    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 15:38    INFO  epoch 47 training [time: 43.16s, train loss: 5.6409]
+17 Nov 15:39    INFO  epoch 47 evaluating [time: 91.45s, valid_score: 0.029500]
+17 Nov 15:39    INFO  valid result: 
+ndcg@20 : 0.0295
+17 Nov 15:39    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 15:40    INFO  epoch 48 training [time: 47.60s, train loss: 5.5338]
+17 Nov 15:42    INFO  epoch 48 evaluating [time: 91.07s, valid_score: 0.029600]
+17 Nov 15:42    INFO  valid result: 
+ndcg@20 : 0.0296
+17 Nov 15:42    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 15:42    INFO  epoch 49 training [time: 47.03s, train loss: 5.3003]
+17 Nov 15:44    INFO  epoch 49 evaluating [time: 87.63s, valid_score: 0.029700]
+17 Nov 15:44    INFO  valid result: 
+ndcg@20 : 0.0297
+17 Nov 15:44    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 15:45    INFO  epoch 50 training [time: 43.37s, train loss: 5.1736]
+17 Nov 15:46    INFO  epoch 50 evaluating [time: 93.33s, valid_score: 0.030000]
+17 Nov 15:46    INFO  valid result: 
+ndcg@20 : 0.03
+17 Nov 15:46    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 15:47    INFO  epoch 51 training [time: 43.83s, train loss: 5.0456]
+17 Nov 15:48    INFO  epoch 51 evaluating [time: 93.52s, valid_score: 0.030200]
+17 Nov 15:48    INFO  valid result: 
+ndcg@20 : 0.0302
+17 Nov 15:48    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 15:49    INFO  epoch 52 training [time: 43.27s, train loss: 4.8476]
+17 Nov 15:51    INFO  epoch 52 evaluating [time: 91.01s, valid_score: 0.030100]
+17 Nov 15:51    INFO  valid result: 
+ndcg@20 : 0.0301
+17 Nov 15:51    INFO  epoch 53 training [time: 44.50s, train loss: 4.7620]
+17 Nov 15:53    INFO  epoch 53 evaluating [time: 94.99s, valid_score: 0.030200]
+17 Nov 15:53    INFO  valid result: 
+ndcg@20 : 0.0302
+17 Nov 15:53    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 15:54    INFO  epoch 54 training [time: 48.37s, train loss: 4.6484]
+17 Nov 15:55    INFO  epoch 54 evaluating [time: 92.69s, valid_score: 0.030100]
+17 Nov 15:55    INFO  valid result: 
+ndcg@20 : 0.0301
+17 Nov 15:56    INFO  epoch 55 training [time: 40.69s, train loss: 4.5705]
+17 Nov 15:58    INFO  epoch 55 evaluating [time: 98.38s, valid_score: 0.030300]
+17 Nov 15:58    INFO  valid result: 
+ndcg@20 : 0.0303
+17 Nov 15:58    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 15:59    INFO  epoch 56 training [time: 48.62s, train loss: 4.3917]
+17 Nov 16:00    INFO  epoch 56 evaluating [time: 89.60s, valid_score: 0.030300]
+17 Nov 16:00    INFO  valid result: 
+ndcg@20 : 0.0303
+17 Nov 16:00    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 16:01    INFO  epoch 57 training [time: 45.21s, train loss: 4.2269]
+17 Nov 16:02    INFO  epoch 57 evaluating [time: 90.56s, valid_score: 0.030400]
+17 Nov 16:02    INFO  valid result: 
+ndcg@20 : 0.0304
+17 Nov 16:02    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 16:03    INFO  epoch 58 training [time: 44.59s, train loss: 4.2208]
+17 Nov 16:05    INFO  epoch 58 evaluating [time: 88.57s, valid_score: 0.030800]
+17 Nov 16:05    INFO  valid result: 
+ndcg@20 : 0.0308
+17 Nov 16:05    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 16:05    INFO  epoch 59 training [time: 44.80s, train loss: 4.1418]
+17 Nov 16:07    INFO  epoch 59 evaluating [time: 92.39s, valid_score: 0.030700]
+17 Nov 16:07    INFO  valid result: 
+ndcg@20 : 0.0307
+17 Nov 16:08    INFO  epoch 60 training [time: 49.59s, train loss: 4.0086]
+17 Nov 16:09    INFO  epoch 60 evaluating [time: 90.73s, valid_score: 0.031000]
+17 Nov 16:09    INFO  valid result: 
+ndcg@20 : 0.031
+17 Nov 16:09    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 16:10    INFO  epoch 61 training [time: 49.28s, train loss: 3.8705]
+17 Nov 16:11    INFO  epoch 61 evaluating [time: 85.18s, valid_score: 0.030800]
+17 Nov 16:11    INFO  valid result: 
+ndcg@20 : 0.0308
+17 Nov 16:12    INFO  epoch 62 training [time: 39.64s, train loss: 3.8582]
+17 Nov 16:14    INFO  epoch 62 evaluating [time: 109.71s, valid_score: 0.030900]
+17 Nov 16:14    INFO  valid result: 
+ndcg@20 : 0.0309
+17 Nov 16:15    INFO  epoch 63 training [time: 46.65s, train loss: 3.6847]
+17 Nov 16:17    INFO  epoch 63 evaluating [time: 123.32s, valid_score: 0.031000]
+17 Nov 16:17    INFO  valid result: 
+ndcg@20 : 0.031
+17 Nov 16:17    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 16:18    INFO  epoch 64 training [time: 53.57s, train loss: 3.6882]
+17 Nov 16:19    INFO  epoch 64 evaluating [time: 91.35s, valid_score: 0.031200]
+17 Nov 16:19    INFO  valid result: 
+ndcg@20 : 0.0312
+17 Nov 16:19    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 16:20    INFO  epoch 65 training [time: 46.44s, train loss: 3.5775]
+17 Nov 16:21    INFO  epoch 65 evaluating [time: 89.71s, valid_score: 0.031400]
+17 Nov 16:21    INFO  valid result: 
+ndcg@20 : 0.0314
+17 Nov 16:21    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 16:22    INFO  epoch 66 training [time: 48.35s, train loss: 3.4479]
+17 Nov 16:24    INFO  epoch 66 evaluating [time: 86.74s, valid_score: 0.031600]
+17 Nov 16:24    INFO  valid result: 
+ndcg@20 : 0.0316
+17 Nov 16:24    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 16:24    INFO  epoch 67 training [time: 44.73s, train loss: 3.4596]
+17 Nov 16:26    INFO  epoch 67 evaluating [time: 87.40s, valid_score: 0.031500]
+17 Nov 16:26    INFO  valid result: 
+ndcg@20 : 0.0315
+17 Nov 16:27    INFO  epoch 68 training [time: 40.32s, train loss: 3.3446]
+17 Nov 16:28    INFO  epoch 68 evaluating [time: 94.02s, valid_score: 0.031700]
+17 Nov 16:28    INFO  valid result: 
+ndcg@20 : 0.0317
+17 Nov 16:28    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 16:29    INFO  epoch 69 training [time: 44.04s, train loss: 3.2715]
+17 Nov 16:30    INFO  epoch 69 evaluating [time: 90.60s, valid_score: 0.031600]
+17 Nov 16:30    INFO  valid result: 
+ndcg@20 : 0.0316
+17 Nov 16:31    INFO  epoch 70 training [time: 45.07s, train loss: 3.2486]
+17 Nov 16:33    INFO  epoch 70 evaluating [time: 100.83s, valid_score: 0.031700]
+17 Nov 16:33    INFO  valid result: 
+ndcg@20 : 0.0317
+17 Nov 16:33    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 16:33    INFO  epoch 71 training [time: 40.04s, train loss: 3.1728]
+17 Nov 16:35    INFO  epoch 71 evaluating [time: 85.44s, valid_score: 0.031600]
+17 Nov 16:35    INFO  valid result: 
+ndcg@20 : 0.0316
+17 Nov 16:36    INFO  epoch 72 training [time: 40.60s, train loss: 3.1257]
+17 Nov 16:37    INFO  epoch 72 evaluating [time: 78.18s, valid_score: 0.031500]
+17 Nov 16:37    INFO  valid result: 
+ndcg@20 : 0.0315
+17 Nov 16:37    INFO  epoch 73 training [time: 37.36s, train loss: 3.0951]
+17 Nov 16:39    INFO  epoch 73 evaluating [time: 93.80s, valid_score: 0.031600]
+17 Nov 16:39    INFO  valid result: 
+ndcg@20 : 0.0316
+17 Nov 16:40    INFO  epoch 74 training [time: 43.25s, train loss: 3.0387]
+17 Nov 16:41    INFO  epoch 74 evaluating [time: 88.82s, valid_score: 0.031900]
+17 Nov 16:41    INFO  valid result: 
+ndcg@20 : 0.0319
+17 Nov 16:41    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 16:42    INFO  epoch 75 training [time: 41.40s, train loss: 2.9889]
+17 Nov 16:43    INFO  epoch 75 evaluating [time: 88.54s, valid_score: 0.031900]
+17 Nov 16:43    INFO  valid result: 
+ndcg@20 : 0.0319
+17 Nov 16:43    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 16:44    INFO  epoch 76 training [time: 33.45s, train loss: 2.9089]
+17 Nov 16:45    INFO  epoch 76 evaluating [time: 70.81s, valid_score: 0.032100]
+17 Nov 16:45    INFO  valid result: 
+ndcg@20 : 0.0321
+17 Nov 16:45    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 16:46    INFO  epoch 77 training [time: 35.85s, train loss: 2.8160]
+17 Nov 16:47    INFO  epoch 77 evaluating [time: 84.20s, valid_score: 0.032100]
+17 Nov 16:47    INFO  valid result: 
+ndcg@20 : 0.0321
+17 Nov 16:47    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 16:48    INFO  epoch 78 training [time: 35.73s, train loss: 2.7823]
+17 Nov 16:49    INFO  epoch 78 evaluating [time: 76.20s, valid_score: 0.032100]
+17 Nov 16:49    INFO  valid result: 
+ndcg@20 : 0.0321
+17 Nov 16:49    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 16:50    INFO  epoch 79 training [time: 37.11s, train loss: 2.7377]
+17 Nov 16:51    INFO  epoch 79 evaluating [time: 69.15s, valid_score: 0.031900]
+17 Nov 16:51    INFO  valid result: 
+ndcg@20 : 0.0319
+17 Nov 16:51    INFO  epoch 80 training [time: 32.27s, train loss: 2.7697]
+17 Nov 16:53    INFO  epoch 80 evaluating [time: 81.11s, valid_score: 0.032100]
+17 Nov 16:53    INFO  valid result: 
+ndcg@20 : 0.0321
+17 Nov 16:53    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 16:53    INFO  epoch 81 training [time: 43.58s, train loss: 2.6662]
+17 Nov 16:55    INFO  epoch 81 evaluating [time: 87.86s, valid_score: 0.032100]
+17 Nov 16:55    INFO  valid result: 
+ndcg@20 : 0.0321
+17 Nov 16:55    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 16:56    INFO  epoch 82 training [time: 43.57s, train loss: 2.6284]
+17 Nov 16:57    INFO  epoch 82 evaluating [time: 87.72s, valid_score: 0.032000]
+17 Nov 16:57    INFO  valid result: 
+ndcg@20 : 0.032
+17 Nov 16:58    INFO  epoch 83 training [time: 32.51s, train loss: 2.5982]
+17 Nov 16:59    INFO  epoch 83 evaluating [time: 76.34s, valid_score: 0.032000]
+17 Nov 16:59    INFO  valid result: 
+ndcg@20 : 0.032
+17 Nov 16:59    INFO  epoch 84 training [time: 33.05s, train loss: 2.5379]
+17 Nov 17:01    INFO  epoch 84 evaluating [time: 83.52s, valid_score: 0.032200]
+17 Nov 17:01    INFO  valid result: 
+ndcg@20 : 0.0322
+17 Nov 17:01    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 17:01    INFO  epoch 85 training [time: 35.53s, train loss: 2.5222]
+17 Nov 17:03    INFO  epoch 85 evaluating [time: 75.48s, valid_score: 0.032200]
+17 Nov 17:03    INFO  valid result: 
+ndcg@20 : 0.0322
+17 Nov 17:03    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 17:03    INFO  epoch 86 training [time: 41.32s, train loss: 2.5443]
+17 Nov 17:05    INFO  epoch 86 evaluating [time: 92.81s, valid_score: 0.032300]
+17 Nov 17:05    INFO  valid result: 
+ndcg@20 : 0.0323
+17 Nov 17:05    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 17:06    INFO  epoch 87 training [time: 37.08s, train loss: 2.4488]
+17 Nov 17:07    INFO  epoch 87 evaluating [time: 78.52s, valid_score: 0.032300]
+17 Nov 17:07    INFO  valid result: 
+ndcg@20 : 0.0323
+17 Nov 17:07    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 17:08    INFO  epoch 88 training [time: 40.76s, train loss: 2.3787]
+17 Nov 17:09    INFO  epoch 88 evaluating [time: 88.51s, valid_score: 0.032400]
+17 Nov 17:09    INFO  valid result: 
+ndcg@20 : 0.0324
+17 Nov 17:09    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 17:10    INFO  epoch 89 training [time: 38.18s, train loss: 2.4188]
+17 Nov 17:11    INFO  epoch 89 evaluating [time: 85.82s, valid_score: 0.032400]
+17 Nov 17:11    INFO  valid result: 
+ndcg@20 : 0.0324
+17 Nov 17:11    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 17:12    INFO  epoch 90 training [time: 39.60s, train loss: 2.2964]
+17 Nov 17:13    INFO  epoch 90 evaluating [time: 76.39s, valid_score: 0.032400]
+17 Nov 17:13    INFO  valid result: 
+ndcg@20 : 0.0324
+17 Nov 17:13    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 17:14    INFO  epoch 91 training [time: 34.61s, train loss: 2.2712]
+17 Nov 17:15    INFO  epoch 91 evaluating [time: 76.77s, valid_score: 0.032400]
+17 Nov 17:15    INFO  valid result: 
+ndcg@20 : 0.0324
+17 Nov 17:15    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 17:15    INFO  epoch 92 training [time: 36.96s, train loss: 2.2864]
+17 Nov 17:17    INFO  epoch 92 evaluating [time: 86.45s, valid_score: 0.032600]
+17 Nov 17:17    INFO  valid result: 
+ndcg@20 : 0.0326
+17 Nov 17:17    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 17:18    INFO  epoch 93 training [time: 40.71s, train loss: 2.2898]
+17 Nov 17:19    INFO  epoch 93 evaluating [time: 84.64s, valid_score: 0.032500]
+17 Nov 17:19    INFO  valid result: 
+ndcg@20 : 0.0325
+17 Nov 17:20    INFO  epoch 94 training [time: 37.74s, train loss: 2.2058]
+17 Nov 17:21    INFO  epoch 94 evaluating [time: 83.80s, valid_score: 0.032600]
+17 Nov 17:21    INFO  valid result: 
+ndcg@20 : 0.0326
+17 Nov 17:21    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 17:22    INFO  epoch 95 training [time: 37.60s, train loss: 2.1306]
+17 Nov 17:23    INFO  epoch 95 evaluating [time: 73.23s, valid_score: 0.032600]
+17 Nov 17:23    INFO  valid result: 
+ndcg@20 : 0.0326
+17 Nov 17:23    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 17:23    INFO  epoch 96 training [time: 34.90s, train loss: 2.1764]
+17 Nov 17:25    INFO  epoch 96 evaluating [time: 93.22s, valid_score: 0.032600]
+17 Nov 17:25    INFO  valid result: 
+ndcg@20 : 0.0326
+17 Nov 17:25    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 17:26    INFO  epoch 97 training [time: 38.85s, train loss: 2.1456]
+17 Nov 17:27    INFO  epoch 97 evaluating [time: 83.24s, valid_score: 0.032700]
+17 Nov 17:27    INFO  valid result: 
+ndcg@20 : 0.0327
+17 Nov 17:27    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 17:28    INFO  epoch 98 training [time: 39.30s, train loss: 2.0721]
+17 Nov 17:29    INFO  epoch 98 evaluating [time: 82.25s, valid_score: 0.032800]
+17 Nov 17:29    INFO  valid result: 
+ndcg@20 : 0.0328
+17 Nov 17:29    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 17:30    INFO  epoch 99 training [time: 39.90s, train loss: 2.1068]
+17 Nov 17:31    INFO  epoch 99 evaluating [time: 88.65s, valid_score: 0.032800]
+17 Nov 17:31    INFO  valid result: 
+ndcg@20 : 0.0328
+17 Nov 17:31    INFO  Saving current: /workspace/cds_experiment/runs/cds_hsd_bpr_s2/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth
+17 Nov 17:32    INFO  epoch 100 training [time: 43.32s, train loss: 2.0858]
+17 Nov 17:34    INFO  epoch 100 evaluating [time: 96.01s, valid_score: 0.032400]
+17 Nov 17:34    INFO  valid result: 
+ndcg@20 : 0.0324
+17 Nov 17:34    INFO  epoch 101 training [time: 47.81s, train loss: 2.0389]
+17 Nov 17:36    INFO  epoch 101 evaluating [time: 85.78s, valid_score: 0.032500]
+17 Nov 17:36    INFO  valid result: 
+ndcg@20 : 0.0325
+17 Nov 17:37    INFO  epoch 102 training [time: 48.67s, train loss: 2.0582]
+17 Nov 17:38    INFO  epoch 102 evaluating [time: 66.62s, valid_score: 0.032300]
+17 Nov 17:38    INFO  valid result: 
+ndcg@20 : 0.0323
+17 Nov 17:38    INFO  epoch 103 training [time: 36.74s, train loss: 2.0953]
+17 Nov 17:40    INFO  epoch 103 evaluating [time: 84.97s, valid_score: 0.032300]
+17 Nov 17:40    INFO  valid result: 
+ndcg@20 : 0.0323
+17 Nov 17:40    INFO  epoch 104 training [time: 35.16s, train loss: 1.9936]
+17 Nov 17:42    INFO  epoch 104 evaluating [time: 74.03s, valid_score: 0.032400]
+17 Nov 17:42    INFO  valid result: 
+ndcg@20 : 0.0324
+17 Nov 17:42    INFO  epoch 105 training [time: 34.75s, train loss: 1.9301]
+17 Nov 17:43    INFO  epoch 105 evaluating [time: 70.75s, valid_score: 0.032500]
+17 Nov 17:43    INFO  valid result: 
+ndcg@20 : 0.0325
+17 Nov 17:44    INFO  epoch 106 training [time: 31.12s, train loss: 1.9897]
+17 Nov 17:45    INFO  epoch 106 evaluating [time: 71.32s, valid_score: 0.032500]
+17 Nov 17:45    INFO  valid result: 
+ndcg@20 : 0.0325
+17 Nov 17:46    INFO  epoch 107 training [time: 38.40s, train loss: 1.9301]
+17 Nov 17:47    INFO  epoch 107 evaluating [time: 72.69s, valid_score: 0.032400]
+17 Nov 17:47    INFO  valid result: 
+ndcg@20 : 0.0324
+17 Nov 17:47    INFO  epoch 108 training [time: 34.37s, train loss: 1.8419]
+17 Nov 17:49    INFO  epoch 108 evaluating [time: 74.24s, valid_score: 0.032400]
+17 Nov 17:49    INFO  valid result: 
+ndcg@20 : 0.0324
+17 Nov 17:49    INFO  epoch 109 training [time: 38.08s, train loss: 1.8050]
+17 Nov 17:50    INFO  epoch 109 evaluating [time: 70.76s, valid_score: 0.032500]
+17 Nov 17:50    INFO  valid result: 
+ndcg@20 : 0.0325
+17 Nov 17:51    INFO  epoch 110 training [time: 32.01s, train loss: 1.8872]
+17 Nov 17:52    INFO  epoch 110 evaluating [time: 83.30s, valid_score: 0.032600]
+17 Nov 17:52    INFO  valid result: 
+ndcg@20 : 0.0326
+17 Nov 17:52    INFO  Finished training, best eval result in epoch 99
+restored the best validation epoch (99) from BPR-Nov-17-2026_13-56-30.pth
+top-50 lists for 123876 users -> /workspace/cds_experiment/runs/cds_hsd_bpr_s2/topk.csv
+best validation NDCG@20: 0.0328

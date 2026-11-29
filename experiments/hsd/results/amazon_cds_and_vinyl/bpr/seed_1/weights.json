@@ -1,0 +1,20 @@
+[
+  {
+    "backbone": "BPR",
+    "checkpoint": "BPR-Nov-17-2026_02-44-35.pth",
+    "bytes": 163783675,
+    "sha256": "c1b7898c2dbec31281e7cf11333a7575596b7c7286cb0b851d6683113a42e74b",
+    "local_path": "/workspace/cds_experiment/runs/cds_hsd_bpr_s1/recbole_ckpt/BPR-Nov-17-2026_02-44-35.pth",
+    "role": "backbone_after_hsd",
+    "hsd_seed": 1,
+    "backbone_seed": 1,
+    "best_epoch": 111,
+    "release_asset": "hsd-cds-bpr-s1-best-epoch111.pth",
+    "release_asset_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-bpr-s1/hsd-cds-bpr-s1-best-epoch111.pth",
+    "topk_asset": "topk.csv.gz",
+    "topk_asset_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-bpr-s1/topk.csv.gz",
+    "edited_train_asset_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-bpr-s1/train_edited.csv.gz",
+    "reproduction_asset_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-bpr-s1/reproduction.tar.gz",
+    "download_sha256_verified": true
+  }
+]

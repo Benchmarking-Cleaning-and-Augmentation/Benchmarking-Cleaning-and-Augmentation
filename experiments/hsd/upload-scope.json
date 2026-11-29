@@ -1,0 +1,34 @@
+{
+  "verified_in_this_chat": [
+    {
+      "dataset": "amazon_cds_and_vinyl",
+      "backbone": "bpr",
+      "completed_seeds": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "other_dataset_backbone_conditions": "미확인: not present in this chat workspace",
+  "user_reported_in_progress": [
+    {
+      "dataset": "amazon_cds_and_vinyl",
+      "backbone": "lightgcn",
+      "seed": 3
+    },
+    {
+      "dataset": "amazon_cds_and_vinyl",
+      "backbone": "sasrec",
+      "seed": 3
+    },
+    {
+      "dataset": "ml1m",
+      "backbone": "sasrec",
+      "seed": 3
+    }
+  ],
+  "active_training_processes_in_this_workspace": [],
+  "can_monitor_other_chat_seed3": false,
+  "hsd_preparation_weights_available": false
+}

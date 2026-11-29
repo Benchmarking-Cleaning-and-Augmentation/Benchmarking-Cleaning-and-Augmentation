@@ -1,0 +1,22 @@
+{
+  "n_seeds": 3,
+  "ddof": 1,
+  "backbone_seeds": [
+    1,
+    2,
+    3
+  ],
+  "hsd_seeds": [
+    1
+  ],
+  "same_edited_train_sha256": "c75013c5858f2c9e9bba8d0259b4d20b734352a51442ed85dd1847e09cd0eb3f",
+  "input_data_hashes_equal": true,
+  "same_training_and_evaluation_config_except_seed_and_paths": true,
+  "cpu_threads_by_seed": {
+    "1": 4,
+    "2": 2,
+    "3": 2
+  },
+  "timings_directly_comparable": false,
+  "independent_hsd_seed_replications": false
+}

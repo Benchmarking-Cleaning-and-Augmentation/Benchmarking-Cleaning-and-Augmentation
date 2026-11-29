@@ -1,0 +1,21 @@
+{
+  "hsd_seed": 1,
+  "backbone_seed": 2,
+  "manifest_seed_meaning": "HSD preparation seed",
+  "metrics_seed_meaning": "BPR training seed",
+  "seed_scope": "backbone",
+  "reuse_from": true,
+  "reused_train_sha256": "c75013c5858f2c9e9bba8d0259b4d20b734352a51442ed85dd1847e09cd0eb3f",
+  "shared_by_backbone_seeds": [
+    1,
+    2,
+    3
+  ],
+  "hsd_weights_status": "미확인: prepared ZIP contains train_edited.csv and manifest.json only; no HSD weights supplied",
+  "metric_precision": "Original evaluator numeric strings preserved; seed metadata normalized without float conversion",
+  "original_metric_source": {
+    "bytes": 1119,
+    "sha256": "6fcd4333f56f762d720c14a3a6ce02094522a6e1beb7bcc948fc2ee062a969d2",
+    "local_path": "/workspace/cds_experiment/results/raw/cds_hsd_bpr_s2.raw.csv"
+  }
+}

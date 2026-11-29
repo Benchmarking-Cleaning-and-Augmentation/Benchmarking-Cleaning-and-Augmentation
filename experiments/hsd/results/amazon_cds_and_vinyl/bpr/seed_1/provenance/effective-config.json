@@ -1,0 +1,65 @@
+{
+  "model": "BPR",
+  "seed": 1,
+  "device": "cpu",
+  "epochs": 300,
+  "stopping_step": 10,
+  "embedding_size": 64,
+  "learning_rate": 0.001,
+  "train_batch_size": 2048,
+  "eval_batch_size": 22878976,
+  "reg_weight": 1e-05,
+  "train_neg_sample_args": {
+    "distribution": "uniform",
+    "sample_num": 1,
+    "alpha": 1.0,
+    "dynamic": false,
+    "candidate_num": 0
+  },
+  "benchmark_filename": [
+    "train",
+    "valid",
+    "test"
+  ],
+  "data_path": "/workspace/cds_experiment/runs/cds_hsd_bpr_s1/recbole_data/bench",
+  "dataset": "bench",
+  "valid_metric": "NDCG@20",
+  "topk": [
+    20
+  ],
+  "reproducibility": true,
+  "eval_args": {
+    "split": {
+      "RS": [
+        0.8,
+        0.1,
+        0.1
+      ]
+    },
+    "order": "TO",
+    "group_by": "user",
+    "mode": {
+      "valid": "full",
+      "test": "full"
+    }
+  },
+  "optimizer": null,
+  "learner": "adam",
+  "weight_decay": 0.0,
+  "eval_step": 1,
+  "enable_amp": false,
+  "enable_scaler": false,
+  "checkpoint_path": "/workspace/cds_experiment/runs/cds_hsd_bpr_s1/recbole_ckpt/BPR-Nov-17-2026_02-44-35.pth",
+  "checkpoint_epoch": 111,
+  "checkpoint_best_valid_score": 0.0331,
+  "state_dict_shapes": {
+    "user_embedding.weight": [
+      123877,
+      64
+    ],
+    "item_embedding.weight": [
+      89371,
+      64
+    ]
+  }
+}

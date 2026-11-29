@@ -1,0 +1,66 @@
+{
+  "tag": "hsd-amazon_cds_and_vinyl-bpr-s1",
+  "release_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/hsd-amazon_cds_and_vinyl-bpr-s1",
+  "assets": [
+    {
+      "name": "hsd-cds-bpr-s1-best-epoch111.pth",
+      "bytes": 163783675,
+      "sha256": "c1b7898c2dbec31281e7cf11333a7575596b7c7286cb0b851d6683113a42e74b",
+      "local_path": "/workspace/hsd_github_upload_work/release-assets/hsd-amazon_cds_and_vinyl-bpr-s1/hsd-cds-bpr-s1-best-epoch111.pth",
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-bpr-s1/hsd-cds-bpr-s1-best-epoch111.pth",
+      "uploaded": true,
+      "download_sha256_verified": true,
+      "remote_asset_id": 809392566,
+      "remote_digest": "sha256:c1b7898c2dbec31281e7cf11333a7575596b7c7286cb0b851d6683113a42e74b",
+      "downloaded_sha256": "c1b7898c2dbec31281e7cf11333a7575596b7c7286cb0b851d6683113a42e74b",
+      "downloaded_bytes": 163783675,
+      "reused_existing_asset": true,
+      "downloaded_local_path": "/workspace/hsd_github_upload_work/downloads/hsd-amazon_cds_and_vinyl-bpr-s1/hsd-cds-bpr-s1-best-epoch111.pth"
+    },
+    {
+      "name": "reproduction.tar.gz",
+      "bytes": 264106,
+      "sha256": "84894a16fd716007e53f8c2afb5057bc7671ba25b90e99808089dc467bc7c175",
+      "local_path": "/workspace/hsd_github_upload_work/release-assets/hsd-amazon_cds_and_vinyl-bpr-s1/reproduction.tar.gz",
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-bpr-s1/reproduction.tar.gz",
+      "uploaded": true,
+      "download_sha256_verified": true,
+      "remote_asset_id": 809393460,
+      "remote_digest": "sha256:84894a16fd716007e53f8c2afb5057bc7671ba25b90e99808089dc467bc7c175",
+      "downloaded_sha256": "84894a16fd716007e53f8c2afb5057bc7671ba25b90e99808089dc467bc7c175",
+      "downloaded_bytes": 264106,
+      "reused_existing_asset": true,
+      "downloaded_local_path": "/workspace/hsd_github_upload_work/downloads/hsd-amazon_cds_and_vinyl-bpr-s1/reproduction.tar.gz"
+    },
+    {
+      "name": "topk.csv.gz",
+      "bytes": 50393675,
+      "sha256": "ad6503c9fd35cb7b2ddf7da0413c74c29f35294469560f6ca770492e2b43b216",
+      "local_path": "/workspace/hsd_github_upload_work/release-assets/hsd-amazon_cds_and_vinyl-bpr-s1/topk.csv.gz",
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-bpr-s1/topk.csv.gz",
+      "uploaded": true,
+      "download_sha256_verified": true,
+      "remote_asset_id": 809393628,
+      "remote_digest": "sha256:ad6503c9fd35cb7b2ddf7da0413c74c29f35294469560f6ca770492e2b43b216",
+      "downloaded_sha256": "ad6503c9fd35cb7b2ddf7da0413c74c29f35294469560f6ca770492e2b43b216",
+      "downloaded_bytes": 50393675,
+      "reused_existing_asset": true,
+      "downloaded_local_path": "/workspace/hsd_github_upload_work/downloads/hsd-amazon_cds_and_vinyl-bpr-s1/topk.csv.gz"
+    },
+    {
+      "name": "train_edited.csv.gz",
+      "bytes": 17497042,
+      "sha256": "325de3468237ce077700ba074d2c81b93593ae0a8f339251462abe8ee189682b",
+      "local_path": "/workspace/hsd_github_upload_work/release-assets/hsd-amazon_cds_and_vinyl-bpr-s1/train_edited.csv.gz",
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-bpr-s1/train_edited.csv.gz",
+      "uploaded": true,
+      "download_sha256_verified": true,
+      "remote_asset_id": 809394017,
+      "remote_digest": "sha256:325de3468237ce077700ba074d2c81b93593ae0a8f339251462abe8ee189682b",
+      "downloaded_sha256": "325de3468237ce077700ba074d2c81b93593ae0a8f339251462abe8ee189682b",
+      "downloaded_bytes": 17497042,
+      "reused_existing_asset": true,
+      "downloaded_local_path": "/workspace/hsd_github_upload_work/downloads/hsd-amazon_cds_and_vinyl-bpr-s1/train_edited.csv.gz"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "available": false,
+  "local_path": null,
+  "sha256": null,
+  "status": "미확인",
+  "reason": "미확인: prepared ZIP contains train_edited.csv and manifest.json only; no HSD weights supplied",
+  "hsd_seed": 1,
+  "backbone_weights": "BPR best checkpoint listed in weights.json; these are not HSD weights"
+}

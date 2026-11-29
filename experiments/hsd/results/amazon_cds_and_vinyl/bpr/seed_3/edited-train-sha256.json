@@ -1,0 +1,15 @@
+[
+  {
+    "backbone": "BPR",
+    "method": "hsd",
+    "hsd_seed": 1,
+    "backbone_seed": 3,
+    "requested_edits": 65251,
+    "actual_edits": 65251,
+    "rows": 1239761,
+    "bytes": 71834385,
+    "sha256": "c75013c5858f2c9e9bba8d0259b4d20b734352a51442ed85dd1847e09cd0eb3f",
+    "local_path": "/workspace/cds_experiment/runs/cds_hsd_bpr_s3/train_edited.csv",
+    "shared_intervention_path": "/workspace/cds_experiment/prepared"
+  }
+]

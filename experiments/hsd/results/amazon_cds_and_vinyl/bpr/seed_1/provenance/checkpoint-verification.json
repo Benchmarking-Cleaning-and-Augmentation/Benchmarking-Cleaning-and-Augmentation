@@ -1,0 +1,16 @@
+{
+  "backbone_seed": 1,
+  "hsd_seed": 1,
+  "checkpoint": "/workspace/cds_experiment/runs/cds_hsd_bpr_s1/recbole_ckpt/BPR-Nov-17-2026_02-44-35.pth",
+  "checkpoint_epoch": 111,
+  "checkpoint_best_valid_score": 0.0331,
+  "checkpoint_config_seed": 1,
+  "topk_rows": 6193800,
+  "n_users": 123876,
+  "topk_reexport_exact_match": true,
+  "metrics_recomputed": true,
+  "maximum_metric_absolute_difference": 0.0,
+  "validation_wall_seconds": 54.92190785799903,
+  "no_retraining": true,
+  "all_passed": true
+}

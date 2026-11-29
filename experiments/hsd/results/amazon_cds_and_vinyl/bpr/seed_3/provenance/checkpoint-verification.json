@@ -1,0 +1,17 @@
+{
+  "backbone_seed": 3,
+  "hsd_seed": 1,
+  "checkpoint": "/workspace/cds_experiment/runs/cds_hsd_bpr_s3/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth",
+  "checkpoint_epoch": 104,
+  "checkpoint_best_valid_score": 0.0328,
+  "checkpoint_config_seed": 3,
+  "topk_rows": 6193800,
+  "n_users": 123876,
+  "topk_reexport_exact_match": true,
+  "metrics_recomputed": true,
+  "maximum_metric_absolute_difference": 0.0,
+  "metric_source": "/workspace/cds_experiment/results/raw/cds_hsd_bpr_s3.raw.csv",
+  "validation_wall_seconds": 65.85685430000012,
+  "no_retraining": true,
+  "all_passed": true
+}

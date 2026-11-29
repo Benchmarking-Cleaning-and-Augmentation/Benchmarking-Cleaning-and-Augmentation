@@ -1,0 +1,68 @@
+{
+  "hsd_reuse": {
+    "command": [
+      "/workspace/cds_experiment/.venv/bin/python",
+      "src/interventions/hsd.py",
+      "--data",
+      "/workspace/cds_experiment/original/amazon_cds_and_vinyl",
+      "--out",
+      "/workspace/cds_experiment/runs/cds_hsd_bpr_s2",
+      "--budget_frac",
+      "0.05",
+      "--seed",
+      "1",
+      "--reuse_from",
+      "/workspace/cds_experiment/prepared"
+    ],
+    "status": "complete",
+    "pid": 3175,
+    "wall_seconds": 10.929055952001363,
+    "returncode": 0
+  },
+  "bpr_train_export": {
+    "command": [
+      "/workspace/cds_experiment/.venv/bin/python",
+      "src/run_backbone.py",
+      "--data",
+      "/workspace/cds_experiment/original/amazon_cds_and_vinyl",
+      "--run",
+      "/workspace/cds_experiment/runs/cds_hsd_bpr_s2",
+      "--config",
+      "config/bpr.yaml",
+      "--backbone",
+      "BPR",
+      "--seed",
+      "2",
+      "--device",
+      "cpu",
+      "--topk",
+      "50",
+      "--eval_batch_size",
+      "22878976"
+    ],
+    "status": "complete",
+    "pid": 3181,
+    "wall_seconds": 14248.765494845997,
+    "returncode": 0
+  },
+  "evaluation": {
+    "command": [
+      "/workspace/cds_experiment/.venv/bin/python",
+      "src/evaluate.py",
+      "--data",
+      "/workspace/cds_experiment/original/amazon_cds_and_vinyl",
+      "--run",
+      "/workspace/cds_experiment/runs/cds_hsd_bpr_s2",
+      "--ks",
+      "10",
+      "20",
+      "50",
+      "--results",
+      "/workspace/cds_experiment/results/raw/cds_hsd_bpr_s2.raw.csv"
+    ],
+    "status": "complete",
+    "pid": 3641,
+    "wall_seconds": 20.180723813005898,
+    "returncode": 0
+  }
+}

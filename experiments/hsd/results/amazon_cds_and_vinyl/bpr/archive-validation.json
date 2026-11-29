@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "n_seeds": 3,
+  "ddof": 1,
+  "all_12_release_assets_downloaded_and_sha256_verified": true,
+  "topk_exact_checkpoint_reexports_verified": true,
+  "source_metric_numeric_strings_preserved": true,
+  "source_scripts_and_yaml_unchanged": true,
+  "seeds": [
+    {
+      "backbone_seed": 1,
+      "hsd_seed": 1,
+      "release_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/hsd-amazon_cds_and_vinyl-bpr-s1",
+      "assets_verified": 4,
+      "topk_raw_sha256": "7a51db737b79f8df77906a3853841e251e88d0f73d2b07f3bde68c06e07550ff",
+      "edited_train_sha256": "c75013c5858f2c9e9bba8d0259b4d20b734352a51442ed85dd1847e09cd0eb3f",
+      "checkpoint_sha256": "c1b7898c2dbec31281e7cf11333a7575596b7c7286cb0b851d6683113a42e74b"
+    },
+    {
+      "backbone_seed": 2,
+      "hsd_seed": 1,
+      "release_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/hsd-amazon_cds_and_vinyl-bpr-s2",
+      "assets_verified": 4,
+      "topk_raw_sha256": "fe92c47c61b37f384c3fb800e2def2d3c7a905f75ae77be612fb62be335f1158",
+      "edited_train_sha256": "c75013c5858f2c9e9bba8d0259b4d20b734352a51442ed85dd1847e09cd0eb3f",
+      "checkpoint_sha256": "72f039f28d1a4d8d3ef5c0e652283683df02d4a47b5b7d8664db63e31b63f4e3"
+    },
+    {
+      "backbone_seed": 3,
+      "hsd_seed": 1,
+      "release_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/hsd-amazon_cds_and_vinyl-bpr-s3",
+      "assets_verified": 4,
+      "topk_raw_sha256": "11b8d796ec6fceb1948f6165d3ceb21ae1f673a63d7dd8e48960bb650fc8fcc9",
+      "edited_train_sha256": "c75013c5858f2c9e9bba8d0259b4d20b734352a51442ed85dd1847e09cd0eb3f",
+      "checkpoint_sha256": "2dd20aa948ef783b003d921a72d855ea5e1267a8f7a11d94cc199690e1aeeabc"
+    }
+  ],
+  "limitations": [
+    "HSD model checkpoint not supplied",
+    "Uploaded source ZIP Git commit unverified",
+    "Fixed HSD seed1 shared across BPR seeds1,2,3",
+    "CPU thread count: seed1=4; seed2/3=2; timing not directly comparable",
+    "Other chat live processes inaccessible from this workspace"
+  ]
+}

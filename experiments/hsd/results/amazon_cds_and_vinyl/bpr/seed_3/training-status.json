@@ -1,0 +1,128 @@
+{
+  "seed": 3,
+  "hsd_seed": 1,
+  "backbone_seed": 3,
+  "counts": {
+    "completed": 1
+  },
+  "runs": {
+    "BPR": {
+      "state": "completed",
+      "training": "success",
+      "recommendation_generation": "success",
+      "final_evaluation": "success",
+      "training_exit_code": 0,
+      "evaluation_exit_code": 0,
+      "command": [
+        "/workspace/cds_experiment/.venv/bin/python",
+        "src/run_backbone.py",
+        "--data",
+        "/workspace/cds_experiment/original/amazon_cds_and_vinyl",
+        "--run",
+        "/workspace/cds_experiment/runs/cds_hsd_bpr_s3",
+        "--config",
+        "config/bpr.yaml",
+        "--backbone",
+        "BPR",
+        "--seed",
+        "3",
+        "--device",
+        "cpu",
+        "--topk",
+        "50",
+        "--eval_batch_size",
+        "22878976"
+      ],
+      "evaluation_command": [
+        "/workspace/cds_experiment/.venv/bin/python",
+        "src/evaluate.py",
+        "--data",
+        "/workspace/cds_experiment/original/amazon_cds_and_vinyl",
+        "--run",
+        "/workspace/cds_experiment/runs/cds_hsd_bpr_s3",
+        "--ks",
+        "10",
+        "20",
+        "50",
+        "--results",
+        "/workspace/cds_experiment/results/raw/cds_hsd_bpr_s3.raw.csv"
+      ],
+      "n_epochs_trained": 116,
+      "best_epoch_zero_based": 104,
+      "best_valid_score": 0.0328,
+      "topk_rows": 6193800,
+      "n_users": 123876,
+      "checkpoint_topk_reexport_exact_match": true,
+      "metrics_recomputation_passed": true
+    }
+  },
+  "settings": {
+    "model": "BPR",
+    "seed": 3,
+    "device": "cpu",
+    "epochs": 300,
+    "stopping_step": 10,
+    "embedding_size": 64,
+    "learning_rate": 0.001,
+    "train_batch_size": 2048,
+    "eval_batch_size": 22878976,
+    "reg_weight": 1e-05,
+    "train_neg_sample_args": {
+      "distribution": "uniform",
+      "sample_num": 1,
+      "alpha": 1.0,
+      "dynamic": false,
+      "candidate_num": 0
+    },
+    "benchmark_filename": [
+      "train",
+      "valid",
+      "test"
+    ],
+    "data_path": "/workspace/cds_experiment/runs/cds_hsd_bpr_s3/recbole_data/bench",
+    "dataset": "bench",
+    "valid_metric": "NDCG@20",
+    "topk": [
+      20
+    ],
+    "reproducibility": true,
+    "eval_args": {
+      "split": {
+        "RS": [
+          0.8,
+          0.1,
+          0.1
+        ]
+      },
+      "order": "TO",
+      "group_by": "user",
+      "mode": {
+        "valid": "full",
+        "test": "full"
+      }
+    },
+    "optimizer": null,
+    "learner": "adam",
+    "weight_decay": 0.0,
+    "eval_step": 1,
+    "enable_amp": false,
+    "enable_scaler": false,
+    "checkpoint_path": "/workspace/cds_experiment/runs/cds_hsd_bpr_s3/recbole_ckpt/BPR-Nov-17-2026_13-56-30.pth",
+    "checkpoint_epoch": 104,
+    "checkpoint_best_valid_score": 0.0328,
+    "state_dict_shapes": {
+      "user_embedding.weight": [
+        123877,
+        64
+      ],
+      "item_embedding.weight": [
+        89371,
+        64
+      ]
+    }
+  },
+  "cpu_threads": 2,
+  "release_upload_status": "verified",
+  "active_training_process_at_archive": false,
+  "release_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/hsd-amazon_cds_and_vinyl-bpr-s3"
+}

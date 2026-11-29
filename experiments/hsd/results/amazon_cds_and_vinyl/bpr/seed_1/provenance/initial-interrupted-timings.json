@@ -1,0 +1,42 @@
+{
+  "hsd_reuse": {
+    "wall_seconds": 8.554024154000004,
+    "returncode": 0,
+    "command": [
+      "/workspace/cds_experiment/.venv/bin/python",
+      "src/interventions/hsd.py",
+      "--data",
+      "/workspace/cds_experiment/original/amazon_cds_and_vinyl",
+      "--out",
+      "/workspace/cds_experiment/runs/cds_hsd_bpr_s1",
+      "--budget_frac",
+      "0.05",
+      "--seed",
+      "1",
+      "--reuse_from",
+      "/workspace/cds_experiment/prepared"
+    ]
+  },
+  "bpr_train_export": {
+    "wall_seconds": 390.407865421,
+    "returncode": -15,
+    "command": [
+      "/workspace/cds_experiment/.venv/bin/python",
+      "src/run_backbone.py",
+      "--data",
+      "/workspace/cds_experiment/original/amazon_cds_and_vinyl",
+      "--run",
+      "/workspace/cds_experiment/runs/cds_hsd_bpr_s1",
+      "--config",
+      "config/bpr.yaml",
+      "--backbone",
+      "BPR",
+      "--seed",
+      "1",
+      "--device",
+      "cpu",
+      "--topk",
+      "50"
+    ]
+  }
+}

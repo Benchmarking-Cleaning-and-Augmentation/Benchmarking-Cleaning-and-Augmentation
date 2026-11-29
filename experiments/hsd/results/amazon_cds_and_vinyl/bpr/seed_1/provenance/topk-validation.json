@@ -1,0 +1,11 @@
+{
+  "backbone_seed": 1,
+  "rows": 6193800,
+  "n_users": 123876,
+  "recommendations_per_user": 50,
+  "local_path": "/workspace/cds_experiment/runs/cds_hsd_bpr_s1/topk.csv",
+  "bytes": 265218737,
+  "sha256": "7a51db737b79f8df77906a3853841e251e88d0f73d2b07f3bde68c06e07550ff",
+  "downloaded_gzip_decompressed_sha256": "7a51db737b79f8df77906a3853841e251e88d0f73d2b07f3bde68c06e07550ff",
+  "checkpoint_reexport_exact_match": true
+}

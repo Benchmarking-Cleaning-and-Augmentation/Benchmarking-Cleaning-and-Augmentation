@@ -1,0 +1,17 @@
+{
+  "uploaded_code_zip": {
+    "bytes": 222651,
+    "sha256": "e06f984562f09216cbd8b8d02eb6e7b1b2d8d1309290559244bf7267ba0676df",
+    "local_path": "/workspace/attachments/7126250b-c381-4203-8422-a7ae33db1052/Benchmarking-Cleaning-and-Augmentation-yeji-hsd (1).zip"
+  },
+  "source_git_commit": null,
+  "source_git_commit_status": "미확인: uploaded ZIP contains no .git history",
+  "upload_branch_base_commit": "b473b6d560a6ea62e7663c5b63d0a4ad752084c7",
+  "hsd_upstream_commit": "9c146a0829bdde98fcca7b3076fef40a00690580",
+  "hsd_prepared_zip": {
+    "bytes": 17497626,
+    "sha256": "13cb9375191451af68b443d32f15bc422bf8e06dfd40c61aed2c9e20c6fc5955",
+    "local_path": "/workspace/attachments/a9cf4aa3-7598-422e-82f6-8e8ce0d54b40/hsd_prepared_cds.zip"
+  },
+  "source_scripts_and_bpr_yaml_unchanged": true
+}
