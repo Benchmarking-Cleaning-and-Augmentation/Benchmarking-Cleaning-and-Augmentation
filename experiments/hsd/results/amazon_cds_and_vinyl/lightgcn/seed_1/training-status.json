@@ -1,0 +1,16 @@
+{
+  "status": "completed",
+  "training": "success",
+  "top50_export": "success",
+  "final_evaluation": "success",
+  "integrity": "verified",
+  "backbone_seed": 1,
+  "intervention_seed": 1,
+  "epochs_completed": 234,
+  "best_epoch_index": 222,
+  "checkpoint_matches_metrics_and_manifest": true,
+  "topk_rows": 6193800,
+  "topk_users": 123876,
+  "interrupted": true,
+  "notes": "Seed 1 resumed at epochs 66,110,136,167; initial RNG recovered by deterministic data-loader replay."
+}

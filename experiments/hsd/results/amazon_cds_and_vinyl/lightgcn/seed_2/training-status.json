@@ -1,0 +1,16 @@
+{
+  "status": "completed",
+  "training": "success",
+  "top50_export": "success",
+  "final_evaluation": "success",
+  "integrity": "verified",
+  "backbone_seed": 2,
+  "intervention_seed": 1,
+  "epochs_completed": 203,
+  "best_epoch_index": 191,
+  "checkpoint_matches_metrics_and_manifest": true,
+  "topk_rows": 6193800,
+  "topk_users": 123876,
+  "interrupted": false,
+  "notes": "No restart segments recorded."
+}

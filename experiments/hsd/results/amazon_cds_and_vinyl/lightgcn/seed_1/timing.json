@@ -1,0 +1,85 @@
+{
+  "status": "completed",
+  "started_at_utc": "2026-11-16T17:36:43Z",
+  "steps": {
+    "reuse": {
+      "seconds": 13.79689809300001,
+      "returncode": 0,
+      "command": [
+        "/workspace/venv/bin/python",
+        "src/interventions/hsd.py",
+        "--data",
+        "/workspace/experiment_inputs/original/amazon_cds_and_vinyl",
+        "--out",
+        "/workspace/runs/cds_hsd_lightgcn_s1",
+        "--budget_frac",
+        "0.05",
+        "--seed",
+        "1",
+        "--reuse_from",
+        "/workspace/experiment_inputs/prepared"
+      ]
+    },
+    "resumed_training_and_export": {
+      "seconds": 84201.85874093299,
+      "returncode": 0,
+      "command": [
+        "/workspace/venv/bin/python",
+        "/workspace/resume_backbone.py",
+        "--data",
+        "/workspace/experiment_inputs/original/amazon_cds_and_vinyl",
+        "--run",
+        "/workspace/runs/cds_hsd_lightgcn_s1",
+        "--config",
+        "config/lightgcn.yaml",
+        "--backbone",
+        "LightGCN",
+        "--seed",
+        "1",
+        "--device",
+        "cpu",
+        "--topk",
+        "50"
+      ]
+    },
+    "evaluation": {
+      "seconds": 29.736866860010196,
+      "returncode": 0,
+      "command": [
+        "/workspace/venv/bin/python",
+        "src/evaluate.py",
+        "--data",
+        "/workspace/experiment_inputs/original/amazon_cds_and_vinyl",
+        "--run",
+        "/workspace/runs/cds_hsd_lightgcn_s1",
+        "--ks",
+        "10",
+        "20",
+        "50",
+        "--results",
+        "/workspace/results/cds_hsd_lightgcn_s1.csv"
+      ]
+    }
+  },
+  "elapsed_seconds": 633235.5381586552,
+  "original_completed_epochs": 66,
+  "original_completed_epoch_training_seconds": 47070.66,
+  "original_completed_epoch_validation_seconds": 25228.47,
+  "interruption_detected": true,
+  "resumed_at_utc": "2026-11-23T02:06:46Z",
+  "current_process_pid": 657,
+  "active_child_pid": 4476,
+  "interruption_observed_at_utc": "2026-11-23T02:06:46Z",
+  "wall_elapsed_seconds_including_interruption": 633235.5381586552,
+  "finished_at_utc": "2026-11-24T01:30:38Z",
+  "elapsed_seconds_definition": "wall clock, including interruptions",
+  "logged_training_seconds_all_segments": 168120.18,
+  "logged_validation_seconds_all_segments": 88620.71,
+  "epochs_trained_actual": 234,
+  "resume_start_epoch_indices": [
+    66,
+    110,
+    136,
+    167
+  ]
+}

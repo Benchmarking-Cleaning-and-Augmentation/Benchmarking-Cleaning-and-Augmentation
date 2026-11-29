@@ -1,0 +1,12 @@
+{
+  "sha256": "c75013c5858f2c9e9bba8d0259b4d20b734352a51442ed85dd1847e09cd0eb3f",
+  "intervention_seed": 1,
+  "backbone_seed": 1,
+  "shared_by_backbone_seeds": [
+    1,
+    2,
+    3
+  ],
+  "source": "uploaded hsd_prepared_cds.zip; hsd.py --reuse_from",
+  "local_path": "/workspace/runs/cds_hsd_lightgcn_s1/train_edited.csv"
+}

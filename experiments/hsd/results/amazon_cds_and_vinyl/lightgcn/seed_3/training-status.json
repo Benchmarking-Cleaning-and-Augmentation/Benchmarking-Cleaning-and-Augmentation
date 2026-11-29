@@ -1,0 +1,83 @@
+{
+  "publication_status": "in_progress",
+  "observed_at_utc": "2026-11-29T18:20:47.111454+00:00",
+  "status": {
+    "seed": 3,
+    "intervention_seed": 1,
+    "backbone_seed": 3,
+    "edit_policy": "fixed_uploaded_HSD_seed1",
+    "created_at_utc": "2026-11-25T11:47:20.829940+00:00",
+    "segments": [
+      {
+        "stage": "reuse",
+        "started_at_utc": "2026-11-25T11:47:21.480609+00:00",
+        "command": [
+          "/workspace/venv/bin/python",
+          "src/interventions/hsd.py",
+          "--data",
+          "/workspace/experiment_inputs/original/amazon_cds_and_vinyl",
+          "--out",
+          "/workspace/runs/cds_hsd_lightgcn_s3",
+          "--budget_frac",
+          "0.05",
+          "--seed",
+          "1",
+          "--reuse_from",
+          "/workspace/experiment_inputs/prepared"
+        ],
+        "status": "completed",
+        "elapsed_seconds_last_heartbeat": 15.002926190994913,
+        "seconds": 20.00660610498744,
+        "returncode": 0,
+        "finished_at_utc": "2026-11-25T11:47:41.487763+00:00"
+      },
+      {
+        "stage": "training_and_export",
+        "started_at_utc": "2026-11-25T11:47:41.635644+00:00",
+        "command": [
+          "/workspace/venv/bin/python",
+          "/workspace/seed_runs/backbone_entry.py",
+          "--data",
+          "/workspace/experiment_inputs/original/amazon_cds_and_vinyl",
+          "--run",
+          "/workspace/runs/cds_hsd_lightgcn_s3",
+          "--config",
+          "config/lightgcn.yaml",
+          "--backbone",
+          "LightGCN",
+          "--seed",
+          "3",
+          "--device",
+          "cpu",
+          "--topk",
+          "50"
+        ],
+        "status": "running",
+        "elapsed_seconds_last_heartbeat": 369184.274997314
+      }
+    ],
+    "status": "running",
+    "worker_pid": 9993,
+    "started_at_utc": "2026-11-25T11:47:20.829963+00:00",
+    "cpu_threads": 2,
+    "active_stage": "training_and_export",
+    "heartbeat_at_utc": "2026-11-29T18:20:45.911100+00:00",
+    "edited_train_sha256": "c75013c5858f2c9e9bba8d0259b4d20b734352a51442ed85dd1847e09cd0eb3f",
+    "n_edits_actual": 65251,
+    "n_train_before": 1305012,
+    "n_train_after": 1239761,
+    "child_pid": 9999
+  },
+  "progress": {
+    "seed": 3,
+    "last_completed_epoch_index": 211,
+    "epochs_completed": 212,
+    "valid_ndcg20": 0.0414,
+    "best_valid_ndcg20": 0.0416,
+    "early_stopping_counter": 2,
+    "training_finished": false,
+    "updated_at_utc": "2026-11-29T18:11:53Z"
+  },
+  "intervention_seed": 1,
+  "backbone_seed": 3
+}

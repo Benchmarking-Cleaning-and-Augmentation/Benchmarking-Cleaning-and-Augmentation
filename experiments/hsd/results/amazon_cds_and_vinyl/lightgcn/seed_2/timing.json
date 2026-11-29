@@ -1,0 +1,85 @@
+{
+  "seed": 2,
+  "intervention_seed": 1,
+  "cpu_threads": 2,
+  "training_logged_seconds": 229345.08,
+  "validation_logged_seconds": 130903.24,
+  "evaluation_seconds": 60.05168852501083,
+  "reuse_seconds": 20.005536163022043,
+  "wall_elapsed_seconds_including_interruptions": 360597.112603,
+  "segments": [
+    {
+      "stage": "reuse",
+      "started_at_utc": "2026-11-25T11:47:21.480608+00:00",
+      "command": [
+        "/workspace/venv/bin/python",
+        "src/interventions/hsd.py",
+        "--data",
+        "/workspace/experiment_inputs/original/amazon_cds_and_vinyl",
+        "--out",
+        "/workspace/runs/cds_hsd_lightgcn_s2",
+        "--budget_frac",
+        "0.05",
+        "--seed",
+        "1",
+        "--reuse_from",
+        "/workspace/experiment_inputs/prepared"
+      ],
+      "status": "completed",
+      "elapsed_seconds_last_heartbeat": 15.00295163699775,
+      "seconds": 20.005536163022043,
+      "returncode": 0,
+      "finished_at_utc": "2026-11-25T11:47:41.486700+00:00"
+    },
+    {
+      "stage": "training_and_export",
+      "started_at_utc": "2026-11-25T11:47:41.619390+00:00",
+      "command": [
+        "/workspace/venv/bin/python",
+        "/workspace/seed_runs/backbone_entry.py",
+        "--data",
+        "/workspace/experiment_inputs/original/amazon_cds_and_vinyl",
+        "--run",
+        "/workspace/runs/cds_hsd_lightgcn_s2",
+        "--config",
+        "config/lightgcn.yaml",
+        "--backbone",
+        "LightGCN",
+        "--seed",
+        "2",
+        "--device",
+        "cpu",
+        "--topk",
+        "50"
+      ],
+      "status": "completed",
+      "elapsed_seconds_last_heartbeat": 360496.17761002993,
+      "seconds": 360501.188721883,
+      "returncode": 0,
+      "finished_at_utc": "2026-11-29T15:56:02.808879+00:00"
+    },
+    {
+      "stage": "evaluation",
+      "started_at_utc": "2026-11-29T15:56:02.816867+00:00",
+      "command": [
+        "/workspace/venv/bin/python",
+        "src/evaluate.py",
+        "--data",
+        "/workspace/experiment_inputs/original/amazon_cds_and_vinyl",
+        "--run",
+        "/workspace/runs/cds_hsd_lightgcn_s2",
+        "--ks",
+        "10",
+        "20",
+        "50",
+        "--results",
+        "/workspace/results/cds_hsd_lightgcn_s2.csv"
+      ],
+      "status": "completed",
+      "elapsed_seconds_last_heartbeat": 55.04952064505778,
+      "seconds": 60.05168852501083,
+      "returncode": 0,
+      "finished_at_utc": "2026-11-29T15:57:02.869964+00:00"
+    }
+  ]
+}

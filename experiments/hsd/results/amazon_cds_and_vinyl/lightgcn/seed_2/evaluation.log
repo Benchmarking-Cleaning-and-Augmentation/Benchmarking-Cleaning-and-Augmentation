@@ -1,0 +1,6 @@
+
+START ATTEMPT 2026-11-29T15:56:02.816867+00:00
+           run_name backbone method  seed  recall@10  ndcg@10   arp@10  gini@10  coverage@10  tail_recall@10  recall@20  ndcg@20  arp@20  gini@20  coverage@20  tail_recall@20  recall@50  ndcg@50  arp@50  gini@50  coverage@50  tail_recall@50
+cds_hsd_lightgcn_s2 LightGCN    hsd     2     0.0470   0.0254 112.2561   0.9092       0.5005          0.0111     0.0709   0.0314 99.6602   0.8828       0.6539          0.0189     0.1122   0.0396 84.0072   0.8374       0.8454          0.0364
+
+appended to /workspace/results/cds_hsd_lightgcn_s2.csv (1 rows total)

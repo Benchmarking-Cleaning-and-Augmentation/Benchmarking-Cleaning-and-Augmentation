@@ -1,0 +1,1084 @@
+RecBole 1.2.1 shims applied -> numpy 2.3.5: restored 21 removed alias(es) | scipy 1.17.0: restored dok_matrix._update
+pandas 2.2.3: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+command line args [--data /workspace/experiment_inputs/original/amazon_cds_and_vinyl --run /workspace/runs/cds_hsd_lightgcn_s1 --config config/lightgcn.yaml --backbone LightGCN --seed 1 --device cpu --topk 50] will not be used in RecBole
+/workspace/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:648: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=0, inplace=True)
+/workspace/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:650: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=feat[field].mean(), inplace=True)
+18 Nov 13:42    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'uniform', 'sample_num': 1, 'alpha': 1.0, 'dynamic': False, 'candidate_num': 0}]
+18 Nov 13:42    INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+/workspace/venv/lib/python3.12/site-packages/recbole/model/general_recommender/lightgcn.py:125: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_new.cpp:668.)
+  SparseL = torch.sparse.FloatTensor(i, data, torch.Size(L.shape))
+RNG replay 5/66 epochs (10.1s)
+RNG replay 10/66 epochs (20.6s)
+RNG replay 15/66 epochs (31.2s)
+RNG replay 20/66 epochs (41.2s)
+RNG replay 25/66 epochs (51.1s)
+RNG replay 30/66 epochs (61.3s)
+RNG replay 35/66 epochs (71.3s)
+RNG replay 40/66 epochs (81.3s)
+RNG replay 45/66 epochs (91.3s)
+RNG replay 50/66 epochs (101.5s)
+RNG replay 55/66 epochs (111.4s)
+RNG replay 60/66 epochs (121.5s)
+RNG replay 65/66 epochs (131.5s)
+RNG replay 66/66 epochs (133.4s)
+Resuming epoch 66 of 300; best NDCG@20=0.0341; optimizer steps=39996
+Saved resumable state including RNG after epoch 65
+/workspace/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler(enabled=self.enable_scaler)
+18 Nov 13:55    INFO  epoch 66 training [time: 634.75s, train loss: 10.2549]
+18 Nov 14:00    INFO  epoch 66 evaluating [time: 313.47s, valid_score: 0.034300]
+18 Nov 14:00    INFO  valid result: 
+ndcg@20 : 0.0343
+18 Nov 14:00    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 66
+18 Nov 14:11    INFO  epoch 67 training [time: 625.50s, train loss: 9.7332]
+18 Nov 14:17    INFO  epoch 67 evaluating [time: 345.57s, valid_score: 0.034300]
+18 Nov 14:17    INFO  valid result: 
+ndcg@20 : 0.0343
+18 Nov 14:17    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 67
+18 Nov 14:28    INFO  epoch 68 training [time: 673.89s, train loss: 9.8647]
+18 Nov 14:34    INFO  epoch 68 evaluating [time: 373.66s, valid_score: 0.034500]
+18 Nov 14:34    INFO  valid result: 
+ndcg@20 : 0.0345
+18 Nov 14:34    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 68
+18 Nov 14:46    INFO  epoch 69 training [time: 741.69s, train loss: 9.5687]
+18 Nov 14:53    INFO  epoch 69 evaluating [time: 388.83s, valid_score: 0.034600]
+18 Nov 14:53    INFO  valid result: 
+ndcg@20 : 0.0346
+18 Nov 14:53    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 69
+18 Nov 15:05    INFO  epoch 70 training [time: 704.61s, train loss: 9.2917]
+18 Nov 15:11    INFO  epoch 70 evaluating [time: 399.11s, valid_score: 0.034800]
+18 Nov 15:11    INFO  valid result: 
+ndcg@20 : 0.0348
+18 Nov 15:11    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 70
+18 Nov 15:23    INFO  epoch 71 training [time: 672.96s, train loss: 9.0560]
+18 Nov 15:29    INFO  epoch 71 evaluating [time: 400.02s, valid_score: 0.034900]
+18 Nov 15:29    INFO  valid result: 
+ndcg@20 : 0.0349
+18 Nov 15:29    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 71
+18 Nov 15:42    INFO  epoch 72 training [time: 775.65s, train loss: 8.8772]
+18 Nov 15:49    INFO  epoch 72 evaluating [time: 430.62s, valid_score: 0.035200]
+18 Nov 15:49    INFO  valid result: 
+ndcg@20 : 0.0352
+18 Nov 15:49    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 72
+18 Nov 16:02    INFO  epoch 73 training [time: 743.05s, train loss: 8.8677]
+18 Nov 16:09    INFO  epoch 73 evaluating [time: 433.44s, valid_score: 0.035400]
+18 Nov 16:09    INFO  valid result: 
+ndcg@20 : 0.0354
+18 Nov 16:09    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 73
+18 Nov 16:22    INFO  epoch 74 training [time: 787.28s, train loss: 8.5788]
+18 Nov 16:31    INFO  epoch 74 evaluating [time: 507.49s, valid_score: 0.035500]
+18 Nov 16:31    INFO  valid result: 
+ndcg@20 : 0.0355
+18 Nov 16:31    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 74
+18 Nov 16:43    INFO  epoch 75 training [time: 759.24s, train loss: 8.4017]
+18 Nov 16:51    INFO  epoch 75 evaluating [time: 443.66s, valid_score: 0.035600]
+18 Nov 16:51    INFO  valid result: 
+ndcg@20 : 0.0356
+18 Nov 16:51    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 75
+18 Nov 17:03    INFO  epoch 76 training [time: 745.09s, train loss: 8.1790]
+18 Nov 17:10    INFO  epoch 76 evaluating [time: 392.65s, valid_score: 0.035500]
+18 Nov 17:10    INFO  valid result: 
+ndcg@20 : 0.0355
+Saved resumable state including RNG after epoch 76
+18 Nov 17:24    INFO  epoch 77 training [time: 856.54s, train loss: 8.1550]
+18 Nov 17:31    INFO  epoch 77 evaluating [time: 442.53s, valid_score: 0.035800]
+18 Nov 17:31    INFO  valid result: 
+ndcg@20 : 0.0358
+18 Nov 17:31    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 77
+18 Nov 17:44    INFO  epoch 78 training [time: 758.27s, train loss: 7.9411]
+18 Nov 17:53    INFO  epoch 78 evaluating [time: 548.32s, valid_score: 0.035900]
+18 Nov 17:53    INFO  valid result: 
+ndcg@20 : 0.0359
+18 Nov 17:53    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 78
+18 Nov 18:06    INFO  epoch 79 training [time: 796.56s, train loss: 7.8520]
+18 Nov 18:15    INFO  epoch 79 evaluating [time: 496.47s, valid_score: 0.036000]
+18 Nov 18:15    INFO  valid result: 
+ndcg@20 : 0.036
+18 Nov 18:15    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 79
+18 Nov 18:28    INFO  epoch 80 training [time: 778.45s, train loss: 7.5362]
+18 Nov 18:34    INFO  epoch 80 evaluating [time: 402.60s, valid_score: 0.036100]
+18 Nov 18:34    INFO  valid result: 
+ndcg@20 : 0.0361
+18 Nov 18:34    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 80
+18 Nov 18:47    INFO  epoch 81 training [time: 793.86s, train loss: 7.4535]
+18 Nov 18:54    INFO  epoch 81 evaluating [time: 388.35s, valid_score: 0.036200]
+18 Nov 18:54    INFO  valid result: 
+ndcg@20 : 0.0362
+18 Nov 18:54    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 81
+18 Nov 19:07    INFO  epoch 82 training [time: 762.13s, train loss: 7.3246]
+18 Nov 19:13    INFO  epoch 82 evaluating [time: 378.13s, valid_score: 0.036400]
+18 Nov 19:13    INFO  valid result: 
+ndcg@20 : 0.0364
+18 Nov 19:13    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 82
+18 Nov 19:26    INFO  epoch 83 training [time: 788.51s, train loss: 7.1988]
+18 Nov 19:33    INFO  epoch 83 evaluating [time: 391.54s, valid_score: 0.036600]
+18 Nov 19:33    INFO  valid result: 
+ndcg@20 : 0.0366
+18 Nov 19:33    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 83
+18 Nov 19:45    INFO  epoch 84 training [time: 754.96s, train loss: 7.0972]
+18 Nov 19:52    INFO  epoch 84 evaluating [time: 390.15s, valid_score: 0.036600]
+18 Nov 19:52    INFO  valid result: 
+ndcg@20 : 0.0366
+18 Nov 19:52    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 84
+18 Nov 20:04    INFO  epoch 85 training [time: 759.05s, train loss: 6.9508]
+18 Nov 20:11    INFO  epoch 85 evaluating [time: 408.76s, valid_score: 0.036800]
+18 Nov 20:11    INFO  valid result: 
+ndcg@20 : 0.0368
+18 Nov 20:11    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 85
+18 Nov 20:24    INFO  epoch 86 training [time: 786.38s, train loss: 6.8063]
+18 Nov 20:31    INFO  epoch 86 evaluating [time: 424.12s, valid_score: 0.036900]
+18 Nov 20:31    INFO  valid result: 
+ndcg@20 : 0.0369
+18 Nov 20:31    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 86
+18 Nov 20:45    INFO  epoch 87 training [time: 810.60s, train loss: 6.7502]
+18 Nov 20:53    INFO  epoch 87 evaluating [time: 456.16s, valid_score: 0.037000]
+18 Nov 20:53    INFO  valid result: 
+ndcg@20 : 0.037
+18 Nov 20:53    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 87
+18 Nov 21:05    INFO  epoch 88 training [time: 767.95s, train loss: 6.6007]
+18 Nov 21:18    INFO  epoch 88 evaluating [time: 758.88s, valid_score: 0.037200]
+18 Nov 21:18    INFO  valid result: 
+ndcg@20 : 0.0372
+18 Nov 21:18    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 88
+18 Nov 21:31    INFO  epoch 89 training [time: 773.57s, train loss: 6.5195]
+18 Nov 21:37    INFO  epoch 89 evaluating [time: 375.89s, valid_score: 0.037400]
+18 Nov 21:37    INFO  valid result: 
+ndcg@20 : 0.0374
+18 Nov 21:37    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 89
+18 Nov 21:49    INFO  epoch 90 training [time: 694.15s, train loss: 6.1947]
+18 Nov 21:55    INFO  epoch 90 evaluating [time: 358.64s, valid_score: 0.037400]
+18 Nov 21:55    INFO  valid result: 
+ndcg@20 : 0.0374
+18 Nov 21:55    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 90
+18 Nov 22:06    INFO  epoch 91 training [time: 676.12s, train loss: 6.2880]
+18 Nov 22:12    INFO  epoch 91 evaluating [time: 344.71s, valid_score: 0.037300]
+18 Nov 22:12    INFO  valid result: 
+ndcg@20 : 0.0373
+Saved resumable state including RNG after epoch 91
+18 Nov 22:24    INFO  epoch 92 training [time: 720.79s, train loss: 6.1441]
+18 Nov 22:30    INFO  epoch 92 evaluating [time: 376.85s, valid_score: 0.037400]
+18 Nov 22:30    INFO  valid result: 
+ndcg@20 : 0.0374
+18 Nov 22:30    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 92
+18 Nov 22:42    INFO  epoch 93 training [time: 725.25s, train loss: 5.9536]
+18 Nov 22:48    INFO  epoch 93 evaluating [time: 374.99s, valid_score: 0.037500]
+18 Nov 22:48    INFO  valid result: 
+ndcg@20 : 0.0375
+18 Nov 22:48    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 93
+18 Nov 23:03    INFO  epoch 94 training [time: 877.87s, train loss: 6.0121]
+18 Nov 23:14    INFO  epoch 94 evaluating [time: 640.79s, valid_score: 0.037700]
+18 Nov 23:14    INFO  valid result: 
+ndcg@20 : 0.0377
+18 Nov 23:14    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 94
+18 Nov 23:28    INFO  epoch 95 training [time: 845.19s, train loss: 5.7904]
+18 Nov 23:36    INFO  epoch 95 evaluating [time: 471.75s, valid_score: 0.037800]
+18 Nov 23:36    INFO  valid result: 
+ndcg@20 : 0.0378
+18 Nov 23:36    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 95
+18 Nov 23:50    INFO  epoch 96 training [time: 869.71s, train loss: 5.8495]
+18 Nov 23:58    INFO  epoch 96 evaluating [time: 475.41s, valid_score: 0.037800]
+18 Nov 23:58    INFO  valid result: 
+ndcg@20 : 0.0378
+18 Nov 23:58    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 96
+19 Nov 00:12    INFO  epoch 97 training [time: 808.78s, train loss: 5.7003]
+19 Nov 00:19    INFO  epoch 97 evaluating [time: 419.55s, valid_score: 0.038000]
+19 Nov 00:19    INFO  valid result: 
+ndcg@20 : 0.038
+19 Nov 00:19    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 97
+19 Nov 00:30    INFO  epoch 98 training [time: 711.17s, train loss: 5.5735]
+19 Nov 00:37    INFO  epoch 98 evaluating [time: 367.56s, valid_score: 0.038100]
+19 Nov 00:37    INFO  valid result: 
+ndcg@20 : 0.0381
+19 Nov 00:37    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 98
+19 Nov 00:49    INFO  epoch 99 training [time: 759.81s, train loss: 5.5523]
+19 Nov 00:56    INFO  epoch 99 evaluating [time: 396.55s, valid_score: 0.038200]
+19 Nov 00:56    INFO  valid result: 
+ndcg@20 : 0.0382
+19 Nov 00:56    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 99
+19 Nov 01:08    INFO  epoch 100 training [time: 732.25s, train loss: 5.5108]
+19 Nov 01:15    INFO  epoch 100 evaluating [time: 420.08s, valid_score: 0.038200]
+19 Nov 01:15    INFO  valid result: 
+ndcg@20 : 0.0382
+19 Nov 01:15    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 100
+19 Nov 01:27    INFO  epoch 101 training [time: 734.37s, train loss: 5.2992]
+19 Nov 01:34    INFO  epoch 101 evaluating [time: 390.27s, valid_score: 0.038400]
+19 Nov 01:34    INFO  valid result: 
+ndcg@20 : 0.0384
+19 Nov 01:34    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 101
+19 Nov 01:45    INFO  epoch 102 training [time: 681.10s, train loss: 5.2456]
+19 Nov 01:52    INFO  epoch 102 evaluating [time: 387.77s, valid_score: 0.038500]
+19 Nov 01:52    INFO  valid result: 
+ndcg@20 : 0.0385
+19 Nov 01:52    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 102
+19 Nov 02:05    INFO  epoch 103 training [time: 781.98s, train loss: 5.0621]
+19 Nov 02:15    INFO  epoch 103 evaluating [time: 641.04s, valid_score: 0.038500]
+19 Nov 02:15    INFO  valid result: 
+ndcg@20 : 0.0385
+19 Nov 02:15    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 103
+19 Nov 02:29    INFO  epoch 104 training [time: 812.93s, train loss: 5.0813]
+19 Nov 02:37    INFO  epoch 104 evaluating [time: 500.05s, valid_score: 0.038600]
+19 Nov 02:37    INFO  valid result: 
+ndcg@20 : 0.0386
+19 Nov 02:37    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 104
+19 Nov 02:49    INFO  epoch 105 training [time: 692.11s, train loss: 4.9725]
+19 Nov 02:55    INFO  epoch 105 evaluating [time: 352.34s, valid_score: 0.038900]
+19 Nov 02:55    INFO  valid result: 
+ndcg@20 : 0.0389
+19 Nov 02:55    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 105
+19 Nov 03:06    INFO  epoch 106 training [time: 704.81s, train loss: 4.9311]
+19 Nov 03:14    INFO  epoch 106 evaluating [time: 455.97s, valid_score: 0.038800]
+19 Nov 03:14    INFO  valid result: 
+ndcg@20 : 0.0388
+Saved resumable state including RNG after epoch 106
+19 Nov 03:27    INFO  epoch 107 training [time: 785.53s, train loss: 4.8207]
+19 Nov 03:34    INFO  epoch 107 evaluating [time: 427.82s, valid_score: 0.038900]
+19 Nov 03:34    INFO  valid result: 
+ndcg@20 : 0.0389
+19 Nov 03:34    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 107
+19 Nov 03:46    INFO  epoch 108 training [time: 715.80s, train loss: 4.8386]
+19 Nov 03:53    INFO  epoch 108 evaluating [time: 394.95s, valid_score: 0.038900]
+19 Nov 03:53    INFO  valid result: 
+ndcg@20 : 0.0389
+19 Nov 03:53    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 108
+19 Nov 04:05    INFO  epoch 109 training [time: 705.99s, train loss: 4.7307]
+19 Nov 04:13    INFO  epoch 109 evaluating [time: 502.34s, valid_score: 0.039100]
+19 Nov 04:13    INFO  valid result: 
+ndcg@20 : 0.0391
+19 Nov 04:13    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 109
+RecBole 1.2.1 shims applied -> numpy 2.3.5: restored 21 removed alias(es) | scipy 1.17.0: restored dok_matrix._update
+pandas 2.2.3: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+command line args [--data /workspace/experiment_inputs/original/amazon_cds_and_vinyl --run /workspace/runs/cds_hsd_lightgcn_s1 --config config/lightgcn.yaml --backbone LightGCN --seed 1 --device cpu --topk 50] will not be used in RecBole
+/workspace/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:648: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=0, inplace=True)
+/workspace/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:650: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=feat[field].mean(), inplace=True)
+21 Nov 14:32    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'uniform', 'sample_num': 1, 'alpha': 1.0, 'dynamic': False, 'candidate_num': 0}]
+21 Nov 14:32    INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+/workspace/venv/lib/python3.12/site-packages/recbole/model/general_recommender/lightgcn.py:125: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_new.cpp:668.)
+  SparseL = torch.sparse.FloatTensor(i, data, torch.Size(L.shape))
+Restored saved RNG state after epoch 109
+Resuming epoch 110 of 300; best NDCG@20=0.0391; optimizer steps=66660
+Saved resumable state including RNG after epoch 109
+/workspace/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler(enabled=self.enable_scaler)
+21 Nov 14:41    INFO  epoch 110 training [time: 562.16s, train loss: 4.5032]
+21 Nov 14:45    INFO  epoch 110 evaluating [time: 238.24s, valid_score: 0.039200]
+21 Nov 14:45    INFO  valid result: 
+ndcg@20 : 0.0392
+21 Nov 14:45    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 110
+21 Nov 14:54    INFO  epoch 111 training [time: 552.60s, train loss: 4.4971]
+21 Nov 14:59    INFO  epoch 111 evaluating [time: 265.99s, valid_score: 0.039000]
+21 Nov 14:59    INFO  valid result: 
+ndcg@20 : 0.039
+Saved resumable state including RNG after epoch 111
+21 Nov 15:08    INFO  epoch 112 training [time: 547.07s, train loss: 4.5085]
+21 Nov 15:12    INFO  epoch 112 evaluating [time: 237.69s, valid_score: 0.039100]
+21 Nov 15:12    INFO  valid result: 
+ndcg@20 : 0.0391
+Saved resumable state including RNG after epoch 112
+21 Nov 15:21    INFO  epoch 113 training [time: 539.16s, train loss: 4.5258]
+21 Nov 15:25    INFO  epoch 113 evaluating [time: 229.46s, valid_score: 0.039300]
+21 Nov 15:25    INFO  valid result: 
+ndcg@20 : 0.0393
+21 Nov 15:25    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 113
+21 Nov 15:34    INFO  epoch 114 training [time: 553.35s, train loss: 4.3178]
+21 Nov 15:38    INFO  epoch 114 evaluating [time: 242.73s, valid_score: 0.039200]
+21 Nov 15:38    INFO  valid result: 
+ndcg@20 : 0.0392
+Saved resumable state including RNG after epoch 114
+21 Nov 15:47    INFO  epoch 115 training [time: 514.34s, train loss: 4.1733]
+21 Nov 15:50    INFO  epoch 115 evaluating [time: 233.30s, valid_score: 0.039300]
+21 Nov 15:50    INFO  valid result: 
+ndcg@20 : 0.0393
+21 Nov 15:50    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 115
+21 Nov 15:59    INFO  epoch 116 training [time: 523.87s, train loss: 4.2129]
+21 Nov 16:03    INFO  epoch 116 evaluating [time: 224.11s, valid_score: 0.039500]
+21 Nov 16:03    INFO  valid result: 
+ndcg@20 : 0.0395
+21 Nov 16:03    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 116
+21 Nov 16:12    INFO  epoch 117 training [time: 570.85s, train loss: 4.0788]
+21 Nov 16:16    INFO  epoch 117 evaluating [time: 241.26s, valid_score: 0.039600]
+21 Nov 16:16    INFO  valid result: 
+ndcg@20 : 0.0396
+21 Nov 16:16    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 117
+21 Nov 16:26    INFO  epoch 118 training [time: 593.37s, train loss: 4.0800]
+21 Nov 16:30    INFO  epoch 118 evaluating [time: 240.41s, valid_score: 0.039700]
+21 Nov 16:30    INFO  valid result: 
+ndcg@20 : 0.0397
+21 Nov 16:30    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 118
+21 Nov 16:40    INFO  epoch 119 training [time: 584.89s, train loss: 4.1544]
+21 Nov 16:45    INFO  epoch 119 evaluating [time: 297.73s, valid_score: 0.039700]
+21 Nov 16:45    INFO  valid result: 
+ndcg@20 : 0.0397
+21 Nov 16:45    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 119
+21 Nov 16:54    INFO  epoch 120 training [time: 547.55s, train loss: 3.9884]
+21 Nov 16:59    INFO  epoch 120 evaluating [time: 269.59s, valid_score: 0.039800]
+21 Nov 16:59    INFO  valid result: 
+ndcg@20 : 0.0398
+21 Nov 16:59    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 120
+21 Nov 17:08    INFO  epoch 121 training [time: 580.35s, train loss: 3.9478]
+21 Nov 17:13    INFO  epoch 121 evaluating [time: 272.95s, valid_score: 0.040000]
+21 Nov 17:13    INFO  valid result: 
+ndcg@20 : 0.04
+21 Nov 17:13    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 121
+21 Nov 17:24    INFO  epoch 122 training [time: 633.85s, train loss: 3.8828]
+21 Nov 17:30    INFO  epoch 122 evaluating [time: 415.37s, valid_score: 0.040000]
+21 Nov 17:30    INFO  valid result: 
+ndcg@20 : 0.04
+21 Nov 17:30    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 122
+21 Nov 17:41    INFO  epoch 123 training [time: 637.56s, train loss: 3.9140]
+21 Nov 17:45    INFO  epoch 123 evaluating [time: 232.89s, valid_score: 0.040000]
+21 Nov 17:45    INFO  valid result: 
+ndcg@20 : 0.04
+21 Nov 17:45    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 123
+21 Nov 17:54    INFO  epoch 124 training [time: 535.21s, train loss: 3.8068]
+21 Nov 17:58    INFO  epoch 124 evaluating [time: 262.07s, valid_score: 0.039900]
+21 Nov 17:58    INFO  valid result: 
+ndcg@20 : 0.0399
+Saved resumable state including RNG after epoch 124
+21 Nov 18:09    INFO  epoch 125 training [time: 620.68s, train loss: 3.6575]
+21 Nov 18:13    INFO  epoch 125 evaluating [time: 260.59s, valid_score: 0.039900]
+21 Nov 18:13    INFO  valid result: 
+ndcg@20 : 0.0399
+Saved resumable state including RNG after epoch 125
+21 Nov 18:23    INFO  epoch 126 training [time: 601.02s, train loss: 3.8428]
+21 Nov 18:27    INFO  epoch 126 evaluating [time: 233.60s, valid_score: 0.039900]
+21 Nov 18:27    INFO  valid result: 
+ndcg@20 : 0.0399
+Saved resumable state including RNG after epoch 126
+21 Nov 18:36    INFO  epoch 127 training [time: 575.47s, train loss: 3.5999]
+21 Nov 18:40    INFO  epoch 127 evaluating [time: 234.60s, valid_score: 0.040000]
+21 Nov 18:40    INFO  valid result: 
+ndcg@20 : 0.04
+21 Nov 18:40    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 127
+21 Nov 18:50    INFO  epoch 128 training [time: 574.64s, train loss: 3.5969]
+21 Nov 18:54    INFO  epoch 128 evaluating [time: 254.25s, valid_score: 0.040100]
+21 Nov 18:54    INFO  valid result: 
+ndcg@20 : 0.0401
+21 Nov 18:54    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 128
+21 Nov 19:04    INFO  epoch 129 training [time: 579.95s, train loss: 3.6120]
+21 Nov 19:08    INFO  epoch 129 evaluating [time: 244.42s, valid_score: 0.040100]
+21 Nov 19:08    INFO  valid result: 
+ndcg@20 : 0.0401
+21 Nov 19:08    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 129
+21 Nov 19:18    INFO  epoch 130 training [time: 578.30s, train loss: 3.4168]
+21 Nov 19:22    INFO  epoch 130 evaluating [time: 235.35s, valid_score: 0.040200]
+21 Nov 19:22    INFO  valid result: 
+ndcg@20 : 0.0402
+21 Nov 19:22    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 130
+21 Nov 19:31    INFO  epoch 131 training [time: 573.09s, train loss: 3.4446]
+21 Nov 19:35    INFO  epoch 131 evaluating [time: 261.84s, valid_score: 0.040200]
+21 Nov 19:35    INFO  valid result: 
+ndcg@20 : 0.0402
+21 Nov 19:35    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 131
+21 Nov 19:45    INFO  epoch 132 training [time: 582.23s, train loss: 3.3871]
+21 Nov 19:49    INFO  epoch 132 evaluating [time: 250.99s, valid_score: 0.040300]
+21 Nov 19:49    INFO  valid result: 
+ndcg@20 : 0.0403
+21 Nov 19:49    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 132
+21 Nov 19:59    INFO  epoch 133 training [time: 595.10s, train loss: 3.3795]
+21 Nov 20:04    INFO  epoch 133 evaluating [time: 302.41s, valid_score: 0.040300]
+21 Nov 20:04    INFO  valid result: 
+ndcg@20 : 0.0403
+21 Nov 20:04    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 133
+21 Nov 20:15    INFO  epoch 134 training [time: 635.86s, train loss: 3.3820]
+21 Nov 20:20    INFO  epoch 134 evaluating [time: 278.31s, valid_score: 0.040400]
+21 Nov 20:20    INFO  valid result: 
+ndcg@20 : 0.0404
+21 Nov 20:20    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 134
+21 Nov 20:30    INFO  epoch 135 training [time: 621.72s, train loss: 3.2956]
+21 Nov 20:34    INFO  epoch 135 evaluating [time: 262.15s, valid_score: 0.040500]
+21 Nov 20:34    INFO  valid result: 
+ndcg@20 : 0.0405
+21 Nov 20:34    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 135
+RecBole 1.2.1 shims applied -> numpy 2.3.5: restored 21 removed alias(es) | scipy 1.17.0: restored dok_matrix._update
+pandas 2.2.3: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+command line args [--data /workspace/experiment_inputs/original/amazon_cds_and_vinyl --run /workspace/runs/cds_hsd_lightgcn_s1 --config config/lightgcn.yaml --backbone LightGCN --seed 1 --device cpu --topk 50] will not be used in RecBole
+/workspace/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:648: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=0, inplace=True)
+/workspace/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:650: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=feat[field].mean(), inplace=True)
+22 Nov 00:56    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'uniform', 'sample_num': 1, 'alpha': 1.0, 'dynamic': False, 'candidate_num': 0}]
+22 Nov 00:56    INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+/workspace/venv/lib/python3.12/site-packages/recbole/model/general_recommender/lightgcn.py:125: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_new.cpp:668.)
+  SparseL = torch.sparse.FloatTensor(i, data, torch.Size(L.shape))
+Restored saved RNG state after epoch 135
+Resuming epoch 136 of 300; best NDCG@20=0.0405; optimizer steps=82416
+Saved resumable state including RNG after epoch 135
+/workspace/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler(enabled=self.enable_scaler)
+22 Nov 01:06    INFO  epoch 136 training [time: 615.07s, train loss: 3.3072]
+22 Nov 01:11    INFO  epoch 136 evaluating [time: 287.84s, valid_score: 0.040500]
+22 Nov 01:11    INFO  valid result: 
+ndcg@20 : 0.0405
+22 Nov 01:11    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 136
+22 Nov 01:21    INFO  epoch 137 training [time: 618.76s, train loss: 3.1463]
+22 Nov 01:26    INFO  epoch 137 evaluating [time: 274.64s, valid_score: 0.040500]
+22 Nov 01:26    INFO  valid result: 
+ndcg@20 : 0.0405
+22 Nov 01:26    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 137
+22 Nov 01:36    INFO  epoch 138 training [time: 574.47s, train loss: 3.1614]
+22 Nov 01:40    INFO  epoch 138 evaluating [time: 253.00s, valid_score: 0.040600]
+22 Nov 01:40    INFO  valid result: 
+ndcg@20 : 0.0406
+22 Nov 01:40    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 138
+22 Nov 01:49    INFO  epoch 139 training [time: 561.90s, train loss: 3.1989]
+22 Nov 01:54    INFO  epoch 139 evaluating [time: 275.93s, valid_score: 0.040700]
+22 Nov 01:54    INFO  valid result: 
+ndcg@20 : 0.0407
+22 Nov 01:54    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 139
+22 Nov 02:04    INFO  epoch 140 training [time: 595.29s, train loss: 3.0698]
+22 Nov 02:08    INFO  epoch 140 evaluating [time: 252.76s, valid_score: 0.040700]
+22 Nov 02:08    INFO  valid result: 
+ndcg@20 : 0.0407
+22 Nov 02:08    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 140
+22 Nov 02:17    INFO  epoch 141 training [time: 554.30s, train loss: 3.0404]
+22 Nov 02:21    INFO  epoch 141 evaluating [time: 235.74s, valid_score: 0.040700]
+22 Nov 02:21    INFO  valid result: 
+ndcg@20 : 0.0407
+22 Nov 02:21    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 141
+22 Nov 02:30    INFO  epoch 142 training [time: 553.70s, train loss: 3.0954]
+22 Nov 02:34    INFO  epoch 142 evaluating [time: 251.21s, valid_score: 0.040600]
+22 Nov 02:34    INFO  valid result: 
+ndcg@20 : 0.0406
+Saved resumable state including RNG after epoch 142
+22 Nov 02:44    INFO  epoch 143 training [time: 594.10s, train loss: 2.9425]
+22 Nov 02:50    INFO  epoch 143 evaluating [time: 351.21s, valid_score: 0.040600]
+22 Nov 02:50    INFO  valid result: 
+ndcg@20 : 0.0406
+Saved resumable state including RNG after epoch 143
+22 Nov 03:00    INFO  epoch 144 training [time: 594.64s, train loss: 2.9668]
+22 Nov 03:06    INFO  epoch 144 evaluating [time: 329.79s, valid_score: 0.040600]
+22 Nov 03:06    INFO  valid result: 
+ndcg@20 : 0.0406
+Saved resumable state including RNG after epoch 144
+22 Nov 03:16    INFO  epoch 145 training [time: 594.62s, train loss: 2.8900]
+22 Nov 03:21    INFO  epoch 145 evaluating [time: 320.82s, valid_score: 0.040600]
+22 Nov 03:21    INFO  valid result: 
+ndcg@20 : 0.0406
+Saved resumable state including RNG after epoch 145
+22 Nov 03:31    INFO  epoch 146 training [time: 602.49s, train loss: 2.8816]
+22 Nov 03:35    INFO  epoch 146 evaluating [time: 254.01s, valid_score: 0.040600]
+22 Nov 03:35    INFO  valid result: 
+ndcg@20 : 0.0406
+Saved resumable state including RNG after epoch 146
+22 Nov 03:44    INFO  epoch 147 training [time: 559.48s, train loss: 2.8566]
+22 Nov 03:48    INFO  epoch 147 evaluating [time: 229.17s, valid_score: 0.040600]
+22 Nov 03:48    INFO  valid result: 
+ndcg@20 : 0.0406
+Saved resumable state including RNG after epoch 147
+22 Nov 03:58    INFO  epoch 148 training [time: 577.82s, train loss: 2.8618]
+22 Nov 04:02    INFO  epoch 148 evaluating [time: 269.66s, valid_score: 0.040700]
+22 Nov 04:02    INFO  valid result: 
+ndcg@20 : 0.0407
+22 Nov 04:02    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 148
+22 Nov 04:12    INFO  epoch 149 training [time: 574.16s, train loss: 2.7914]
+22 Nov 04:17    INFO  epoch 149 evaluating [time: 288.23s, valid_score: 0.040800]
+22 Nov 04:17    INFO  valid result: 
+ndcg@20 : 0.0408
+22 Nov 04:17    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 149
+22 Nov 04:26    INFO  epoch 150 training [time: 577.50s, train loss: 2.7924]
+22 Nov 04:31    INFO  epoch 150 evaluating [time: 255.84s, valid_score: 0.040900]
+22 Nov 04:31    INFO  valid result: 
+ndcg@20 : 0.0409
+22 Nov 04:31    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 150
+22 Nov 04:40    INFO  epoch 151 training [time: 571.28s, train loss: 2.7323]
+22 Nov 04:45    INFO  epoch 151 evaluating [time: 269.10s, valid_score: 0.040800]
+22 Nov 04:45    INFO  valid result: 
+ndcg@20 : 0.0408
+Saved resumable state including RNG after epoch 151
+22 Nov 04:55    INFO  epoch 152 training [time: 590.10s, train loss: 2.7866]
+22 Nov 04:59    INFO  epoch 152 evaluating [time: 292.02s, valid_score: 0.040900]
+22 Nov 04:59    INFO  valid result: 
+ndcg@20 : 0.0409
+22 Nov 04:59    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 152
+22 Nov 05:09    INFO  epoch 153 training [time: 585.60s, train loss: 2.6577]
+22 Nov 05:15    INFO  epoch 153 evaluating [time: 329.39s, valid_score: 0.040800]
+22 Nov 05:15    INFO  valid result: 
+ndcg@20 : 0.0408
+Saved resumable state including RNG after epoch 153
+22 Nov 05:25    INFO  epoch 154 training [time: 628.04s, train loss: 2.6240]
+22 Nov 05:31    INFO  epoch 154 evaluating [time: 328.08s, valid_score: 0.040900]
+22 Nov 05:31    INFO  valid result: 
+ndcg@20 : 0.0409
+22 Nov 05:31    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 154
+22 Nov 05:41    INFO  epoch 155 training [time: 632.59s, train loss: 2.5948]
+22 Nov 05:47    INFO  epoch 155 evaluating [time: 319.79s, valid_score: 0.040900]
+22 Nov 05:47    INFO  valid result: 
+ndcg@20 : 0.0409
+22 Nov 05:47    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 155
+22 Nov 05:56    INFO  epoch 156 training [time: 550.91s, train loss: 2.5491]
+22 Nov 06:00    INFO  epoch 156 evaluating [time: 250.84s, valid_score: 0.040900]
+22 Nov 06:00    INFO  valid result: 
+ndcg@20 : 0.0409
+22 Nov 06:00    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 156
+22 Nov 06:10    INFO  epoch 157 training [time: 600.74s, train loss: 2.5758]
+22 Nov 06:15    INFO  epoch 157 evaluating [time: 288.97s, valid_score: 0.041100]
+22 Nov 06:15    INFO  valid result: 
+ndcg@20 : 0.0411
+22 Nov 06:15    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 157
+22 Nov 06:25    INFO  epoch 158 training [time: 617.81s, train loss: 2.5446]
+22 Nov 06:30    INFO  epoch 158 evaluating [time: 274.12s, valid_score: 0.041000]
+22 Nov 06:30    INFO  valid result: 
+ndcg@20 : 0.041
+Saved resumable state including RNG after epoch 158
+22 Nov 06:39    INFO  epoch 159 training [time: 592.18s, train loss: 2.4878]
+22 Nov 06:44    INFO  epoch 159 evaluating [time: 248.01s, valid_score: 0.041100]
+22 Nov 06:44    INFO  valid result: 
+ndcg@20 : 0.0411
+22 Nov 06:44    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 159
+22 Nov 06:53    INFO  epoch 160 training [time: 565.85s, train loss: 2.5352]
+22 Nov 06:58    INFO  epoch 160 evaluating [time: 275.50s, valid_score: 0.041200]
+22 Nov 06:58    INFO  valid result: 
+ndcg@20 : 0.0412
+22 Nov 06:58    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 160
+22 Nov 07:07    INFO  epoch 161 training [time: 553.06s, train loss: 2.3955]
+22 Nov 07:11    INFO  epoch 161 evaluating [time: 228.91s, valid_score: 0.041100]
+22 Nov 07:11    INFO  valid result: 
+ndcg@20 : 0.0411
+Saved resumable state including RNG after epoch 161
+22 Nov 07:19    INFO  epoch 162 training [time: 525.30s, train loss: 2.4833]
+22 Nov 07:23    INFO  epoch 162 evaluating [time: 227.31s, valid_score: 0.041000]
+22 Nov 07:23    INFO  valid result: 
+ndcg@20 : 0.041
+Saved resumable state including RNG after epoch 162
+22 Nov 07:32    INFO  epoch 163 training [time: 530.98s, train loss: 2.4845]
+22 Nov 07:36    INFO  epoch 163 evaluating [time: 250.09s, valid_score: 0.041100]
+22 Nov 07:36    INFO  valid result: 
+ndcg@20 : 0.0411
+Saved resumable state including RNG after epoch 163
+22 Nov 07:46    INFO  epoch 164 training [time: 589.43s, train loss: 2.4014]
+22 Nov 07:50    INFO  epoch 164 evaluating [time: 256.43s, valid_score: 0.041200]
+22 Nov 07:50    INFO  valid result: 
+ndcg@20 : 0.0412
+22 Nov 07:50    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 164
+22 Nov 08:00    INFO  epoch 165 training [time: 591.88s, train loss: 2.3794]
+22 Nov 08:04    INFO  epoch 165 evaluating [time: 249.07s, valid_score: 0.041200]
+22 Nov 08:04    INFO  valid result: 
+ndcg@20 : 0.0412
+22 Nov 08:04    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 165
+22 Nov 08:15    INFO  epoch 166 training [time: 607.39s, train loss: 2.4312]
+22 Nov 08:19    INFO  epoch 166 evaluating [time: 243.10s, valid_score: 0.041200]
+22 Nov 08:19    INFO  valid result: 
+ndcg@20 : 0.0412
+22 Nov 08:19    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 166
+RecBole 1.2.1 shims applied -> numpy 2.3.5: restored 21 removed alias(es) | scipy 1.17.0: restored dok_matrix._update
+pandas 2.2.3: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+command line args [--data /workspace/experiment_inputs/original/amazon_cds_and_vinyl --run /workspace/runs/cds_hsd_lightgcn_s1 --config config/lightgcn.yaml --backbone LightGCN --seed 1 --device cpu --topk 50] will not be used in RecBole
+/workspace/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:648: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=0, inplace=True)
+/workspace/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:650: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=feat[field].mean(), inplace=True)
+23 Nov 11:07    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'uniform', 'sample_num': 1, 'alpha': 1.0, 'dynamic': False, 'candidate_num': 0}]
+23 Nov 11:07    INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+/workspace/venv/lib/python3.12/site-packages/recbole/model/general_recommender/lightgcn.py:125: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_new.cpp:668.)
+  SparseL = torch.sparse.FloatTensor(i, data, torch.Size(L.shape))
+Restored saved RNG state after epoch 166
+Resuming epoch 167 of 300; best NDCG@20=0.0412; optimizer steps=101202
+Saved resumable state including RNG after epoch 166
+/workspace/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler(enabled=self.enable_scaler)
+23 Nov 11:21    INFO  epoch 167 training [time: 846.27s, train loss: 2.2649]
+23 Nov 11:28    INFO  epoch 167 evaluating [time: 413.11s, valid_score: 0.041200]
+23 Nov 11:28    INFO  valid result: 
+ndcg@20 : 0.0412
+23 Nov 11:28    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 167
+23 Nov 11:41    INFO  epoch 168 training [time: 771.22s, train loss: 2.2947]
+23 Nov 11:48    INFO  epoch 168 evaluating [time: 418.87s, valid_score: 0.041300]
+23 Nov 11:48    INFO  valid result: 
+ndcg@20 : 0.0413
+23 Nov 11:48    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 168
+23 Nov 12:02    INFO  epoch 169 training [time: 869.27s, train loss: 2.1901]
+23 Nov 12:08    INFO  epoch 169 evaluating [time: 374.28s, valid_score: 0.041400]
+23 Nov 12:08    INFO  valid result: 
+ndcg@20 : 0.0414
+23 Nov 12:08    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 169
+23 Nov 12:23    INFO  epoch 170 training [time: 858.58s, train loss: 2.2510]
+23 Nov 12:29    INFO  epoch 170 evaluating [time: 395.43s, valid_score: 0.041400]
+23 Nov 12:29    INFO  valid result: 
+ndcg@20 : 0.0414
+23 Nov 12:29    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 170
+23 Nov 12:43    INFO  epoch 171 training [time: 821.46s, train loss: 2.1986]
+23 Nov 12:52    INFO  epoch 171 evaluating [time: 559.82s, valid_score: 0.041400]
+23 Nov 12:52    INFO  valid result: 
+ndcg@20 : 0.0414
+23 Nov 12:52    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 171
+23 Nov 13:06    INFO  epoch 172 training [time: 793.53s, train loss: 2.2521]
+23 Nov 13:12    INFO  epoch 172 evaluating [time: 410.56s, valid_score: 0.041400]
+23 Nov 13:12    INFO  valid result: 
+ndcg@20 : 0.0414
+23 Nov 13:12    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 172
+23 Nov 13:26    INFO  epoch 173 training [time: 801.03s, train loss: 2.1430]
+23 Nov 13:32    INFO  epoch 173 evaluating [time: 376.56s, valid_score: 0.041400]
+23 Nov 13:32    INFO  valid result: 
+ndcg@20 : 0.0414
+23 Nov 13:32    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 173
+23 Nov 13:44    INFO  epoch 174 training [time: 725.99s, train loss: 2.2189]
+23 Nov 13:50    INFO  epoch 174 evaluating [time: 366.72s, valid_score: 0.041400]
+23 Nov 13:50    INFO  valid result: 
+ndcg@20 : 0.0414
+23 Nov 13:50    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 174
+23 Nov 14:02    INFO  epoch 175 training [time: 725.19s, train loss: 2.1409]
+23 Nov 14:08    INFO  epoch 175 evaluating [time: 341.27s, valid_score: 0.041400]
+23 Nov 14:08    INFO  valid result: 
+ndcg@20 : 0.0414
+23 Nov 14:08    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 175
+23 Nov 14:21    INFO  epoch 176 training [time: 785.32s, train loss: 2.0851]
+23 Nov 14:28    INFO  epoch 176 evaluating [time: 402.03s, valid_score: 0.041500]
+23 Nov 14:28    INFO  valid result: 
+ndcg@20 : 0.0415
+23 Nov 14:28    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 176
+23 Nov 14:42    INFO  epoch 177 training [time: 821.63s, train loss: 2.0917]
+23 Nov 14:48    INFO  epoch 177 evaluating [time: 383.43s, valid_score: 0.041600]
+23 Nov 14:48    INFO  valid result: 
+ndcg@20 : 0.0416
+23 Nov 14:48    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 177
+23 Nov 15:01    INFO  epoch 178 training [time: 752.98s, train loss: 2.0598]
+23 Nov 15:07    INFO  epoch 178 evaluating [time: 382.07s, valid_score: 0.041600]
+23 Nov 15:07    INFO  valid result: 
+ndcg@20 : 0.0416
+23 Nov 15:07    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 178
+23 Nov 15:20    INFO  epoch 179 training [time: 757.95s, train loss: 2.1465]
+23 Nov 15:26    INFO  epoch 179 evaluating [time: 404.50s, valid_score: 0.041600]
+23 Nov 15:26    INFO  valid result: 
+ndcg@20 : 0.0416
+23 Nov 15:26    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 179
+23 Nov 15:40    INFO  epoch 180 training [time: 800.95s, train loss: 2.0897]
+23 Nov 15:45    INFO  epoch 180 evaluating [time: 351.03s, valid_score: 0.041600]
+23 Nov 15:45    INFO  valid result: 
+ndcg@20 : 0.0416
+23 Nov 15:45    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 180
+23 Nov 15:58    INFO  epoch 181 training [time: 724.96s, train loss: 2.0522]
+23 Nov 16:04    INFO  epoch 181 evaluating [time: 374.06s, valid_score: 0.041500]
+23 Nov 16:04    INFO  valid result: 
+ndcg@20 : 0.0415
+Saved resumable state including RNG after epoch 181
+23 Nov 16:17    INFO  epoch 182 training [time: 774.38s, train loss: 2.0035]
+23 Nov 16:23    INFO  epoch 182 evaluating [time: 368.60s, valid_score: 0.041500]
+23 Nov 16:23    INFO  valid result: 
+ndcg@20 : 0.0415
+Saved resumable state including RNG after epoch 182
+23 Nov 16:37    INFO  epoch 183 training [time: 849.14s, train loss: 1.9813]
+23 Nov 16:45    INFO  epoch 183 evaluating [time: 465.74s, valid_score: 0.041600]
+23 Nov 16:45    INFO  valid result: 
+ndcg@20 : 0.0416
+23 Nov 16:45    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 183
+23 Nov 17:00    INFO  epoch 184 training [time: 914.00s, train loss: 2.0194]
+23 Nov 17:10    INFO  epoch 184 evaluating [time: 596.84s, valid_score: 0.041500]
+23 Nov 17:10    INFO  valid result: 
+ndcg@20 : 0.0415
+Saved resumable state including RNG after epoch 184
+23 Nov 17:23    INFO  epoch 185 training [time: 788.59s, train loss: 1.9814]
+23 Nov 17:30    INFO  epoch 185 evaluating [time: 409.03s, valid_score: 0.041600]
+23 Nov 17:30    INFO  valid result: 
+ndcg@20 : 0.0416
+23 Nov 17:30    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 185
+23 Nov 17:44    INFO  epoch 186 training [time: 845.62s, train loss: 2.0151]
+23 Nov 17:50    INFO  epoch 186 evaluating [time: 387.69s, valid_score: 0.041700]
+23 Nov 17:50    INFO  valid result: 
+ndcg@20 : 0.0417
+23 Nov 17:50    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 186
+23 Nov 18:03    INFO  epoch 187 training [time: 774.90s, train loss: 1.9968]
+23 Nov 18:10    INFO  epoch 187 evaluating [time: 368.06s, valid_score: 0.041700]
+23 Nov 18:10    INFO  valid result: 
+ndcg@20 : 0.0417
+23 Nov 18:10    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 187
+23 Nov 18:23    INFO  epoch 188 training [time: 798.24s, train loss: 1.9478]
+23 Nov 18:31    INFO  epoch 188 evaluating [time: 482.87s, valid_score: 0.041700]
+23 Nov 18:31    INFO  valid result: 
+ndcg@20 : 0.0417
+23 Nov 18:31    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 188
+23 Nov 18:44    INFO  epoch 189 training [time: 798.10s, train loss: 1.9449]
+23 Nov 18:50    INFO  epoch 189 evaluating [time: 368.96s, valid_score: 0.041800]
+23 Nov 18:50    INFO  valid result: 
+ndcg@20 : 0.0418
+23 Nov 18:50    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 189
+23 Nov 19:04    INFO  epoch 190 training [time: 816.49s, train loss: 1.8865]
+23 Nov 19:14    INFO  epoch 190 evaluating [time: 586.58s, valid_score: 0.041800]
+23 Nov 19:14    INFO  valid result: 
+ndcg@20 : 0.0418
+23 Nov 19:14    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 190
+23 Nov 19:27    INFO  epoch 191 training [time: 821.55s, train loss: 1.8600]
+23 Nov 19:35    INFO  epoch 191 evaluating [time: 475.62s, valid_score: 0.041700]
+23 Nov 19:35    INFO  valid result: 
+ndcg@20 : 0.0417
+Saved resumable state including RNG after epoch 191
+23 Nov 19:49    INFO  epoch 192 training [time: 816.54s, train loss: 1.8547]
+23 Nov 19:57    INFO  epoch 192 evaluating [time: 460.73s, valid_score: 0.041800]
+23 Nov 19:57    INFO  valid result: 
+ndcg@20 : 0.0418
+23 Nov 19:57    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 192
+23 Nov 20:10    INFO  epoch 193 training [time: 820.44s, train loss: 1.8153]
+23 Nov 20:17    INFO  epoch 193 evaluating [time: 415.71s, valid_score: 0.041700]
+23 Nov 20:17    INFO  valid result: 
+ndcg@20 : 0.0417
+Saved resumable state including RNG after epoch 193
+23 Nov 20:31    INFO  epoch 194 training [time: 824.77s, train loss: 1.8796]
+23 Nov 20:38    INFO  epoch 194 evaluating [time: 426.09s, valid_score: 0.041800]
+23 Nov 20:38    INFO  valid result: 
+ndcg@20 : 0.0418
+23 Nov 20:38    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 194
+23 Nov 20:53    INFO  epoch 195 training [time: 901.27s, train loss: 1.7820]
+23 Nov 21:00    INFO  epoch 195 evaluating [time: 435.74s, valid_score: 0.041800]
+23 Nov 21:00    INFO  valid result: 
+ndcg@20 : 0.0418
+23 Nov 21:00    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 195
+23 Nov 21:14    INFO  epoch 196 training [time: 790.17s, train loss: 1.8483]
+23 Nov 21:21    INFO  epoch 196 evaluating [time: 429.89s, valid_score: 0.041800]
+23 Nov 21:21    INFO  valid result: 
+ndcg@20 : 0.0418
+23 Nov 21:21    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 196
+23 Nov 21:34    INFO  epoch 197 training [time: 790.38s, train loss: 1.7875]
+23 Nov 21:40    INFO  epoch 197 evaluating [time: 380.38s, valid_score: 0.041800]
+23 Nov 21:40    INFO  valid result: 
+ndcg@20 : 0.0418
+23 Nov 21:40    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 197
+23 Nov 21:53    INFO  epoch 198 training [time: 769.71s, train loss: 1.7601]
+23 Nov 22:00    INFO  epoch 198 evaluating [time: 416.42s, valid_score: 0.041800]
+23 Nov 22:00    INFO  valid result: 
+ndcg@20 : 0.0418
+23 Nov 22:00    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 198
+23 Nov 22:14    INFO  epoch 199 training [time: 837.54s, train loss: 1.8060]
+23 Nov 22:22    INFO  epoch 199 evaluating [time: 473.07s, valid_score: 0.041800]
+23 Nov 22:22    INFO  valid result: 
+ndcg@20 : 0.0418
+23 Nov 22:22    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 199
+23 Nov 22:36    INFO  epoch 200 training [time: 827.86s, train loss: 1.7203]
+23 Nov 22:44    INFO  epoch 200 evaluating [time: 503.07s, valid_score: 0.041800]
+23 Nov 22:44    INFO  valid result: 
+ndcg@20 : 0.0418
+23 Nov 22:44    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 200
+23 Nov 22:59    INFO  epoch 201 training [time: 900.89s, train loss: 1.7004]
+23 Nov 23:08    INFO  epoch 201 evaluating [time: 529.25s, valid_score: 0.041800]
+23 Nov 23:08    INFO  valid result: 
+ndcg@20 : 0.0418
+23 Nov 23:08    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 201
+23 Nov 23:24    INFO  epoch 202 training [time: 983.66s, train loss: 1.6864]
+23 Nov 23:32    INFO  epoch 202 evaluating [time: 480.33s, valid_score: 0.041800]
+23 Nov 23:32    INFO  valid result: 
+ndcg@20 : 0.0418
+23 Nov 23:32    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 202
+23 Nov 23:47    INFO  epoch 203 training [time: 866.11s, train loss: 1.7140]
+23 Nov 23:55    INFO  epoch 203 evaluating [time: 500.83s, valid_score: 0.041800]
+23 Nov 23:55    INFO  valid result: 
+ndcg@20 : 0.0418
+23 Nov 23:55    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 203
+24 Nov 00:13    INFO  epoch 204 training [time: 1042.78s, train loss: 1.7415]
+24 Nov 00:20    INFO  epoch 204 evaluating [time: 445.88s, valid_score: 0.041800]
+24 Nov 00:20    INFO  valid result: 
+ndcg@20 : 0.0418
+24 Nov 00:20    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 204
+24 Nov 00:36    INFO  epoch 205 training [time: 929.89s, train loss: 1.7085]
+24 Nov 00:48    INFO  epoch 205 evaluating [time: 774.55s, valid_score: 0.041800]
+24 Nov 00:48    INFO  valid result: 
+ndcg@20 : 0.0418
+24 Nov 00:48    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 205
+24 Nov 01:06    INFO  epoch 206 training [time: 1045.68s, train loss: 1.6381]
+24 Nov 01:14    INFO  epoch 206 evaluating [time: 493.22s, valid_score: 0.041800]
+24 Nov 01:14    INFO  valid result: 
+ndcg@20 : 0.0418
+24 Nov 01:14    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 206
+24 Nov 01:28    INFO  epoch 207 training [time: 842.32s, train loss: 1.6960]
+24 Nov 01:37    INFO  epoch 207 evaluating [time: 511.34s, valid_score: 0.041700]
+24 Nov 01:37    INFO  valid result: 
+ndcg@20 : 0.0417
+Saved resumable state including RNG after epoch 207
+24 Nov 01:56    INFO  epoch 208 training [time: 1166.25s, train loss: 1.6162]
+24 Nov 02:05    INFO  epoch 208 evaluating [time: 524.71s, valid_score: 0.041800]
+24 Nov 02:05    INFO  valid result: 
+ndcg@20 : 0.0418
+24 Nov 02:05    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 208
+24 Nov 02:18    INFO  epoch 209 training [time: 802.37s, train loss: 1.6474]
+24 Nov 02:29    INFO  epoch 209 evaluating [time: 641.14s, valid_score: 0.042000]
+24 Nov 02:29    INFO  valid result: 
+ndcg@20 : 0.042
+24 Nov 02:29    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 209
+24 Nov 02:42    INFO  epoch 210 training [time: 794.24s, train loss: 1.6757]
+24 Nov 02:49    INFO  epoch 210 evaluating [time: 439.54s, valid_score: 0.041800]
+24 Nov 02:49    INFO  valid result: 
+ndcg@20 : 0.0418
+Saved resumable state including RNG after epoch 210
+24 Nov 03:04    INFO  epoch 211 training [time: 857.11s, train loss: 1.7073]
+24 Nov 03:10    INFO  epoch 211 evaluating [time: 400.20s, valid_score: 0.041800]
+24 Nov 03:10    INFO  valid result: 
+ndcg@20 : 0.0418
+Saved resumable state including RNG after epoch 211
+24 Nov 03:23    INFO  epoch 212 training [time: 781.96s, train loss: 1.6261]
+24 Nov 03:32    INFO  epoch 212 evaluating [time: 515.40s, valid_score: 0.042000]
+24 Nov 03:32    INFO  valid result: 
+ndcg@20 : 0.042
+24 Nov 03:32    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 212
+24 Nov 03:44    INFO  epoch 213 training [time: 720.25s, train loss: 1.5690]
+24 Nov 03:50    INFO  epoch 213 evaluating [time: 376.04s, valid_score: 0.041900]
+24 Nov 03:50    INFO  valid result: 
+ndcg@20 : 0.0419
+Saved resumable state including RNG after epoch 213
+24 Nov 04:03    INFO  epoch 214 training [time: 762.15s, train loss: 1.6007]
+24 Nov 04:09    INFO  epoch 214 evaluating [time: 360.06s, valid_score: 0.041900]
+24 Nov 04:09    INFO  valid result: 
+ndcg@20 : 0.0419
+Saved resumable state including RNG after epoch 214
+24 Nov 04:22    INFO  epoch 215 training [time: 755.61s, train loss: 1.4817]
+24 Nov 04:29    INFO  epoch 215 evaluating [time: 422.56s, valid_score: 0.041900]
+24 Nov 04:29    INFO  valid result: 
+ndcg@20 : 0.0419
+Saved resumable state including RNG after epoch 215
+24 Nov 04:42    INFO  epoch 216 training [time: 808.47s, train loss: 1.5548]
+24 Nov 04:48    INFO  epoch 216 evaluating [time: 343.95s, valid_score: 0.041900]
+24 Nov 04:48    INFO  valid result: 
+ndcg@20 : 0.0419
+Saved resumable state including RNG after epoch 216
+24 Nov 05:02    INFO  epoch 217 training [time: 826.59s, train loss: 1.5723]
+24 Nov 05:09    INFO  epoch 217 evaluating [time: 451.43s, valid_score: 0.041900]
+24 Nov 05:09    INFO  valid result: 
+ndcg@20 : 0.0419
+Saved resumable state including RNG after epoch 217
+24 Nov 05:22    INFO  epoch 218 training [time: 795.52s, train loss: 1.5375]
+24 Nov 05:29    INFO  epoch 218 evaluating [time: 396.43s, valid_score: 0.042000]
+24 Nov 05:29    INFO  valid result: 
+ndcg@20 : 0.042
+24 Nov 05:29    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 218
+24 Nov 05:42    INFO  epoch 219 training [time: 768.36s, train loss: 1.5518]
+24 Nov 05:48    INFO  epoch 219 evaluating [time: 376.31s, valid_score: 0.042000]
+24 Nov 05:48    INFO  valid result: 
+ndcg@20 : 0.042
+24 Nov 05:48    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 219
+24 Nov 06:00    INFO  epoch 220 training [time: 732.84s, train loss: 1.5423]
+24 Nov 06:08    INFO  epoch 220 evaluating [time: 483.61s, valid_score: 0.042000]
+24 Nov 06:08    INFO  valid result: 
+ndcg@20 : 0.042
+24 Nov 06:08    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 220
+24 Nov 06:21    INFO  epoch 221 training [time: 747.38s, train loss: 1.4624]
+24 Nov 06:27    INFO  epoch 221 evaluating [time: 368.47s, valid_score: 0.042000]
+24 Nov 06:27    INFO  valid result: 
+ndcg@20 : 0.042
+24 Nov 06:27    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 221
+24 Nov 06:39    INFO  epoch 222 training [time: 736.88s, train loss: 1.4885]
+24 Nov 06:46    INFO  epoch 222 evaluating [time: 385.97s, valid_score: 0.042100]
+24 Nov 06:46    INFO  valid result: 
+ndcg@20 : 0.0421
+24 Nov 06:46    INFO  Saving current: /workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth
+Saved resumable state including RNG after epoch 222
+24 Nov 06:58    INFO  epoch 223 training [time: 736.55s, train loss: 1.4706]
+24 Nov 07:05    INFO  epoch 223 evaluating [time: 393.68s, valid_score: 0.042000]
+24 Nov 07:05    INFO  valid result: 
+ndcg@20 : 0.042
+Saved resumable state including RNG after epoch 223
+24 Nov 07:18    INFO  epoch 224 training [time: 810.08s, train loss: 1.4770]
+24 Nov 07:25    INFO  epoch 224 evaluating [time: 433.76s, valid_score: 0.042000]
+24 Nov 07:25    INFO  valid result: 
+ndcg@20 : 0.042
+Saved resumable state including RNG after epoch 224
+24 Nov 07:39    INFO  epoch 225 training [time: 844.63s, train loss: 1.4463]
+24 Nov 07:47    INFO  epoch 225 evaluating [time: 476.58s, valid_score: 0.042000]
+24 Nov 07:47    INFO  valid result: 
+ndcg@20 : 0.042
+Saved resumable state including RNG after epoch 225
+24 Nov 08:01    INFO  epoch 226 training [time: 843.44s, train loss: 1.4484]
+24 Nov 08:08    INFO  epoch 226 evaluating [time: 408.39s, valid_score: 0.042000]
+24 Nov 08:08    INFO  valid result: 
+ndcg@20 : 0.042
+Saved resumable state including RNG after epoch 226
+24 Nov 08:21    INFO  epoch 227 training [time: 751.84s, train loss: 1.4423]
+24 Nov 08:29    INFO  epoch 227 evaluating [time: 479.68s, valid_score: 0.041900]
+24 Nov 08:29    INFO  valid result: 
+ndcg@20 : 0.0419
+Saved resumable state including RNG after epoch 227
+24 Nov 08:42    INFO  epoch 228 training [time: 801.01s, train loss: 1.3987]
+24 Nov 08:48    INFO  epoch 228 evaluating [time: 370.02s, valid_score: 0.042000]
+24 Nov 08:48    INFO  valid result: 
+ndcg@20 : 0.042
+Saved resumable state including RNG after epoch 228
+24 Nov 09:03    INFO  epoch 229 training [time: 868.30s, train loss: 1.4250]
+24 Nov 09:10    INFO  epoch 229 evaluating [time: 408.99s, valid_score: 0.042000]
+24 Nov 09:10    INFO  valid result: 
+ndcg@20 : 0.042
+Saved resumable state including RNG after epoch 229
+24 Nov 09:23    INFO  epoch 230 training [time: 800.21s, train loss: 1.4129]
+24 Nov 09:30    INFO  epoch 230 evaluating [time: 441.88s, valid_score: 0.041800]
+24 Nov 09:30    INFO  valid result: 
+ndcg@20 : 0.0418
+Saved resumable state including RNG after epoch 230
+24 Nov 09:43    INFO  epoch 231 training [time: 774.27s, train loss: 1.3805]
+24 Nov 09:49    INFO  epoch 231 evaluating [time: 361.48s, valid_score: 0.041800]
+24 Nov 09:49    INFO  valid result: 
+ndcg@20 : 0.0418
+Saved resumable state including RNG after epoch 231
+24 Nov 10:02    INFO  epoch 232 training [time: 782.83s, train loss: 1.4411]
+24 Nov 10:08    INFO  epoch 232 evaluating [time: 371.94s, valid_score: 0.041900]
+24 Nov 10:08    INFO  valid result: 
+ndcg@20 : 0.0419
+Saved resumable state including RNG after epoch 232
+24 Nov 10:21    INFO  epoch 233 training [time: 771.10s, train loss: 1.3911]
+24 Nov 10:29    INFO  epoch 233 evaluating [time: 447.06s, valid_score: 0.041900]
+24 Nov 10:29    INFO  valid result: 
+ndcg@20 : 0.0419
+Saved resumable state including RNG after epoch 233
+24 Nov 10:29    INFO  Finished training, best eval result in epoch 222
+restored the best validation epoch (222) from best.pth
+top-50 lists for 123876 users -> /workspace/runs/cds_hsd_lightgcn_s1/topk.csv
+best validation NDCG@20: 0.0421

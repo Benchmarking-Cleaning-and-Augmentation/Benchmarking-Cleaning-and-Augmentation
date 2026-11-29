@@ -1,0 +1,3 @@
+# CDS & Vinyl × HSD × LightGCN
+
+[seed 1](seed_1/) and [seed 2](seed_2/) completed; [seed 3](seed_3/) in progress. No 3-seed mean or sample standard deviation is calculated until all three have successful final evaluation. HSD seed 1 edit is shared across backbone seeds. Settings and input hashes match; seed 1 had interruptions/RNG recovery and CPU thread scheduling differs. See individual provenance and timing files. Other datasets/backbones have not been found in this chat workspace and remain unverified. Compared with existing A–L session_A/seed_1 conventions: original-precision metrics, JSON weight arrays, provenance/logs and externally stored Release assets. Existing other HSD conditions were preserved.

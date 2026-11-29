@@ -1,0 +1,76 @@
+{
+  "verified_at_utc": "2026-11-24T02:27:43.751043+00:00",
+  "status": "verified_completed",
+  "csv_path": "/workspace/results/cds_hsd_lightgcn_s1.csv",
+  "csv_sha256": "ddd957e792d3bf8642f73a28d464156e5417f373cca977275dd597c9559812f9",
+  "deleted": 65251,
+  "counts": {
+    "before": 1305012,
+    "after": 1239761
+  },
+  "original_substrate_sha256": {
+    "train.csv": "2df6c4204f2f70349ceb8533814aaed30243b4ebca585aec6d9e5600354cf602",
+    "valid.csv": "c0809026e1f2a14d9c9adeb3377a88235bcb9e1e939ea86409c1be2aa002b8e9",
+    "test.csv": "bf067e07953a1aa9fa57b793e57e866e44a17fa16597c7ed793fdfcdf2bbece3",
+    "item_stats.csv": "ddb624d1bab6c1e276609ff6868b4d3647442f57375813facffd629c9036cd66",
+    "meta.json": "e8e8efb5831483283314c7bcc59f0593f460d29eec79e7f4dcb9f509a8abda17",
+    "temporal_signal.json": "2ee23967474553246135e9cb054e890ef5135feefd988be0967b7388aba504ac"
+  },
+  "prepared_edit_identical": true,
+  "edited_train_sha256": "c75013c5858f2c9e9bba8d0259b4d20b734352a51442ed85dd1847e09cd0eb3f",
+  "topk_rows": 6193800,
+  "topk_users": 123876,
+  "topk_per_user": 50,
+  "topk_validation": "all test users exactly once; ranks 1..50; unique known items",
+  "epochs_trained": 234,
+  "best_epoch_index": 222,
+  "best_epoch_ordinal": 223,
+  "best_validation_ndcg20": 0.0421,
+  "resume_start_epoch_indices": [
+    66,
+    110,
+    136,
+    167
+  ],
+  "best_checkpoint_path": "/workspace/runs/cds_hsd_lightgcn_s1/recbole_ckpt_resumed/best.pth",
+  "best_checkpoint_sha256": "fb7a77801e96a633e30d18fd38b4c4ec8dd428f07e647682c055096bc8b41cf1",
+  "seconds": {
+    "reuse": 13.79689809300001,
+    "training_logged": 168120.18,
+    "validation_logged": 88620.71,
+    "training_validation_logged": 256740.89,
+    "evaluation": 29.736866860010196,
+    "wall_including_interruptions": 633235.5381586552
+  },
+  "timing_limit": "Training/validation totals are sums of all 234 completed epochs. Initialization, checkpoint writes, export and unfinished work before interruptions are not all separately timed. Wall time includes interruptions.",
+  "metrics": {
+    "10": {
+      "recall": 0.0467725790306435,
+      "ndcg": 0.0255683009209473,
+      "arp": 106.9457296005683,
+      "aplt": 0.1044286221705576,
+      "tail_recall": 0.0114998555748122,
+      "gini": 0.9016061902499944,
+      "coverage": 0.5227257468949312
+    },
+    "20": {
+      "recall": 0.068423261971649,
+      "ndcg": 0.0310173838363382,
+      "arp": 95.49245535858438,
+      "aplt": 0.1263687074170945,
+      "tail_recall": 0.0186308492201039,
+      "gini": 0.8744817217839396,
+      "coverage": 0.6780687031442318
+    },
+    "50": {
+      "recall": 0.1092705608834641,
+      "ndcg": 0.0390877402298752,
+      "arp": 81.06093916497144,
+      "aplt": 0.1662711098194969,
+      "tail_recall": 0.0359618717504332,
+      "gini": 0.8285698253993634,
+      "coverage": 0.8652903658945955
+    }
+  },
+  "best_checkpoint_configuration_verified": true
+}
