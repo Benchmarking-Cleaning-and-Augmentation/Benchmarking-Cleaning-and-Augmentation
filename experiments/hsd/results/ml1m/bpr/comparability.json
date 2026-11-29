@@ -27,5 +27,23 @@
     "HSD model weights unavailable"
   ],
   "aggregation_precision": "Decimal context 50 digits",
-  "format_reference_commit": "b473b6d560a6ea62e7663c5b63d0a4ad752084c7"
+  "format_reference_commit": "b473b6d560a6ea62e7663c5b63d0a4ad752084c7",
+  "full_checkpoint_config_differences": {
+    "checkpoint_dir": [
+      "runs/ml1m_hsd_bpr_s1/recbole_ckpt",
+      "/workspace/experiment/Benchmarking-Cleaning-and-Augmentation-yeji/runs/ml1m_hsd_bpr_s2/recbole_ckpt",
+      "/workspace/experiment/Benchmarking-Cleaning-and-Augmentation-yeji/runs/ml1m_hsd_bpr_s3/recbole_ckpt"
+    ],
+    "seed": [
+      1,
+      2,
+      3
+    ],
+    "data_path": [
+      "runs/ml1m_hsd_bpr_s1/recbole_data/bench",
+      "/workspace/experiment/Benchmarking-Cleaning-and-Augmentation-yeji/runs/ml1m_hsd_bpr_s2/recbole_data/bench",
+      "/workspace/experiment/Benchmarking-Cleaning-and-Augmentation-yeji/runs/ml1m_hsd_bpr_s3/recbole_data/bench"
+    ]
+  },
+  "full_checkpoint_configs_verified_equal_except_seed_and_run_paths": true
 }

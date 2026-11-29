@@ -1,7 +1,7 @@
 dataset,backbone,seed,user_reported_status,verified_status,local_process_running,publication
-ml1m,bpr,1,complete,complete,False,prepared_pending_auth
-ml1m,bpr,2,complete,complete,False,prepared_pending_auth
-ml1m,bpr,3,complete,complete,False,prepared_pending_auth
+ml1m,bpr,1,complete,complete,False,uploaded_and_download_verified
+ml1m,bpr,2,complete,complete,False,uploaded_and_download_verified
+ml1m,bpr,3,complete,complete,False,uploaded_and_download_verified
 ml1m,lightgcn,1,complete,unverified_no_local_evidence,unverified_elsewhere,not_in_this_chat_artifacts
 ml1m,lightgcn,2,complete,unverified_no_local_evidence,unverified_elsewhere,not_in_this_chat_artifacts
 ml1m,lightgcn,3,complete,unverified_no_local_evidence,unverified_elsewhere,not_in_this_chat_artifacts

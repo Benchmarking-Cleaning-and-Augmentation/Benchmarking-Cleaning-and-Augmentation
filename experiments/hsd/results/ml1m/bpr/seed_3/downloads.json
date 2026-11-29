@@ -1,0 +1,42 @@
+[
+  {
+    "backbone": "BPR",
+    "kind": "checkpoint",
+    "file": "BPR-Nov-17-2026_02-48-46.pth",
+    "bytes": 7273083,
+    "sha256": "6d660983e8ac311a8886c48c4be18cee88ac813d815602612f4ccdc92d3fdaac",
+    "url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-ml1m-bpr-s3/BPR-Nov-17-2026_02-48-46.pth",
+    "source_local_path": "/workspace/hsd-publication/release-assets/hsd-ml1m-bpr-s3/BPR-Nov-17-2026_02-48-46.pth",
+    "downloaded_sha256_verified": true
+  },
+  {
+    "backbone": "BPR",
+    "kind": "reproduction_config_and_code",
+    "file": "reproduction-code-and-config.zip",
+    "bytes": 96581,
+    "sha256": "b8066d92266417ddf9c5aa8d26ab0dccc3545e6aa1e2a5c2816380011ee49a0d",
+    "url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-ml1m-bpr-s3/reproduction-code-and-config.zip",
+    "source_local_path": "/workspace/hsd-publication/release-assets/hsd-ml1m-bpr-s3/reproduction-code-and-config.zip",
+    "downloaded_sha256_verified": true
+  },
+  {
+    "backbone": "BPR",
+    "kind": "topk_gzip",
+    "file": "topk.csv.gz",
+    "bytes": 1268177,
+    "sha256": "7a35fec6fcff210fdef577a6545cee4c8448b701efff29956f477e135ec6da3b",
+    "url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-ml1m-bpr-s3/topk.csv.gz",
+    "source_local_path": "/workspace/hsd-publication/release-assets/hsd-ml1m-bpr-s3/topk.csv.gz",
+    "downloaded_sha256_verified": true
+  },
+  {
+    "backbone": "BPR",
+    "kind": "edited_train_gzip",
+    "file": "train_edited.csv.gz",
+    "bytes": 3932242,
+    "sha256": "9cd59f4b210f92c6268d113fbdfa47deb117011dc1099891a9f6110cd9eb02b6",
+    "url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-ml1m-bpr-s3/train_edited.csv.gz",
+    "source_local_path": "/workspace/hsd-publication/release-assets/hsd-ml1m-bpr-s3/train_edited.csv.gz",
+    "downloaded_sha256_verified": true
+  }
+]

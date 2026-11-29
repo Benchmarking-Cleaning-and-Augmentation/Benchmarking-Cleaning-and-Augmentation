@@ -1,0 +1,23 @@
+{
+  "DOWNLOADS.md": "b001c9643cb84c6c59f74200c9494718c8a9d598ccced2b8ff3280668084e5c4",
+  "README.md": "94de110402004a3c8279e892d4910582ff57b43a2938b17a0c4c3fb24afa67c2",
+  "checkpoint-verification.json": "7b0f78af86a9d72e4c71b17c7ae897a84b5c3c73ca74e51aa2b300e13fb77a3d",
+  "code-provenance.json": "76ba7304c094616df2cb35ab96523d4adc5fb1fea1f4f58b4f899b5f9e0b95e8",
+  "data-meta.json": "c2db802be07023e8f3f6bb09531d1dcd05ad44e27b25f8743c847dd31b2dd022",
+  "data-sha256.json": "040a31c9e4a32e6af417f329a99562295c9552465374477d7cc3b29794742561",
+  "downloads.json": "5547ddc52402514f013ce0f75b9fa90634b7000b79d9209a1f4a31543842b600",
+  "edited-train-sha256.json": "8048bca57365a6f8ed519be180f4b017f1c6cfa97d95a2d34586954f2d014053",
+  "evaluation.log": "d410574fb05bf4d8bd3d7025675e35ad301f38d020d1aea72f33efb44ffb124d",
+  "manifest-original.json": "2b596530ab3718aca11dca64bd399946e77747815fa5283564a634b617a15fce",
+  "manifest.json": "23a6286183399540d66c8cb64dc4baba68fff20ab5d528ca4ef5e417f2eb1194",
+  "metrics-original.csv": "50b4d2c8cc4ec671bbf845cd54f29a35f0d580f664802a1ac7e2df1140551306",
+  "metrics.csv": "8af0f13f30b431fc41f322ae23b2f6a2979cb2aa207d7245717fed793222e129",
+  "release-assets.json": "faeaff0f89d212da74a3140d8737c551cb4f56ec4d1b94486cf3a8817683f1d5",
+  "reuse-evidence.md": "bca3fef7b9a2e2652be3d61ecfb1b838246dbb06036fd910edcc1b9646e440d0",
+  "timing.json": "6fb18a056ab591df2a4ebdb83344577e2370b7ff7c898ff4996db7fa8cef4202",
+  "training-config.json": "c49f3b053b922f234c3cdcffbe49816d0b498619e05f5a19d84b856476bf3764",
+  "training-status.json": "c50707d1fb12c7e9d0b2c688fb9bfa8a19856421d98b92a199d5e8a41ae27a9c",
+  "training.log": "4eb79f0d1351df7fd0d4b83e54722778f58168432d871becdea62f5afbcbd66a",
+  "verification/github-release-assets.json": "e3a2e63f7eb9948e14491801ec2c25e66c900aae7f1012ed565d2f8c289a64ad",
+  "weights.json": "8a0bd4cb59f5cc2698addc3c31593e5a9e1b3bba8f63f49ce0cac8041de5f20a"
+}

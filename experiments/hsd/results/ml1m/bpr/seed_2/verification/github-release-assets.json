@@ -1,0 +1,66 @@
+{
+  "release_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/hsd-ml1m-bpr-s2",
+  "tag": "hsd-ml1m-bpr-s2",
+  "target_commit": "4e974b5b63475dcbdb15226a7267b09a5c01baeb",
+  "all_assets_redownloaded_and_sha256_match": true,
+  "decompressed_topk_matches_original": true,
+  "decompressed_edited_train_matches_original": true,
+  "assets": [
+    {
+      "name": "BPR-Nov-17-2026_02-45-45.pth",
+      "bytes": 7273083,
+      "sha256": "7ce76922fd89968a493bf9040418749c5425a452141e78ba6293960e4a757e2b",
+      "local_path": "/workspace/hsd-publication/release-assets/hsd-ml1m-bpr-s2/BPR-Nov-17-2026_02-45-45.pth",
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-ml1m-bpr-s2/BPR-Nov-17-2026_02-45-45.pth",
+      "uploaded": true,
+      "downloaded_sha256_verified": true,
+      "downloaded_sha256": "7ce76922fd89968a493bf9040418749c5425a452141e78ba6293960e4a757e2b",
+      "remote_asset_id": 809380738,
+      "remote_api_digest": "sha256:7ce76922fd89968a493bf9040418749c5425a452141e78ba6293960e4a757e2b",
+      "reused_existing_asset": false,
+      "verified_at_utc": "2026-11-29T18:18:35.730975+00:00"
+    },
+    {
+      "name": "reproduction-code-and-config.zip",
+      "bytes": 96583,
+      "sha256": "c3625688fec048919d9e15dcd455067a92d2359091a8a98928599377a8b7f391",
+      "local_path": "/workspace/hsd-publication/release-assets/hsd-ml1m-bpr-s2/reproduction-code-and-config.zip",
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-ml1m-bpr-s2/reproduction-code-and-config.zip",
+      "uploaded": true,
+      "downloaded_sha256_verified": true,
+      "downloaded_sha256": "c3625688fec048919d9e15dcd455067a92d2359091a8a98928599377a8b7f391",
+      "remote_asset_id": 809381086,
+      "remote_api_digest": "sha256:c3625688fec048919d9e15dcd455067a92d2359091a8a98928599377a8b7f391",
+      "reused_existing_asset": false,
+      "verified_at_utc": "2026-11-29T18:18:40.867040+00:00"
+    },
+    {
+      "name": "topk.csv.gz",
+      "bytes": 1263981,
+      "sha256": "9e8f8506abfe88455fd5c24a387ef9e0bfdcd0ae7ae7bacffbf6687a0ef277e8",
+      "local_path": "/workspace/hsd-publication/release-assets/hsd-ml1m-bpr-s2/topk.csv.gz",
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-ml1m-bpr-s2/topk.csv.gz",
+      "uploaded": true,
+      "downloaded_sha256_verified": true,
+      "downloaded_sha256": "9e8f8506abfe88455fd5c24a387ef9e0bfdcd0ae7ae7bacffbf6687a0ef277e8",
+      "remote_asset_id": 809381254,
+      "remote_api_digest": "sha256:9e8f8506abfe88455fd5c24a387ef9e0bfdcd0ae7ae7bacffbf6687a0ef277e8",
+      "reused_existing_asset": false,
+      "verified_at_utc": "2026-11-29T18:18:46.722231+00:00"
+    },
+    {
+      "name": "train_edited.csv.gz",
+      "bytes": 3932242,
+      "sha256": "9cd59f4b210f92c6268d113fbdfa47deb117011dc1099891a9f6110cd9eb02b6",
+      "local_path": "/workspace/hsd-publication/release-assets/hsd-ml1m-bpr-s2/train_edited.csv.gz",
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-ml1m-bpr-s2/train_edited.csv.gz",
+      "uploaded": true,
+      "downloaded_sha256_verified": true,
+      "downloaded_sha256": "9cd59f4b210f92c6268d113fbdfa47deb117011dc1099891a9f6110cd9eb02b6",
+      "remote_asset_id": 809381501,
+      "remote_api_digest": "sha256:9cd59f4b210f92c6268d113fbdfa47deb117011dc1099891a9f6110cd9eb02b6",
+      "reused_existing_asset": false,
+      "verified_at_utc": "2026-11-29T18:18:53.149999+00:00"
+    }
+  ]
+}

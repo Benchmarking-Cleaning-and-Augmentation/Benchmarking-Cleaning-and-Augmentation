@@ -1,7 +1,7 @@
 [
   {
     "backbone": "BPR",
-    "checkpoint": "BPR-Nov-17-2026_02-48-46.pth",
+    "checkpoint": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-ml1m-bpr-s3/BPR-Nov-17-2026_02-48-46.pth",
     "bytes": 7273083,
     "sha256": "6d660983e8ac311a8886c48c4be18cee88ac813d815602612f4ccdc92d3fdaac",
     "local_path": "/workspace/experiment/Benchmarking-Cleaning-and-Augmentation-yeji/runs/ml1m_hsd_bpr_s3/recbole_ckpt/BPR-Nov-17-2026_02-48-46.pth",
@@ -9,7 +9,9 @@
     "hsd_seed": 1,
     "backbone_seed": 3,
     "epoch_zero_based": 52,
-    "download_url": null,
-    "upload_status": "pending_github_authentication"
+    "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-ml1m-bpr-s3/BPR-Nov-17-2026_02-48-46.pth",
+    "upload_status": "uploaded_and_download_verified",
+    "checkpoint_filename": "BPR-Nov-17-2026_02-48-46.pth",
+    "downloaded_sha256_verified": true
   }
 ]

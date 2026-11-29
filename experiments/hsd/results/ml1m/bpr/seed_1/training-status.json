@@ -14,8 +14,8 @@
   "n_edits_actual": 39986,
   "deletion_percent": 4.999993747819552,
   "training_process_currently_running": false,
-  "publication": "ready_to_upload",
-  "remote_upload_verified": false,
+  "publication": "uploaded",
+  "remote_upload_verified": true,
   "original_reuse_log_available": false,
   "hsd_model_weights": "unavailable: prepared attachment contains only train_edited.csv and manifest.json",
   "source_code_git_commit": "unverified",
@@ -61,5 +61,7 @@
     "50",
     "--results",
     "/workspace/ml1m_hsd_bpr_s1.csv"
-  ]
+  ],
+  "release_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/hsd-ml1m-bpr-s1",
+  "release_assets_verified": 4
 }
