@@ -1,0 +1,40 @@
+{
+  "comparable": true,
+  "n_seeds": 3,
+  "backbone_seeds": [
+    1,
+    2,
+    3
+  ],
+  "hsd_generation_seeds": [
+    1,
+    1,
+    1
+  ],
+  "shared_edited_train_sha256": "4b4af59271a24bf022478c2796f118d02bd3b2ff5a4b2f81e8d77cfc68fdb7c6",
+  "same_original_split_and_item_stats_sha256": true,
+  "same_training_evaluation_and_export_settings": true,
+  "config_differences": {
+    "checkpoint_dir": [
+      "/workspace/experiment/runs/video_games_hsd_lightgcn_s1/recbole_ckpt",
+      "/workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt",
+      "/workspace/experiment/runs/video_games_hsd_lightgcn_s3/recbole_ckpt"
+    ],
+    "data_path": [
+      "/workspace/experiment/runs/video_games_hsd_lightgcn_s1/recbole_data/bench",
+      "/workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_data/bench",
+      "/workspace/experiment/runs/video_games_hsd_lightgcn_s3/recbole_data/bench"
+    ],
+    "seed": [
+      1,
+      2,
+      3
+    ]
+  },
+  "numeric_summary": "Original CSV decimal strings, 50-digit Decimal context, sample SD ddof=1.",
+  "statistical_scope": "Variation is across backbone training seeds conditional on one fixed HSD-cleaned dataset, not three independently fitted HSD interventions.",
+  "recovery_differences": [
+    "seed 1 final evaluation was performed later from the completed export",
+    "seed 3 abandoned an interrupted attempt and restarted from epoch 0; only the completed run enters the summary"
+  ]
+}

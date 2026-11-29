@@ -1,0 +1,617 @@
+RecBole 1.2.1 shims applied -> numpy 2.3.5: restored 21 removed alias(es) | scipy 1.17.0: restored dok_matrix._update
+pandas 2.2.3: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+command line args [--data /workspace/experiment/original/amazon_video_games --run /workspace/experiment/runs/video_games_hsd_lightgcn_s2 --config config/lightgcn.yaml --backbone LightGCN --seed 2 --device cpu --topk 50] will not be used in RecBole
+/workspace/experiment/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:648: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=0, inplace=True)
+/workspace/experiment/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:650: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=feat[field].mean(), inplace=True)
+17 Nov 13:07    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'uniform', 'sample_num': 1, 'alpha': 1.0, 'dynamic': False, 'candidate_num': 0}]
+17 Nov 13:07    INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+/workspace/experiment/venv/lib/python3.12/site-packages/recbole/model/general_recommender/lightgcn.py:125: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_new.cpp:668.)
+  SparseL = torch.sparse.FloatTensor(i, data, torch.Size(L.shape))
+/workspace/experiment/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler(enabled=self.enable_scaler)
+17 Nov 13:10    INFO  epoch 0 training [time: 152.75s, train loss: 151.3747]
+17 Nov 13:13    INFO  epoch 0 evaluating [time: 185.04s, valid_score: 0.020700]
+17 Nov 13:13    INFO  valid result: 
+ndcg@20 : 0.0207
+17 Nov 13:13    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 13:15    INFO  epoch 1 training [time: 112.99s, train loss: 92.8807]
+17 Nov 13:16    INFO  epoch 1 evaluating [time: 101.54s, valid_score: 0.022800]
+17 Nov 13:16    INFO  valid result: 
+ndcg@20 : 0.0228
+17 Nov 13:16    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 13:18    INFO  epoch 2 training [time: 110.15s, train loss: 77.8687]
+17 Nov 13:20    INFO  epoch 2 evaluating [time: 113.54s, valid_score: 0.023800]
+17 Nov 13:20    INFO  valid result: 
+ndcg@20 : 0.0238
+17 Nov 13:20    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 13:22    INFO  epoch 3 training [time: 111.24s, train loss: 70.2441]
+17 Nov 13:24    INFO  epoch 3 evaluating [time: 121.77s, valid_score: 0.024600]
+17 Nov 13:24    INFO  valid result: 
+ndcg@20 : 0.0246
+17 Nov 13:24    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 13:26    INFO  epoch 4 training [time: 109.79s, train loss: 65.1545]
+17 Nov 13:27    INFO  epoch 4 evaluating [time: 88.50s, valid_score: 0.025200]
+17 Nov 13:27    INFO  valid result: 
+ndcg@20 : 0.0252
+17 Nov 13:27    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 13:29    INFO  epoch 5 training [time: 99.08s, train loss: 61.6689]
+17 Nov 13:31    INFO  epoch 5 evaluating [time: 122.69s, valid_score: 0.025900]
+17 Nov 13:31    INFO  valid result: 
+ndcg@20 : 0.0259
+17 Nov 13:31    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 13:33    INFO  epoch 6 training [time: 106.19s, train loss: 58.5347]
+17 Nov 13:34    INFO  epoch 6 evaluating [time: 87.51s, valid_score: 0.026800]
+17 Nov 13:34    INFO  valid result: 
+ndcg@20 : 0.0268
+17 Nov 13:34    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 13:36    INFO  epoch 7 training [time: 99.67s, train loss: 55.8104]
+17 Nov 13:37    INFO  epoch 7 evaluating [time: 89.21s, valid_score: 0.027800]
+17 Nov 13:37    INFO  valid result: 
+ndcg@20 : 0.0278
+17 Nov 13:37    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 13:39    INFO  epoch 8 training [time: 105.35s, train loss: 53.2283]
+17 Nov 13:41    INFO  epoch 8 evaluating [time: 89.30s, valid_score: 0.028600]
+17 Nov 13:41    INFO  valid result: 
+ndcg@20 : 0.0286
+17 Nov 13:41    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 13:42    INFO  epoch 9 training [time: 102.11s, train loss: 50.7600]
+17 Nov 13:44    INFO  epoch 9 evaluating [time: 85.29s, valid_score: 0.029500]
+17 Nov 13:44    INFO  valid result: 
+ndcg@20 : 0.0295
+17 Nov 13:44    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 13:45    INFO  epoch 10 training [time: 98.47s, train loss: 48.2907]
+17 Nov 13:47    INFO  epoch 10 evaluating [time: 86.76s, valid_score: 0.030300]
+17 Nov 13:47    INFO  valid result: 
+ndcg@20 : 0.0303
+17 Nov 13:47    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 13:49    INFO  epoch 11 training [time: 103.35s, train loss: 46.1303]
+17 Nov 13:50    INFO  epoch 11 evaluating [time: 87.16s, valid_score: 0.031100]
+17 Nov 13:50    INFO  valid result: 
+ndcg@20 : 0.0311
+17 Nov 13:50    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 13:52    INFO  epoch 12 training [time: 104.61s, train loss: 43.9254]
+17 Nov 13:53    INFO  epoch 12 evaluating [time: 85.66s, valid_score: 0.031800]
+17 Nov 13:53    INFO  valid result: 
+ndcg@20 : 0.0318
+17 Nov 13:53    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 13:55    INFO  epoch 13 training [time: 109.08s, train loss: 41.8262]
+17 Nov 13:56    INFO  epoch 13 evaluating [time: 87.04s, valid_score: 0.032200]
+17 Nov 13:56    INFO  valid result: 
+ndcg@20 : 0.0322
+17 Nov 13:56    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 13:58    INFO  epoch 14 training [time: 99.24s, train loss: 39.9755]
+17 Nov 14:00    INFO  epoch 14 evaluating [time: 90.20s, valid_score: 0.032800]
+17 Nov 14:00    INFO  valid result: 
+ndcg@20 : 0.0328
+17 Nov 14:00    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 14:01    INFO  epoch 15 training [time: 106.41s, train loss: 38.1081]
+17 Nov 14:03    INFO  epoch 15 evaluating [time: 96.42s, valid_score: 0.033400]
+17 Nov 14:03    INFO  valid result: 
+ndcg@20 : 0.0334
+17 Nov 14:03    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 14:05    INFO  epoch 16 training [time: 114.69s, train loss: 36.6167]
+17 Nov 14:06    INFO  epoch 16 evaluating [time: 88.58s, valid_score: 0.033900]
+17 Nov 14:06    INFO  valid result: 
+ndcg@20 : 0.0339
+17 Nov 14:06    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 14:08    INFO  epoch 17 training [time: 108.94s, train loss: 34.8710]
+17 Nov 14:10    INFO  epoch 17 evaluating [time: 102.75s, valid_score: 0.034600]
+17 Nov 14:10    INFO  valid result: 
+ndcg@20 : 0.0346
+17 Nov 14:10    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 14:12    INFO  epoch 18 training [time: 103.43s, train loss: 33.3915]
+17 Nov 14:13    INFO  epoch 18 evaluating [time: 92.42s, valid_score: 0.035000]
+17 Nov 14:13    INFO  valid result: 
+ndcg@20 : 0.035
+17 Nov 14:13    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 14:15    INFO  epoch 19 training [time: 123.92s, train loss: 31.9452]
+17 Nov 14:17    INFO  epoch 19 evaluating [time: 93.05s, valid_score: 0.035500]
+17 Nov 14:17    INFO  valid result: 
+ndcg@20 : 0.0355
+17 Nov 14:17    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 14:19    INFO  epoch 20 training [time: 114.67s, train loss: 30.8673]
+17 Nov 14:20    INFO  epoch 20 evaluating [time: 97.57s, valid_score: 0.036000]
+17 Nov 14:20    INFO  valid result: 
+ndcg@20 : 0.036
+17 Nov 14:20    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 14:22    INFO  epoch 21 training [time: 110.08s, train loss: 29.4398]
+17 Nov 14:24    INFO  epoch 21 evaluating [time: 101.81s, valid_score: 0.036500]
+17 Nov 14:24    INFO  valid result: 
+ndcg@20 : 0.0365
+17 Nov 14:24    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 14:26    INFO  epoch 22 training [time: 110.40s, train loss: 28.1211]
+17 Nov 14:27    INFO  epoch 22 evaluating [time: 105.35s, valid_score: 0.037000]
+17 Nov 14:27    INFO  valid result: 
+ndcg@20 : 0.037
+17 Nov 14:27    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 14:30    INFO  epoch 23 training [time: 130.14s, train loss: 26.8146]
+17 Nov 14:31    INFO  epoch 23 evaluating [time: 107.07s, valid_score: 0.037600]
+17 Nov 14:31    INFO  valid result: 
+ndcg@20 : 0.0376
+17 Nov 14:31    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 14:33    INFO  epoch 24 training [time: 117.49s, train loss: 25.8668]
+17 Nov 14:35    INFO  epoch 24 evaluating [time: 106.78s, valid_score: 0.037900]
+17 Nov 14:35    INFO  valid result: 
+ndcg@20 : 0.0379
+17 Nov 14:35    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 14:37    INFO  epoch 25 training [time: 125.82s, train loss: 24.6598]
+17 Nov 14:39    INFO  epoch 25 evaluating [time: 104.20s, valid_score: 0.038400]
+17 Nov 14:39    INFO  valid result: 
+ndcg@20 : 0.0384
+17 Nov 14:39    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 14:41    INFO  epoch 26 training [time: 145.58s, train loss: 23.6737]
+17 Nov 14:43    INFO  epoch 26 evaluating [time: 103.58s, valid_score: 0.038900]
+17 Nov 14:43    INFO  valid result: 
+ndcg@20 : 0.0389
+17 Nov 14:43    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 14:45    INFO  epoch 27 training [time: 117.20s, train loss: 22.7562]
+17 Nov 14:47    INFO  epoch 27 evaluating [time: 104.14s, valid_score: 0.039300]
+17 Nov 14:47    INFO  valid result: 
+ndcg@20 : 0.0393
+17 Nov 14:47    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 14:49    INFO  epoch 28 training [time: 119.01s, train loss: 21.8157]
+17 Nov 14:51    INFO  epoch 28 evaluating [time: 100.11s, valid_score: 0.039800]
+17 Nov 14:51    INFO  valid result: 
+ndcg@20 : 0.0398
+17 Nov 14:51    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 14:52    INFO  epoch 29 training [time: 118.17s, train loss: 21.0257]
+17 Nov 14:54    INFO  epoch 29 evaluating [time: 106.01s, valid_score: 0.040100]
+17 Nov 14:54    INFO  valid result: 
+ndcg@20 : 0.0401
+17 Nov 14:54    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 14:56    INFO  epoch 30 training [time: 126.84s, train loss: 20.0260]
+17 Nov 14:58    INFO  epoch 30 evaluating [time: 109.70s, valid_score: 0.040700]
+17 Nov 14:58    INFO  valid result: 
+ndcg@20 : 0.0407
+17 Nov 14:58    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 15:00    INFO  epoch 31 training [time: 115.50s, train loss: 19.3816]
+17 Nov 15:02    INFO  epoch 31 evaluating [time: 113.37s, valid_score: 0.041000]
+17 Nov 15:02    INFO  valid result: 
+ndcg@20 : 0.041
+17 Nov 15:02    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 15:04    INFO  epoch 32 training [time: 121.61s, train loss: 18.8830]
+17 Nov 15:06    INFO  epoch 32 evaluating [time: 104.85s, valid_score: 0.041500]
+17 Nov 15:06    INFO  valid result: 
+ndcg@20 : 0.0415
+17 Nov 15:06    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 15:08    INFO  epoch 33 training [time: 125.31s, train loss: 17.9851]
+17 Nov 15:10    INFO  epoch 33 evaluating [time: 105.15s, valid_score: 0.042100]
+17 Nov 15:10    INFO  valid result: 
+ndcg@20 : 0.0421
+17 Nov 15:10    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 15:12    INFO  epoch 34 training [time: 116.55s, train loss: 17.2798]
+17 Nov 15:13    INFO  epoch 34 evaluating [time: 110.38s, valid_score: 0.042300]
+17 Nov 15:13    INFO  valid result: 
+ndcg@20 : 0.0423
+17 Nov 15:13    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 15:15    INFO  epoch 35 training [time: 115.19s, train loss: 16.7454]
+17 Nov 15:17    INFO  epoch 35 evaluating [time: 106.78s, valid_score: 0.042500]
+17 Nov 15:17    INFO  valid result: 
+ndcg@20 : 0.0425
+17 Nov 15:17    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 15:19    INFO  epoch 36 training [time: 125.04s, train loss: 15.9864]
+17 Nov 15:21    INFO  epoch 36 evaluating [time: 113.32s, valid_score: 0.042900]
+17 Nov 15:21    INFO  valid result: 
+ndcg@20 : 0.0429
+17 Nov 15:21    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 15:23    INFO  epoch 37 training [time: 118.88s, train loss: 15.5932]
+17 Nov 15:25    INFO  epoch 37 evaluating [time: 101.69s, valid_score: 0.043200]
+17 Nov 15:25    INFO  valid result: 
+ndcg@20 : 0.0432
+17 Nov 15:25    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 15:27    INFO  epoch 38 training [time: 119.06s, train loss: 14.9968]
+17 Nov 15:28    INFO  epoch 38 evaluating [time: 98.06s, valid_score: 0.043600]
+17 Nov 15:28    INFO  valid result: 
+ndcg@20 : 0.0436
+17 Nov 15:28    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 15:30    INFO  epoch 39 training [time: 116.96s, train loss: 14.4448]
+17 Nov 15:32    INFO  epoch 39 evaluating [time: 103.95s, valid_score: 0.044000]
+17 Nov 15:32    INFO  valid result: 
+ndcg@20 : 0.044
+17 Nov 15:32    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 15:34    INFO  epoch 40 training [time: 116.21s, train loss: 14.0424]
+17 Nov 15:36    INFO  epoch 40 evaluating [time: 107.70s, valid_score: 0.044200]
+17 Nov 15:36    INFO  valid result: 
+ndcg@20 : 0.0442
+17 Nov 15:36    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 15:38    INFO  epoch 41 training [time: 118.71s, train loss: 13.5471]
+17 Nov 15:40    INFO  epoch 41 evaluating [time: 121.72s, valid_score: 0.044500]
+17 Nov 15:40    INFO  valid result: 
+ndcg@20 : 0.0445
+17 Nov 15:40    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 15:42    INFO  epoch 42 training [time: 137.59s, train loss: 13.0362]
+17 Nov 15:44    INFO  epoch 42 evaluating [time: 107.38s, valid_score: 0.044800]
+17 Nov 15:44    INFO  valid result: 
+ndcg@20 : 0.0448
+17 Nov 15:44    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 15:46    INFO  epoch 43 training [time: 120.95s, train loss: 12.7050]
+17 Nov 15:48    INFO  epoch 43 evaluating [time: 104.22s, valid_score: 0.045000]
+17 Nov 15:48    INFO  valid result: 
+ndcg@20 : 0.045
+17 Nov 15:48    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 15:50    INFO  epoch 44 training [time: 125.39s, train loss: 12.3083]
+17 Nov 15:52    INFO  epoch 44 evaluating [time: 107.70s, valid_score: 0.045200]
+17 Nov 15:52    INFO  valid result: 
+ndcg@20 : 0.0452
+17 Nov 15:52    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 15:54    INFO  epoch 45 training [time: 116.94s, train loss: 11.9572]
+17 Nov 15:55    INFO  epoch 45 evaluating [time: 100.10s, valid_score: 0.045500]
+17 Nov 15:55    INFO  valid result: 
+ndcg@20 : 0.0455
+17 Nov 15:55    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 15:57    INFO  epoch 46 training [time: 115.99s, train loss: 11.6055]
+17 Nov 15:59    INFO  epoch 46 evaluating [time: 99.71s, valid_score: 0.045600]
+17 Nov 15:59    INFO  valid result: 
+ndcg@20 : 0.0456
+17 Nov 15:59    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 16:01    INFO  epoch 47 training [time: 113.50s, train loss: 11.2390]
+17 Nov 16:02    INFO  epoch 47 evaluating [time: 99.48s, valid_score: 0.045900]
+17 Nov 16:02    INFO  valid result: 
+ndcg@20 : 0.0459
+17 Nov 16:02    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 16:04    INFO  epoch 48 training [time: 110.08s, train loss: 10.8852]
+17 Nov 16:06    INFO  epoch 48 evaluating [time: 90.16s, valid_score: 0.046200]
+17 Nov 16:06    INFO  valid result: 
+ndcg@20 : 0.0462
+17 Nov 16:06    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 16:08    INFO  epoch 49 training [time: 112.43s, train loss: 10.6572]
+17 Nov 16:09    INFO  epoch 49 evaluating [time: 101.80s, valid_score: 0.046300]
+17 Nov 16:09    INFO  valid result: 
+ndcg@20 : 0.0463
+17 Nov 16:09    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 16:11    INFO  epoch 50 training [time: 111.79s, train loss: 10.2567]
+17 Nov 16:13    INFO  epoch 50 evaluating [time: 121.56s, valid_score: 0.046400]
+17 Nov 16:13    INFO  valid result: 
+ndcg@20 : 0.0464
+17 Nov 16:13    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 16:15    INFO  epoch 51 training [time: 111.24s, train loss: 9.8065]
+17 Nov 16:17    INFO  epoch 51 evaluating [time: 100.22s, valid_score: 0.046600]
+17 Nov 16:17    INFO  valid result: 
+ndcg@20 : 0.0466
+17 Nov 16:17    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 16:19    INFO  epoch 52 training [time: 112.81s, train loss: 9.6789]
+17 Nov 16:21    INFO  epoch 52 evaluating [time: 134.10s, valid_score: 0.046600]
+17 Nov 16:21    INFO  valid result: 
+ndcg@20 : 0.0466
+17 Nov 16:21    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 16:23    INFO  epoch 53 training [time: 110.06s, train loss: 9.4058]
+17 Nov 16:24    INFO  epoch 53 evaluating [time: 94.90s, valid_score: 0.046900]
+17 Nov 16:24    INFO  valid result: 
+ndcg@20 : 0.0469
+17 Nov 16:24    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 16:26    INFO  epoch 54 training [time: 119.19s, train loss: 9.1486]
+17 Nov 16:28    INFO  epoch 54 evaluating [time: 107.37s, valid_score: 0.047100]
+17 Nov 16:28    INFO  valid result: 
+ndcg@20 : 0.0471
+17 Nov 16:28    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 16:30    INFO  epoch 55 training [time: 144.23s, train loss: 8.8416]
+17 Nov 16:33    INFO  epoch 55 evaluating [time: 138.43s, valid_score: 0.047300]
+17 Nov 16:33    INFO  valid result: 
+ndcg@20 : 0.0473
+17 Nov 16:33    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 16:34    INFO  epoch 56 training [time: 107.69s, train loss: 8.7137]
+17 Nov 16:36    INFO  epoch 56 evaluating [time: 97.50s, valid_score: 0.047400]
+17 Nov 16:36    INFO  valid result: 
+ndcg@20 : 0.0474
+17 Nov 16:36    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 16:38    INFO  epoch 57 training [time: 112.61s, train loss: 8.4412]
+17 Nov 16:40    INFO  epoch 57 evaluating [time: 95.90s, valid_score: 0.047500]
+17 Nov 16:40    INFO  valid result: 
+ndcg@20 : 0.0475
+17 Nov 16:40    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 16:41    INFO  epoch 58 training [time: 110.99s, train loss: 8.1127]
+17 Nov 16:43    INFO  epoch 58 evaluating [time: 93.62s, valid_score: 0.047800]
+17 Nov 16:43    INFO  valid result: 
+ndcg@20 : 0.0478
+17 Nov 16:43    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 16:45    INFO  epoch 59 training [time: 110.90s, train loss: 7.8997]
+17 Nov 16:46    INFO  epoch 59 evaluating [time: 94.10s, valid_score: 0.047800]
+17 Nov 16:46    INFO  valid result: 
+ndcg@20 : 0.0478
+17 Nov 16:46    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 16:48    INFO  epoch 60 training [time: 108.00s, train loss: 7.7616]
+17 Nov 16:50    INFO  epoch 60 evaluating [time: 93.21s, valid_score: 0.048000]
+17 Nov 16:50    INFO  valid result: 
+ndcg@20 : 0.048
+17 Nov 16:50    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 16:52    INFO  epoch 61 training [time: 111.47s, train loss: 7.6932]
+17 Nov 16:53    INFO  epoch 61 evaluating [time: 98.24s, valid_score: 0.048100]
+17 Nov 16:53    INFO  valid result: 
+ndcg@20 : 0.0481
+17 Nov 16:53    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 16:55    INFO  epoch 62 training [time: 110.26s, train loss: 7.4509]
+17 Nov 16:57    INFO  epoch 62 evaluating [time: 97.71s, valid_score: 0.048300]
+17 Nov 16:57    INFO  valid result: 
+ndcg@20 : 0.0483
+17 Nov 16:57    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 16:59    INFO  epoch 63 training [time: 141.33s, train loss: 7.3159]
+17 Nov 17:01    INFO  epoch 63 evaluating [time: 104.43s, valid_score: 0.048200]
+17 Nov 17:01    INFO  valid result: 
+ndcg@20 : 0.0482
+17 Nov 17:03    INFO  epoch 64 training [time: 108.96s, train loss: 7.0072]
+17 Nov 17:04    INFO  epoch 64 evaluating [time: 91.39s, valid_score: 0.048200]
+17 Nov 17:04    INFO  valid result: 
+ndcg@20 : 0.0482
+17 Nov 17:06    INFO  epoch 65 training [time: 121.18s, train loss: 6.8278]
+17 Nov 17:08    INFO  epoch 65 evaluating [time: 119.78s, valid_score: 0.048400]
+17 Nov 17:08    INFO  valid result: 
+ndcg@20 : 0.0484
+17 Nov 17:08    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 17:10    INFO  epoch 66 training [time: 110.09s, train loss: 6.7274]
+17 Nov 17:12    INFO  epoch 66 evaluating [time: 93.44s, valid_score: 0.048400]
+17 Nov 17:12    INFO  valid result: 
+ndcg@20 : 0.0484
+17 Nov 17:12    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 17:13    INFO  epoch 67 training [time: 105.73s, train loss: 6.5548]
+17 Nov 17:15    INFO  epoch 67 evaluating [time: 104.75s, valid_score: 0.048500]
+17 Nov 17:15    INFO  valid result: 
+ndcg@20 : 0.0485
+17 Nov 17:15    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 17:17    INFO  epoch 68 training [time: 108.65s, train loss: 6.5037]
+17 Nov 17:18    INFO  epoch 68 evaluating [time: 93.34s, valid_score: 0.048500]
+17 Nov 17:18    INFO  valid result: 
+ndcg@20 : 0.0485
+17 Nov 17:18    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 17:20    INFO  epoch 69 training [time: 103.89s, train loss: 6.2715]
+17 Nov 17:22    INFO  epoch 69 evaluating [time: 86.05s, valid_score: 0.048700]
+17 Nov 17:22    INFO  valid result: 
+ndcg@20 : 0.0487
+17 Nov 17:22    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 17:23    INFO  epoch 70 training [time: 103.27s, train loss: 6.1780]
+17 Nov 17:25    INFO  epoch 70 evaluating [time: 92.30s, valid_score: 0.048800]
+17 Nov 17:25    INFO  valid result: 
+ndcg@20 : 0.0488
+17 Nov 17:25    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 17:27    INFO  epoch 71 training [time: 105.12s, train loss: 6.0147]
+17 Nov 17:29    INFO  epoch 71 evaluating [time: 129.47s, valid_score: 0.049000]
+17 Nov 17:29    INFO  valid result: 
+ndcg@20 : 0.049
+17 Nov 17:29    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 17:31    INFO  epoch 72 training [time: 118.42s, train loss: 5.7650]
+17 Nov 17:33    INFO  epoch 72 evaluating [time: 136.07s, valid_score: 0.048900]
+17 Nov 17:33    INFO  valid result: 
+ndcg@20 : 0.0489
+17 Nov 17:35    INFO  epoch 73 training [time: 106.57s, train loss: 5.6375]
+17 Nov 17:36    INFO  epoch 73 evaluating [time: 99.39s, valid_score: 0.048900]
+17 Nov 17:36    INFO  valid result: 
+ndcg@20 : 0.0489
+17 Nov 17:38    INFO  epoch 74 training [time: 107.98s, train loss: 5.5611]
+17 Nov 17:40    INFO  epoch 74 evaluating [time: 93.61s, valid_score: 0.049000]
+17 Nov 17:40    INFO  valid result: 
+ndcg@20 : 0.049
+17 Nov 17:40    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 17:42    INFO  epoch 75 training [time: 102.54s, train loss: 5.4943]
+17 Nov 17:43    INFO  epoch 75 evaluating [time: 88.81s, valid_score: 0.049100]
+17 Nov 17:43    INFO  valid result: 
+ndcg@20 : 0.0491
+17 Nov 17:43    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 17:45    INFO  epoch 76 training [time: 108.92s, train loss: 5.3691]
+17 Nov 17:47    INFO  epoch 76 evaluating [time: 100.06s, valid_score: 0.049200]
+17 Nov 17:47    INFO  valid result: 
+ndcg@20 : 0.0492
+17 Nov 17:47    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 17:48    INFO  epoch 77 training [time: 117.40s, train loss: 5.3428]
+17 Nov 17:50    INFO  epoch 77 evaluating [time: 88.49s, valid_score: 0.049100]
+17 Nov 17:50    INFO  valid result: 
+ndcg@20 : 0.0491
+17 Nov 17:52    INFO  epoch 78 training [time: 109.39s, train loss: 5.1388]
+17 Nov 17:53    INFO  epoch 78 evaluating [time: 101.12s, valid_score: 0.049200]
+17 Nov 17:53    INFO  valid result: 
+ndcg@20 : 0.0492
+17 Nov 17:53    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 17:55    INFO  epoch 79 training [time: 106.86s, train loss: 4.9885]
+17 Nov 17:57    INFO  epoch 79 evaluating [time: 95.52s, valid_score: 0.049300]
+17 Nov 17:57    INFO  valid result: 
+ndcg@20 : 0.0493
+17 Nov 17:57    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 17:59    INFO  epoch 80 training [time: 115.79s, train loss: 4.9008]
+17 Nov 18:00    INFO  epoch 80 evaluating [time: 96.37s, valid_score: 0.049400]
+17 Nov 18:00    INFO  valid result: 
+ndcg@20 : 0.0494
+17 Nov 18:00    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 18:02    INFO  epoch 81 training [time: 114.70s, train loss: 4.7681]
+17 Nov 18:04    INFO  epoch 81 evaluating [time: 106.54s, valid_score: 0.049600]
+17 Nov 18:04    INFO  valid result: 
+ndcg@20 : 0.0496
+17 Nov 18:04    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 18:06    INFO  epoch 82 training [time: 107.69s, train loss: 4.6404]
+17 Nov 18:07    INFO  epoch 82 evaluating [time: 90.97s, valid_score: 0.049500]
+17 Nov 18:07    INFO  valid result: 
+ndcg@20 : 0.0495
+17 Nov 18:09    INFO  epoch 83 training [time: 105.49s, train loss: 4.6331]
+17 Nov 18:11    INFO  epoch 83 evaluating [time: 87.41s, valid_score: 0.049500]
+17 Nov 18:11    INFO  valid result: 
+ndcg@20 : 0.0495
+17 Nov 18:12    INFO  epoch 84 training [time: 105.69s, train loss: 4.5119]
+17 Nov 18:14    INFO  epoch 84 evaluating [time: 88.57s, valid_score: 0.049500]
+17 Nov 18:14    INFO  valid result: 
+ndcg@20 : 0.0495
+17 Nov 18:16    INFO  epoch 85 training [time: 105.64s, train loss: 4.4518]
+17 Nov 18:17    INFO  epoch 85 evaluating [time: 92.82s, valid_score: 0.049600]
+17 Nov 18:17    INFO  valid result: 
+ndcg@20 : 0.0496
+17 Nov 18:17    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 18:19    INFO  epoch 86 training [time: 108.60s, train loss: 4.3763]
+17 Nov 18:20    INFO  epoch 86 evaluating [time: 92.86s, valid_score: 0.049600]
+17 Nov 18:20    INFO  valid result: 
+ndcg@20 : 0.0496
+17 Nov 18:21    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 18:22    INFO  epoch 87 training [time: 106.36s, train loss: 4.2466]
+17 Nov 18:24    INFO  epoch 87 evaluating [time: 91.47s, valid_score: 0.049700]
+17 Nov 18:24    INFO  valid result: 
+ndcg@20 : 0.0497
+17 Nov 18:24    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 18:26    INFO  epoch 88 training [time: 109.03s, train loss: 4.2478]
+17 Nov 18:27    INFO  epoch 88 evaluating [time: 88.78s, valid_score: 0.049700]
+17 Nov 18:27    INFO  valid result: 
+ndcg@20 : 0.0497
+17 Nov 18:27    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 18:29    INFO  epoch 89 training [time: 126.61s, train loss: 4.1333]
+17 Nov 18:31    INFO  epoch 89 evaluating [time: 111.26s, valid_score: 0.049800]
+17 Nov 18:31    INFO  valid result: 
+ndcg@20 : 0.0498
+17 Nov 18:31    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 18:33    INFO  epoch 90 training [time: 106.78s, train loss: 4.0129]
+17 Nov 18:34    INFO  epoch 90 evaluating [time: 89.26s, valid_score: 0.049700]
+17 Nov 18:34    INFO  valid result: 
+ndcg@20 : 0.0497
+17 Nov 18:36    INFO  epoch 91 training [time: 108.85s, train loss: 3.9869]
+17 Nov 18:38    INFO  epoch 91 evaluating [time: 100.29s, valid_score: 0.050000]
+17 Nov 18:38    INFO  valid result: 
+ndcg@20 : 0.05
+17 Nov 18:38    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 18:40    INFO  epoch 92 training [time: 109.12s, train loss: 3.9426]
+17 Nov 18:41    INFO  epoch 92 evaluating [time: 97.32s, valid_score: 0.049800]
+17 Nov 18:41    INFO  valid result: 
+ndcg@20 : 0.0498
+17 Nov 18:43    INFO  epoch 93 training [time: 114.88s, train loss: 3.8533]
+17 Nov 18:45    INFO  epoch 93 evaluating [time: 104.01s, valid_score: 0.049800]
+17 Nov 18:45    INFO  valid result: 
+ndcg@20 : 0.0498
+17 Nov 18:47    INFO  epoch 94 training [time: 108.74s, train loss: 3.7165]
+17 Nov 18:48    INFO  epoch 94 evaluating [time: 94.27s, valid_score: 0.049800]
+17 Nov 18:48    INFO  valid result: 
+ndcg@20 : 0.0498
+17 Nov 18:50    INFO  epoch 95 training [time: 108.02s, train loss: 3.7185]
+17 Nov 18:52    INFO  epoch 95 evaluating [time: 93.68s, valid_score: 0.049800]
+17 Nov 18:52    INFO  valid result: 
+ndcg@20 : 0.0498
+17 Nov 18:54    INFO  epoch 96 training [time: 114.10s, train loss: 3.5995]
+17 Nov 18:55    INFO  epoch 96 evaluating [time: 101.13s, valid_score: 0.050000]
+17 Nov 18:55    INFO  valid result: 
+ndcg@20 : 0.05
+17 Nov 18:55    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 18:57    INFO  epoch 97 training [time: 111.52s, train loss: 3.5120]
+17 Nov 18:59    INFO  epoch 97 evaluating [time: 95.73s, valid_score: 0.049900]
+17 Nov 18:59    INFO  valid result: 
+ndcg@20 : 0.0499
+17 Nov 19:01    INFO  epoch 98 training [time: 112.03s, train loss: 3.5373]
+17 Nov 19:02    INFO  epoch 98 evaluating [time: 90.87s, valid_score: 0.050000]
+17 Nov 19:02    INFO  valid result: 
+ndcg@20 : 0.05
+17 Nov 19:02    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 19:04    INFO  epoch 99 training [time: 113.89s, train loss: 3.4054]
+17 Nov 19:06    INFO  epoch 99 evaluating [time: 95.08s, valid_score: 0.049900]
+17 Nov 19:06    INFO  valid result: 
+ndcg@20 : 0.0499
+17 Nov 19:07    INFO  epoch 100 training [time: 110.79s, train loss: 3.3991]
+17 Nov 19:09    INFO  epoch 100 evaluating [time: 92.38s, valid_score: 0.049900]
+17 Nov 19:09    INFO  valid result: 
+ndcg@20 : 0.0499
+17 Nov 19:11    INFO  epoch 101 training [time: 109.02s, train loss: 3.3270]
+17 Nov 19:12    INFO  epoch 101 evaluating [time: 95.96s, valid_score: 0.050000]
+17 Nov 19:12    INFO  valid result: 
+ndcg@20 : 0.05
+17 Nov 19:12    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 19:14    INFO  epoch 102 training [time: 109.52s, train loss: 3.2435]
+17 Nov 19:16    INFO  epoch 102 evaluating [time: 96.02s, valid_score: 0.049900]
+17 Nov 19:16    INFO  valid result: 
+ndcg@20 : 0.0499
+17 Nov 19:18    INFO  epoch 103 training [time: 119.53s, train loss: 3.1993]
+17 Nov 19:19    INFO  epoch 103 evaluating [time: 100.51s, valid_score: 0.050100]
+17 Nov 19:19    INFO  valid result: 
+ndcg@20 : 0.0501
+17 Nov 19:19    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 19:22    INFO  epoch 104 training [time: 125.76s, train loss: 3.0981]
+17 Nov 19:23    INFO  epoch 104 evaluating [time: 109.35s, valid_score: 0.050100]
+17 Nov 19:23    INFO  valid result: 
+ndcg@20 : 0.0501
+17 Nov 19:23    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 19:25    INFO  epoch 105 training [time: 102.04s, train loss: 3.0302]
+17 Nov 19:27    INFO  epoch 105 evaluating [time: 88.14s, valid_score: 0.050000]
+17 Nov 19:27    INFO  valid result: 
+ndcg@20 : 0.05
+17 Nov 19:28    INFO  epoch 106 training [time: 103.70s, train loss: 3.0205]
+17 Nov 19:30    INFO  epoch 106 evaluating [time: 86.20s, valid_score: 0.049900]
+17 Nov 19:30    INFO  valid result: 
+ndcg@20 : 0.0499
+17 Nov 19:32    INFO  epoch 107 training [time: 108.40s, train loss: 3.0346]
+17 Nov 19:33    INFO  epoch 107 evaluating [time: 86.76s, valid_score: 0.050000]
+17 Nov 19:33    INFO  valid result: 
+ndcg@20 : 0.05
+17 Nov 19:35    INFO  epoch 108 training [time: 108.57s, train loss: 2.9426]
+17 Nov 19:36    INFO  epoch 108 evaluating [time: 98.10s, valid_score: 0.049900]
+17 Nov 19:36    INFO  valid result: 
+ndcg@20 : 0.0499
+17 Nov 19:39    INFO  epoch 109 training [time: 137.85s, train loss: 2.9011]
+17 Nov 19:41    INFO  epoch 109 evaluating [time: 153.25s, valid_score: 0.050000]
+17 Nov 19:41    INFO  valid result: 
+ndcg@20 : 0.05
+17 Nov 19:44    INFO  epoch 110 training [time: 135.54s, train loss: 2.8664]
+17 Nov 19:45    INFO  epoch 110 evaluating [time: 104.95s, valid_score: 0.050000]
+17 Nov 19:45    INFO  valid result: 
+ndcg@20 : 0.05
+17 Nov 19:47    INFO  epoch 111 training [time: 111.94s, train loss: 2.8333]
+17 Nov 19:49    INFO  epoch 111 evaluating [time: 89.14s, valid_score: 0.050000]
+17 Nov 19:49    INFO  valid result: 
+ndcg@20 : 0.05
+17 Nov 19:50    INFO  epoch 112 training [time: 108.83s, train loss: 2.7164]
+17 Nov 19:52    INFO  epoch 112 evaluating [time: 92.88s, valid_score: 0.050100]
+17 Nov 19:52    INFO  valid result: 
+ndcg@20 : 0.0501
+17 Nov 19:52    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 19:54    INFO  epoch 113 training [time: 107.21s, train loss: 2.7472]
+17 Nov 19:55    INFO  epoch 113 evaluating [time: 88.10s, valid_score: 0.050200]
+17 Nov 19:55    INFO  valid result: 
+ndcg@20 : 0.0502
+17 Nov 19:55    INFO  Saving current: /workspace/experiment/runs/video_games_hsd_lightgcn_s2/recbole_ckpt/LightGCN-Nov-17-2026_13-07-37.pth
+17 Nov 19:57    INFO  epoch 114 training [time: 106.38s, train loss: 2.6400]
+17 Nov 19:58    INFO  epoch 114 evaluating [time: 86.93s, valid_score: 0.050000]
+17 Nov 19:58    INFO  valid result: 
+ndcg@20 : 0.05
+17 Nov 20:00    INFO  epoch 115 training [time: 107.21s, train loss: 2.6559]
+17 Nov 20:02    INFO  epoch 115 evaluating [time: 93.36s, valid_score: 0.050000]
+17 Nov 20:02    INFO  valid result: 
+ndcg@20 : 0.05
+17 Nov 20:04    INFO  epoch 116 training [time: 108.95s, train loss: 2.5834]
+17 Nov 20:05    INFO  epoch 116 evaluating [time: 87.67s, valid_score: 0.050000]
+17 Nov 20:05    INFO  valid result: 
+ndcg@20 : 0.05
+17 Nov 20:07    INFO  epoch 117 training [time: 108.81s, train loss: 2.5882]
+17 Nov 20:08    INFO  epoch 117 evaluating [time: 90.97s, valid_score: 0.049900]
+17 Nov 20:08    INFO  valid result: 
+ndcg@20 : 0.0499
+17 Nov 20:10    INFO  epoch 118 training [time: 108.95s, train loss: 2.5483]
+17 Nov 20:12    INFO  epoch 118 evaluating [time: 87.78s, valid_score: 0.049900]
+17 Nov 20:12    INFO  valid result: 
+ndcg@20 : 0.0499
+17 Nov 20:14    INFO  epoch 119 training [time: 108.11s, train loss: 2.5259]
+17 Nov 20:15    INFO  epoch 119 evaluating [time: 100.96s, valid_score: 0.049700]
+17 Nov 20:15    INFO  valid result: 
+ndcg@20 : 0.0497
+17 Nov 20:17    INFO  epoch 120 training [time: 110.14s, train loss: 2.4053]
+17 Nov 20:19    INFO  epoch 120 evaluating [time: 94.67s, valid_score: 0.049900]
+17 Nov 20:19    INFO  valid result: 
+ndcg@20 : 0.0499
+17 Nov 20:20    INFO  epoch 121 training [time: 105.71s, train loss: 2.3848]
+17 Nov 20:22    INFO  epoch 121 evaluating [time: 83.92s, valid_score: 0.049800]
+17 Nov 20:22    INFO  valid result: 
+ndcg@20 : 0.0498
+17 Nov 20:23    INFO  epoch 122 training [time: 102.83s, train loss: 2.3664]
+17 Nov 20:25    INFO  epoch 122 evaluating [time: 100.41s, valid_score: 0.049700]
+17 Nov 20:25    INFO  valid result: 
+ndcg@20 : 0.0497
+17 Nov 20:27    INFO  epoch 123 training [time: 106.24s, train loss: 2.3098]
+17 Nov 20:28    INFO  epoch 123 evaluating [time: 86.77s, valid_score: 0.049700]
+17 Nov 20:28    INFO  valid result: 
+ndcg@20 : 0.0497
+17 Nov 20:30    INFO  epoch 124 training [time: 105.01s, train loss: 2.2420]
+17 Nov 20:32    INFO  epoch 124 evaluating [time: 90.49s, valid_score: 0.049500]
+17 Nov 20:32    INFO  valid result: 
+ndcg@20 : 0.0495
+17 Nov 20:32    INFO  Finished training, best eval result in epoch 113
+restored the best validation epoch (113) from LightGCN-Nov-17-2026_13-07-37.pth
+top-50 lists for 94762 users -> /workspace/experiment/runs/video_games_hsd_lightgcn_s2/topk.csv
+best validation NDCG@20: 0.0502

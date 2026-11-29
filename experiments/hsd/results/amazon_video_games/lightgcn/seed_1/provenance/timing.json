@@ -1,0 +1,70 @@
+{
+  "started_utc": "2026-11-15T20:45:44.521871+00:00",
+  "steps": {
+    "hsd_reuse": {
+      "seconds": 5.786438167,
+      "returncode": 0,
+      "command": [
+        "/workspace/experiment/venv/bin/python",
+        "src/interventions/hsd.py",
+        "--data",
+        "/workspace/experiment/original/amazon_video_games",
+        "--out",
+        "/workspace/experiment/runs/video_games_hsd_lightgcn_s1",
+        "--budget_frac",
+        "0.05",
+        "--seed",
+        "1",
+        "--reuse_from",
+        "/workspace/experiment/prepared"
+      ]
+    },
+    "backbone": {
+      "seconds": 31802.422814794998,
+      "returncode": 0,
+      "command": [
+        "/workspace/experiment/venv/bin/python",
+        "-u",
+        "src/run_backbone.py",
+        "--data",
+        "/workspace/experiment/original/amazon_video_games",
+        "--run",
+        "/workspace/experiment/runs/video_games_hsd_lightgcn_s1",
+        "--config",
+        "config/lightgcn.yaml",
+        "--backbone",
+        "LightGCN",
+        "--seed",
+        "1",
+        "--device",
+        "cpu",
+        "--topk",
+        "50"
+      ]
+    },
+    "evaluate": {
+      "seconds": 17.924043084000004,
+      "returncode": 0,
+      "command": [
+        "/workspace/experiment/venv/bin/python",
+        "src/evaluate.py",
+        "--data",
+        "/workspace/experiment/original/amazon_video_games",
+        "--run",
+        "/workspace/experiment/runs/video_games_hsd_lightgcn_s1",
+        "--ks",
+        "10",
+        "20",
+        "50",
+        "--results",
+        "/workspace/experiment/results/video_games_hsd_lightgcn_s1.csv"
+      ]
+    }
+  },
+  "active_execution_seconds": 31826.133296046,
+  "finished_utc": "2026-11-16T17:19:27.562053+00:00",
+  "evaluation_started_separately_after_training": true,
+  "elapsed_seconds_including_gap": 74023.040182,
+  "training_phase_elapsed_seconds": 31808.212372371003,
+  "status": "completed"
+}

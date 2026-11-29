@@ -1,0 +1,28 @@
+{
+  "seed": 3,
+  "hsd_generation_seed": 1,
+  "backbone_training_seed": 3,
+  "checkpoint": "/workspace/experiment/runs/video_games_hsd_lightgcn_s3/recbole_ckpt/LightGCN-Nov-18-2026_12-30-01.pth",
+  "checkpoint_epoch_zero_based": 131,
+  "best_valid_score": 0.0507,
+  "exported_users": 94762,
+  "exported_rows": 4738100,
+  "exported_k": 50,
+  "all_users_match_original_test": true,
+  "all_ranks_1_to_50": true,
+  "no_duplicate_items_per_user": true,
+  "sample_checkpoint_reexport_users": 64,
+  "sample_checkpoint_reexport_rows": 3200,
+  "sample_checkpoint_reexport_exact_match": true,
+  "verification_scope": "All recommendation lists structurally checked; exact checkpoint re-export comparison for 64 users spanning the sorted test-user list. No retraining.",
+  "model_state_shapes": {
+    "user_embedding.weight": [
+      94763,
+      64
+    ],
+    "item_embedding.weight": [
+      25613,
+      64
+    ]
+  }
+}

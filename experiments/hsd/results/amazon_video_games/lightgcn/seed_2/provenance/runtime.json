@@ -1,0 +1,20 @@
+{
+  "python": "3.12.14",
+  "packages": {
+    "torch": "2.15.0+cpu",
+    "recbole": "1.2.1",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0"
+  },
+  "sha256": {
+    "original/amazon_video_games/train.csv": "10baebb68a86ee1066fec62e24e1bc2f3d34e7c174ad158a5747dd4484b678c3",
+    "original/amazon_video_games/valid.csv": "290511833e3d8b8658998622fb782f5cc5dde08172eecc8340aadc12072a0883",
+    "original/amazon_video_games/test.csv": "3a619a682bc07267a9f6d04cdfaf74ddda473ac95e230347ac9472b80e8cedaf",
+    "original/amazon_video_games/item_stats.csv": "daed2fc71b1150eba57336c971ad1b79ac7bad96ebd13292de9ecf3f2ed1caaa",
+    "code/Benchmarking-Cleaning-and-Augmentation-yeji/config/lightgcn.yaml": "112c70590207f8f7bf0cd52d0f82a975dba8c1e2bd7e7db0219f89ca5776b9e1"
+  },
+  "cpu_threads": 4,
+  "data_and_config_unmodified": true
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "backbone": "LightGCN",
+    "kind": "recommendation_backbone",
+    "checkpoint": "LightGCN-Nov-18-2026_12-30-01.pth",
+    "bytes": 123274835,
+    "sha256": "d6ce9ccb7f905cef5da7f8ea9bfabe33a03caa208d8e04859093e0204be4a709",
+    "local_path": "/workspace/experiment/runs/video_games_hsd_lightgcn_s3/recbole_ckpt/LightGCN-Nov-18-2026_12-30-01.pth",
+    "hsd_generation_seed": 1,
+    "backbone_training_seed": 3,
+    "best_epoch_zero_based": 131,
+    "used_for_top50": true,
+    "release_asset": "LightGCN-Nov-18-2026_12-30-01.pth",
+    "release_asset_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_video_games-lightgcn-s3/LightGCN-Nov-18-2026_12-30-01.pth",
+    "topk_asset": "topk.csv.gz",
+    "topk_asset_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_video_games-lightgcn-s3/topk.csv.gz",
+    "release_tag": "hsd-amazon_video_games-lightgcn-s3",
+    "remote_download_sha256_verified": true,
+    "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_video_games-lightgcn-s3/LightGCN-Nov-18-2026_12-30-01.pth",
+    "edited_train_asset_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_video_games-lightgcn-s3/train_edited.csv.gz",
+    "configuration_asset_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_video_games-lightgcn-s3/reproduction-config.tar.gz",
+    "release_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/hsd-amazon_video_games-lightgcn-s3",
+    "downloaded_sha256": "d6ce9ccb7f905cef5da7f8ea9bfabe33a03caa208d8e04859093e0204be4a709"
+  },
+  {
+    "backbone": "HSD (GRU4Rec)",
+    "kind": "cleaning_model",
+    "checkpoint": null,
+    "bytes": null,
+    "sha256": null,
+    "local_path": null,
+    "hsd_generation_seed": 1,
+    "used_for_top50": false,
+    "status": "unavailable: not included in the supplied hsd_prepared ZIP",
+    "release_asset_url": null
+  }
+]

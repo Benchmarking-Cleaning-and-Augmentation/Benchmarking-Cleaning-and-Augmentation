@@ -1,0 +1,4 @@
+                   run_name backbone method  seed  recall@10  ndcg@10   arp@10  gini@10  coverage@10  tail_recall@10  recall@20  ndcg@20   arp@20  gini@20  coverage@20  tail_recall@20  recall@50  ndcg@50   arp@50  gini@50  coverage@50  tail_recall@50
+video_games_hsd_lightgcn_s3 LightGCN    hsd     3     0.0525   0.0283 352.9423   0.9331       0.4895          0.0068     0.0793   0.0350 295.3260   0.9090       0.6431          0.0135     0.1284   0.0447 229.8037   0.8644       0.8402          0.0290
+
+appended to /workspace/experiment/results/video_games_hsd_lightgcn_s3.csv (1 rows total)

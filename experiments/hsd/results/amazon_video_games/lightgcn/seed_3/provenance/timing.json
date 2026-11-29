@@ -1,0 +1,73 @@
+{
+  "status": "completed",
+  "started_utc": "2026-11-18T04:29:45.677300+00:00",
+  "hsd_mode": "fixed",
+  "hsd_seed": 1,
+  "backbone_seed": 3,
+  "steps": {
+    "hsd_reuse": {
+      "seconds": 4.33967088899999,
+      "returncode": 0,
+      "command": [
+        "/workspace/experiment/venv/bin/python",
+        "-u",
+        "src/interventions/hsd.py",
+        "--data",
+        "/workspace/experiment/original/amazon_video_games",
+        "--out",
+        "/workspace/experiment/runs/video_games_hsd_lightgcn_s3",
+        "--budget_frac",
+        "0.05",
+        "--seed",
+        "1",
+        "--reuse_from",
+        "/workspace/experiment/prepared"
+      ]
+    },
+    "backbone": {
+      "seconds": 29778.168441111,
+      "returncode": 0,
+      "command": [
+        "/workspace/experiment/venv/bin/python",
+        "-u",
+        "src/run_backbone.py",
+        "--data",
+        "/workspace/experiment/original/amazon_video_games",
+        "--run",
+        "/workspace/experiment/runs/video_games_hsd_lightgcn_s3",
+        "--config",
+        "config/lightgcn.yaml",
+        "--backbone",
+        "LightGCN",
+        "--seed",
+        "3",
+        "--device",
+        "cpu",
+        "--topk",
+        "50"
+      ]
+    },
+    "evaluate": {
+      "seconds": 13.421461754998745,
+      "returncode": 0,
+      "command": [
+        "/workspace/experiment/venv/bin/python",
+        "-u",
+        "src/evaluate.py",
+        "--data",
+        "/workspace/experiment/original/amazon_video_games",
+        "--run",
+        "/workspace/experiment/runs/video_games_hsd_lightgcn_s3",
+        "--ks",
+        "10",
+        "20",
+        "50",
+        "--results",
+        "/workspace/experiment/results/video_games_hsd_lightgcn_s3.csv"
+      ]
+    }
+  },
+  "current_stage": "evaluate",
+  "active_execution_seconds": 29795.929573755,
+  "finished_utc": "2026-11-18T12:46:22.000584+00:00"
+}

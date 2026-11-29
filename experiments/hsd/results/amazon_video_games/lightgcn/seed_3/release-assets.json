@@ -1,0 +1,81 @@
+{
+  "seed": 3,
+  "tag": "hsd-amazon_video_games-lightgcn-s3",
+  "release_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/hsd-amazon_video_games-lightgcn-s3",
+  "release_id": 462564241,
+  "status": "uploaded_and_download_verified",
+  "assets": [
+    {
+      "name": "LightGCN-Nov-18-2026_12-30-01.pth",
+      "bytes": 123274835,
+      "sha256": "d6ce9ccb7f905cef5da7f8ea9bfabe33a03caa208d8e04859093e0204be4a709",
+      "local_path": "/workspace/hsd_github_upload/release-assets/hsd-amazon_video_games-lightgcn-s3/LightGCN-Nov-18-2026_12-30-01.pth",
+      "role": "backbone_checkpoint",
+      "remote_asset_id": 809394361,
+      "release_asset_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_video_games-lightgcn-s3/LightGCN-Nov-18-2026_12-30-01.pth",
+      "downloaded_path": "/workspace/hsd_github_upload/download-verification/hsd-amazon_video_games-lightgcn-s3/LightGCN-Nov-18-2026_12-30-01.pth",
+      "downloaded_sha256": "d6ce9ccb7f905cef5da7f8ea9bfabe33a03caa208d8e04859093e0204be4a709",
+      "github_digest": "sha256:d6ce9ccb7f905cef5da7f8ea9bfabe33a03caa208d8e04859093e0204be4a709",
+      "remote_download_sha256_verified": true,
+      "verified_utc": "2026-11-29T18:23:13.351865+00:00"
+    },
+    {
+      "name": "reproduction-config.tar.gz",
+      "bytes": 224288,
+      "sha256": "912db33114c90f60dfc51bfb412ea3f7cf9b73f330a49a79e361b39e6b3653e1",
+      "local_path": "/workspace/hsd_github_upload/release-assets/hsd-amazon_video_games-lightgcn-s3/reproduction-config.tar.gz",
+      "role": "reproduction_configuration_and_uploaded_source",
+      "remote_asset_id": 809395242,
+      "release_asset_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_video_games-lightgcn-s3/reproduction-config.tar.gz",
+      "downloaded_path": "/workspace/hsd_github_upload/download-verification/hsd-amazon_video_games-lightgcn-s3/reproduction-config.tar.gz",
+      "downloaded_sha256": "912db33114c90f60dfc51bfb412ea3f7cf9b73f330a49a79e361b39e6b3653e1",
+      "github_digest": "sha256:912db33114c90f60dfc51bfb412ea3f7cf9b73f330a49a79e361b39e6b3653e1",
+      "remote_download_sha256_verified": true,
+      "verified_utc": "2026-11-29T18:23:15.621382+00:00"
+    },
+    {
+      "name": "topk.csv.gz",
+      "bytes": 39585379,
+      "sha256": "a2f296c74bb6dab5ef35e3097012813adb5866a1b97052dfa7e1caf64dd81790",
+      "local_path": "/workspace/hsd_github_upload/release-assets/hsd-amazon_video_games-lightgcn-s3/topk.csv.gz",
+      "role": "recommendations",
+      "uncompressed_sha256": "5e0b2906c3751b0fb9fd42ec90d0a6ee35b21254556ca06033f3ed84407638f5",
+      "remote_asset_id": 809395353,
+      "release_asset_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_video_games-lightgcn-s3/topk.csv.gz",
+      "downloaded_path": "/workspace/hsd_github_upload/download-verification/hsd-amazon_video_games-lightgcn-s3/topk.csv.gz",
+      "downloaded_sha256": "a2f296c74bb6dab5ef35e3097012813adb5866a1b97052dfa7e1caf64dd81790",
+      "github_digest": "sha256:a2f296c74bb6dab5ef35e3097012813adb5866a1b97052dfa7e1caf64dd81790",
+      "remote_download_sha256_verified": true,
+      "verified_utc": "2026-11-29T18:23:23.315581+00:00"
+    },
+    {
+      "name": "train_edited.csv.gz",
+      "bytes": 9753518,
+      "sha256": "0c07edade8956e28607c2aa01721d1efe45187c7f5722cc16a7c6fed3abe4613",
+      "local_path": "/workspace/hsd_github_upload/release-assets/hsd-amazon_video_games-lightgcn-s3/train_edited.csv.gz",
+      "role": "edited_train",
+      "uncompressed_sha256": "4b4af59271a24bf022478c2796f118d02bd3b2ff5a4b2f81e8d77cfc68fdb7c6",
+      "remote_asset_id": 809395753,
+      "release_asset_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_video_games-lightgcn-s3/train_edited.csv.gz",
+      "downloaded_path": "/workspace/hsd_github_upload/download-verification/hsd-amazon_video_games-lightgcn-s3/train_edited.csv.gz",
+      "downloaded_sha256": "0c07edade8956e28607c2aa01721d1efe45187c7f5722cc16a7c6fed3abe4613",
+      "github_digest": "sha256:0c07edade8956e28607c2aa01721d1efe45187c7f5722cc16a7c6fed3abe4613",
+      "remote_download_sha256_verified": true,
+      "verified_utc": "2026-11-29T18:23:26.780783+00:00"
+    },
+    {
+      "name": "SHA256SUMS",
+      "bytes": 357,
+      "sha256": "1b8570216221219ac8a5bdf033248fc88e78e501b48d353a9fc985650c8b3b00",
+      "local_path": "/workspace/hsd_github_upload/release-assets/hsd-amazon_video_games-lightgcn-s3/SHA256SUMS",
+      "role": "checksums",
+      "remote_asset_id": 809395943,
+      "release_asset_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_video_games-lightgcn-s3/SHA256SUMS",
+      "downloaded_path": "/workspace/hsd_github_upload/download-verification/hsd-amazon_video_games-lightgcn-s3/SHA256SUMS",
+      "downloaded_sha256": "1b8570216221219ac8a5bdf033248fc88e78e501b48d353a9fc985650c8b3b00",
+      "github_digest": "sha256:1b8570216221219ac8a5bdf033248fc88e78e501b48d353a9fc985650c8b3b00",
+      "remote_download_sha256_verified": true,
+      "verified_utc": "2026-11-29T18:23:28.928766+00:00"
+    }
+  ]
+}

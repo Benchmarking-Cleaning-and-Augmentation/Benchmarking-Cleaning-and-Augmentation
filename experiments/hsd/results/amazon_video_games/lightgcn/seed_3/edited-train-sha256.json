@@ -1,0 +1,20 @@
+[
+  {
+    "backbone": "LightGCN",
+    "method": "hsd",
+    "requested_edits": 31253,
+    "actual_edits": 31253,
+    "rows": 593809,
+    "bytes": 34439131,
+    "sha256": "4b4af59271a24bf022478c2796f118d02bd3b2ff5a4b2f81e8d77cfc68fdb7c6",
+    "local_path": "/workspace/experiment/runs/video_games_hsd_lightgcn_s3/train_edited.csv",
+    "shared_intervention_path": "/workspace/experiment/prepared/train_edited.csv",
+    "hsd_generation_seed": 1,
+    "backbone_training_seed": 3,
+    "shared_across_backbone_seeds": [
+      1,
+      2,
+      3
+    ]
+  }
+]

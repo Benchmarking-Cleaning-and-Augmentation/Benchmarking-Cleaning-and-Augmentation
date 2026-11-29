@@ -1,0 +1,32 @@
+{
+  "item_stats.csv": {
+    "bytes": 616958,
+    "sha256": "daed2fc71b1150eba57336c971ad1b79ac7bad96ebd13292de9ecf3f2ed1caaa",
+    "local_path": "/workspace/experiment/original/amazon_video_games/item_stats.csv"
+  },
+  "meta.json": {
+    "bytes": 822,
+    "sha256": "afd3eb660fabb9b376582426d91aa1fc1c6d2f44277a9ddae005a5923e731468",
+    "local_path": "/workspace/experiment/original/amazon_video_games/meta.json"
+  },
+  "temporal_signal.json": {
+    "bytes": 631,
+    "sha256": "52044af4eccb3a1a44b17f824c171a015384d15fa90d275e56153ca4eaacf0d3",
+    "local_path": "/workspace/experiment/original/amazon_video_games/temporal_signal.json"
+  },
+  "test.csv": {
+    "bytes": 5496182,
+    "sha256": "3a619a682bc07267a9f6d04cdfaf74ddda473ac95e230347ac9472b80e8cedaf",
+    "local_path": "/workspace/experiment/original/amazon_video_games/test.csv"
+  },
+  "train.csv": {
+    "bytes": 36251807,
+    "sha256": "10baebb68a86ee1066fec62e24e1bc2f3d34e7c174ad158a5747dd4484b678c3",
+    "local_path": "/workspace/experiment/original/amazon_video_games/train.csv"
+  },
+  "valid.csv": {
+    "bytes": 5496124,
+    "sha256": "290511833e3d8b8658998622fb782f5cc5dde08172eecc8340aadc12072a0883",
+    "local_path": "/workspace/experiment/original/amazon_video_games/valid.csv"
+  }
+}

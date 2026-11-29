@@ -1,0 +1,31 @@
+{
+  "status": "running",
+  "started_utc": "2026-11-17T12:32:35.968214+00:00",
+  "hsd_mode": "fixed",
+  "hsd_seed": 1,
+  "backbone_seed": 3,
+  "steps": {
+    "hsd_reuse": {
+      "seconds": 4.332793222001783,
+      "returncode": 0,
+      "command": [
+        "/workspace/experiment/venv/bin/python",
+        "-u",
+        "src/interventions/hsd.py",
+        "--data",
+        "/workspace/experiment/original/amazon_video_games",
+        "--out",
+        "/workspace/experiment/runs/video_games_hsd_lightgcn_s3",
+        "--budget_frac",
+        "0.05",
+        "--seed",
+        "1",
+        "--reuse_from",
+        "/workspace/experiment/prepared"
+      ]
+    }
+  },
+  "current_stage": "backbone",
+  "active_execution_seconds": 4.332793222001783,
+  "child_pid": 1328
+}

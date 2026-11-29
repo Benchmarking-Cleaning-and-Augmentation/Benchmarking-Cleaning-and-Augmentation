@@ -1,0 +1,36 @@
+{
+  "seed": 1,
+  "all_metrics_match": true,
+  "max_absolute_difference": 0.0,
+  "numeric_comparison": {
+    "rtol": 1e-14,
+    "atol": 1e-15
+  },
+  "original_csv_preserved_byte_for_byte": true,
+  "differences": {
+    "recall@10": 0.0,
+    "ndcg@10": 0.0,
+    "arp@10": 0.0,
+    "aplt@10": 0.0,
+    "tail_recall@10": 0.0,
+    "tail_recall_support@10": 0.0,
+    "gini@10": 0.0,
+    "coverage@10": 0.0,
+    "recall@20": 0.0,
+    "ndcg@20": 0.0,
+    "arp@20": 0.0,
+    "aplt@20": 0.0,
+    "tail_recall@20": 0.0,
+    "tail_recall_support@20": 0.0,
+    "gini@20": 0.0,
+    "coverage@20": 0.0,
+    "recall@50": 0.0,
+    "ndcg@50": 0.0,
+    "arp@50": 0.0,
+    "aplt@50": 0.0,
+    "tail_recall@50": 0.0,
+    "tail_recall_support@50": 0.0,
+    "gini@50": 0.0,
+    "coverage@50": 0.0
+  }
+}

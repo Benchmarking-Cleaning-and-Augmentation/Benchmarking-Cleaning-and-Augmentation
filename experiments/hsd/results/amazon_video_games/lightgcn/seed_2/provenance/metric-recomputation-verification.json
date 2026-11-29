@@ -1,0 +1,36 @@
+{
+  "seed": 2,
+  "all_metrics_match": true,
+  "max_absolute_difference": 1.1102230246251565e-16,
+  "numeric_comparison": {
+    "rtol": 1e-14,
+    "atol": 1e-15
+  },
+  "original_csv_preserved_byte_for_byte": true,
+  "differences": {
+    "recall@10": 9.71445146547012e-17,
+    "ndcg@10": 3.122502256758253e-17,
+    "arp@10": 0.0,
+    "aplt@10": 6.938893903907228e-17,
+    "tail_recall@10": 4.597017211338539e-17,
+    "tail_recall_support@10": 0.0,
+    "gini@10": 1.1102230246251565e-16,
+    "coverage@10": 5.551115123125783e-17,
+    "recall@20": 4.163336342344337e-17,
+    "ndcg@20": 4.163336342344337e-17,
+    "arp@20": 0.0,
+    "aplt@20": 2.7755575615628914e-17,
+    "tail_recall@20": 3.9898639947466563e-17,
+    "tail_recall_support@20": 0.0,
+    "gini@20": 0.0,
+    "coverage@20": 0.0,
+    "recall@50": 2.7755575615628914e-17,
+    "ndcg@50": 1.3877787807814457e-17,
+    "arp@50": 0.0,
+    "aplt@50": 5.551115123125783e-17,
+    "tail_recall@50": 3.122502256758253e-17,
+    "tail_recall_support@50": 0.0,
+    "gini@50": 0.0,
+    "coverage@50": 0.0
+  }
+}
