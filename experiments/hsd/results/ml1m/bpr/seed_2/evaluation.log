@@ -1,0 +1,4 @@
+       run_name backbone method  seed  recall@10  ndcg@10    arp@10  gini@10  coverage@10  tail_recall@10  recall@20  ndcg@20    arp@20  gini@20  coverage@20  tail_recall@20  recall@50  ndcg@50   arp@50  gini@50  coverage@50  tail_recall@50
+ml1m_hsd_bpr_s2      BPR    hsd     2     0.0547   0.0641 1221.3195   0.8744       0.5222          0.0102     0.0974   0.0776 1117.7265   0.8451       0.6382          0.0230     0.2007   0.1119 972.0506   0.7967       0.7892          0.0688
+
+appended to /workspace/ml1m_hsd_bpr_s2.csv (1 rows total)

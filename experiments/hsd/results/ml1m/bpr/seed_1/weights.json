@@ -1,0 +1,15 @@
+[
+  {
+    "backbone": "BPR",
+    "checkpoint": "BPR-Nov-17-2026_02-38-09.pth",
+    "bytes": 7272891,
+    "sha256": "749ab0f2f1b2931b537d5c5f671cc4e9f88f28eef0647548181ad497f7bb804a",
+    "local_path": "/workspace/experiment/Benchmarking-Cleaning-and-Augmentation-yeji/runs/ml1m_hsd_bpr_s1/recbole_ckpt/BPR-Nov-17-2026_02-38-09.pth",
+    "weight_role": "recommendation_backbone_best_validation_checkpoint_used_for_top50",
+    "hsd_seed": 1,
+    "backbone_seed": 1,
+    "epoch_zero_based": 34,
+    "download_url": null,
+    "upload_status": "pending_github_authentication"
+  }
+]

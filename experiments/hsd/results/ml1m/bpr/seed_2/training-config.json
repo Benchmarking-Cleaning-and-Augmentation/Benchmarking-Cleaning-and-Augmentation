@@ -1,0 +1,169 @@
+{
+  "checkpoint_config": {
+    "gpu_id": "0",
+    "worker": 0,
+    "use_gpu": true,
+    "seed": 2,
+    "state": "INFO",
+    "reproducibility": true,
+    "data_path": "/workspace/experiment/Benchmarking-Cleaning-and-Augmentation-yeji/runs/ml1m_hsd_bpr_s2/recbole_data/bench",
+    "checkpoint_dir": "/workspace/experiment/Benchmarking-Cleaning-and-Augmentation-yeji/runs/ml1m_hsd_bpr_s2/recbole_ckpt",
+    "show_progress": false,
+    "save_dataset": false,
+    "dataset_save_path": null,
+    "save_dataloaders": false,
+    "dataloaders_save_path": null,
+    "log_wandb": false,
+    "wandb_project": "recbole",
+    "shuffle": true,
+    "epochs": 300,
+    "train_batch_size": 2048,
+    "learner": "adam",
+    "learning_rate": 0.001,
+    "train_neg_sample_args": {
+      "distribution": "uniform",
+      "sample_num": 1,
+      "alpha": 1.0,
+      "dynamic": false,
+      "candidate_num": 0
+    },
+    "eval_step": 1,
+    "stopping_step": 10,
+    "clip_grad_norm": null,
+    "weight_decay": 0.0,
+    "loss_decimal_place": 4,
+    "require_pow": false,
+    "enable_amp": false,
+    "enable_scaler": false,
+    "transform": null,
+    "eval_args": {
+      "split": {
+        "RS": [
+          0.8,
+          0.1,
+          0.1
+        ]
+      },
+      "order": "TO",
+      "group_by": "user",
+      "mode": {
+        "valid": "full",
+        "test": "full"
+      }
+    },
+    "repeatable": false,
+    "metrics": [
+      "NDCG"
+    ],
+    "topk": [
+      20
+    ],
+    "valid_metric": "NDCG@20",
+    "valid_metric_bigger": true,
+    "eval_batch_size": 4096,
+    "metric_decimal_place": 4,
+    "embedding_size": 64,
+    "field_separator": "\t",
+    "seq_separator": " ",
+    "USER_ID_FIELD": "user_id",
+    "ITEM_ID_FIELD": "item_id",
+    "RATING_FIELD": "rating",
+    "TIME_FIELD": "timestamp",
+    "seq_len": null,
+    "LABEL_FIELD": "label",
+    "threshold": null,
+    "NEG_PREFIX": "neg_",
+    "numerical_features": [],
+    "load_col": {
+      "inter": [
+        "user_id",
+        "item_id",
+        "rating",
+        "timestamp"
+      ]
+    },
+    "unload_col": null,
+    "unused_col": null,
+    "additional_feat_suffix": null,
+    "rm_dup_inter": null,
+    "val_interval": null,
+    "filter_inter_by_user_or_item": true,
+    "user_inter_num_interval": "[0,inf)",
+    "item_inter_num_interval": "[0,inf)",
+    "alias_of_user_id": null,
+    "alias_of_item_id": null,
+    "alias_of_entity_id": null,
+    "alias_of_relation_id": null,
+    "preload_weight": null,
+    "normalize_field": null,
+    "normalize_all": null,
+    "discretization": null,
+    "ITEM_LIST_LENGTH_FIELD": "item_length",
+    "LIST_SUFFIX": "_list",
+    "MAX_ITEM_LIST_LENGTH": 50,
+    "POSITION_FIELD": "position_id",
+    "HEAD_ENTITY_ID_FIELD": "head_id",
+    "TAIL_ENTITY_ID_FIELD": "tail_id",
+    "RELATION_ID_FIELD": "relation_id",
+    "ENTITY_ID_FIELD": "entity_id",
+    "kg_reverse_r": false,
+    "entity_kg_num_interval": "[0,inf)",
+    "relation_kg_num_interval": "[0,inf)",
+    "benchmark_filename": [
+      "train",
+      "valid",
+      "test"
+    ],
+    "MODEL_TYPE": "ModelType.GENERAL",
+    "reg_weight": 1e-05,
+    "dataset": "bench",
+    "device": "cpu",
+    "model": "BPR",
+    "MODEL_INPUT_TYPE": "InputType.PAIRWISE",
+    "eval_type": "EvaluatorType.RANKING",
+    "single_spec": true,
+    "local_rank": 0,
+    "valid_neg_sample_args": {
+      "distribution": "uniform",
+      "sample_num": "none"
+    },
+    "test_neg_sample_args": {
+      "distribution": "uniform",
+      "sample_num": "none"
+    }
+  },
+  "runtime_threads": {
+    "OMP_NUM_THREADS": 1,
+    "MKL_NUM_THREADS": 1,
+    "OPENBLAS_NUM_THREADS": 1
+  },
+  "export_topk": 50,
+  "export_batch": 512,
+  "final_test_ks": [
+    10,
+    20,
+    50
+  ],
+  "hsd_fit_in_this_chat": false,
+  "hsd_fit_metadata_from_attached_manifest": {
+    "method": "hsd",
+    "direction": "remove",
+    "budget_requested": 39986,
+    "n_edits_actual": 39986,
+    "n_train_before": 799721,
+    "n_train_after": 759735,
+    "seed": 1,
+    "data_dir": "/workspace/hsd_task/data/ml1m",
+    "hsd_variant": "official_hsd_fixed_budget_v1",
+    "hsd_upstream_commit": "9c146a0829bdde98fcca7b3076fef40a00690580",
+    "hsd_train_sha256": "083b2f0007ee67d31bc5e617b805ccb2bf3d42b4f87884e3bbdd38f781e28fa8",
+    "hsd_device": "cpu",
+    "hsd_epochs": 8,
+    "hsd_batch_size": 256,
+    "hsd_max_len": 200,
+    "hsd_sub_model": "GRU4Rec",
+    "hsd_torch_version": "2.15.0+cpu",
+    "hsd_n_flagged": 398834,
+    "hsd_n_flagged_removed": 39986
+  }
+}

@@ -1,0 +1,237 @@
+RecBole 1.2.1 shims applied -> numpy 2.3.5: restored 21 removed alias(es) | scipy 1.17.0: restored dok_matrix._update
+pandas 2.2.3: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+command line args [--data /workspace/experiment/ml1m --run runs/ml1m_hsd_bpr_s1 --config config/bpr.yaml --backbone BPR --seed 1 --device cpu --topk 50] will not be used in RecBole
+/workspace/ml1m-venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:648: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=0, inplace=True)
+/workspace/ml1m-venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:650: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=feat[field].mean(), inplace=True)
+17 Nov 02:38    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'uniform', 'sample_num': 1, 'alpha': 1.0, 'dynamic': False, 'candidate_num': 0}]
+17 Nov 02:38    INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+/workspace/ml1m-venv/lib/python3.12/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler(enabled=self.enable_scaler)
+17 Nov 02:38    INFO  epoch 0 training [time: 1.84s, train loss: 223.8497]
+17 Nov 02:38    INFO  epoch 0 evaluating [time: 1.15s, valid_score: 0.065600]
+17 Nov 02:38    INFO  valid result: 
+ndcg@20 : 0.0656
+17 Nov 02:38    INFO  Saving current: runs/ml1m_hsd_bpr_s1/recbole_ckpt/BPR-Nov-17-2026_02-38-09.pth
+17 Nov 02:38    INFO  epoch 1 training [time: 2.01s, train loss: 135.2586]
+17 Nov 02:38    INFO  epoch 1 evaluating [time: 1.30s, valid_score: 0.066400]
+17 Nov 02:38    INFO  valid result: 
+ndcg@20 : 0.0664
+17 Nov 02:38    INFO  Saving current: runs/ml1m_hsd_bpr_s1/recbole_ckpt/BPR-Nov-17-2026_02-38-09.pth
+17 Nov 02:38    INFO  epoch 2 training [time: 2.22s, train loss: 118.2356]
+17 Nov 02:38    INFO  epoch 2 evaluating [time: 1.39s, valid_score: 0.071800]
+17 Nov 02:38    INFO  valid result: 
+ndcg@20 : 0.0718
+17 Nov 02:38    INFO  Saving current: runs/ml1m_hsd_bpr_s1/recbole_ckpt/BPR-Nov-17-2026_02-38-09.pth
+17 Nov 02:38    INFO  epoch 3 training [time: 1.95s, train loss: 106.3981]
+17 Nov 02:38    INFO  epoch 3 evaluating [time: 1.19s, valid_score: 0.074300]
+17 Nov 02:38    INFO  valid result: 
+ndcg@20 : 0.0743
+17 Nov 02:38    INFO  Saving current: runs/ml1m_hsd_bpr_s1/recbole_ckpt/BPR-Nov-17-2026_02-38-09.pth
+17 Nov 02:38    INFO  epoch 4 training [time: 1.88s, train loss: 98.6525]
+17 Nov 02:38    INFO  epoch 4 evaluating [time: 1.16s, valid_score: 0.076100]
+17 Nov 02:38    INFO  valid result: 
+ndcg@20 : 0.0761
+17 Nov 02:38    INFO  Saving current: runs/ml1m_hsd_bpr_s1/recbole_ckpt/BPR-Nov-17-2026_02-38-09.pth
+17 Nov 02:38    INFO  epoch 5 training [time: 1.86s, train loss: 92.8509]
+17 Nov 02:38    INFO  epoch 5 evaluating [time: 1.19s, valid_score: 0.077900]
+17 Nov 02:38    INFO  valid result: 
+ndcg@20 : 0.0779
+17 Nov 02:38    INFO  Saving current: runs/ml1m_hsd_bpr_s1/recbole_ckpt/BPR-Nov-17-2026_02-38-09.pth
+17 Nov 02:38    INFO  epoch 6 training [time: 1.87s, train loss: 88.1156]
+17 Nov 02:38    INFO  epoch 6 evaluating [time: 1.19s, valid_score: 0.079000]
+17 Nov 02:38    INFO  valid result: 
+ndcg@20 : 0.079
+17 Nov 02:38    INFO  Saving current: runs/ml1m_hsd_bpr_s1/recbole_ckpt/BPR-Nov-17-2026_02-38-09.pth
+17 Nov 02:38    INFO  epoch 7 training [time: 1.97s, train loss: 84.3876]
+17 Nov 02:38    INFO  epoch 7 evaluating [time: 1.23s, valid_score: 0.081200]
+17 Nov 02:38    INFO  valid result: 
+ndcg@20 : 0.0812
+17 Nov 02:38    INFO  Saving current: runs/ml1m_hsd_bpr_s1/recbole_ckpt/BPR-Nov-17-2026_02-38-09.pth
+17 Nov 02:38    INFO  epoch 8 training [time: 1.92s, train loss: 81.3831]
+17 Nov 02:38    INFO  epoch 8 evaluating [time: 1.28s, valid_score: 0.081900]
+17 Nov 02:38    INFO  valid result: 
+ndcg@20 : 0.0819
+17 Nov 02:38    INFO  Saving current: runs/ml1m_hsd_bpr_s1/recbole_ckpt/BPR-Nov-17-2026_02-38-09.pth
+17 Nov 02:38    INFO  epoch 9 training [time: 1.82s, train loss: 78.2839]
+17 Nov 02:38    INFO  epoch 9 evaluating [time: 1.39s, valid_score: 0.082800]
+17 Nov 02:38    INFO  valid result: 
+ndcg@20 : 0.0828
+17 Nov 02:38    INFO  Saving current: runs/ml1m_hsd_bpr_s1/recbole_ckpt/BPR-Nov-17-2026_02-38-09.pth
+17 Nov 02:38    INFO  epoch 10 training [time: 2.13s, train loss: 76.0109]
+17 Nov 02:38    INFO  epoch 10 evaluating [time: 1.36s, valid_score: 0.084600]
+17 Nov 02:38    INFO  valid result: 
+ndcg@20 : 0.0846
+17 Nov 02:38    INFO  Saving current: runs/ml1m_hsd_bpr_s1/recbole_ckpt/BPR-Nov-17-2026_02-38-09.pth
+17 Nov 02:38    INFO  epoch 11 training [time: 2.33s, train loss: 73.9538]
+17 Nov 02:38    INFO  epoch 11 evaluating [time: 1.34s, valid_score: 0.085700]
+17 Nov 02:38    INFO  valid result: 
+ndcg@20 : 0.0857
+17 Nov 02:38    INFO  Saving current: runs/ml1m_hsd_bpr_s1/recbole_ckpt/BPR-Nov-17-2026_02-38-09.pth
+17 Nov 02:38    INFO  epoch 12 training [time: 1.83s, train loss: 71.7930]
+17 Nov 02:38    INFO  epoch 12 evaluating [time: 1.16s, valid_score: 0.087300]
+17 Nov 02:38    INFO  valid result: 
+ndcg@20 : 0.0873
+17 Nov 02:38    INFO  Saving current: runs/ml1m_hsd_bpr_s1/recbole_ckpt/BPR-Nov-17-2026_02-38-09.pth
+17 Nov 02:38    INFO  epoch 13 training [time: 1.86s, train loss: 70.1608]
+17 Nov 02:38    INFO  epoch 13 evaluating [time: 1.24s, valid_score: 0.087000]
+17 Nov 02:38    INFO  valid result: 
+ndcg@20 : 0.087
+17 Nov 02:38    INFO  epoch 14 training [time: 2.16s, train loss: 68.4815]
+17 Nov 02:38    INFO  epoch 14 evaluating [time: 1.16s, valid_score: 0.086800]
+17 Nov 02:38    INFO  valid result: 
+ndcg@20 : 0.0868
+17 Nov 02:39    INFO  epoch 15 training [time: 1.81s, train loss: 67.1847]
+17 Nov 02:39    INFO  epoch 15 evaluating [time: 1.16s, valid_score: 0.087300]
+17 Nov 02:39    INFO  valid result: 
+ndcg@20 : 0.0873
+17 Nov 02:39    INFO  Saving current: runs/ml1m_hsd_bpr_s1/recbole_ckpt/BPR-Nov-17-2026_02-38-09.pth
+17 Nov 02:39    INFO  epoch 16 training [time: 1.90s, train loss: 65.7879]
+17 Nov 02:39    INFO  epoch 16 evaluating [time: 1.27s, valid_score: 0.087600]
+17 Nov 02:39    INFO  valid result: 
+ndcg@20 : 0.0876
+17 Nov 02:39    INFO  Saving current: runs/ml1m_hsd_bpr_s1/recbole_ckpt/BPR-Nov-17-2026_02-38-09.pth
+17 Nov 02:39    INFO  epoch 17 training [time: 2.00s, train loss: 64.3295]
+17 Nov 02:39    INFO  epoch 17 evaluating [time: 1.24s, valid_score: 0.088000]
+17 Nov 02:39    INFO  valid result: 
+ndcg@20 : 0.088
+17 Nov 02:39    INFO  Saving current: runs/ml1m_hsd_bpr_s1/recbole_ckpt/BPR-Nov-17-2026_02-38-09.pth
+17 Nov 02:39    INFO  epoch 18 training [time: 2.05s, train loss: 62.9110]
+17 Nov 02:39    INFO  epoch 18 evaluating [time: 1.23s, valid_score: 0.088200]
+17 Nov 02:39    INFO  valid result: 
+ndcg@20 : 0.0882
+17 Nov 02:39    INFO  Saving current: runs/ml1m_hsd_bpr_s1/recbole_ckpt/BPR-Nov-17-2026_02-38-09.pth
+17 Nov 02:39    INFO  epoch 19 training [time: 1.84s, train loss: 61.9106]
+17 Nov 02:39    INFO  epoch 19 evaluating [time: 1.18s, valid_score: 0.088800]
+17 Nov 02:39    INFO  valid result: 
+ndcg@20 : 0.0888
+17 Nov 02:39    INFO  Saving current: runs/ml1m_hsd_bpr_s1/recbole_ckpt/BPR-Nov-17-2026_02-38-09.pth
+17 Nov 02:39    INFO  epoch 20 training [time: 1.83s, train loss: 60.6678]
+17 Nov 02:39    INFO  epoch 20 evaluating [time: 1.19s, valid_score: 0.089600]
+17 Nov 02:39    INFO  valid result: 
+ndcg@20 : 0.0896
+17 Nov 02:39    INFO  Saving current: runs/ml1m_hsd_bpr_s1/recbole_ckpt/BPR-Nov-17-2026_02-38-09.pth
+17 Nov 02:39    INFO  epoch 21 training [time: 1.85s, train loss: 59.2208]
+17 Nov 02:39    INFO  epoch 21 evaluating [time: 1.15s, valid_score: 0.090000]
+17 Nov 02:39    INFO  valid result: 
+ndcg@20 : 0.09
+17 Nov 02:39    INFO  Saving current: runs/ml1m_hsd_bpr_s1/recbole_ckpt/BPR-Nov-17-2026_02-38-09.pth
+17 Nov 02:39    INFO  epoch 22 training [time: 1.74s, train loss: 58.1457]
+17 Nov 02:39    INFO  epoch 22 evaluating [time: 1.16s, valid_score: 0.089600]
+17 Nov 02:39    INFO  valid result: 
+ndcg@20 : 0.0896
+17 Nov 02:39    INFO  epoch 23 training [time: 1.82s, train loss: 56.8935]
+17 Nov 02:39    INFO  epoch 23 evaluating [time: 1.18s, valid_score: 0.090000]
+17 Nov 02:39    INFO  valid result: 
+ndcg@20 : 0.09
+17 Nov 02:39    INFO  Saving current: runs/ml1m_hsd_bpr_s1/recbole_ckpt/BPR-Nov-17-2026_02-38-09.pth
+17 Nov 02:39    INFO  epoch 24 training [time: 1.77s, train loss: 55.5832]
+17 Nov 02:39    INFO  epoch 24 evaluating [time: 1.15s, valid_score: 0.089800]
+17 Nov 02:39    INFO  valid result: 
+ndcg@20 : 0.0898
+17 Nov 02:39    INFO  epoch 25 training [time: 1.80s, train loss: 54.9277]
+17 Nov 02:39    INFO  epoch 25 evaluating [time: 1.18s, valid_score: 0.090200]
+17 Nov 02:39    INFO  valid result: 
+ndcg@20 : 0.0902
+17 Nov 02:39    INFO  Saving current: runs/ml1m_hsd_bpr_s1/recbole_ckpt/BPR-Nov-17-2026_02-38-09.pth
+17 Nov 02:39    INFO  epoch 26 training [time: 1.85s, train loss: 53.9902]
+17 Nov 02:39    INFO  epoch 26 evaluating [time: 1.21s, valid_score: 0.090100]
+17 Nov 02:39    INFO  valid result: 
+ndcg@20 : 0.0901
+17 Nov 02:39    INFO  epoch 27 training [time: 1.97s, train loss: 53.0777]
+17 Nov 02:39    INFO  epoch 27 evaluating [time: 1.20s, valid_score: 0.090500]
+17 Nov 02:39    INFO  valid result: 
+ndcg@20 : 0.0905
+17 Nov 02:39    INFO  Saving current: runs/ml1m_hsd_bpr_s1/recbole_ckpt/BPR-Nov-17-2026_02-38-09.pth
+17 Nov 02:39    INFO  epoch 28 training [time: 1.89s, train loss: 52.0035]
+17 Nov 02:39    INFO  epoch 28 evaluating [time: 1.21s, valid_score: 0.090300]
+17 Nov 02:39    INFO  valid result: 
+ndcg@20 : 0.0903
+17 Nov 02:39    INFO  epoch 29 training [time: 1.88s, train loss: 51.1735]
+17 Nov 02:39    INFO  epoch 29 evaluating [time: 1.27s, valid_score: 0.091400]
+17 Nov 02:39    INFO  valid result: 
+ndcg@20 : 0.0914
+17 Nov 02:39    INFO  Saving current: runs/ml1m_hsd_bpr_s1/recbole_ckpt/BPR-Nov-17-2026_02-38-09.pth
+17 Nov 02:39    INFO  epoch 30 training [time: 1.84s, train loss: 50.1261]
+17 Nov 02:39    INFO  epoch 30 evaluating [time: 1.27s, valid_score: 0.091900]
+17 Nov 02:39    INFO  valid result: 
+ndcg@20 : 0.0919
+17 Nov 02:39    INFO  Saving current: runs/ml1m_hsd_bpr_s1/recbole_ckpt/BPR-Nov-17-2026_02-38-09.pth
+17 Nov 02:39    INFO  epoch 31 training [time: 1.83s, train loss: 49.3673]
+17 Nov 02:39    INFO  epoch 31 evaluating [time: 1.16s, valid_score: 0.092800]
+17 Nov 02:39    INFO  valid result: 
+ndcg@20 : 0.0928
+17 Nov 02:39    INFO  Saving current: runs/ml1m_hsd_bpr_s1/recbole_ckpt/BPR-Nov-17-2026_02-38-09.pth
+17 Nov 02:39    INFO  epoch 32 training [time: 1.77s, train loss: 48.3816]
+17 Nov 02:39    INFO  epoch 32 evaluating [time: 1.16s, valid_score: 0.092800]
+17 Nov 02:39    INFO  valid result: 
+ndcg@20 : 0.0928
+17 Nov 02:39    INFO  Saving current: runs/ml1m_hsd_bpr_s1/recbole_ckpt/BPR-Nov-17-2026_02-38-09.pth
+17 Nov 02:39    INFO  epoch 33 training [time: 1.80s, train loss: 47.7610]
+17 Nov 02:39    INFO  epoch 33 evaluating [time: 1.17s, valid_score: 0.092600]
+17 Nov 02:39    INFO  valid result: 
+ndcg@20 : 0.0926
+17 Nov 02:39    INFO  epoch 34 training [time: 1.87s, train loss: 47.0677]
+17 Nov 02:40    INFO  epoch 34 evaluating [time: 1.21s, valid_score: 0.093000]
+17 Nov 02:40    INFO  valid result: 
+ndcg@20 : 0.093
+17 Nov 02:40    INFO  Saving current: runs/ml1m_hsd_bpr_s1/recbole_ckpt/BPR-Nov-17-2026_02-38-09.pth
+17 Nov 02:40    INFO  epoch 35 training [time: 1.89s, train loss: 46.4970]
+17 Nov 02:40    INFO  epoch 35 evaluating [time: 1.21s, valid_score: 0.092100]
+17 Nov 02:40    INFO  valid result: 
+ndcg@20 : 0.0921
+17 Nov 02:40    INFO  epoch 36 training [time: 1.87s, train loss: 45.6220]
+17 Nov 02:40    INFO  epoch 36 evaluating [time: 1.24s, valid_score: 0.092400]
+17 Nov 02:40    INFO  valid result: 
+ndcg@20 : 0.0924
+17 Nov 02:40    INFO  epoch 37 training [time: 1.95s, train loss: 45.1512]
+17 Nov 02:40    INFO  epoch 37 evaluating [time: 1.30s, valid_score: 0.092300]
+17 Nov 02:40    INFO  valid result: 
+ndcg@20 : 0.0923
+17 Nov 02:40    INFO  epoch 38 training [time: 1.88s, train loss: 44.3479]
+17 Nov 02:40    INFO  epoch 38 evaluating [time: 1.17s, valid_score: 0.092800]
+17 Nov 02:40    INFO  valid result: 
+ndcg@20 : 0.0928
+17 Nov 02:40    INFO  epoch 39 training [time: 1.89s, train loss: 43.7408]
+17 Nov 02:40    INFO  epoch 39 evaluating [time: 1.27s, valid_score: 0.092500]
+17 Nov 02:40    INFO  valid result: 
+ndcg@20 : 0.0925
+17 Nov 02:40    INFO  epoch 40 training [time: 1.93s, train loss: 43.2224]
+17 Nov 02:40    INFO  epoch 40 evaluating [time: 1.19s, valid_score: 0.092200]
+17 Nov 02:40    INFO  valid result: 
+ndcg@20 : 0.0922
+17 Nov 02:40    INFO  epoch 41 training [time: 1.80s, train loss: 42.6534]
+17 Nov 02:40    INFO  epoch 41 evaluating [time: 1.22s, valid_score: 0.092100]
+17 Nov 02:40    INFO  valid result: 
+ndcg@20 : 0.0921
+17 Nov 02:40    INFO  epoch 42 training [time: 1.86s, train loss: 42.0076]
+17 Nov 02:40    INFO  epoch 42 evaluating [time: 1.22s, valid_score: 0.092000]
+17 Nov 02:40    INFO  valid result: 
+ndcg@20 : 0.092
+17 Nov 02:40    INFO  epoch 43 training [time: 1.98s, train loss: 41.4781]
+17 Nov 02:40    INFO  epoch 43 evaluating [time: 1.20s, valid_score: 0.091500]
+17 Nov 02:40    INFO  valid result: 
+ndcg@20 : 0.0915
+17 Nov 02:40    INFO  epoch 44 training [time: 1.86s, train loss: 41.2692]
+17 Nov 02:40    INFO  epoch 44 evaluating [time: 1.23s, valid_score: 0.091800]
+17 Nov 02:40    INFO  valid result: 
+ndcg@20 : 0.0918
+17 Nov 02:40    INFO  epoch 45 training [time: 1.84s, train loss: 40.6615]
+17 Nov 02:40    INFO  epoch 45 evaluating [time: 1.24s, valid_score: 0.091900]
+17 Nov 02:40    INFO  valid result: 
+ndcg@20 : 0.0919
+17 Nov 02:40    INFO  Finished training, best eval result in epoch 34
+restored the best validation epoch (34) from BPR-Nov-17-2026_02-38-09.pth
+top-50 lists for 6040 users -> runs/ml1m_hsd_bpr_s1/topk.csv
+best validation NDCG@20: 0.0930

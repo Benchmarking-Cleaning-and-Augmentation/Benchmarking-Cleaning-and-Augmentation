@@ -1,0 +1,31 @@
+{
+  "n_seeds": 3,
+  "ddof": 1,
+  "backbone_seeds": [
+    1,
+    2,
+    3
+  ],
+  "hsd_seeds": [
+    1,
+    1,
+    1
+  ],
+  "same_original_splits": true,
+  "same_edited_train": true,
+  "same_training_config_except_seed_and_run_paths": true,
+  "same_final_evaluation": [
+    10,
+    20,
+    50
+  ],
+  "edited_train_sha256": "9c722bbae08521ebf9644a76aea599a52f00b012d74b477875fff0e930db7bd8",
+  "limits": [
+    "HSD seed variability not measured",
+    "benchmark Git commit unverified",
+    "separate training/export durations not recorded",
+    "HSD model weights unavailable"
+  ],
+  "aggregation_precision": "Decimal context 50 digits",
+  "format_reference_commit": "b473b6d560a6ea62e7663c5b63d0a4ad752084c7"
+}

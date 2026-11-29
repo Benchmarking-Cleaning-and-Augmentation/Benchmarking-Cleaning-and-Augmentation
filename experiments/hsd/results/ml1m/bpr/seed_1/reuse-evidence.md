@@ -1,0 +1,1 @@
+Seed 1 reuse stdout was displayed in this chat and was not saved as a standalone original log. Success exit code and elapsed time were saved in timing.json. Source/run edited files are byte-identical; manifest records the official variant, original train SHA-256, seed and deletion count.

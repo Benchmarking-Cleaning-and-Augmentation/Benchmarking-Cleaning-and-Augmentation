@@ -1,0 +1,836 @@
+{
+  "repository": "Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation",
+  "branch": "yeji",
+  "inspected_commit": "b473b6d560a6ea62e7663c5b63d0a4ad752084c7",
+  "sessions": [
+    {
+      "session": "A",
+      "readme_paths": [
+        "experiments/amazon_cds_and_vinyl/results/session_A/README.md",
+        "experiments/amazon_cds_and_vinyl/results/session_A/seed_1/README.md",
+        "experiments/amazon_cds_and_vinyl/results/session_A/seed_2/README.md",
+        "experiments/amazon_cds_and_vinyl/results/session_A/seed_3/README.md"
+      ],
+      "schemas": {
+        "weights.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_A/seed_1/weights.json",
+          "type": "list",
+          "keys": [
+            "backbone",
+            "checkpoint",
+            "bytes",
+            "sha256",
+            "local_path",
+            "release_asset",
+            "release_asset_url",
+            "topk_asset",
+            "topk_asset_url"
+          ]
+        },
+        "training-status.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_A/seed_1/training-status.json",
+          "type": "dict",
+          "keys": [
+            "seed",
+            "assignment",
+            "counts",
+            "runs",
+            "settings",
+            "source_commit_claims",
+            "source_verification"
+          ]
+        },
+        "data-sha256.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_A/seed_1/data-sha256.json",
+          "type": "dict",
+          "keys": [
+            "item_stats.csv",
+            "test.csv",
+            "temporal_signal.json",
+            "meta.json",
+            "valid.csv",
+            "train.csv"
+          ]
+        },
+        "edited-train-sha256.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_A/seed_1/edited-train-sha256.json",
+          "type": "list",
+          "keys": [
+            "backbone",
+            "method",
+            "requested_edits",
+            "actual_edits",
+            "rows",
+            "sha256",
+            "bytes",
+            "local_path",
+            "shared_intervention_path"
+          ]
+        }
+      }
+    },
+    {
+      "session": "B",
+      "readme_paths": [
+        "experiments/amazon_cds_and_vinyl/results/session_B/README.md",
+        "experiments/amazon_cds_and_vinyl/results/session_B/seed_1/README.md",
+        "experiments/amazon_cds_and_vinyl/results/session_B/seed_2/README.md",
+        "experiments/amazon_cds_and_vinyl/results/session_B/seed_3/README.md"
+      ],
+      "schemas": {
+        "weights.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_B/seed_1/weights.json",
+          "type": "list",
+          "keys": [
+            "backbone",
+            "checkpoint",
+            "bytes",
+            "sha256",
+            "local_path",
+            "download_url"
+          ]
+        },
+        "training-status.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_B/seed_1/training-status.json",
+          "type": "dict",
+          "keys": [
+            "seed",
+            "status",
+            "runs"
+          ]
+        },
+        "data-sha256.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_B/seed_1/data-sha256.json",
+          "type": "dict",
+          "keys": [
+            "train.csv",
+            "valid.csv",
+            "test.csv",
+            "item_stats.csv",
+            "meta.json",
+            "temporal_signal.json"
+          ]
+        },
+        "edited-train-sha256.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_B/seed_1/edited-train-sha256.json",
+          "type": "dict",
+          "keys": [
+            "seed",
+            "sha256",
+            "rows",
+            "n_edits_requested",
+            "n_edits_applied",
+            "by_backbone"
+          ]
+        }
+      }
+    },
+    {
+      "session": "C",
+      "readme_paths": [
+        "experiments/amazon_cds_and_vinyl/results/session_C/README.md",
+        "experiments/amazon_cds_and_vinyl/results/session_C/seed_1/README.md",
+        "experiments/amazon_cds_and_vinyl/results/session_C/seed_1/protocol/README.md",
+        "experiments/amazon_cds_and_vinyl/results/session_C/seed_2/README.md",
+        "experiments/amazon_cds_and_vinyl/results/session_C/seed_3/README.md"
+      ],
+      "schemas": {
+        "weights.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_C/seed_1/weights.json",
+          "type": "list",
+          "keys": [
+            "backbone",
+            "checkpoint",
+            "bytes",
+            "sha256",
+            "local_path"
+          ]
+        },
+        "training-status.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_C/seed_1/training-status.json",
+          "type": "dict",
+          "keys": [
+            "shard",
+            "dataset",
+            "method",
+            "planned_runs",
+            "new_runs",
+            "reused_runs",
+            "device",
+            "seed",
+            "budget_frac",
+            "epochs_max",
+            "eval_step",
+            "stopping_step",
+            "selection_metric",
+            "topk",
+            "test_ks"
+          ]
+        },
+        "downloads.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_C/seed_1/downloads.json",
+          "type": "dict",
+          "keys": [
+            "release_url",
+            "assets"
+          ]
+        },
+        "data-sha256.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_C/seed_1/data-sha256.json",
+          "type": "dict",
+          "keys": [
+            "valid.csv",
+            "test.csv",
+            "temporal_signal.json",
+            "item_stats.csv",
+            "train.csv",
+            "meta.json"
+          ]
+        },
+        "edited-train-sha256.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_C/seed_1/edited-train-sha256.json",
+          "type": "list",
+          "keys": [
+            "backbone",
+            "method",
+            "seed",
+            "budget_frac",
+            "budget_requested",
+            "n_edits_actual",
+            "n_train_before",
+            "n_train_after",
+            "sha256",
+            "bytes",
+            "local_path",
+            "state"
+          ]
+        }
+      }
+    },
+    {
+      "session": "D",
+      "readme_paths": [
+        "experiments/amazon_cds_and_vinyl/results/session_D/README.md",
+        "experiments/amazon_cds_and_vinyl/results/session_D/seed_1/README.md",
+        "experiments/amazon_cds_and_vinyl/results/session_D/seed_2/README.md",
+        "experiments/amazon_cds_and_vinyl/results/session_D/seed_3/README.md"
+      ],
+      "schemas": {
+        "weights.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_D/seed_1/weights.json",
+          "type": "list",
+          "keys": [
+            "backbone",
+            "checkpoint",
+            "bytes",
+            "sha256",
+            "local_path"
+          ]
+        },
+        "training-status.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_D/seed_1/training-status.json",
+          "type": "dict",
+          "keys": [
+            "dataset",
+            "method",
+            "seed",
+            "budget_frac",
+            "new_runs",
+            "reused_runs",
+            "state",
+            "runs",
+            "updated_utc",
+            "active_command",
+            "active_child_pid",
+            "intervention",
+            "edited_train_sha256",
+            "previous_attempts",
+            "input_files_unchanged"
+          ]
+        },
+        "downloads.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_D/downloads.json",
+          "type": "list",
+          "keys": [
+            "backbone",
+            "kind",
+            "path",
+            "bytes",
+            "sha256"
+          ]
+        },
+        "data-sha256.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_D/data-sha256.json",
+          "type": "dict",
+          "keys": [
+            "meta.json",
+            "train.csv",
+            "test.csv",
+            "item_stats.csv",
+            "valid.csv",
+            "temporal_signal.json"
+          ]
+        },
+        "edited-train-sha256.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_D/edited-train-sha256.json",
+          "type": "dict",
+          "keys": [
+            "seed_1",
+            "seed_2",
+            "seed_3"
+          ]
+        }
+      }
+    },
+    {
+      "session": "E",
+      "readme_paths": [
+        "experiments/amazon_cds_and_vinyl/results/session_E/README.md",
+        "experiments/amazon_cds_and_vinyl/results/session_E/seed_1/README.md",
+        "experiments/amazon_cds_and_vinyl/results/session_E/seed_1/protocol/README.md",
+        "experiments/amazon_cds_and_vinyl/results/session_E/seed_2/README.md",
+        "experiments/amazon_cds_and_vinyl/results/session_E/seed_2/protocol/README.md",
+        "experiments/amazon_cds_and_vinyl/results/session_E/seed_3/README.md",
+        "experiments/amazon_cds_and_vinyl/results/session_E/seed_3/protocol/README.md"
+      ],
+      "schemas": {
+        "weights.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_E/seed_1/weights.json",
+          "type": "list",
+          "keys": [
+            "backbone",
+            "checkpoint",
+            "bytes",
+            "sha256",
+            "local_path",
+            "release_asset",
+            "release_asset_url",
+            "topk_asset",
+            "topk_asset_url"
+          ]
+        },
+        "training-status.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_E/seed_1/logs/LightGCN-attempt1-interrupted/training-status.json",
+          "type": "dict",
+          "keys": [
+            "task",
+            "method",
+            "planned_new_runs",
+            "reused_runs",
+            "device",
+            "seed",
+            "epochs_max",
+            "eval_step",
+            "stopping_step",
+            "valid_metric",
+            "topk",
+            "ks",
+            "runner_pid",
+            "runs",
+            "started_at"
+          ]
+        },
+        "downloads.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_E/seed_2/downloads.json",
+          "type": "list",
+          "keys": [
+            "kind",
+            "file",
+            "sha256",
+            "bytes"
+          ]
+        },
+        "data-sha256.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_E/seed_1/data-sha256.json",
+          "type": "dict",
+          "keys": [
+            "item_stats.csv",
+            "meta.json",
+            "temporal_signal.json",
+            "test.csv",
+            "train.csv",
+            "valid.csv"
+          ]
+        },
+        "edited-train-sha256.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_E/seed_1/edited-train-sha256.json",
+          "type": "dict",
+          "keys": [
+            "algorithm",
+            "shared_file",
+            "sha256",
+            "bytes",
+            "n_train_before",
+            "n_train_after",
+            "budget_frac",
+            "budget_requested",
+            "n_edits_actual",
+            "backbones"
+          ]
+        }
+      }
+    },
+    {
+      "session": "F",
+      "readme_paths": [
+        "experiments/amazon_cds_and_vinyl/results/session_F/seed_1/README.md"
+      ],
+      "schemas": {
+        "weights.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_F/seed_1/weights.json",
+          "type": "list",
+          "keys": [
+            "backbone",
+            "checkpoint",
+            "bytes",
+            "sha256",
+            "local_path"
+          ]
+        },
+        "training-status.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_F/seed_1/training-status.json",
+          "type": "dict",
+          "keys": [
+            "dataset",
+            "assignment",
+            "method",
+            "sub_frac",
+            "budget_frac",
+            "seed",
+            "device",
+            "new_runs",
+            "reused_runs",
+            "epochs_max",
+            "eval_step",
+            "stopping_step",
+            "selection_metric",
+            "topk",
+            "test_ks"
+          ]
+        },
+        "downloads.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_F/seed_1/downloads.json",
+          "type": "list",
+          "keys": [
+            "backbone",
+            "kind",
+            "file",
+            "bytes",
+            "sha256",
+            "url",
+            "source_local_path",
+            "upload_local_path"
+          ]
+        },
+        "data-sha256.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_F/seed_1/data-sha256.json",
+          "type": "dict",
+          "keys": [
+            "train.csv",
+            "valid.csv",
+            "test.csv",
+            "item_stats.csv",
+            "meta.json"
+          ]
+        },
+        "edited-train-sha256.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_F/seed_1/edited-train-sha256.json",
+          "type": "dict",
+          "keys": [
+            "BPR",
+            "LightGCN"
+          ]
+        }
+      }
+    },
+    {
+      "session": "G",
+      "readme_paths": [
+        "experiments/amazon_cds_and_vinyl/results/session_G/seed_1/README.md"
+      ],
+      "schemas": {
+        "weights.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_G/seed_1/weights.json",
+          "type": "list",
+          "keys": [
+            "backbone",
+            "checkpoint",
+            "bytes",
+            "sha256",
+            "local_path",
+            "seed",
+            "role"
+          ]
+        },
+        "training-status.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_G/seed_1/training-status.json",
+          "type": "dict",
+          "keys": [
+            "condition",
+            "dataset",
+            "new_runs",
+            "reused_runs",
+            "attempt",
+            "previous_attempt_state",
+            "previous_attempt_directory",
+            "state",
+            "started_utc",
+            "controller_pid",
+            "seed",
+            "device",
+            "epochs_max",
+            "eval_step",
+            "stopping_step"
+          ]
+        },
+        "downloads.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_G/seed_1/downloads.json",
+          "type": "dict",
+          "keys": [
+            "publication_state",
+            "assets",
+            "topk_uncompressed_sha256",
+            "topk_users",
+            "topk_rows",
+            "release_url"
+          ]
+        },
+        "data-sha256.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_G/seed_1/data-sha256.json",
+          "type": "dict",
+          "keys": [
+            "train.csv",
+            "valid.csv",
+            "test.csv",
+            "item_stats.csv",
+            "meta.json"
+          ]
+        },
+        "edited-train-sha256.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_G/seed_1/edited-train-sha256.json",
+          "type": "dict",
+          "keys": [
+            "SASRec"
+          ]
+        }
+      }
+    },
+    {
+      "session": "H",
+      "readme_paths": [
+        "experiments/amazon_cds_and_vinyl/results/session_H/README.md",
+        "experiments/amazon_cds_and_vinyl/results/session_H/seed_1/README.md",
+        "experiments/amazon_cds_and_vinyl/results/session_H/seed_1/provenance/youngmin_protocol/README.md",
+        "experiments/amazon_cds_and_vinyl/results/session_H/seed_2/README.md",
+        "experiments/amazon_cds_and_vinyl/results/session_H/seed_3/README.md"
+      ],
+      "schemas": {
+        "weights.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_H/seed_1/weights.json",
+          "type": "list",
+          "keys": [
+            "backbone",
+            "checkpoint",
+            "bytes",
+            "sha256",
+            "local_path"
+          ]
+        },
+        "training-status.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_H/seed_1/training-status.json",
+          "type": "dict",
+          "keys": [
+            "session",
+            "dataset",
+            "observed_utc",
+            "assigned_condition_count",
+            "completed_backbones",
+            "runs",
+            "previous_attempts"
+          ]
+        },
+        "downloads.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_H/seed_1/downloads.json",
+          "type": "dict",
+          "keys": [
+            "final_weights",
+            "topk_gzip",
+            "topk_csv_sha256"
+          ]
+        },
+        "data-sha256.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_H/seed_1/data-sha256.json",
+          "type": "dict",
+          "keys": [
+            "item_stats.csv",
+            "meta.json",
+            "temporal_signal.json",
+            "test.csv",
+            "train.csv",
+            "valid.csv"
+          ]
+        },
+        "edited-train-sha256.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_H/seed_1/edited-train-sha256.json",
+          "type": "dict",
+          "keys": [
+            "SASRec"
+          ]
+        }
+      }
+    },
+    {
+      "session": "I",
+      "readme_paths": [
+        "experiments/amazon_cds_and_vinyl/results/session_I/seed_1/README.md",
+        "experiments/amazon_cds_and_vinyl/results/session_I/seed_1/protocol/README.md"
+      ],
+      "schemas": {
+        "weights.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_I/seed_1/weights.json",
+          "type": "list",
+          "keys": [
+            "backbone",
+            "checkpoint",
+            "bytes",
+            "sha256",
+            "local_path"
+          ]
+        },
+        "training-status.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_I/seed_1/training-status.json",
+          "type": "dict",
+          "keys": [
+            "state",
+            "phase",
+            "started",
+            "new_runs",
+            "reused_runs",
+            "method",
+            "backbone",
+            "seed",
+            "device",
+            "epochs_max",
+            "eval_step",
+            "stopping_step",
+            "selection_metric",
+            "topk",
+            "ks"
+          ]
+        },
+        "data-sha256.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_I/seed_1/data-sha256.json",
+          "type": "dict",
+          "keys": [
+            "train.csv",
+            "valid.csv",
+            "test.csv",
+            "item_stats.csv",
+            "meta.json"
+          ]
+        },
+        "edited-train-sha256.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_I/seed_1/edited-train-sha256.json",
+          "type": "dict",
+          "keys": [
+            "SASRec"
+          ]
+        }
+      }
+    },
+    {
+      "session": "J",
+      "readme_paths": [
+        "experiments/amazon_cds_and_vinyl/results/session_J/seed_1/README.md",
+        "experiments/amazon_cds_and_vinyl/results/session_J/seed_1/provenance/youngmin_protocol/README.md"
+      ],
+      "schemas": {
+        "weights.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_J/seed_1/weights.json",
+          "type": "list",
+          "keys": [
+            "backbone",
+            "checkpoint",
+            "bytes",
+            "sha256",
+            "local_path"
+          ]
+        },
+        "training-status.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_J/seed_1/training-status.json",
+          "type": "dict",
+          "keys": [
+            "session",
+            "dataset",
+            "state",
+            "generated_utc",
+            "planned",
+            "completed",
+            "running",
+            "failed",
+            "interrupted",
+            "runs",
+            "raw_status",
+            "resume_progress"
+          ]
+        },
+        "data-sha256.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_J/seed_1/data-sha256.json",
+          "type": "dict",
+          "keys": [
+            "train.csv",
+            "valid.csv",
+            "test.csv",
+            "item_stats.csv",
+            "meta.json"
+          ]
+        },
+        "edited-train-sha256.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_J/seed_1/edited-train-sha256.json",
+          "type": "dict",
+          "keys": [
+            "SASRec"
+          ]
+        }
+      }
+    },
+    {
+      "session": "K",
+      "readme_paths": [
+        "experiments/amazon_cds_and_vinyl/results/session_K/seed_1/README.md"
+      ],
+      "schemas": {
+        "weights.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_K/seed_1/weights.json",
+          "type": "list",
+          "keys": [
+            "backbone",
+            "checkpoint",
+            "bytes",
+            "sha256",
+            "local_path",
+            "release_url",
+            "download_url"
+          ]
+        },
+        "training-status.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_K/seed_1/training-status.json",
+          "type": "dict",
+          "keys": [
+            "assigned",
+            "new_runs",
+            "reused_runs",
+            "state",
+            "started_utc",
+            "resumed_from",
+            "epochs_completed_before_resume",
+            "controller_pid",
+            "train_command",
+            "evaluate_command",
+            "log",
+            "final_test_csv",
+            "topk",
+            "stage_started_utc",
+            "child_pid"
+          ]
+        },
+        "data-sha256.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_K/seed_1/data-sha256.json",
+          "type": "dict",
+          "keys": [
+            "train.csv",
+            "item_stats.csv",
+            "meta.json",
+            "temporal_signal.json",
+            "valid.csv",
+            "test.csv"
+          ]
+        },
+        "edited-train-sha256.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_K/seed_1/edited-train-sha256.json",
+          "type": "dict",
+          "keys": [
+            "random_drop"
+          ]
+        }
+      }
+    },
+    {
+      "session": "L",
+      "readme_paths": [
+        "experiments/amazon_cds_and_vinyl/results/session_L/README.md",
+        "experiments/amazon_cds_and_vinyl/results/session_L/seed_1/README.md",
+        "experiments/amazon_cds_and_vinyl/results/session_L/seed_1/provenance/youngmin_protocol/README.md"
+      ],
+      "schemas": {
+        "weights.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_L/seed_1/weights.json",
+          "type": "list",
+          "keys": [
+            "backbone",
+            "checkpoint",
+            "bytes",
+            "sha256",
+            "local_path",
+            "download_url",
+            "release_url"
+          ]
+        },
+        "training-status.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_L/seed_1/training-status.json",
+          "type": "dict",
+          "keys": [
+            "condition",
+            "new_runs",
+            "reused_runs",
+            "state",
+            "started_utc",
+            "seed",
+            "device",
+            "budget_frac_requested",
+            "budget_requested",
+            "n_edits_actual",
+            "epochs_max",
+            "eval_step",
+            "stopping_step",
+            "valid_metric",
+            "topk"
+          ]
+        },
+        "data-sha256.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_L/seed_1/data-sha256.json",
+          "type": "dict",
+          "keys": [
+            "item_stats.csv",
+            "meta.json",
+            "temporal_signal.json",
+            "test.csv",
+            "train.csv",
+            "valid.csv"
+          ]
+        },
+        "edited-train-sha256.json": {
+          "example": "experiments/amazon_cds_and_vinyl/results/session_L/seed_1/edited-train-sha256.json",
+          "type": "dict",
+          "keys": [
+            "SASRec"
+          ]
+        }
+      }
+    }
+  ],
+  "conventions_adopted": [
+    "seed-specific directories",
+    "unrounded original CSV strings",
+    "weights.json array; checkpoint field contains published download URL",
+    "data-sha256.json file-to-SHA256 mapping",
+    "training-status.json and publication verification",
+    "Release assets for large files",
+    "Decimal 50 digit aggregation; sample SD ddof=1"
+  ],
+  "differences": [
+    "HSD path follows explicit user request",
+    "one backbone per seed folder",
+    "HSD cleaning seed distinct from backbone seed"
+  ]
+}

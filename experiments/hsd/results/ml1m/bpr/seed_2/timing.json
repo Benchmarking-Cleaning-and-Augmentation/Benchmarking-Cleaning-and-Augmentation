@@ -1,0 +1,13 @@
+{
+  "hsd_seed": 1,
+  "backbone_seed": 2,
+  "started_utc": "2026-11-16T17:45:33.579961+00:00",
+  "timing_excludes": "dependency installation; HSD fitting reused",
+  "reuse_seconds": 4.105620435999981,
+  "reuse_exit_code": 0,
+  "training_seconds": 177.623879946,
+  "training_exit_code": 0,
+  "evaluation_seconds": 1.1050571419999642,
+  "evaluation_exit_code": 0,
+  "total_execution_seconds": 182.83455752399993
+}

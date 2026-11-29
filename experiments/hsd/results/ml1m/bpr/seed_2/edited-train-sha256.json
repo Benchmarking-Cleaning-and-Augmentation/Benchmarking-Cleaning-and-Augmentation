@@ -1,0 +1,16 @@
+{
+  "file": "train_edited.csv",
+  "sha256": "9c722bbae08521ebf9644a76aea599a52f00b012d74b477875fff0e930db7bd8",
+  "bytes": 16385047,
+  "hsd_seed": 1,
+  "backbone_seed": 2,
+  "shared_with_backbone_seeds": [
+    1,
+    2,
+    3
+  ],
+  "source_matches_run_byte_for_byte": true,
+  "rows": 759735,
+  "removed_rows": 39986,
+  "added_or_modified_full_rows": 0
+}

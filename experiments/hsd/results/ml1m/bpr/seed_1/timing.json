@@ -1,0 +1,18 @@
+{
+  "reuse_seconds": 3.6389064469999965,
+  "reuse_exit_code": 0,
+  "training_started_utc": "2026-11-16T17:38:02.390777+00:00",
+  "training_seconds": 154.285753591,
+  "training_exit_code": 0,
+  "evaluation_started_utc": "2026-11-16T17:40:36.678283+00:00",
+  "evaluation_seconds": 0.9612447009999983,
+  "evaluation_exit_code": 0,
+  "total_execution_seconds": 158.885904739,
+  "excludes": "dependency installation and file preparation; HSD fitting was reused",
+  "versions": {
+    "torch": "2.15.0+cpu",
+    "recbole": "1.2.1",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  }
+}
