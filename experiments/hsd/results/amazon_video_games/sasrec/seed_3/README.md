@@ -60,3 +60,5 @@
 - [SHA256SUMS.txt](https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_video_games-sasrec-s3/SHA256SUMS.txt) · 506 bytes · SHA-256 `542e71f38680dedf2c2de56b6eba7ec66f8dff49db6e90e9ecea91349e11c2f3`
 
 `reproduction.tar.gz`에는 실제 첨부 소스 ZIP, 사용 YAML/체크포인트 설정, token mapping, 라이브러리 버전과 해시가 있습니다. 원본 prepared valid/test/item_stats는 data-sha256.json에 맞는 별도 입력이 필요합니다.
+
+Release 발행 후에도 7개 첨부파일을 다시 내려받아 크기와 SHA-256을 확인했습니다. [발행·다운로드 검증 기록](publication-verification.json)에 실제 링크와 Release 태그의 커밋을 보관합니다.

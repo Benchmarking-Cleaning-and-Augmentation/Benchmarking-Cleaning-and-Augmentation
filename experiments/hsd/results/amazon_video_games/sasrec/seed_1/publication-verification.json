@@ -1,0 +1,68 @@
+{
+  "release_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/hsd-amazon_video_games-sasrec-s1",
+  "release_tag": "hsd-amazon_video_games-sasrec-s1",
+  "release_id": 462564759,
+  "published": true,
+  "tag_commit": "529e32b3f3559ed520aceedae20b3999f4e89ce4",
+  "verified_utc": "2026-11-29T18:31:06.251829+00:00",
+  "all_assets_verified": true,
+  "method": "authenticated download after publication; SHA-256 and bytes compared with original assets",
+  "assets": [
+    {
+      "name": "SASRec-best.pth",
+      "url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_video_games-sasrec-s1/SASRec-best.pth",
+      "bytes": 20960663,
+      "sha256_original": "88545a47e0ee20020373832e1af4750f93c88a383e88b0854eea3c7b92f27313",
+      "sha256_downloaded": "88545a47e0ee20020373832e1af4750f93c88a383e88b0854eea3c7b92f27313",
+      "matched": true
+    },
+    {
+      "name": "reproduction.tar.gz",
+      "url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_video_games-sasrec-s1/reproduction.tar.gz",
+      "bytes": 2020602,
+      "sha256_original": "6f97d19b88fede8daa28a29d712074bd949061bc34cc3178d45a3707c33caa30",
+      "sha256_downloaded": "6f97d19b88fede8daa28a29d712074bd949061bc34cc3178d45a3707c33caa30",
+      "matched": true
+    },
+    {
+      "name": "resolved-training-config.json",
+      "url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_video_games-sasrec-s1/resolved-training-config.json",
+      "bytes": 3468,
+      "sha256_original": "92f9e05a0fe241372e636978214bd78276878d374e5ed0718b7e5e4ba90b2a53",
+      "sha256_downloaded": "92f9e05a0fe241372e636978214bd78276878d374e5ed0718b7e5e4ba90b2a53",
+      "matched": true
+    },
+    {
+      "name": "sasrec.yaml",
+      "url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_video_games-sasrec-s1/sasrec.yaml",
+      "bytes": 1506,
+      "sha256_original": "c42db96cd254cae5a80c00c5d1dd28dee2da0c4410fd1d2b8dced0363e237e10",
+      "sha256_downloaded": "c42db96cd254cae5a80c00c5d1dd28dee2da0c4410fd1d2b8dced0363e237e10",
+      "matched": true
+    },
+    {
+      "name": "topk.csv.gz",
+      "url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_video_games-sasrec-s1/topk.csv.gz",
+      "bytes": 39262589,
+      "sha256_original": "0373c6b49d61733fb297c86687c401298febde2a3b8dc45096df00157c9b401d",
+      "sha256_downloaded": "0373c6b49d61733fb297c86687c401298febde2a3b8dc45096df00157c9b401d",
+      "matched": true
+    },
+    {
+      "name": "train_edited.csv.gz",
+      "url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_video_games-sasrec-s1/train_edited.csv.gz",
+      "bytes": 9753518,
+      "sha256_original": "0c07edade8956e28607c2aa01721d1efe45187c7f5722cc16a7c6fed3abe4613",
+      "sha256_downloaded": "0c07edade8956e28607c2aa01721d1efe45187c7f5722cc16a7c6fed3abe4613",
+      "matched": true
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_video_games-sasrec-s1/SHA256SUMS.txt",
+      "bytes": 506,
+      "sha256_original": "f2da0f864fad4106abeccf1218007f740b2d54718595c82e61d6e821c403446a",
+      "sha256_downloaded": "f2da0f864fad4106abeccf1218007f740b2d54718595c82e61d6e821c403446a",
+      "matched": true
+    }
+  ]
+}
