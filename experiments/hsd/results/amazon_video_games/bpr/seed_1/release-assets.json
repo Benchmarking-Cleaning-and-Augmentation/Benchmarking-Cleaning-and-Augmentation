@@ -70,6 +70,11 @@
     }
   ],
   "release_id": 462559986,
-  "draft": true,
-  "all_assets_roundtrip_verified": true
+  "draft": false,
+  "all_assets_roundtrip_verified": true,
+  "release_target_commit": "b5c15a98acb9a95e2444668667fdab352ad2f3dd",
+  "published_at": "2026-11-29T18:23:00Z",
+  "tag_commit_verified": "b5c15a98acb9a95e2444668667fdab352ad2f3dd",
+  "published_checksum_download_verified": true,
+  "publication_verified_at_utc": "2026-11-29T18:23:02.371208+00:00"
 }

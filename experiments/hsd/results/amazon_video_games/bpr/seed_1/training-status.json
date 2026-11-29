@@ -72,7 +72,7 @@
   },
   "active_training_process": false,
   "release_assets_roundtrip_verified": true,
-  "release_published": false,
+  "release_published": true,
   "hsd_model_checkpoint_status": "not_provided",
   "commands": [
     [

@@ -33,7 +33,7 @@ RecBole 1.2.1, Torch 2.15.0+cpu, NumPy 2.3.5, pandas 2.2.3, SciPy 1.17.0. 최종
 
 `weights.json`은 A–L 결과 폴더와 같은 backbone/checkpoint/bytes/sha256/local_path 키의 **JSON 배열**입니다. 여기에 있는 `.pth`는 HSD 편집 train으로 학습한 **추천 백본 BPR** 가중치입니다. **HSD 정제 모델 가중치는 첨부 파일과 이 채팅에 없어 미제공**이며, BPR 가중치와 혼동하지 않습니다.
 
-결과 행·manifest·학습 로그·checkpoint의 seed/epoch/검증 점수를 대조했습니다. 최적 checkpoint로 사용자 32명의 Top-50을 재생성해 기존 파일의 아이템·순위와 정확히 일치함을 확인했습니다 (`checkpoint-verification.json`). 모든 Release 파일을 다시 다운로드해 원본 SHA-256과 대조합니다. `metrics.csv`는 기존 최종 CSV의 지표 문자열 정밀도를 유지하고 두 seed 열만 명시하며, `original-metrics.csv`는 원래 파일을 그대로 보존합니다.
+결과 행·manifest·학습 로그·checkpoint의 seed/epoch/검증 점수를 대조했습니다. 최적 checkpoint로 사용자 32명의 Top-50을 재생성해 기존 파일의 아이템·순위와 정확히 일치함을 확인했습니다 (`checkpoint-verification.json`). 모든 Release 파일을 다시 다운로드해 원본 SHA-256과 대조했습니다. `metrics.csv`는 기존 최종 CSV의 지표 문자열 정밀도를 유지하고 두 seed 열만 명시하며, `original-metrics.csv`는 원래 파일을 그대로 보존합니다.
 
 중단·재학습 없이 한 번의 BPR 학습과 최종 평가를 완료했습니다.
 

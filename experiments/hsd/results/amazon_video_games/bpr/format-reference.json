@@ -1,0 +1,19 @@
+{
+  "reference_branch": "yeji",
+  "reference_initial_commit": "b473b6d560a6ea62e7663c5b63d0a4ad752084c7",
+  "inspected_examples": [
+    "experiments/amazon_cds_and_vinyl/results/session_C/seed_3/README.md",
+    "experiments/amazon_cds_and_vinyl/results/session_C/seed_3/weights.json",
+    "experiments/amazon_cds_and_vinyl/results/session_C/seed_3/data-sha256.json",
+    "experiments/amazon_cds_and_vinyl/results/session_C/metrics_summary.csv",
+    "experiments/amazon_cds_and_vinyl/results/session_H/seed_3/edited-train-sha256.json"
+  ],
+  "matched_formats": [
+    "per-seed README and complete test metric row",
+    "JSON array of backbone/checkpoint/bytes/sha256/local_path",
+    "original data filename-to-SHA256 mapping",
+    "edited-train metadata grouped by backbone",
+    "long metrics_summary.csv: backbone,k,metric,mean,std_ddof1,n_seeds"
+  ],
+  "only_added_or_modified_namespace": "experiments/hsd/results/amazon_video_games/bpr/"
+}
