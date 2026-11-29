@@ -1,0 +1,74 @@
+{
+  "hsd_seed": 1,
+  "backbone_seed": 3,
+  "started_utc": "2026-11-16T18:00:16.270319+00:00",
+  "steps": [
+    {
+      "name": "hsd_reuse",
+      "command": [
+        "/workspace/venv/bin/python",
+        "src/interventions/hsd.py",
+        "--data",
+        "/workspace/input/original/amazon_video_games",
+        "--out",
+        "/workspace/runs/video_games_hsd_bpr_s3",
+        "--budget_frac",
+        "0.05",
+        "--seed",
+        "1",
+        "--reuse_from",
+        "/workspace/input/prepared"
+      ],
+      "seconds": 4.1148740750004436,
+      "returncode": 0
+    },
+    {
+      "name": "bpr_train_export",
+      "command": [
+        "/workspace/venv/bin/python",
+        "src/run_backbone.py",
+        "--data",
+        "/workspace/input/original/amazon_video_games",
+        "--run",
+        "/workspace/runs/video_games_hsd_bpr_s3",
+        "--config",
+        "config/bpr.yaml",
+        "--backbone",
+        "BPR",
+        "--seed",
+        "3",
+        "--device",
+        "cpu",
+        "--topk",
+        "50",
+        "--eval_batch_size",
+        "6556928"
+      ],
+      "seconds": 1482.761043263,
+      "returncode": 0
+    },
+    {
+      "name": "evaluate",
+      "command": [
+        "/workspace/venv/bin/python",
+        "src/evaluate.py",
+        "--data",
+        "/workspace/input/original/amazon_video_games",
+        "--run",
+        "/workspace/runs/video_games_hsd_bpr_s3",
+        "--ks",
+        "10",
+        "20",
+        "50",
+        "--results",
+        "/workspace/results/video_games_hsd_bpr_s3.csv"
+      ],
+      "seconds": 17.68581896500018,
+      "returncode": 0
+    }
+  ],
+  "total_seconds": 1504.5617363030005,
+  "finished_utc": "2026-11-16T18:26:35.998515+00:00",
+  "elapsed_wall_seconds": 1579.728196,
+  "orchestration_note": "After environment reconnection the original parent process exited after recording successful training/export. Only evaluation was resumed separately; training was not repeated. total_seconds sums the three execution stages; elapsed_wall_seconds also includes the handoff gap."
+}

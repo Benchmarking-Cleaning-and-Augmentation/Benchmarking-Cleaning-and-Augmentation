@@ -1,0 +1,62 @@
+{
+  "n_seeds": 3,
+  "backbone_seeds": [
+    1,
+    2,
+    3
+  ],
+  "hsd_seed": 1,
+  "all_training_export_evaluation_succeeded": true,
+  "same_original_data_sha256": {
+    "meta.json": "afd3eb660fabb9b376582426d91aa1fc1c6d2f44277a9ddae005a5923e731468",
+    "temporal_signal.json": "52044af4eccb3a1a44b17f824c171a015384d15fa90d275e56153ca4eaacf0d3",
+    "train.csv": "10baebb68a86ee1066fec62e24e1bc2f3d34e7c174ad158a5747dd4484b678c3",
+    "valid.csv": "290511833e3d8b8658998622fb782f5cc5dde08172eecc8340aadc12072a0883",
+    "test.csv": "3a619a682bc07267a9f6d04cdfaf74ddda473ac95e230347ac9472b80e8cedaf",
+    "item_stats.csv": "daed2fc71b1150eba57336c971ad1b79ac7bad96ebd13292de9ecf3f2ed1caaa"
+  },
+  "same_edited_train_sha256": "4b4af59271a24bf022478c2796f118d02bd3b2ff5a4b2f81e8d77cfc68fdb7c6",
+  "same_training_evaluation_configuration_except_backbone_seed_and_output_paths": true,
+  "common_settings": {
+    "model": "BPR",
+    "embedding_size": 64,
+    "learning_rate": 0.001,
+    "train_batch_size": 2048,
+    "eval_batch_size": 6556928,
+    "epochs": 300,
+    "stopping_step": 10,
+    "eval_step": 1,
+    "valid_metric": "NDCG@20",
+    "metrics": [
+      "NDCG"
+    ],
+    "topk": [
+      20
+    ],
+    "train_neg_sample_args": {
+      "distribution": "uniform",
+      "sample_num": 1,
+      "alpha": 1.0,
+      "dynamic": false,
+      "candidate_num": 0
+    },
+    "device": "cpu",
+    "reproducibility": true,
+    "benchmark_filename": [
+      "train",
+      "valid",
+      "test"
+    ],
+    "learner": "adam",
+    "reg_weight": 1e-05,
+    "weight_decay": 0.0
+  },
+  "interpretation": "Variation across BPR training seeds conditional on one fixed HSD seed-1 edit, not independent HSD denoising replicates.",
+  "differences": [
+    "backbone_seed",
+    "selected best epoch",
+    "CPU wall-clock runtime",
+    "seed 1 preliminary interrupted attempts excluded from final run",
+    "seed 3 evaluation resumed separately after environment reconnection"
+  ]
+}

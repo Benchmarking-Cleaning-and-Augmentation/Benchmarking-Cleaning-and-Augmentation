@@ -1,0 +1,4 @@
+              run_name backbone method  seed  recall@10  ndcg@10   arp@10  gini@10  coverage@10  tail_recall@10  recall@20  ndcg@20   arp@20  gini@20  coverage@20  tail_recall@20  recall@50  ndcg@50   arp@50  gini@50  coverage@50  tail_recall@50
+video_games_hsd_bpr_s2      BPR    hsd     1     0.0451   0.0240 369.6020   0.9104       0.6887          0.0070     0.0679   0.0297 320.1096   0.8902       0.8215          0.0119     0.1129   0.0386 258.5371   0.8562       0.9396          0.0233
+
+appended to /workspace/results/video_games_hsd_bpr_s2.csv (1 rows total)

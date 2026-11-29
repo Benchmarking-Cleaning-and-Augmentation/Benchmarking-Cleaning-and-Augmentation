@@ -1,0 +1,48 @@
+{
+  "manifest_seed_semantics": "HSD edit creation seed",
+  "metrics_seed_semantics": "original intervention seed, preserved verbatim; use backbone_seed for BPR training seed",
+  "hsd_seed": 1,
+  "backbone_seed": 2,
+  "reuse_from_used": true,
+  "reuse_from": "/workspace/input/prepared",
+  "reuse_command": [
+    "/workspace/venv/bin/python",
+    "src/interventions/hsd.py",
+    "--data",
+    "/workspace/input/original/amazon_video_games",
+    "--out",
+    "/workspace/runs/video_games_hsd_bpr_s2",
+    "--budget_frac",
+    "0.05",
+    "--seed",
+    "1",
+    "--reuse_from",
+    "/workspace/input/prepared"
+  ],
+  "backbone_command": [
+    "/workspace/venv/bin/python",
+    "src/run_backbone.py",
+    "--data",
+    "/workspace/input/original/amazon_video_games",
+    "--run",
+    "/workspace/runs/video_games_hsd_bpr_s2",
+    "--config",
+    "config/bpr.yaml",
+    "--backbone",
+    "BPR",
+    "--seed",
+    "2",
+    "--device",
+    "cpu",
+    "--topk",
+    "50",
+    "--eval_batch_size",
+    "6556928"
+  ],
+  "edited_train_sha256": "4b4af59271a24bf022478c2796f118d02bd3b2ff5a4b2f81e8d77cfc68fdb7c6",
+  "all_three_backbone_seeds_share_identical_edit": true,
+  "hsd_denoiser_weights": {
+    "available": false,
+    "reason": "Not included in the uploaded hsd_prepared archive; not created by --reuse_from in this chat."
+  }
+}

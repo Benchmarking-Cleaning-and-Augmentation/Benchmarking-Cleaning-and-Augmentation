@@ -1,0 +1,75 @@
+{
+  "release_tag": "hsd-amazon_video_games-bpr-s1",
+  "release_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/hsd-amazon_video_games-bpr-s1",
+  "assets": [
+    {
+      "name": "BPR-Nov-16-2026_05-00-12.pth",
+      "bytes": 92457979,
+      "sha256": "6dbce69f3f1d29958645edc838b35ca0371f7bbe87bae6ddfc76e98428239e9b",
+      "local_path": "/workspace/hsd-github-upload/release-assets/hsd-amazon_video_games-bpr-s1/BPR-Nov-16-2026_05-00-12.pth",
+      "upload_status": "uploaded",
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_video_games-bpr-s1/BPR-Nov-16-2026_05-00-12.pth",
+      "remote_download_sha256": "6dbce69f3f1d29958645edc838b35ca0371f7bbe87bae6ddfc76e98428239e9b",
+      "remote_verification_status": "passed",
+      "asset_id": 809376405,
+      "verified_at_utc": "2026-11-29T18:17:15.430619+00:00"
+    },
+    {
+      "name": "reproduction-config.zip",
+      "bytes": 115446,
+      "sha256": "c5a489941c6fccf5bb12480f0b3333576c1d266e0506ab136446504af7b347ff",
+      "local_path": "/workspace/hsd-github-upload/release-assets/hsd-amazon_video_games-bpr-s1/reproduction-config.zip",
+      "upload_status": "uploaded",
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_video_games-bpr-s1/reproduction-config.zip",
+      "remote_download_sha256": "c5a489941c6fccf5bb12480f0b3333576c1d266e0506ab136446504af7b347ff",
+      "remote_verification_status": "passed",
+      "asset_id": 809376873,
+      "verified_at_utc": "2026-11-29T18:17:18.078882+00:00"
+    },
+    {
+      "name": "topk.csv.gz",
+      "bytes": 38764138,
+      "sha256": "d715d27c7e18390bda3206969d665f085e72f2e5b3081dbaac057aca58048e9c",
+      "local_path": "/workspace/hsd-github-upload/release-assets/hsd-amazon_video_games-bpr-s1/topk.csv.gz",
+      "upload_status": "uploaded",
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_video_games-bpr-s1/topk.csv.gz",
+      "remote_download_sha256": "d715d27c7e18390bda3206969d665f085e72f2e5b3081dbaac057aca58048e9c",
+      "remote_verification_status": "passed",
+      "uncompressed_sha256": "0968e220a12ca8b4cfe5695e58f53f5e1dddbb66e85fbd818f040416e7404192",
+      "uncompressed_bytes": 202889663,
+      "gzip_roundtrip_verified": true,
+      "asset_id": 809376996,
+      "verified_at_utc": "2026-11-29T18:17:24.362086+00:00"
+    },
+    {
+      "name": "train_edited.csv.gz",
+      "bytes": 9753518,
+      "sha256": "0c07edade8956e28607c2aa01721d1efe45187c7f5722cc16a7c6fed3abe4613",
+      "local_path": "/workspace/hsd-github-upload/release-assets/hsd-amazon_video_games-bpr-s1/train_edited.csv.gz",
+      "upload_status": "uploaded",
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_video_games-bpr-s1/train_edited.csv.gz",
+      "remote_download_sha256": "0c07edade8956e28607c2aa01721d1efe45187c7f5722cc16a7c6fed3abe4613",
+      "remote_verification_status": "passed",
+      "uncompressed_sha256": "4b4af59271a24bf022478c2796f118d02bd3b2ff5a4b2f81e8d77cfc68fdb7c6",
+      "uncompressed_bytes": 34439131,
+      "gzip_roundtrip_verified": true,
+      "asset_id": 809377291,
+      "verified_at_utc": "2026-11-29T18:17:27.773925+00:00"
+    },
+    {
+      "name": "SHA256SUMS",
+      "bytes": 349,
+      "sha256": "aed453612e8f26ea62da605efaa09f8c2b48059ff661fd6ec61794ff1ca75380",
+      "local_path": "/workspace/hsd-github-upload/release-assets/hsd-amazon_video_games-bpr-s1/SHA256SUMS",
+      "upload_status": "uploaded",
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_video_games-bpr-s1/SHA256SUMS",
+      "remote_download_sha256": "aed453612e8f26ea62da605efaa09f8c2b48059ff661fd6ec61794ff1ca75380",
+      "remote_verification_status": "passed",
+      "asset_id": 809377445,
+      "verified_at_utc": "2026-11-29T18:17:30.264637+00:00"
+    }
+  ],
+  "release_id": 462559986,
+  "draft": true,
+  "all_assets_roundtrip_verified": true
+}

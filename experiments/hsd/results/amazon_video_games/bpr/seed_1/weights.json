@@ -1,0 +1,16 @@
+[
+  {
+    "backbone": "BPR",
+    "checkpoint": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_video_games-bpr-s1/BPR-Nov-16-2026_05-00-12.pth",
+    "bytes": 92457979,
+    "sha256": "6dbce69f3f1d29958645edc838b35ca0371f7bbe87bae6ddfc76e98428239e9b",
+    "local_path": "/workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth",
+    "filename": "BPR-Nov-16-2026_05-00-12.pth",
+    "role": "recommendation_backbone_after_HSD_edit",
+    "hsd_seed": 1,
+    "backbone_seed": 1,
+    "best_epoch_zero_based": 84,
+    "download_sha256": "6dbce69f3f1d29958645edc838b35ca0371f7bbe87bae6ddfc76e98428239e9b",
+    "download_verification": "passed"
+  }
+]

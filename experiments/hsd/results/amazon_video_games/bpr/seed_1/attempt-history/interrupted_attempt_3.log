@@ -1,0 +1,37 @@
+RecBole 1.2.1 shims applied -> numpy 2.3.5: restored 21 removed alias(es) | scipy 1.17.0: restored dok_matrix._update
+pandas 2.2.3: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+command line args [--data /workspace/input/original/amazon_video_games --run /workspace/runs/video_games_hsd_bpr_s1 --config config/bpr.yaml --backbone BPR --seed 1 --device cpu --topk 50] will not be used in RecBole
+/workspace/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:648: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=0, inplace=True)
+/workspace/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:650: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=feat[field].mean(), inplace=True)
+16 Nov 04:53    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'uniform', 'sample_num': 1, 'alpha': 1.0, 'dynamic': False, 'candidate_num': 0}]
+16 Nov 04:53    INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+/workspace/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler(enabled=self.enable_scaler)
+16 Nov 04:53    INFO  epoch 0 training [time: 25.50s, train loss: 200.7089]
+16 Nov 04:55    INFO  epoch 0 evaluating [time: 109.71s, valid_score: 0.015100]
+16 Nov 04:55    INFO  valid result: 
+ndcg@20 : 0.0151
+16 Nov 04:55    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_04-53-09.pth
+16 Nov 04:55    INFO  epoch 1 training [time: 19.59s, train loss: 179.7205]
+16 Nov 04:57    INFO  epoch 1 evaluating [time: 89.20s, valid_score: 0.020800]
+16 Nov 04:57    INFO  valid result: 
+ndcg@20 : 0.0208
+16 Nov 04:57    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_04-53-09.pth
+16 Nov 04:57    INFO  epoch 2 training [time: 19.04s, train loss: 133.0620]
+16 Nov 04:59    INFO  epoch 2 evaluating [time: 91.08s, valid_score: 0.023700]
+16 Nov 04:59    INFO  valid result: 
+ndcg@20 : 0.0237
+16 Nov 04:59    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_04-53-09.pth
+16 Nov 04:59    INFO  epoch 3 training [time: 19.75s, train loss: 104.9900]

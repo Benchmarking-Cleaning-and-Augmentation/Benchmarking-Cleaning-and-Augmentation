@@ -1,0 +1,117 @@
+{
+  "scope": "Evidence from this chat only; user-reported overall progress is recorded separately from verification.",
+  "conditions": [
+    {
+      "dataset": "ml1m",
+      "backbone": "bpr",
+      "user_reported_seed_status": {
+        "1": "completed",
+        "2": "completed",
+        "3": "completed"
+      },
+      "independently_verified_in_this_chat": false,
+      "verified_seed_status": null,
+      "status_note": "미확인: 이 채팅에는 해당 조건의 CSV/manifest/log/checkpoint 또는 실행 프로세스가 없습니다. 해당 원래 채팅/환경의 기존 실행을 확인해야 하며, 여기서는 새 학습이나 중단을 수행하지 않았습니다."
+    },
+    {
+      "dataset": "ml1m",
+      "backbone": "lightgcn",
+      "user_reported_seed_status": {
+        "1": "completed",
+        "2": "completed",
+        "3": "completed"
+      },
+      "independently_verified_in_this_chat": false,
+      "verified_seed_status": null,
+      "status_note": "미확인: 이 채팅에는 해당 조건의 CSV/manifest/log/checkpoint 또는 실행 프로세스가 없습니다. 해당 원래 채팅/환경의 기존 실행을 확인해야 하며, 여기서는 새 학습이나 중단을 수행하지 않았습니다."
+    },
+    {
+      "dataset": "ml1m",
+      "backbone": "sasrec",
+      "user_reported_seed_status": {
+        "1": "completed",
+        "2": "completed",
+        "3": "in_progress"
+      },
+      "independently_verified_in_this_chat": false,
+      "verified_seed_status": null,
+      "status_note": "미확인: 이 채팅에는 해당 조건의 CSV/manifest/log/checkpoint 또는 실행 프로세스가 없습니다. 해당 원래 채팅/환경의 기존 실행을 확인해야 하며, 여기서는 새 학습이나 중단을 수행하지 않았습니다."
+    },
+    {
+      "dataset": "amazon_video_games",
+      "backbone": "bpr",
+      "user_reported_seed_status": {
+        "1": "completed",
+        "2": "completed",
+        "3": "completed"
+      },
+      "independently_verified_in_this_chat": true,
+      "verified_seed_status": {
+        "1": "completed",
+        "2": "completed",
+        "3": "completed"
+      },
+      "status_note": "Archived existing local CSV/manifest/log/checkpoint artifacts."
+    },
+    {
+      "dataset": "amazon_video_games",
+      "backbone": "lightgcn",
+      "user_reported_seed_status": {
+        "1": "completed",
+        "2": "completed",
+        "3": "completed"
+      },
+      "independently_verified_in_this_chat": false,
+      "verified_seed_status": null,
+      "status_note": "미확인: 이 채팅에는 해당 조건의 CSV/manifest/log/checkpoint 또는 실행 프로세스가 없습니다. 해당 원래 채팅/환경의 기존 실행을 확인해야 하며, 여기서는 새 학습이나 중단을 수행하지 않았습니다."
+    },
+    {
+      "dataset": "amazon_video_games",
+      "backbone": "sasrec",
+      "user_reported_seed_status": {
+        "1": "completed",
+        "2": "completed",
+        "3": "completed"
+      },
+      "independently_verified_in_this_chat": false,
+      "verified_seed_status": null,
+      "status_note": "미확인: 이 채팅에는 해당 조건의 CSV/manifest/log/checkpoint 또는 실행 프로세스가 없습니다. 해당 원래 채팅/환경의 기존 실행을 확인해야 하며, 여기서는 새 학습이나 중단을 수행하지 않았습니다."
+    },
+    {
+      "dataset": "amazon_cds_and_vinyl",
+      "backbone": "bpr",
+      "user_reported_seed_status": {
+        "1": "completed",
+        "2": "completed",
+        "3": "completed"
+      },
+      "independently_verified_in_this_chat": false,
+      "verified_seed_status": null,
+      "status_note": "미확인: 이 채팅에는 해당 조건의 CSV/manifest/log/checkpoint 또는 실행 프로세스가 없습니다. 해당 원래 채팅/환경의 기존 실행을 확인해야 하며, 여기서는 새 학습이나 중단을 수행하지 않았습니다."
+    },
+    {
+      "dataset": "amazon_cds_and_vinyl",
+      "backbone": "lightgcn",
+      "user_reported_seed_status": {
+        "1": "completed",
+        "2": "completed",
+        "3": "in_progress"
+      },
+      "independently_verified_in_this_chat": false,
+      "verified_seed_status": null,
+      "status_note": "미확인: 이 채팅에는 해당 조건의 CSV/manifest/log/checkpoint 또는 실행 프로세스가 없습니다. 해당 원래 채팅/환경의 기존 실행을 확인해야 하며, 여기서는 새 학습이나 중단을 수행하지 않았습니다."
+    },
+    {
+      "dataset": "amazon_cds_and_vinyl",
+      "backbone": "sasrec",
+      "user_reported_seed_status": {
+        "1": "completed",
+        "2": "completed",
+        "3": "in_progress"
+      },
+      "independently_verified_in_this_chat": false,
+      "verified_seed_status": null,
+      "status_note": "미확인: 이 채팅에는 해당 조건의 CSV/manifest/log/checkpoint 또는 실행 프로세스가 없습니다. 해당 원래 채팅/환경의 기존 실행을 확인해야 하며, 여기서는 새 학습이나 중단을 수행하지 않았습니다."
+    }
+  ]
+}

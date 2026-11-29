@@ -1,0 +1,48 @@
+{
+  "started_utc": "2026-11-15T20:48:04.976461+00:00",
+  "steps": [
+    {
+      "name": "hsd_reuse",
+      "command": [
+        "/workspace/venv/bin/python",
+        "src/interventions/hsd.py",
+        "--data",
+        "/workspace/input/original/amazon_video_games",
+        "--out",
+        "/workspace/runs/video_games_hsd_bpr_s1",
+        "--budget_frac",
+        "0.05",
+        "--seed",
+        "1",
+        "--reuse_from",
+        "/workspace/input/prepared"
+      ],
+      "seconds": 6.885329966000029,
+      "returncode": 0
+    },
+    {
+      "name": "bpr_train_export",
+      "command": [
+        "/workspace/venv/bin/python",
+        "src/run_backbone.py",
+        "--data",
+        "/workspace/input/original/amazon_video_games",
+        "--run",
+        "/workspace/runs/video_games_hsd_bpr_s1",
+        "--config",
+        "config/bpr.yaml",
+        "--backbone",
+        "BPR",
+        "--seed",
+        "1",
+        "--device",
+        "cpu",
+        "--topk",
+        "50"
+      ],
+      "seconds": 255.58485971800002,
+      "returncode": -15
+    }
+  ],
+  "total_seconds": 262.471387525
+}

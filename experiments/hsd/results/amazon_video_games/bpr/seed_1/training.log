@@ -1,0 +1,476 @@
+RecBole 1.2.1 shims applied -> numpy 2.3.5: restored 21 removed alias(es) | scipy 1.17.0: restored dok_matrix._update
+pandas 2.2.3: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+command line args [--data /workspace/input/original/amazon_video_games --run /workspace/runs/video_games_hsd_bpr_s1 --config config/bpr.yaml --backbone BPR --seed 1 --device cpu --topk 50 --eval_batch_size 6556928] will not be used in RecBole
+/workspace/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:648: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=0, inplace=True)
+/workspace/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:650: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=feat[field].mean(), inplace=True)
+16 Nov 05:00    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'uniform', 'sample_num': 1, 'alpha': 1.0, 'dynamic': False, 'candidate_num': 0}]
+16 Nov 05:00    INFO  [Evaluation]: eval_batch_size = [6556928] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+/workspace/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler(enabled=self.enable_scaler)
+16 Nov 05:00    INFO  epoch 0 training [time: 13.33s, train loss: 200.7089]
+16 Nov 05:00    INFO  epoch 0 evaluating [time: 18.15s, valid_score: 0.015100]
+16 Nov 05:00    INFO  valid result: 
+ndcg@20 : 0.0151
+16 Nov 05:00    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:00    INFO  epoch 1 training [time: 13.17s, train loss: 179.7205]
+16 Nov 05:01    INFO  epoch 1 evaluating [time: 15.94s, valid_score: 0.020800]
+16 Nov 05:01    INFO  valid result: 
+ndcg@20 : 0.0208
+16 Nov 05:01    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:01    INFO  epoch 2 training [time: 13.12s, train loss: 133.0620]
+16 Nov 05:01    INFO  epoch 2 evaluating [time: 16.05s, valid_score: 0.023700]
+16 Nov 05:01    INFO  valid result: 
+ndcg@20 : 0.0237
+16 Nov 05:01    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:01    INFO  epoch 3 training [time: 11.46s, train loss: 104.9900]
+16 Nov 05:02    INFO  epoch 3 evaluating [time: 14.92s, valid_score: 0.025100]
+16 Nov 05:02    INFO  valid result: 
+ndcg@20 : 0.0251
+16 Nov 05:02    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:02    INFO  epoch 4 training [time: 11.59s, train loss: 88.5818]
+16 Nov 05:02    INFO  epoch 4 evaluating [time: 19.16s, valid_score: 0.025900]
+16 Nov 05:02    INFO  valid result: 
+ndcg@20 : 0.0259
+16 Nov 05:02    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:02    INFO  epoch 5 training [time: 12.05s, train loss: 76.9658]
+16 Nov 05:03    INFO  epoch 5 evaluating [time: 20.90s, valid_score: 0.027000]
+16 Nov 05:03    INFO  valid result: 
+ndcg@20 : 0.027
+16 Nov 05:03    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:03    INFO  epoch 6 training [time: 11.09s, train loss: 68.1730]
+16 Nov 05:03    INFO  epoch 6 evaluating [time: 18.20s, valid_score: 0.028100]
+16 Nov 05:03    INFO  valid result: 
+ndcg@20 : 0.0281
+16 Nov 05:03    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:03    INFO  epoch 7 training [time: 12.62s, train loss: 61.0241]
+16 Nov 05:04    INFO  epoch 7 evaluating [time: 14.31s, valid_score: 0.029400]
+16 Nov 05:04    INFO  valid result: 
+ndcg@20 : 0.0294
+16 Nov 05:04    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:04    INFO  epoch 8 training [time: 10.83s, train loss: 55.0679]
+16 Nov 05:04    INFO  epoch 8 evaluating [time: 16.16s, valid_score: 0.030200]
+16 Nov 05:04    INFO  valid result: 
+ndcg@20 : 0.0302
+16 Nov 05:04    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:04    INFO  epoch 9 training [time: 12.74s, train loss: 49.7738]
+16 Nov 05:05    INFO  epoch 9 evaluating [time: 14.93s, valid_score: 0.031100]
+16 Nov 05:05    INFO  valid result: 
+ndcg@20 : 0.0311
+16 Nov 05:05    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:05    INFO  epoch 10 training [time: 11.16s, train loss: 45.2374]
+16 Nov 05:05    INFO  epoch 10 evaluating [time: 13.99s, valid_score: 0.032000]
+16 Nov 05:05    INFO  valid result: 
+ndcg@20 : 0.032
+16 Nov 05:05    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:05    INFO  epoch 11 training [time: 11.74s, train loss: 41.3368]
+16 Nov 05:05    INFO  epoch 11 evaluating [time: 13.66s, valid_score: 0.032500]
+16 Nov 05:05    INFO  valid result: 
+ndcg@20 : 0.0325
+16 Nov 05:05    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:06    INFO  epoch 12 training [time: 10.72s, train loss: 37.6271]
+16 Nov 05:06    INFO  epoch 12 evaluating [time: 15.59s, valid_score: 0.032900]
+16 Nov 05:06    INFO  valid result: 
+ndcg@20 : 0.0329
+16 Nov 05:06    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:06    INFO  epoch 13 training [time: 11.05s, train loss: 34.6075]
+16 Nov 05:06    INFO  epoch 13 evaluating [time: 14.51s, valid_score: 0.033400]
+16 Nov 05:06    INFO  valid result: 
+ndcg@20 : 0.0334
+16 Nov 05:06    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:07    INFO  epoch 14 training [time: 11.69s, train loss: 31.7153]
+16 Nov 05:07    INFO  epoch 14 evaluating [time: 18.09s, valid_score: 0.033900]
+16 Nov 05:07    INFO  valid result: 
+ndcg@20 : 0.0339
+16 Nov 05:07    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:07    INFO  epoch 15 training [time: 11.68s, train loss: 28.9991]
+16 Nov 05:07    INFO  epoch 15 evaluating [time: 16.78s, valid_score: 0.034400]
+16 Nov 05:07    INFO  valid result: 
+ndcg@20 : 0.0344
+16 Nov 05:07    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:08    INFO  epoch 16 training [time: 18.10s, train loss: 26.7889]
+16 Nov 05:08    INFO  epoch 16 evaluating [time: 20.88s, valid_score: 0.035100]
+16 Nov 05:08    INFO  valid result: 
+ndcg@20 : 0.0351
+16 Nov 05:08    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:08    INFO  epoch 17 training [time: 18.07s, train loss: 24.6701]
+16 Nov 05:09    INFO  epoch 17 evaluating [time: 21.48s, valid_score: 0.035600]
+16 Nov 05:09    INFO  valid result: 
+ndcg@20 : 0.0356
+16 Nov 05:09    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:10    INFO  epoch 18 training [time: 56.16s, train loss: 22.6413]
+16 Nov 05:10    INFO  epoch 18 evaluating [time: 13.59s, valid_score: 0.036100]
+16 Nov 05:10    INFO  valid result: 
+ndcg@20 : 0.0361
+16 Nov 05:10    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:10    INFO  epoch 19 training [time: 21.78s, train loss: 21.0894]
+16 Nov 05:10    INFO  epoch 19 evaluating [time: 18.46s, valid_score: 0.036300]
+16 Nov 05:10    INFO  valid result: 
+ndcg@20 : 0.0363
+16 Nov 05:10    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:11    INFO  epoch 20 training [time: 34.47s, train loss: 19.5168]
+16 Nov 05:12    INFO  epoch 20 evaluating [time: 38.57s, valid_score: 0.036800]
+16 Nov 05:12    INFO  valid result: 
+ndcg@20 : 0.0368
+16 Nov 05:12    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:12    INFO  epoch 21 training [time: 14.44s, train loss: 18.0653]
+16 Nov 05:12    INFO  epoch 21 evaluating [time: 20.42s, valid_score: 0.037000]
+16 Nov 05:12    INFO  valid result: 
+ndcg@20 : 0.037
+16 Nov 05:12    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:12    INFO  epoch 22 training [time: 10.96s, train loss: 16.7043]
+16 Nov 05:13    INFO  epoch 22 evaluating [time: 13.46s, valid_score: 0.037600]
+16 Nov 05:13    INFO  valid result: 
+ndcg@20 : 0.0376
+16 Nov 05:13    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:13    INFO  epoch 23 training [time: 10.69s, train loss: 15.6851]
+16 Nov 05:13    INFO  epoch 23 evaluating [time: 12.58s, valid_score: 0.037800]
+16 Nov 05:13    INFO  valid result: 
+ndcg@20 : 0.0378
+16 Nov 05:13    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:14    INFO  epoch 24 training [time: 55.92s, train loss: 14.5711]
+16 Nov 05:14    INFO  epoch 24 evaluating [time: 22.07s, valid_score: 0.037900]
+16 Nov 05:14    INFO  valid result: 
+ndcg@20 : 0.0379
+16 Nov 05:14    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:15    INFO  epoch 25 training [time: 16.74s, train loss: 13.5810]
+16 Nov 05:15    INFO  epoch 25 evaluating [time: 16.14s, valid_score: 0.038300]
+16 Nov 05:15    INFO  valid result: 
+ndcg@20 : 0.0383
+16 Nov 05:15    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:15    INFO  epoch 26 training [time: 16.39s, train loss: 12.7528]
+16 Nov 05:15    INFO  epoch 26 evaluating [time: 18.86s, valid_score: 0.038600]
+16 Nov 05:15    INFO  valid result: 
+ndcg@20 : 0.0386
+16 Nov 05:15    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:16    INFO  epoch 27 training [time: 11.63s, train loss: 11.8779]
+16 Nov 05:16    INFO  epoch 27 evaluating [time: 14.19s, valid_score: 0.039000]
+16 Nov 05:16    INFO  valid result: 
+ndcg@20 : 0.039
+16 Nov 05:16    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:16    INFO  epoch 28 training [time: 21.07s, train loss: 11.2216]
+16 Nov 05:16    INFO  epoch 28 evaluating [time: 13.91s, valid_score: 0.039100]
+16 Nov 05:16    INFO  valid result: 
+ndcg@20 : 0.0391
+16 Nov 05:16    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:17    INFO  epoch 29 training [time: 10.21s, train loss: 10.5850]
+16 Nov 05:17    INFO  epoch 29 evaluating [time: 13.72s, valid_score: 0.039200]
+16 Nov 05:17    INFO  valid result: 
+ndcg@20 : 0.0392
+16 Nov 05:17    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:17    INFO  epoch 30 training [time: 10.47s, train loss: 9.9658]
+16 Nov 05:17    INFO  epoch 30 evaluating [time: 17.20s, valid_score: 0.039600]
+16 Nov 05:17    INFO  valid result: 
+ndcg@20 : 0.0396
+16 Nov 05:17    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:18    INFO  epoch 31 training [time: 11.28s, train loss: 9.3224]
+16 Nov 05:18    INFO  epoch 31 evaluating [time: 12.91s, valid_score: 0.039700]
+16 Nov 05:18    INFO  valid result: 
+ndcg@20 : 0.0397
+16 Nov 05:18    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:18    INFO  epoch 32 training [time: 9.86s, train loss: 8.7773]
+16 Nov 05:18    INFO  epoch 32 evaluating [time: 14.27s, valid_score: 0.040000]
+16 Nov 05:18    INFO  valid result: 
+ndcg@20 : 0.04
+16 Nov 05:18    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:18    INFO  epoch 33 training [time: 10.74s, train loss: 8.3377]
+16 Nov 05:19    INFO  epoch 33 evaluating [time: 12.40s, valid_score: 0.040400]
+16 Nov 05:19    INFO  valid result: 
+ndcg@20 : 0.0404
+16 Nov 05:19    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:19    INFO  epoch 34 training [time: 14.10s, train loss: 7.8943]
+16 Nov 05:19    INFO  epoch 34 evaluating [time: 26.75s, valid_score: 0.040500]
+16 Nov 05:19    INFO  valid result: 
+ndcg@20 : 0.0405
+16 Nov 05:19    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:19    INFO  epoch 35 training [time: 12.25s, train loss: 7.4845]
+16 Nov 05:20    INFO  epoch 35 evaluating [time: 21.16s, valid_score: 0.040400]
+16 Nov 05:20    INFO  valid result: 
+ndcg@20 : 0.0404
+16 Nov 05:20    INFO  epoch 36 training [time: 11.35s, train loss: 7.2092]
+16 Nov 05:20    INFO  epoch 36 evaluating [time: 13.53s, valid_score: 0.040500]
+16 Nov 05:20    INFO  valid result: 
+ndcg@20 : 0.0405
+16 Nov 05:20    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:20    INFO  epoch 37 training [time: 9.66s, train loss: 6.8084]
+16 Nov 05:21    INFO  epoch 37 evaluating [time: 12.82s, valid_score: 0.040600]
+16 Nov 05:21    INFO  valid result: 
+ndcg@20 : 0.0406
+16 Nov 05:21    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:21    INFO  epoch 38 training [time: 12.73s, train loss: 6.5027]
+16 Nov 05:21    INFO  epoch 38 evaluating [time: 13.44s, valid_score: 0.040900]
+16 Nov 05:21    INFO  valid result: 
+ndcg@20 : 0.0409
+16 Nov 05:21    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:21    INFO  epoch 39 training [time: 11.19s, train loss: 6.0954]
+16 Nov 05:21    INFO  epoch 39 evaluating [time: 12.39s, valid_score: 0.041200]
+16 Nov 05:21    INFO  valid result: 
+ndcg@20 : 0.0412
+16 Nov 05:21    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:22    INFO  epoch 40 training [time: 10.03s, train loss: 5.8959]
+16 Nov 05:22    INFO  epoch 40 evaluating [time: 17.58s, valid_score: 0.041200]
+16 Nov 05:22    INFO  valid result: 
+ndcg@20 : 0.0412
+16 Nov 05:22    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:22    INFO  epoch 41 training [time: 10.27s, train loss: 5.6166]
+16 Nov 05:22    INFO  epoch 41 evaluating [time: 12.63s, valid_score: 0.041400]
+16 Nov 05:22    INFO  valid result: 
+ndcg@20 : 0.0414
+16 Nov 05:22    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:22    INFO  epoch 42 training [time: 10.25s, train loss: 5.3451]
+16 Nov 05:23    INFO  epoch 42 evaluating [time: 13.00s, valid_score: 0.041500]
+16 Nov 05:23    INFO  valid result: 
+ndcg@20 : 0.0415
+16 Nov 05:23    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:23    INFO  epoch 43 training [time: 11.07s, train loss: 5.1209]
+16 Nov 05:23    INFO  epoch 43 evaluating [time: 13.40s, valid_score: 0.041700]
+16 Nov 05:23    INFO  valid result: 
+ndcg@20 : 0.0417
+16 Nov 05:23    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:23    INFO  epoch 44 training [time: 11.51s, train loss: 4.9598]
+16 Nov 05:23    INFO  epoch 44 evaluating [time: 14.50s, valid_score: 0.041600]
+16 Nov 05:23    INFO  valid result: 
+ndcg@20 : 0.0416
+16 Nov 05:24    INFO  epoch 45 training [time: 10.05s, train loss: 4.7094]
+16 Nov 05:24    INFO  epoch 45 evaluating [time: 18.17s, valid_score: 0.041700]
+16 Nov 05:24    INFO  valid result: 
+ndcg@20 : 0.0417
+16 Nov 05:24    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:24    INFO  epoch 46 training [time: 11.22s, train loss: 4.4874]
+16 Nov 05:24    INFO  epoch 46 evaluating [time: 13.88s, valid_score: 0.041900]
+16 Nov 05:24    INFO  valid result: 
+ndcg@20 : 0.0419
+16 Nov 05:24    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:25    INFO  epoch 47 training [time: 12.12s, train loss: 4.3494]
+16 Nov 05:25    INFO  epoch 47 evaluating [time: 13.31s, valid_score: 0.041900]
+16 Nov 05:25    INFO  valid result: 
+ndcg@20 : 0.0419
+16 Nov 05:25    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:25    INFO  epoch 48 training [time: 10.60s, train loss: 4.2101]
+16 Nov 05:25    INFO  epoch 48 evaluating [time: 19.26s, valid_score: 0.041900]
+16 Nov 05:25    INFO  valid result: 
+ndcg@20 : 0.0419
+16 Nov 05:25    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:25    INFO  epoch 49 training [time: 10.02s, train loss: 4.0210]
+16 Nov 05:26    INFO  epoch 49 evaluating [time: 11.84s, valid_score: 0.042100]
+16 Nov 05:26    INFO  valid result: 
+ndcg@20 : 0.0421
+16 Nov 05:26    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:26    INFO  epoch 50 training [time: 11.91s, train loss: 3.8696]
+16 Nov 05:26    INFO  epoch 50 evaluating [time: 12.47s, valid_score: 0.041900]
+16 Nov 05:26    INFO  valid result: 
+ndcg@20 : 0.0419
+16 Nov 05:26    INFO  epoch 51 training [time: 10.11s, train loss: 3.7294]
+16 Nov 05:27    INFO  epoch 51 evaluating [time: 23.87s, valid_score: 0.041900]
+16 Nov 05:27    INFO  valid result: 
+ndcg@20 : 0.0419
+16 Nov 05:27    INFO  epoch 52 training [time: 17.71s, train loss: 3.6371]
+16 Nov 05:27    INFO  epoch 52 evaluating [time: 13.31s, valid_score: 0.042100]
+16 Nov 05:27    INFO  valid result: 
+ndcg@20 : 0.0421
+16 Nov 05:27    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:27    INFO  epoch 53 training [time: 10.68s, train loss: 3.5201]
+16 Nov 05:28    INFO  epoch 53 evaluating [time: 13.00s, valid_score: 0.042300]
+16 Nov 05:28    INFO  valid result: 
+ndcg@20 : 0.0423
+16 Nov 05:28    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:28    INFO  epoch 54 training [time: 10.85s, train loss: 3.3773]
+16 Nov 05:28    INFO  epoch 54 evaluating [time: 13.85s, valid_score: 0.042300]
+16 Nov 05:28    INFO  valid result: 
+ndcg@20 : 0.0423
+16 Nov 05:28    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:28    INFO  epoch 55 training [time: 10.73s, train loss: 3.3250]
+16 Nov 05:28    INFO  epoch 55 evaluating [time: 15.07s, valid_score: 0.042400]
+16 Nov 05:28    INFO  valid result: 
+ndcg@20 : 0.0424
+16 Nov 05:28    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:29    INFO  epoch 56 training [time: 16.89s, train loss: 3.2127]
+16 Nov 05:29    INFO  epoch 56 evaluating [time: 18.50s, valid_score: 0.042300]
+16 Nov 05:29    INFO  valid result: 
+ndcg@20 : 0.0423
+16 Nov 05:29    INFO  epoch 57 training [time: 11.08s, train loss: 3.1439]
+16 Nov 05:29    INFO  epoch 57 evaluating [time: 13.38s, valid_score: 0.042300]
+16 Nov 05:29    INFO  valid result: 
+ndcg@20 : 0.0423
+16 Nov 05:30    INFO  epoch 58 training [time: 10.84s, train loss: 2.9705]
+16 Nov 05:30    INFO  epoch 58 evaluating [time: 14.00s, valid_score: 0.042600]
+16 Nov 05:30    INFO  valid result: 
+ndcg@20 : 0.0426
+16 Nov 05:30    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:30    INFO  epoch 59 training [time: 11.33s, train loss: 2.9088]
+16 Nov 05:30    INFO  epoch 59 evaluating [time: 16.74s, valid_score: 0.042300]
+16 Nov 05:30    INFO  valid result: 
+ndcg@20 : 0.0423
+16 Nov 05:30    INFO  epoch 60 training [time: 10.88s, train loss: 2.8313]
+16 Nov 05:31    INFO  epoch 60 evaluating [time: 14.93s, valid_score: 0.042700]
+16 Nov 05:31    INFO  valid result: 
+ndcg@20 : 0.0427
+16 Nov 05:31    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:31    INFO  epoch 61 training [time: 13.26s, train loss: 2.7238]
+16 Nov 05:31    INFO  epoch 61 evaluating [time: 16.49s, valid_score: 0.042700]
+16 Nov 05:31    INFO  valid result: 
+ndcg@20 : 0.0427
+16 Nov 05:31    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:31    INFO  epoch 62 training [time: 11.76s, train loss: 2.6810]
+16 Nov 05:32    INFO  epoch 62 evaluating [time: 15.80s, valid_score: 0.042900]
+16 Nov 05:32    INFO  valid result: 
+ndcg@20 : 0.0429
+16 Nov 05:32    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:32    INFO  epoch 63 training [time: 13.27s, train loss: 2.6338]
+16 Nov 05:32    INFO  epoch 63 evaluating [time: 13.31s, valid_score: 0.042900]
+16 Nov 05:32    INFO  valid result: 
+ndcg@20 : 0.0429
+16 Nov 05:32    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:32    INFO  epoch 64 training [time: 11.17s, train loss: 2.4978]
+16 Nov 05:33    INFO  epoch 64 evaluating [time: 17.48s, valid_score: 0.042900]
+16 Nov 05:33    INFO  valid result: 
+ndcg@20 : 0.0429
+16 Nov 05:33    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:33    INFO  epoch 65 training [time: 12.65s, train loss: 2.4615]
+16 Nov 05:33    INFO  epoch 65 evaluating [time: 12.89s, valid_score: 0.042900]
+16 Nov 05:33    INFO  valid result: 
+ndcg@20 : 0.0429
+16 Nov 05:33    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:33    INFO  epoch 66 training [time: 13.60s, train loss: 2.3899]
+16 Nov 05:34    INFO  epoch 66 evaluating [time: 22.14s, valid_score: 0.042800]
+16 Nov 05:34    INFO  valid result: 
+ndcg@20 : 0.0428
+16 Nov 05:34    INFO  epoch 67 training [time: 12.19s, train loss: 2.3577]
+16 Nov 05:34    INFO  epoch 67 evaluating [time: 14.50s, valid_score: 0.042600]
+16 Nov 05:34    INFO  valid result: 
+ndcg@20 : 0.0426
+16 Nov 05:34    INFO  epoch 68 training [time: 13.43s, train loss: 2.2540]
+16 Nov 05:35    INFO  epoch 68 evaluating [time: 15.22s, valid_score: 0.042800]
+16 Nov 05:35    INFO  valid result: 
+ndcg@20 : 0.0428
+16 Nov 05:35    INFO  epoch 69 training [time: 13.30s, train loss: 2.1951]
+16 Nov 05:35    INFO  epoch 69 evaluating [time: 18.94s, valid_score: 0.042800]
+16 Nov 05:35    INFO  valid result: 
+ndcg@20 : 0.0428
+16 Nov 05:35    INFO  epoch 70 training [time: 11.17s, train loss: 2.1757]
+16 Nov 05:36    INFO  epoch 70 evaluating [time: 14.10s, valid_score: 0.043000]
+16 Nov 05:36    INFO  valid result: 
+ndcg@20 : 0.043
+16 Nov 05:36    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:36    INFO  epoch 71 training [time: 12.09s, train loss: 2.1083]
+16 Nov 05:36    INFO  epoch 71 evaluating [time: 18.19s, valid_score: 0.043000]
+16 Nov 05:36    INFO  valid result: 
+ndcg@20 : 0.043
+16 Nov 05:36    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:36    INFO  epoch 72 training [time: 20.20s, train loss: 2.1171]
+16 Nov 05:37    INFO  epoch 72 evaluating [time: 15.69s, valid_score: 0.043100]
+16 Nov 05:37    INFO  valid result: 
+ndcg@20 : 0.0431
+16 Nov 05:37    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:37    INFO  epoch 73 training [time: 14.58s, train loss: 2.0155]
+16 Nov 05:37    INFO  epoch 73 evaluating [time: 13.96s, valid_score: 0.042900]
+16 Nov 05:37    INFO  valid result: 
+ndcg@20 : 0.0429
+16 Nov 05:37    INFO  epoch 74 training [time: 10.40s, train loss: 1.9777]
+16 Nov 05:37    INFO  epoch 74 evaluating [time: 13.64s, valid_score: 0.043000]
+16 Nov 05:37    INFO  valid result: 
+ndcg@20 : 0.043
+16 Nov 05:38    INFO  epoch 75 training [time: 10.56s, train loss: 1.9035]
+16 Nov 05:38    INFO  epoch 75 evaluating [time: 11.95s, valid_score: 0.043100]
+16 Nov 05:38    INFO  valid result: 
+ndcg@20 : 0.0431
+16 Nov 05:38    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:38    INFO  epoch 76 training [time: 13.20s, train loss: 1.8576]
+16 Nov 05:38    INFO  epoch 76 evaluating [time: 12.73s, valid_score: 0.042900]
+16 Nov 05:38    INFO  valid result: 
+ndcg@20 : 0.0429
+16 Nov 05:39    INFO  epoch 77 training [time: 13.42s, train loss: 1.8345]
+16 Nov 05:39    INFO  epoch 77 evaluating [time: 14.33s, valid_score: 0.042900]
+16 Nov 05:39    INFO  valid result: 
+ndcg@20 : 0.0429
+16 Nov 05:39    INFO  epoch 78 training [time: 15.64s, train loss: 1.8024]
+16 Nov 05:39    INFO  epoch 78 evaluating [time: 19.97s, valid_score: 0.042800]
+16 Nov 05:39    INFO  valid result: 
+ndcg@20 : 0.0428
+16 Nov 05:40    INFO  epoch 79 training [time: 14.55s, train loss: 1.8028]
+16 Nov 05:40    INFO  epoch 79 evaluating [time: 17.98s, valid_score: 0.042900]
+16 Nov 05:40    INFO  valid result: 
+ndcg@20 : 0.0429
+16 Nov 05:40    INFO  epoch 80 training [time: 10.93s, train loss: 1.7113]
+16 Nov 05:40    INFO  epoch 80 evaluating [time: 13.20s, valid_score: 0.043000]
+16 Nov 05:40    INFO  valid result: 
+ndcg@20 : 0.043
+16 Nov 05:41    INFO  epoch 81 training [time: 12.75s, train loss: 1.7030]
+16 Nov 05:41    INFO  epoch 81 evaluating [time: 15.50s, valid_score: 0.043100]
+16 Nov 05:41    INFO  valid result: 
+ndcg@20 : 0.0431
+16 Nov 05:41    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:41    INFO  epoch 82 training [time: 9.84s, train loss: 1.6572]
+16 Nov 05:41    INFO  epoch 82 evaluating [time: 16.00s, valid_score: 0.043100]
+16 Nov 05:41    INFO  valid result: 
+ndcg@20 : 0.0431
+16 Nov 05:41    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:41    INFO  epoch 83 training [time: 10.51s, train loss: 1.6361]
+16 Nov 05:42    INFO  epoch 83 evaluating [time: 13.99s, valid_score: 0.043200]
+16 Nov 05:42    INFO  valid result: 
+ndcg@20 : 0.0432
+16 Nov 05:42    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:42    INFO  epoch 84 training [time: 10.15s, train loss: 1.6508]
+16 Nov 05:42    INFO  epoch 84 evaluating [time: 12.07s, valid_score: 0.043200]
+16 Nov 05:42    INFO  valid result: 
+ndcg@20 : 0.0432
+16 Nov 05:42    INFO  Saving current: /workspace/runs/video_games_hsd_bpr_s1/recbole_ckpt/BPR-Nov-16-2026_05-00-12.pth
+16 Nov 05:42    INFO  epoch 85 training [time: 9.85s, train loss: 1.6148]
+16 Nov 05:42    INFO  epoch 85 evaluating [time: 14.99s, valid_score: 0.043100]
+16 Nov 05:42    INFO  valid result: 
+ndcg@20 : 0.0431
+16 Nov 05:43    INFO  epoch 86 training [time: 11.77s, train loss: 1.5307]
+16 Nov 05:43    INFO  epoch 86 evaluating [time: 13.94s, valid_score: 0.043000]
+16 Nov 05:43    INFO  valid result: 
+ndcg@20 : 0.043
+16 Nov 05:43    INFO  epoch 87 training [time: 10.88s, train loss: 1.5281]
+16 Nov 05:43    INFO  epoch 87 evaluating [time: 13.07s, valid_score: 0.043100]
+16 Nov 05:43    INFO  valid result: 
+ndcg@20 : 0.0431
+16 Nov 05:43    INFO  epoch 88 training [time: 11.69s, train loss: 1.4962]
+16 Nov 05:44    INFO  epoch 88 evaluating [time: 14.10s, valid_score: 0.043100]
+16 Nov 05:44    INFO  valid result: 
+ndcg@20 : 0.0431
+16 Nov 05:44    INFO  epoch 89 training [time: 14.55s, train loss: 1.4769]
+16 Nov 05:44    INFO  epoch 89 evaluating [time: 17.95s, valid_score: 0.043100]
+16 Nov 05:44    INFO  valid result: 
+ndcg@20 : 0.0431
+16 Nov 05:45    INFO  epoch 90 training [time: 20.47s, train loss: 1.4716]
+16 Nov 05:45    INFO  epoch 90 evaluating [time: 14.27s, valid_score: 0.042900]
+16 Nov 05:45    INFO  valid result: 
+ndcg@20 : 0.0429
+16 Nov 05:45    INFO  epoch 91 training [time: 11.03s, train loss: 1.4615]
+16 Nov 05:45    INFO  epoch 91 evaluating [time: 12.38s, valid_score: 0.042700]
+16 Nov 05:45    INFO  valid result: 
+ndcg@20 : 0.0427
+16 Nov 05:45    INFO  epoch 92 training [time: 10.24s, train loss: 1.3950]
+16 Nov 05:46    INFO  epoch 92 evaluating [time: 13.59s, valid_score: 0.042900]
+16 Nov 05:46    INFO  valid result: 
+ndcg@20 : 0.0429
+16 Nov 05:46    INFO  epoch 93 training [time: 11.87s, train loss: 1.3705]
+16 Nov 05:46    INFO  epoch 93 evaluating [time: 14.14s, valid_score: 0.043100]
+16 Nov 05:46    INFO  valid result: 
+ndcg@20 : 0.0431
+16 Nov 05:46    INFO  epoch 94 training [time: 10.69s, train loss: 1.4004]
+16 Nov 05:46    INFO  epoch 94 evaluating [time: 14.78s, valid_score: 0.043000]
+16 Nov 05:46    INFO  valid result: 
+ndcg@20 : 0.043
+16 Nov 05:47    INFO  epoch 95 training [time: 10.26s, train loss: 1.3349]
+16 Nov 05:47    INFO  epoch 95 evaluating [time: 16.15s, valid_score: 0.043000]
+16 Nov 05:47    INFO  valid result: 
+ndcg@20 : 0.043
+16 Nov 05:47    INFO  Finished training, best eval result in epoch 84
+restored the best validation epoch (84) from BPR-Nov-16-2026_05-00-12.pth
+top-50 lists for 94762 users -> /workspace/runs/video_games_hsd_bpr_s1/topk.csv
+best validation NDCG@20: 0.0432

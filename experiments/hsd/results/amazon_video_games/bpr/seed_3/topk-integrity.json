@@ -1,0 +1,11 @@
+{
+  "backbone_seed": 3,
+  "hsd_seed": 1,
+  "topk_rows": 4738100,
+  "users": 94762,
+  "exactly_50_distinct_ranked_items_per_user": true,
+  "original_metric_strings_preserved": true,
+  "original_manifest_preserved": true,
+  "release_assets_downloaded_and_verified": 5,
+  "checkpoint_vs_topk_sample_users_verified": 32
+}

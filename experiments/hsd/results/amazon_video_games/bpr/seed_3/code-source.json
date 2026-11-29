@@ -1,0 +1,28 @@
+{
+  "source_kind": "user_uploaded_source_zip",
+  "filename": "Benchmarking-Cleaning-and-Augmentation-yeji-hsd (1).zip",
+  "zip_sha256": "e06f984562f09216cbd8b8d02eb6e7b1b2d8d1309290559244bf7267ba0676df",
+  "local_path": "/workspace/input/code/Benchmarking-Cleaning-and-Augmentation-yeji",
+  "declared_branch": "yeji",
+  "source_git_commit": null,
+  "source_git_commit_status": "unverified: uploaded ZIP has no Git history",
+  "archive_repository_base_commit": "b473b6d560a6ea62e7663c5b63d0a4ad752084c7",
+  "hsd_upstream_commit_from_prepared_manifest": "9c146a0829bdde98fcca7b3076fef40a00690580",
+  "all_executed_src_files_and_bpr_yaml_match_uploaded_zip": true,
+  "source_files_sha256": {
+    "src/_compat.py": "375fbab0d2f1e541be3c553e25fa35f2089a5696cd825bfc3ef47f25d1565b10",
+    "src/evaluate.py": "de457467ad23ad239e95208dbb2334b40c657d1d09a669a518a29833a268b407",
+    "src/intervene.py": "9053ca9f552eadd382b03cf1403b42f45c1c38d7be32170f0ae9fce58ddbcb92",
+    "src/interventions/__init__.py": "2d373dc89216a3b70f8b3be6efe41a8fd1009e69f6b27b00010e3d015117ba62",
+    "src/interventions/_template.py": "246be862eb8eb83fba5bf8a602bdb767836d8f519ae8ff5b7bc90b5cc4f0fb21",
+    "src/interventions/contract.py": "0af5b841bd7b772c1e2fce672dac45919cb324a109817bfe3fd465d3500bd729",
+    "src/interventions/hsd.py": "ae29c8b3d73782ed6c2bad7178868bef2fe3957143e2da7a0a59dd2cec6dc065",
+    "src/interventions/uniform_prune.py": "822baee5e65af4cc1fbad1dda1dbd624b28afa3c62bcc5e109d482bbaecac70f",
+    "src/metrics.py": "b495dc7441857e1e393cc4bb6b1e20f26201146b30d3b47952ce147d19e89362",
+    "src/prepare_data.py": "bed68c6e6105b3b2bc1a87cea019e7e6e6cf84ce2cab4bb2898d25261e383344",
+    "src/prepare_presplit.py": "eb949881c7a9b34d999c324edce6a1095893d8db32674a7a981fa09db3f85175",
+    "src/run_backbone.py": "08671a641c020e0d42e75c36f4a07e5b94abd46e62234432476c521c546d4913",
+    "src/sequences.py": "01a3f269722254d23295a6ed49ff3775530c1eac07fc894a387fada5236354c2"
+  },
+  "bpr_yaml_sha256": "6b4122ffd7b7cc6c74ac34e04427b694dc54b40aa3f77d42783f34e37293891d"
+}
