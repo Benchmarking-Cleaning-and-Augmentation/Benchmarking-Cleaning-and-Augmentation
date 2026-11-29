@@ -1,0 +1,52 @@
+{
+  "release_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/hsd-ml1m-sasrec-s3",
+  "tag": "hsd-ml1m-sasrec-s3",
+  "status": "uploaded_and_download_verified",
+  "assets": [
+    {
+      "name": "best-sasrec.pth",
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-ml1m-sasrec-s3/best-sasrec.pth",
+      "asset_api_url": "https://api.github.com/repos/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/assets/809393797",
+      "bytes": 3913943,
+      "sha256": "df5c0bbd93244a1573d2d50bfa96856f89c1411d875abb36b5ca19ed7aec74d8",
+      "downloaded_sha256": "df5c0bbd93244a1573d2d50bfa96856f89c1411d875abb36b5ca19ed7aec74d8",
+      "verified": true
+    },
+    {
+      "name": "reproduction.zip",
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-ml1m-sasrec-s3/reproduction.zip",
+      "asset_api_url": "https://api.github.com/repos/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/assets/809393786",
+      "bytes": 126582,
+      "sha256": "42d5719a6aef98be5a409632caac0f5f5455f0a610bd2da96afcc5b8ad2015f4",
+      "downloaded_sha256": "42d5719a6aef98be5a409632caac0f5f5455f0a610bd2da96afcc5b8ad2015f4",
+      "verified": true
+    },
+    {
+      "name": "SHA256SUMS",
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-ml1m-sasrec-s3/SHA256SUMS",
+      "asset_api_url": "https://api.github.com/repos/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/assets/809393806",
+      "bytes": 329,
+      "sha256": "4e009f1927b9d0f882e6b9a58daddeb7f2a7fb2d04f9ab44c9e547ff95ed2f21",
+      "downloaded_sha256": "4e009f1927b9d0f882e6b9a58daddeb7f2a7fb2d04f9ab44c9e547ff95ed2f21",
+      "verified": true
+    },
+    {
+      "name": "topk.csv.gz",
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-ml1m-sasrec-s3/topk.csv.gz",
+      "asset_api_url": "https://api.github.com/repos/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/assets/809393802",
+      "bytes": 1291308,
+      "sha256": "f3db1b4b909f0f00ba97d3cc115ef06dfdc6a7e3eb7943bc099e41ec8359039a",
+      "downloaded_sha256": "f3db1b4b909f0f00ba97d3cc115ef06dfdc6a7e3eb7943bc099e41ec8359039a",
+      "verified": true
+    },
+    {
+      "name": "train_edited.csv.gz",
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-ml1m-sasrec-s3/train_edited.csv.gz",
+      "asset_api_url": "https://api.github.com/repos/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/assets/809393791",
+      "bytes": 3932242,
+      "sha256": "9cd59f4b210f92c6268d113fbdfa47deb117011dc1099891a9f6110cd9eb02b6",
+      "downloaded_sha256": "9cd59f4b210f92c6268d113fbdfa47deb117011dc1099891a9f6110cd9eb02b6",
+      "verified": true
+    }
+  ]
+}

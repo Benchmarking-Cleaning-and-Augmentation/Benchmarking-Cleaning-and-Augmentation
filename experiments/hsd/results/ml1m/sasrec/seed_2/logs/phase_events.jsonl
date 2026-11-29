@@ -1,0 +1,429 @@
+{"phase": "training", "event": "started", "epoch": 0, "utc": "2026-11-21T13:39:58.466381+00:00"}
+{"phase": "training", "event": "completed", "epoch": 0, "utc": "2026-11-21T14:13:03.693699+00:00", "seconds": 1985.2241044050024}
+{"phase": "validation", "event": "started", "epoch": 0, "utc": "2026-11-21T14:13:03.709089+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 0, "utc": "2026-11-21T14:13:43.546772+00:00", "seconds": 39.835075850001886}
+{"phase": "training", "event": "started", "epoch": 1, "utc": "2026-11-21T14:13:43.629166+00:00"}
+{"phase": "training", "event": "completed", "epoch": 1, "utc": "2026-11-21T14:47:22.270219+00:00", "seconds": 2018.639037609988}
+{"phase": "validation", "event": "started", "epoch": 1, "utc": "2026-11-21T14:47:22.281554+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 1, "utc": "2026-11-21T14:48:03.714742+00:00", "seconds": 41.430835559993284}
+{"phase": "training", "event": "started", "epoch": 2, "utc": "2026-11-21T14:48:03.762235+00:00"}
+{"phase": "training", "event": "completed", "epoch": 2, "utc": "2026-11-21T15:19:46.410821+00:00", "seconds": 1902.6461895160028}
+{"phase": "validation", "event": "started", "epoch": 2, "utc": "2026-11-21T15:19:46.422252+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 2, "utc": "2026-11-21T15:20:29.472179+00:00", "seconds": 43.046628829994006}
+{"phase": "training", "event": "started", "epoch": 3, "utc": "2026-11-21T15:20:29.520066+00:00"}
+{"phase": "training", "event": "completed", "epoch": 3, "utc": "2026-11-21T15:54:27.871689+00:00", "seconds": 2038.3495581369934}
+{"phase": "validation", "event": "started", "epoch": 3, "utc": "2026-11-21T15:54:27.881668+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 3, "utc": "2026-11-21T15:55:13.759006+00:00", "seconds": 45.87481194300926}
+{"phase": "training", "event": "started", "epoch": 4, "utc": "2026-11-21T15:55:13.815444+00:00"}
+{"phase": "training", "event": "completed", "epoch": 4, "utc": "2026-11-21T16:28:53.944968+00:00", "seconds": 2020.1270296580042}
+{"phase": "validation", "event": "started", "epoch": 4, "utc": "2026-11-21T16:28:53.963013+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 4, "utc": "2026-11-21T16:29:36.245679+00:00", "seconds": 42.279985297995154}
+{"phase": "training", "event": "started", "epoch": 5, "utc": "2026-11-21T16:29:36.289570+00:00"}
+{"phase": "training", "event": "completed", "epoch": 5, "utc": "2026-11-21T17:04:32.309815+00:00", "seconds": 2096.0179499170044}
+{"phase": "validation", "event": "started", "epoch": 5, "utc": "2026-11-21T17:04:32.323865+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 5, "utc": "2026-11-21T17:05:14.681820+00:00", "seconds": 42.3562986629986}
+{"phase": "training", "event": "started", "epoch": 6, "utc": "2026-11-21T17:05:14.743681+00:00"}
+{"phase": "training", "event": "completed", "epoch": 6, "utc": "2026-11-21T17:39:44.022247+00:00", "seconds": 2069.274310712004}
+{"phase": "validation", "event": "started", "epoch": 6, "utc": "2026-11-21T17:39:44.034253+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 6, "utc": "2026-11-21T17:40:24.375961+00:00", "seconds": 40.340279714990174}
+{"phase": "training", "event": "started", "epoch": 7, "utc": "2026-11-21T17:40:24.422360+00:00"}
+{"phase": "training", "event": "completed", "epoch": 7, "utc": "2026-11-21T18:13:49.551764+00:00", "seconds": 2005.1273039149964}
+{"phase": "validation", "event": "started", "epoch": 7, "utc": "2026-11-21T18:13:49.562969+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 7, "utc": "2026-11-21T18:14:24.247585+00:00", "seconds": 34.68245296100213}
+{"phase": "training", "event": "started", "epoch": 8, "utc": "2026-11-21T18:14:24.306270+00:00"}
+{"phase": "training", "event": "completed", "epoch": 8, "utc": "2026-11-21T18:46:40.959797+00:00", "seconds": 1936.6512863949902}
+{"phase": "validation", "event": "started", "epoch": 8, "utc": "2026-11-21T18:46:40.970632+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 8, "utc": "2026-11-21T18:47:19.107986+00:00", "seconds": 38.13545052500558}
+{"phase": "training", "event": "started", "epoch": 9, "utc": "2026-11-21T18:47:19.157564+00:00"}
+{"phase": "training", "event": "completed", "epoch": 9, "utc": "2026-11-21T19:20:42.215853+00:00", "seconds": 2003.0555558549968}
+{"phase": "validation", "event": "started", "epoch": 9, "utc": "2026-11-21T19:20:42.226210+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 9, "utc": "2026-11-21T19:21:31.546142+00:00", "seconds": 49.317448955989676}
+{"phase": "training", "event": "started", "epoch": 10, "utc": "2026-11-21T19:21:31.596219+00:00"}
+{"phase": "training", "event": "completed", "epoch": 10, "utc": "2026-11-21T19:58:00.348296+00:00", "seconds": 2188.7488509760005}
+{"phase": "validation", "event": "started", "epoch": 10, "utc": "2026-11-21T19:58:00.362774+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 10, "utc": "2026-11-21T19:58:43.566723+00:00", "seconds": 43.201567386000534}
+{"phase": "training", "event": "started", "epoch": 11, "utc": "2026-11-21T19:58:43.623862+00:00"}
+{"phase": "training", "event": "completed", "epoch": 11, "utc": "2026-11-21T20:32:16.817472+00:00", "seconds": 2013.1917302090005}
+{"phase": "validation", "event": "started", "epoch": 11, "utc": "2026-11-21T20:32:16.827558+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 11, "utc": "2026-11-21T20:32:59.952576+00:00", "seconds": 43.124211829999695}
+{"phase": "training", "event": "started", "epoch": 12, "utc": "2026-11-21T20:33:00.032548+00:00"}
+{"phase": "training", "event": "completed", "epoch": 12, "utc": "2026-11-21T21:04:58.032972+00:00", "seconds": 1917.998658247001}
+{"phase": "validation", "event": "started", "epoch": 12, "utc": "2026-11-21T21:04:58.042605+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 12, "utc": "2026-11-21T21:05:47.746759+00:00", "seconds": 49.7017850689881}
+{"phase": "training", "event": "started", "epoch": 13, "utc": "2026-11-21T21:05:47.798769+00:00"}
+{"phase": "training", "event": "completed", "epoch": 13, "utc": "2026-11-21T21:40:01.095177+00:00", "seconds": 2053.2941728200094}
+{"phase": "validation", "event": "started", "epoch": 13, "utc": "2026-11-21T21:40:01.110642+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 13, "utc": "2026-11-21T21:40:45.673868+00:00", "seconds": 44.56032726400008}
+{"phase": "training", "event": "started", "epoch": 14, "utc": "2026-11-21T21:40:45.732427+00:00"}
+{"phase": "training", "event": "completed", "epoch": 14, "utc": "2026-11-21T22:29:19.162219+00:00", "seconds": 2913.4262904139905}
+{"phase": "validation", "event": "started", "epoch": 14, "utc": "2026-11-21T22:29:19.178272+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 14, "utc": "2026-11-21T22:30:29.462920+00:00", "seconds": 70.28299474398955}
+{"phase": "training", "event": "started", "epoch": 15, "utc": "2026-11-21T22:30:29.506855+00:00"}
+{"phase": "training", "event": "completed", "epoch": 15, "utc": "2026-11-21T23:08:28.396233+00:00", "seconds": 2278.8874385439995}
+{"phase": "validation", "event": "started", "epoch": 15, "utc": "2026-11-21T23:08:28.406327+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 15, "utc": "2026-11-21T23:09:09.078810+00:00", "seconds": 40.66968137799995}
+{"phase": "training", "event": "started", "epoch": 16, "utc": "2026-11-21T23:09:09.126399+00:00"}
+{"phase": "training", "event": "completed", "epoch": 16, "utc": "2026-11-21T23:40:04.721466+00:00", "seconds": 1855.5932439110038}
+{"phase": "validation", "event": "started", "epoch": 16, "utc": "2026-11-21T23:40:04.732058+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 16, "utc": "2026-11-21T23:40:47.698821+00:00", "seconds": 42.96476646300289}
+{"phase": "training", "event": "started", "epoch": 17, "utc": "2026-11-21T23:40:47.737163+00:00"}
+{"phase": "training", "event": "completed", "epoch": 17, "utc": "2026-11-22T00:12:01.645626+00:00", "seconds": 1873.9062045899918}
+{"phase": "validation", "event": "started", "epoch": 17, "utc": "2026-11-22T00:12:01.658853+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 17, "utc": "2026-11-22T00:12:38.895075+00:00", "seconds": 37.23375718999887}
+{"phase": "training", "event": "started", "epoch": 18, "utc": "2026-11-22T00:12:38.926793+00:00"}
+{"phase": "training", "event": "completed", "epoch": 18, "utc": "2026-11-22T00:44:41.697083+00:00", "seconds": 1922.7674535500119}
+{"phase": "validation", "event": "started", "epoch": 18, "utc": "2026-11-22T00:44:41.711232+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 18, "utc": "2026-11-22T00:45:14.903297+00:00", "seconds": 33.19032123699435}
+{"phase": "training", "event": "started", "epoch": 19, "utc": "2026-11-22T00:45:14.945993+00:00"}
+{"phase": "training", "event": "completed", "epoch": 19, "utc": "2026-11-22T01:17:59.009521+00:00", "seconds": 1964.0616354400117}
+{"phase": "validation", "event": "started", "epoch": 19, "utc": "2026-11-22T01:17:59.021733+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 19, "utc": "2026-11-22T01:18:35.133180+00:00", "seconds": 36.10944815701805}
+{"phase": "training", "event": "started", "epoch": 20, "utc": "2026-11-22T01:18:35.172063+00:00"}
+{"phase": "training", "event": "completed", "epoch": 20, "utc": "2026-11-22T01:54:10.960607+00:00", "seconds": 2135.7853000510077}
+{"phase": "validation", "event": "started", "epoch": 20, "utc": "2026-11-22T01:54:10.981553+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 20, "utc": "2026-11-22T01:54:55.395961+00:00", "seconds": 44.41351257500355}
+{"phase": "training", "event": "started", "epoch": 21, "utc": "2026-11-22T01:54:55.446653+00:00"}
+{"phase": "training", "event": "completed", "epoch": 21, "utc": "2026-11-22T02:28:56.330139+00:00", "seconds": 2040.8812414330023}
+{"phase": "validation", "event": "started", "epoch": 21, "utc": "2026-11-22T02:28:56.348067+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 21, "utc": "2026-11-22T02:29:45.820647+00:00", "seconds": 49.47105650199228}
+{"phase": "training", "event": "started", "epoch": 22, "utc": "2026-11-22T02:29:45.889919+00:00"}
+{"phase": "training", "event": "completed", "epoch": 22, "utc": "2026-11-22T03:05:42.413433+00:00", "seconds": 2156.5213676819985}
+{"phase": "validation", "event": "started", "epoch": 22, "utc": "2026-11-22T03:05:42.426735+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 22, "utc": "2026-11-22T03:06:31.311439+00:00", "seconds": 48.88182143800077}
+{"phase": "training", "event": "started", "epoch": 23, "utc": "2026-11-22T03:06:31.350485+00:00"}
+{"phase": "training", "event": "completed", "epoch": 23, "utc": "2026-11-22T03:38:47.129181+00:00", "seconds": 1935.776379568997}
+{"phase": "validation", "event": "started", "epoch": 23, "utc": "2026-11-22T03:38:47.141113+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 23, "utc": "2026-11-22T03:39:43.085343+00:00", "seconds": 55.94221900199773}
+{"phase": "training", "event": "started", "epoch": 24, "utc": "2026-11-22T03:39:43.133593+00:00"}
+{"phase": "training", "event": "completed", "epoch": 24, "utc": "2026-11-22T04:13:18.357463+00:00", "seconds": 2015.2207048599957}
+{"phase": "validation", "event": "started", "epoch": 24, "utc": "2026-11-22T04:13:18.368166+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 24, "utc": "2026-11-22T04:13:57.309275+00:00", "seconds": 38.939000376994954}
+{"phase": "training", "event": "started", "epoch": 25, "utc": "2026-11-22T04:13:57.366924+00:00"}
+{"phase": "training", "event": "completed", "epoch": 25, "utc": "2026-11-22T04:46:56.531928+00:00", "seconds": 1979.1632194750127}
+{"phase": "validation", "event": "started", "epoch": 25, "utc": "2026-11-22T04:46:56.542531+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 25, "utc": "2026-11-22T04:47:32.030895+00:00", "seconds": 35.48514944198541}
+{"phase": "training", "event": "started", "epoch": 26, "utc": "2026-11-22T04:47:32.130430+00:00"}
+{"phase": "training", "event": "completed", "epoch": 26, "utc": "2026-11-22T05:19:29.348449+00:00", "seconds": 1917.2157993799774}
+{"phase": "validation", "event": "started", "epoch": 26, "utc": "2026-11-22T05:19:29.358767+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 26, "utc": "2026-11-22T05:20:06.031744+00:00", "seconds": 36.66899240098428}
+{"phase": "training", "event": "started", "epoch": 27, "utc": "2026-11-22T05:20:06.083380+00:00"}
+{"phase": "training", "event": "completed", "epoch": 27, "utc": "2026-11-22T05:51:45.680509+00:00", "seconds": 1899.5953932370176}
+{"phase": "validation", "event": "started", "epoch": 27, "utc": "2026-11-22T05:51:45.690590+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 27, "utc": "2026-11-22T05:52:28.543749+00:00", "seconds": 42.85156502301106}
+{"phase": "training", "event": "started", "epoch": 28, "utc": "2026-11-22T05:52:28.586791+00:00"}
+{"phase": "training", "event": "completed", "epoch": 28, "utc": "2026-11-22T06:26:22.217436+00:00", "seconds": 2033.6285459049977}
+{"phase": "validation", "event": "started", "epoch": 28, "utc": "2026-11-22T06:26:22.230426+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 28, "utc": "2026-11-22T06:27:07.368985+00:00", "seconds": 45.136259078019066}
+{"phase": "training", "event": "started", "epoch": 29, "utc": "2026-11-22T06:27:07.405412+00:00"}
+{"phase": "training", "event": "completed", "epoch": 29, "utc": "2026-11-22T06:59:06.971454+00:00", "seconds": 1919.5636661280005}
+{"phase": "validation", "event": "started", "epoch": 29, "utc": "2026-11-22T06:59:06.983121+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 29, "utc": "2026-11-22T06:59:53.780002+00:00", "seconds": 46.79513976999442}
+{"phase": "training", "event": "started", "epoch": 30, "utc": "2026-11-22T06:59:53.809729+00:00"}
+{"phase": "training", "event": "completed", "epoch": 30, "utc": "2026-11-22T07:32:31.615906+00:00", "seconds": 1957.8038077770034}
+{"phase": "validation", "event": "started", "epoch": 30, "utc": "2026-11-22T07:32:31.625332+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 30, "utc": "2026-11-22T07:33:10.925861+00:00", "seconds": 39.299769917008234}
+{"phase": "training", "event": "started", "epoch": 31, "utc": "2026-11-22T07:33:10.960884+00:00"}
+{"phase": "training", "event": "completed", "epoch": 31, "utc": "2026-11-22T08:04:48.392704+00:00", "seconds": 1897.4299376450072}
+{"phase": "validation", "event": "started", "epoch": 31, "utc": "2026-11-22T08:04:48.401372+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 31, "utc": "2026-11-22T08:05:35.358377+00:00", "seconds": 46.954553533985745}
+{"phase": "training", "event": "started", "epoch": 32, "utc": "2026-11-22T08:05:35.398681+00:00"}
+{"phase": "training", "event": "completed", "epoch": 32, "utc": "2026-11-22T08:38:42.837852+00:00", "seconds": 1987.4371063580038}
+{"phase": "validation", "event": "started", "epoch": 32, "utc": "2026-11-22T08:38:42.848372+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 32, "utc": "2026-11-22T08:39:26.892784+00:00", "seconds": 44.04246384801809}
+{"phase": "training", "event": "started", "epoch": 33, "utc": "2026-11-22T08:39:26.914889+00:00"}
+{"phase": "training", "event": "completed", "epoch": 33, "utc": "2026-11-22T09:15:02.149104+00:00", "seconds": 2135.231982137979}
+{"phase": "validation", "event": "started", "epoch": 33, "utc": "2026-11-22T09:15:02.157886+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 33, "utc": "2026-11-22T09:15:48.451808+00:00", "seconds": 46.29165849200217}
+{"phase": "training", "event": "started", "epoch": 34, "utc": "2026-11-22T09:15:48.505553+00:00"}
+{"phase": "training", "event": "completed", "epoch": 34, "utc": "2026-11-22T09:49:52.437085+00:00", "seconds": 2043.9296508140105}
+{"phase": "validation", "event": "started", "epoch": 34, "utc": "2026-11-22T09:49:52.448982+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 34, "utc": "2026-11-22T09:50:39.821390+00:00", "seconds": 47.37032833197736}
+{"phase": "training", "event": "started", "epoch": 35, "utc": "2026-11-22T09:50:39.871575+00:00"}
+{"phase": "training", "event": "completed", "epoch": 35, "utc": "2026-11-22T10:25:30.514230+00:00", "seconds": 2090.6405739689944}
+{"phase": "validation", "event": "started", "epoch": 35, "utc": "2026-11-22T10:25:30.528046+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 35, "utc": "2026-11-22T10:26:15.757404+00:00", "seconds": 45.2251103319868}
+{"phase": "training", "event": "started", "epoch": 36, "utc": "2026-11-22T10:26:15.827382+00:00"}
+{"phase": "training", "event": "completed", "epoch": 36, "utc": "2026-11-22T11:02:12.535581+00:00", "seconds": 2156.704665957979}
+{"phase": "validation", "event": "started", "epoch": 36, "utc": "2026-11-22T11:02:12.547765+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 36, "utc": "2026-11-22T11:02:56.457241+00:00", "seconds": 43.90757418301655}
+{"phase": "training", "event": "started", "epoch": 37, "utc": "2026-11-22T11:02:56.511395+00:00"}
+{"phase": "training", "event": "completed", "epoch": 37, "utc": "2026-11-22T11:39:11.603798+00:00", "seconds": 2175.08920003401}
+{"phase": "validation", "event": "started", "epoch": 37, "utc": "2026-11-22T11:39:11.612313+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 37, "utc": "2026-11-22T11:39:59.965232+00:00", "seconds": 48.351326572010294}
+{"phase": "training", "event": "started", "epoch": 38, "utc": "2026-11-22T11:39:59.992567+00:00"}
+{"phase": "training", "event": "completed", "epoch": 38, "utc": "2026-11-22T12:13:54.594025+00:00", "seconds": 2034.5991762480116}
+{"phase": "validation", "event": "started", "epoch": 38, "utc": "2026-11-22T12:13:54.607979+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 38, "utc": "2026-11-22T12:14:27.295014+00:00", "seconds": 32.685307539009955}
+{"phase": "training", "event": "started", "epoch": 39, "utc": "2026-11-22T12:14:27.335246+00:00"}
+{"phase": "training", "event": "completed", "epoch": 39, "utc": "2026-11-22T12:46:27.645343+00:00", "seconds": 1920.3081767460098}
+{"phase": "validation", "event": "started", "epoch": 39, "utc": "2026-11-22T12:46:27.656510+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 39, "utc": "2026-11-22T12:47:08.740780+00:00", "seconds": 41.083253435994266}
+{"phase": "training", "event": "started", "epoch": 40, "utc": "2026-11-22T12:47:08.779970+00:00"}
+{"phase": "training", "event": "completed", "epoch": 40, "utc": "2026-11-22T13:19:01.761144+00:00", "seconds": 1912.9777873200073}
+{"phase": "validation", "event": "started", "epoch": 40, "utc": "2026-11-22T13:19:01.771974+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 40, "utc": "2026-11-22T13:19:41.027713+00:00", "seconds": 39.25384704201133}
+{"phase": "training", "event": "started", "epoch": 41, "utc": "2026-11-22T13:19:41.087230+00:00"}
+{"phase": "training", "event": "completed", "epoch": 41, "utc": "2026-11-22T13:53:13.943965+00:00", "seconds": 2012.854119096999}
+{"phase": "validation", "event": "started", "epoch": 41, "utc": "2026-11-22T13:53:13.957039+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 41, "utc": "2026-11-22T13:53:57.154308+00:00", "seconds": 43.195272273005685}
+{"phase": "training", "event": "started", "epoch": 42, "utc": "2026-11-22T13:53:57.189951+00:00"}
+{"phase": "training", "event": "completed", "epoch": 42, "utc": "2026-11-22T14:28:02.566995+00:00", "seconds": 2045.3748161399853}
+{"phase": "validation", "event": "started", "epoch": 42, "utc": "2026-11-22T14:28:02.579222+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 42, "utc": "2026-11-22T14:28:45.551632+00:00", "seconds": 42.970402284990996}
+{"phase": "training", "event": "started", "epoch": 43, "utc": "2026-11-22T14:28:45.612317+00:00"}
+{"phase": "training", "event": "completed", "epoch": 43, "utc": "2026-11-22T15:00:56.506928+00:00", "seconds": 1930.8924125830235}
+{"phase": "validation", "event": "started", "epoch": 43, "utc": "2026-11-22T15:00:56.517815+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 43, "utc": "2026-11-22T15:01:43.427199+00:00", "seconds": 46.90863447901211}
+{"phase": "training", "event": "started", "epoch": 44, "utc": "2026-11-22T15:01:43.476045+00:00"}
+{"phase": "training", "event": "completed", "epoch": 44, "utc": "2026-11-22T15:36:08.426412+00:00", "seconds": 2064.9484544259903}
+{"phase": "validation", "event": "started", "epoch": 44, "utc": "2026-11-22T15:36:08.439127+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 44, "utc": "2026-11-22T15:36:51.485522+00:00", "seconds": 43.04259720398113}
+{"phase": "training", "event": "started", "epoch": 45, "utc": "2026-11-22T15:36:51.553234+00:00"}
+{"phase": "training", "event": "completed", "epoch": 45, "utc": "2026-11-22T16:11:39.995962+00:00", "seconds": 2088.4403159779904}
+{"phase": "validation", "event": "started", "epoch": 45, "utc": "2026-11-22T16:11:40.014421+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 45, "utc": "2026-11-22T16:12:28.475015+00:00", "seconds": 48.45772602799116}
+{"phase": "training", "event": "started", "epoch": 46, "utc": "2026-11-22T16:12:28.524617+00:00"}
+{"phase": "training", "event": "completed", "epoch": 46, "utc": "2026-11-22T16:46:26.329905+00:00", "seconds": 2037.8018659899826}
+{"phase": "validation", "event": "started", "epoch": 46, "utc": "2026-11-22T16:46:26.346021+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 46, "utc": "2026-11-22T16:47:12.502758+00:00", "seconds": 46.1538056890131}
+{"phase": "training", "event": "started", "epoch": 47, "utc": "2026-11-22T16:47:12.537209+00:00"}
+{"phase": "training", "event": "completed", "epoch": 47, "utc": "2026-11-22T17:21:27.629076+00:00", "seconds": 2055.089994035021}
+{"phase": "validation", "event": "started", "epoch": 47, "utc": "2026-11-22T17:21:27.640688+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 47, "utc": "2026-11-22T17:22:14.951867+00:00", "seconds": 47.30665414300165}
+{"phase": "training", "event": "started", "epoch": 48, "utc": "2026-11-22T17:22:15.009155+00:00"}
+{"phase": "training", "event": "completed", "epoch": 48, "utc": "2026-11-22T17:56:36.680586+00:00", "seconds": 2061.667675076984}
+{"phase": "validation", "event": "started", "epoch": 48, "utc": "2026-11-22T17:56:36.693137+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 48, "utc": "2026-11-22T17:57:26.949212+00:00", "seconds": 50.252457066002535}
+{"phase": "training", "event": "started", "epoch": 49, "utc": "2026-11-22T17:57:26.987520+00:00"}
+{"phase": "training", "event": "completed", "epoch": 49, "utc": "2026-11-22T18:32:27.702591+00:00", "seconds": 2100.7125836899795}
+{"phase": "validation", "event": "started", "epoch": 49, "utc": "2026-11-22T18:32:27.719189+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 49, "utc": "2026-11-22T18:33:11.122072+00:00", "seconds": 43.40076609799871}
+{"phase": "training", "event": "started", "epoch": 50, "utc": "2026-11-22T18:33:11.172727+00:00"}
+{"phase": "training", "event": "completed", "epoch": 50, "utc": "2026-11-22T19:10:12.289355+00:00", "seconds": 2221.114045797003}
+{"phase": "validation", "event": "started", "epoch": 50, "utc": "2026-11-22T19:10:12.309991+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 50, "utc": "2026-11-22T19:11:05.435838+00:00", "seconds": 53.12181966198841}
+{"phase": "training", "event": "started", "epoch": 51, "utc": "2026-11-22T19:11:05.491881+00:00"}
+{"phase": "training", "event": "completed", "epoch": 51, "utc": "2026-11-22T19:47:58.503296+00:00", "seconds": 2213.008575638989}
+{"phase": "validation", "event": "started", "epoch": 51, "utc": "2026-11-22T19:47:58.515508+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 51, "utc": "2026-11-22T19:48:37.513090+00:00", "seconds": 38.99399540698505}
+{"phase": "training", "event": "started", "epoch": 52, "utc": "2026-11-22T19:48:37.537117+00:00"}
+{"phase": "training", "event": "completed", "epoch": 52, "utc": "2026-11-22T20:24:35.787297+00:00", "seconds": 2158.2478995630227}
+{"phase": "validation", "event": "started", "epoch": 52, "utc": "2026-11-22T20:24:35.803098+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 52, "utc": "2026-11-22T20:25:25.208206+00:00", "seconds": 49.40296109300107}
+{"phase": "training", "event": "started", "epoch": 53, "utc": "2026-11-22T20:25:25.251754+00:00"}
+{"phase": "training", "event": "completed", "epoch": 53, "utc": "2026-11-22T21:01:28.218011+00:00", "seconds": 2162.9628661750176}
+{"phase": "validation", "event": "started", "epoch": 53, "utc": "2026-11-22T21:01:28.231229+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 53, "utc": "2026-11-22T21:02:04.760100+00:00", "seconds": 36.527390447008656}
+{"phase": "training", "event": "started", "epoch": 54, "utc": "2026-11-22T21:02:04.796665+00:00"}
+{"phase": "training", "event": "started", "epoch": 54, "utc": "2026-11-23T09:24:46.451837+00:00"}
+{"phase": "training", "event": "completed", "epoch": 54, "utc": "2026-11-23T09:53:17.896465+00:00", "seconds": 1711.4423269809995}
+{"phase": "validation", "event": "started", "epoch": 54, "utc": "2026-11-23T09:53:17.973155+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 54, "utc": "2026-11-23T09:53:56.217902+00:00", "seconds": 38.24200167900017}
+{"phase": "training", "event": "started", "epoch": 55, "utc": "2026-11-23T09:53:56.240191+00:00"}
+{"phase": "training", "event": "completed", "epoch": 55, "utc": "2026-11-23T10:21:09.539793+00:00", "seconds": 1633.2975683800014}
+{"phase": "validation", "event": "started", "epoch": 55, "utc": "2026-11-23T10:21:09.549788+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 55, "utc": "2026-11-23T10:21:49.371925+00:00", "seconds": 39.81643301600161}
+{"phase": "training", "event": "started", "epoch": 56, "utc": "2026-11-23T10:21:49.388524+00:00"}
+{"phase": "training", "event": "completed", "epoch": 56, "utc": "2026-11-23T10:51:45.194574+00:00", "seconds": 1795.8048035380016}
+{"phase": "validation", "event": "started", "epoch": 56, "utc": "2026-11-23T10:51:45.202208+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 56, "utc": "2026-11-23T10:52:20.754658+00:00", "seconds": 35.55113012400034}
+{"phase": "training", "event": "started", "epoch": 57, "utc": "2026-11-23T10:52:20.771930+00:00"}
+{"phase": "training", "event": "completed", "epoch": 57, "utc": "2026-11-23T11:18:45.611353+00:00", "seconds": 1584.8375959549994}
+{"phase": "validation", "event": "started", "epoch": 57, "utc": "2026-11-23T11:18:45.621103+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 57, "utc": "2026-11-23T11:19:15.541197+00:00", "seconds": 29.918345845999283}
+{"phase": "training", "event": "started", "epoch": 58, "utc": "2026-11-23T11:19:15.567590+00:00"}
+{"phase": "training", "event": "completed", "epoch": 58, "utc": "2026-11-23T11:49:41.596149+00:00", "seconds": 1826.026815273999}
+{"phase": "validation", "event": "started", "epoch": 58, "utc": "2026-11-23T11:49:41.604495+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 58, "utc": "2026-11-23T11:50:20.054253+00:00", "seconds": 38.44842426300238}
+{"phase": "training", "event": "started", "epoch": 59, "utc": "2026-11-23T11:50:20.074009+00:00"}
+{"phase": "training", "event": "completed", "epoch": 59, "utc": "2026-11-23T12:18:26.226821+00:00", "seconds": 1686.1507861380014}
+{"phase": "validation", "event": "started", "epoch": 59, "utc": "2026-11-23T12:18:26.234738+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 59, "utc": "2026-11-23T12:19:03.867083+00:00", "seconds": 37.63112717400145}
+{"phase": "training", "event": "started", "epoch": 60, "utc": "2026-11-23T12:19:03.888056+00:00"}
+{"phase": "training", "event": "completed", "epoch": 60, "utc": "2026-11-23T12:46:10.840025+00:00", "seconds": 1626.9503307510022}
+{"phase": "validation", "event": "started", "epoch": 60, "utc": "2026-11-23T12:46:10.850708+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 60, "utc": "2026-11-23T12:46:49.673337+00:00", "seconds": 38.82115291700029}
+{"phase": "training", "event": "started", "epoch": 61, "utc": "2026-11-23T12:46:49.698169+00:00"}
+{"phase": "training", "event": "completed", "epoch": 61, "utc": "2026-11-23T13:13:45.776286+00:00", "seconds": 1616.0759174450031}
+{"phase": "validation", "event": "started", "epoch": 61, "utc": "2026-11-23T13:13:45.811823+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 61, "utc": "2026-11-23T13:14:21.985346+00:00", "seconds": 36.1713426790011}
+{"phase": "training", "event": "started", "epoch": 62, "utc": "2026-11-23T13:14:22.008357+00:00"}
+{"phase": "training", "event": "completed", "epoch": 62, "utc": "2026-11-23T13:46:18.449490+00:00", "seconds": 1916.4386875410019}
+{"phase": "validation", "event": "started", "epoch": 62, "utc": "2026-11-23T13:46:18.456700+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 62, "utc": "2026-11-23T13:46:52.497803+00:00", "seconds": 34.038897843001905}
+{"phase": "training", "event": "started", "epoch": 63, "utc": "2026-11-23T13:46:52.537974+00:00"}
+{"phase": "training", "event": "completed", "epoch": 63, "utc": "2026-11-23T14:15:50.930718+00:00", "seconds": 1738.391315331999}
+{"phase": "validation", "event": "started", "epoch": 63, "utc": "2026-11-23T14:15:50.939469+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 63, "utc": "2026-11-23T14:16:36.743151+00:00", "seconds": 45.80216059799932}
+{"phase": "training", "event": "started", "epoch": 64, "utc": "2026-11-23T14:16:36.767961+00:00"}
+{"phase": "training", "event": "completed", "epoch": 64, "utc": "2026-11-23T14:45:55.176242+00:00", "seconds": 1758.4048007830024}
+{"phase": "validation", "event": "started", "epoch": 64, "utc": "2026-11-23T14:45:55.183488+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 64, "utc": "2026-11-23T14:46:33.785617+00:00", "seconds": 38.600420107999525}
+{"phase": "training", "event": "started", "epoch": 65, "utc": "2026-11-23T14:46:33.808638+00:00"}
+{"phase": "training", "event": "completed", "epoch": 65, "utc": "2026-11-23T15:15:20.687246+00:00", "seconds": 1726.8772995519976}
+{"phase": "validation", "event": "started", "epoch": 65, "utc": "2026-11-23T15:15:20.695555+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 65, "utc": "2026-11-23T15:15:52.663998+00:00", "seconds": 31.965406436000194}
+{"phase": "training", "event": "started", "epoch": 66, "utc": "2026-11-23T15:15:52.709159+00:00"}
+{"phase": "training", "event": "completed", "epoch": 66, "utc": "2026-11-23T15:45:04.868367+00:00", "seconds": 1752.1577802829997}
+{"phase": "validation", "event": "started", "epoch": 66, "utc": "2026-11-23T15:45:04.878166+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 66, "utc": "2026-11-23T15:45:48.846380+00:00", "seconds": 43.96655982700031}
+{"phase": "training", "event": "started", "epoch": 67, "utc": "2026-11-23T15:45:48.894437+00:00"}
+{"phase": "training", "event": "completed", "epoch": 67, "utc": "2026-11-23T16:19:58.917293+00:00", "seconds": 2050.020958125002}
+{"phase": "validation", "event": "started", "epoch": 67, "utc": "2026-11-23T16:19:58.927641+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 67, "utc": "2026-11-23T16:20:42.167085+00:00", "seconds": 43.237185046004015}
+{"phase": "training", "event": "started", "epoch": 68, "utc": "2026-11-23T16:20:42.199234+00:00"}
+{"phase": "training", "event": "completed", "epoch": 68, "utc": "2026-11-23T16:53:25.950852+00:00", "seconds": 1963.750257505002}
+{"phase": "validation", "event": "started", "epoch": 68, "utc": "2026-11-23T16:53:25.960530+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 68, "utc": "2026-11-23T16:54:24.768682+00:00", "seconds": 58.80605044600088}
+{"phase": "training", "event": "started", "epoch": 69, "utc": "2026-11-23T16:54:24.788946+00:00"}
+{"phase": "training", "event": "completed", "epoch": 69, "utc": "2026-11-23T17:23:19.018280+00:00", "seconds": 1734.2273953069962}
+{"phase": "validation", "event": "started", "epoch": 69, "utc": "2026-11-23T17:23:19.025971+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 69, "utc": "2026-11-23T17:24:03.815654+00:00", "seconds": 44.78768825699808}
+{"phase": "training", "event": "started", "epoch": 70, "utc": "2026-11-23T17:24:03.858936+00:00"}
+{"phase": "training", "event": "completed", "epoch": 70, "utc": "2026-11-23T17:57:48.324017+00:00", "seconds": 2024.4633385730049}
+{"phase": "validation", "event": "started", "epoch": 70, "utc": "2026-11-23T17:57:48.331103+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 70, "utc": "2026-11-23T17:58:29.778063+00:00", "seconds": 41.44344511399686}
+{"phase": "training", "event": "started", "epoch": 71, "utc": "2026-11-23T17:58:29.816922+00:00"}
+{"phase": "training", "event": "completed", "epoch": 71, "utc": "2026-11-23T18:29:00.573312+00:00", "seconds": 1830.7546641519948}
+{"phase": "validation", "event": "started", "epoch": 71, "utc": "2026-11-23T18:29:00.585523+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 71, "utc": "2026-11-23T18:29:43.621937+00:00", "seconds": 43.031028549004986}
+{"phase": "training", "event": "started", "epoch": 72, "utc": "2026-11-23T18:29:43.649103+00:00"}
+{"phase": "training", "event": "completed", "epoch": 72, "utc": "2026-11-23T19:04:25.284810+00:00", "seconds": 2081.6334531750035}
+{"phase": "validation", "event": "started", "epoch": 72, "utc": "2026-11-23T19:04:25.300166+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 72, "utc": "2026-11-23T19:05:07.381570+00:00", "seconds": 42.08060369500163}
+{"phase": "training", "event": "started", "epoch": 73, "utc": "2026-11-23T19:05:07.409333+00:00"}
+{"phase": "training", "event": "completed", "epoch": 73, "utc": "2026-11-23T19:34:39.109540+00:00", "seconds": 1771.6986370079976}
+{"phase": "validation", "event": "started", "epoch": 73, "utc": "2026-11-23T19:34:39.118901+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 73, "utc": "2026-11-23T19:35:28.347777+00:00", "seconds": 49.2272925530051}
+{"phase": "training", "event": "started", "epoch": 74, "utc": "2026-11-23T19:35:28.436984+00:00"}
+{"phase": "training", "event": "completed", "epoch": 74, "utc": "2026-11-23T20:16:47.296302+00:00", "seconds": 2478.857547269996}
+{"phase": "validation", "event": "started", "epoch": 74, "utc": "2026-11-23T20:16:47.305735+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 74, "utc": "2026-11-23T20:17:36.856677+00:00", "seconds": 49.54900384600478}
+{"phase": "training", "event": "started", "epoch": 75, "utc": "2026-11-23T20:17:36.895510+00:00"}
+{"phase": "training", "event": "completed", "epoch": 75, "utc": "2026-11-23T20:47:06.437731+00:00", "seconds": 1769.5405181749957}
+{"phase": "validation", "event": "started", "epoch": 75, "utc": "2026-11-23T20:47:06.446466+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 75, "utc": "2026-11-23T20:47:37.435235+00:00", "seconds": 30.98650919600186}
+{"phase": "training", "event": "started", "epoch": 76, "utc": "2026-11-23T20:47:37.471203+00:00"}
+{"phase": "training", "event": "completed", "epoch": 76, "utc": "2026-11-23T21:17:24.656306+00:00", "seconds": 1787.183521948995}
+{"phase": "validation", "event": "started", "epoch": 76, "utc": "2026-11-23T21:17:24.665076+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 76, "utc": "2026-11-23T21:18:28.937484+00:00", "seconds": 64.27080903299793}
+{"phase": "training", "event": "started", "epoch": 77, "utc": "2026-11-23T21:18:28.992374+00:00"}
+{"phase": "training", "event": "completed", "epoch": 77, "utc": "2026-11-23T21:49:25.218340+00:00", "seconds": 1856.2241472150054}
+{"phase": "validation", "event": "started", "epoch": 77, "utc": "2026-11-23T21:49:25.234443+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 77, "utc": "2026-11-23T21:50:05.513930+00:00", "seconds": 40.2770732650024}
+{"phase": "training", "event": "started", "epoch": 78, "utc": "2026-11-23T21:50:05.544881+00:00"}
+{"phase": "training", "event": "completed", "epoch": 78, "utc": "2026-11-23T22:18:47.345790+00:00", "seconds": 1721.7975897689976}
+{"phase": "validation", "event": "started", "epoch": 78, "utc": "2026-11-23T22:18:47.354722+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 78, "utc": "2026-11-23T22:19:26.579172+00:00", "seconds": 39.22255085800134}
+{"phase": "training", "event": "started", "epoch": 79, "utc": "2026-11-23T22:19:26.614804+00:00"}
+{"phase": "training", "event": "completed", "epoch": 79, "utc": "2026-11-23T22:50:03.425333+00:00", "seconds": 1836.809232708998}
+{"phase": "validation", "event": "started", "epoch": 79, "utc": "2026-11-23T22:50:03.434888+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 79, "utc": "2026-11-23T22:50:41.799586+00:00", "seconds": 38.363313242000004}
+{"phase": "training", "event": "started", "epoch": 80, "utc": "2026-11-23T22:50:41.835029+00:00"}
+{"phase": "training", "event": "completed", "epoch": 80, "utc": "2026-11-23T23:17:31.895551+00:00", "seconds": 1610.0591221249997}
+{"phase": "validation", "event": "started", "epoch": 80, "utc": "2026-11-23T23:17:31.906430+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 80, "utc": "2026-11-23T23:18:11.657631+00:00", "seconds": 39.74943872300355}
+{"phase": "training", "event": "started", "epoch": 81, "utc": "2026-11-23T23:18:11.690788+00:00"}
+{"phase": "training", "event": "completed", "epoch": 81, "utc": "2026-11-23T23:46:27.732230+00:00", "seconds": 1696.0401352339977}
+{"phase": "validation", "event": "started", "epoch": 81, "utc": "2026-11-23T23:46:27.740721+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 81, "utc": "2026-11-23T23:47:05.785676+00:00", "seconds": 38.04239367899572}
+{"phase": "training", "event": "started", "epoch": 82, "utc": "2026-11-23T23:47:05.836560+00:00"}
+{"phase": "training", "event": "completed", "epoch": 82, "utc": "2026-11-24T00:13:34.938999+00:00", "seconds": 1589.1007235959987}
+{"phase": "validation", "event": "started", "epoch": 82, "utc": "2026-11-24T00:13:34.948973+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 82, "utc": "2026-11-24T00:14:10.214889+00:00", "seconds": 35.264188085006026}
+{"phase": "training", "event": "started", "epoch": 83, "utc": "2026-11-24T00:14:10.243665+00:00"}
+{"phase": "training", "event": "completed", "epoch": 83, "utc": "2026-11-24T00:42:10.357525+00:00", "seconds": 1680.1123863219982}
+{"phase": "validation", "event": "started", "epoch": 83, "utc": "2026-11-24T00:42:10.367367+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 83, "utc": "2026-11-24T00:42:53.152907+00:00", "seconds": 42.78409300999192}
+{"phase": "training", "event": "started", "epoch": 84, "utc": "2026-11-24T00:42:53.178307+00:00"}
+{"phase": "training", "event": "completed", "epoch": 84, "utc": "2026-11-24T01:11:41.055332+00:00", "seconds": 1727.8755704939977}
+{"phase": "validation", "event": "started", "epoch": 84, "utc": "2026-11-24T01:11:41.064559+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 84, "utc": "2026-11-24T01:12:20.363619+00:00", "seconds": 39.29781850799918}
+{"phase": "training", "event": "started", "epoch": 85, "utc": "2026-11-24T01:12:20.406959+00:00"}
+{"phase": "training", "event": "completed", "epoch": 85, "utc": "2026-11-24T01:40:39.006194+00:00", "seconds": 1698.597851366998}
+{"phase": "validation", "event": "started", "epoch": 85, "utc": "2026-11-24T01:40:39.051383+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 85, "utc": "2026-11-24T01:41:21.098752+00:00", "seconds": 42.04576193100365}
+{"phase": "training", "event": "started", "epoch": 86, "utc": "2026-11-24T01:41:21.161735+00:00"}
+{"phase": "training", "event": "completed", "epoch": 86, "utc": "2026-11-24T02:18:25.199515+00:00", "seconds": 2224.03631123199}
+{"phase": "validation", "event": "started", "epoch": 86, "utc": "2026-11-24T02:18:25.209494+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 86, "utc": "2026-11-24T02:18:57.058307+00:00", "seconds": 31.84707062099187}
+{"phase": "training", "event": "started", "epoch": 87, "utc": "2026-11-24T02:18:57.093452+00:00"}
+{"phase": "training", "event": "completed", "epoch": 87, "utc": "2026-11-24T02:48:04.141717+00:00", "seconds": 1747.0467018130003}
+{"phase": "validation", "event": "started", "epoch": 87, "utc": "2026-11-24T02:48:04.150819+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 87, "utc": "2026-11-24T02:49:59.977608+00:00", "seconds": 115.82442181899387}
+{"phase": "training", "event": "started", "epoch": 88, "utc": "2026-11-24T02:50:00.213079+00:00"}
+{"phase": "training", "event": "completed", "epoch": 88, "utc": "2026-11-24T03:19:24.203346+00:00", "seconds": 1763.9868331859907}
+{"phase": "validation", "event": "started", "epoch": 88, "utc": "2026-11-24T03:19:24.212866+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 88, "utc": "2026-11-24T03:19:58.992600+00:00", "seconds": 34.777662590000546}
+{"phase": "training", "event": "started", "epoch": 89, "utc": "2026-11-24T03:19:59.022195+00:00"}
+{"phase": "training", "event": "completed", "epoch": 89, "utc": "2026-11-24T03:48:20.309618+00:00", "seconds": 1701.2852196239983}
+{"phase": "validation", "event": "started", "epoch": 89, "utc": "2026-11-24T03:48:20.324095+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 89, "utc": "2026-11-24T03:48:57.775448+00:00", "seconds": 37.4494001629937}
+{"phase": "training", "event": "started", "epoch": 90, "utc": "2026-11-24T03:48:57.803006+00:00"}
+{"phase": "training", "event": "completed", "epoch": 90, "utc": "2026-11-24T04:16:40.876962+00:00", "seconds": 1663.0726403849985}
+{"phase": "validation", "event": "started", "epoch": 90, "utc": "2026-11-24T04:16:40.884555+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 90, "utc": "2026-11-24T04:17:19.225124+00:00", "seconds": 38.339413301990135}
+{"phase": "training", "event": "started", "epoch": 91, "utc": "2026-11-24T04:17:19.259571+00:00"}
+{"phase": "training", "event": "completed", "epoch": 91, "utc": "2026-11-24T04:48:28.247346+00:00", "seconds": 1868.9864280320035}
+{"phase": "validation", "event": "started", "epoch": 91, "utc": "2026-11-24T04:48:28.257060+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 91, "utc": "2026-11-24T04:49:12.267858+00:00", "seconds": 44.00953911599936}
+{"phase": "training", "event": "started", "epoch": 92, "utc": "2026-11-24T04:49:12.300176+00:00"}
+{"phase": "training", "event": "completed", "epoch": 92, "utc": "2026-11-24T05:17:19.807931+00:00", "seconds": 1687.5061258630012}
+{"phase": "validation", "event": "started", "epoch": 92, "utc": "2026-11-24T05:17:19.822518+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 92, "utc": "2026-11-24T05:17:58.335993+00:00", "seconds": 38.51139288100239}
+{"phase": "training", "event": "started", "epoch": 93, "utc": "2026-11-24T05:17:58.359870+00:00"}
+{"phase": "training", "event": "completed", "epoch": 93, "utc": "2026-11-24T05:48:15.279914+00:00", "seconds": 1816.9184122399893}
+{"phase": "validation", "event": "started", "epoch": 93, "utc": "2026-11-24T05:48:15.288055+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 93, "utc": "2026-11-24T05:48:55.152443+00:00", "seconds": 39.862660822007456}
+{"phase": "training", "event": "started", "epoch": 94, "utc": "2026-11-24T05:48:55.180366+00:00"}
+{"phase": "training", "event": "completed", "epoch": 94, "utc": "2026-11-24T06:15:46.059343+00:00", "seconds": 1610.877699553006}
+{"phase": "validation", "event": "started", "epoch": 94, "utc": "2026-11-24T06:15:46.066532+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 94, "utc": "2026-11-24T06:16:07.999911+00:00", "seconds": 21.931126034993213}
+{"phase": "training", "event": "started", "epoch": 95, "utc": "2026-11-24T06:16:08.055630+00:00"}
+{"phase": "training", "event": "completed", "epoch": 95, "utc": "2026-11-24T06:46:19.188539+00:00", "seconds": 1811.1315722209984}
+{"phase": "validation", "event": "started", "epoch": 95, "utc": "2026-11-24T06:46:19.196693+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 95, "utc": "2026-11-24T06:46:58.932304+00:00", "seconds": 39.73327037200215}
+{"phase": "training", "event": "started", "epoch": 96, "utc": "2026-11-24T06:46:58.960688+00:00"}
+{"phase": "training", "event": "completed", "epoch": 96, "utc": "2026-11-24T07:15:07.313511+00:00", "seconds": 1688.3514120369946}
+{"phase": "validation", "event": "started", "epoch": 96, "utc": "2026-11-24T07:15:07.321927+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 96, "utc": "2026-11-24T07:15:45.315173+00:00", "seconds": 37.99134326400235}
+{"phase": "training", "event": "started", "epoch": 97, "utc": "2026-11-24T07:15:45.334953+00:00"}
+{"phase": "training", "event": "completed", "epoch": 97, "utc": "2026-11-24T07:44:00.628529+00:00", "seconds": 1695.2922840310057}
+{"phase": "validation", "event": "started", "epoch": 97, "utc": "2026-11-24T07:44:00.638249+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 97, "utc": "2026-11-24T07:44:38.560904+00:00", "seconds": 37.92029359799926}
+{"phase": "training", "event": "started", "epoch": 98, "utc": "2026-11-24T07:44:38.599393+00:00"}
+{"phase": "training", "event": "completed", "epoch": 98, "utc": "2026-11-24T08:11:34.500930+00:00", "seconds": 1615.8998281609965}
+{"phase": "validation", "event": "started", "epoch": 98, "utc": "2026-11-24T08:11:34.514930+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 98, "utc": "2026-11-24T08:12:08.773446+00:00", "seconds": 34.255466429996886}
+{"phase": "training", "event": "started", "epoch": 99, "utc": "2026-11-24T08:12:08.803043+00:00"}
+{"phase": "training", "event": "completed", "epoch": 99, "utc": "2026-11-24T08:40:18.711638+00:00", "seconds": 1689.9063743519946}
+{"phase": "validation", "event": "started", "epoch": 99, "utc": "2026-11-24T08:40:18.746838+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 99, "utc": "2026-11-24T08:40:54.364153+00:00", "seconds": 35.61454161599977}
+{"phase": "training", "event": "started", "epoch": 100, "utc": "2026-11-24T08:40:54.413076+00:00"}
+{"phase": "training", "event": "completed", "epoch": 100, "utc": "2026-11-24T09:09:15.734928+00:00", "seconds": 1701.3200992499915}
+{"phase": "validation", "event": "started", "epoch": 100, "utc": "2026-11-24T09:09:15.743703+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 100, "utc": "2026-11-24T09:09:52.426946+00:00", "seconds": 36.68153345900646}
+{"phase": "training", "event": "started", "epoch": 101, "utc": "2026-11-24T09:09:52.455362+00:00"}
+{"phase": "training", "event": "completed", "epoch": 101, "utc": "2026-11-24T09:36:25.487781+00:00", "seconds": 1593.030871748997}
+{"phase": "validation", "event": "started", "epoch": 101, "utc": "2026-11-24T09:36:25.495893+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 101, "utc": "2026-11-24T09:37:03.339960+00:00", "seconds": 37.843007792005665}
+{"phase": "training", "event": "started", "epoch": 102, "utc": "2026-11-24T09:37:03.365174+00:00"}
+{"phase": "training", "event": "completed", "epoch": 102, "utc": "2026-11-24T10:04:17.673681+00:00", "seconds": 1634.3068432389991}
+{"phase": "validation", "event": "started", "epoch": 102, "utc": "2026-11-24T10:04:17.734754+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 102, "utc": "2026-11-24T10:04:54.628025+00:00", "seconds": 36.89054954999301}
+{"phase": "training", "event": "started", "epoch": 103, "utc": "2026-11-24T10:04:54.665549+00:00"}
+{"phase": "training", "event": "completed", "epoch": 103, "utc": "2026-11-24T10:35:26.981343+00:00", "seconds": 1832.3140582119959}
+{"phase": "validation", "event": "started", "epoch": 103, "utc": "2026-11-24T10:35:27.014580+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 103, "utc": "2026-11-24T10:36:10.537352+00:00", "seconds": 43.520007711005746}
+{"phase": "training", "event": "started", "epoch": 104, "utc": "2026-11-24T10:36:10.565122+00:00"}
+{"phase": "training", "event": "completed", "epoch": 104, "utc": "2026-11-24T11:03:14.118080+00:00", "seconds": 1623.5502097960125}
+{"phase": "validation", "event": "started", "epoch": 104, "utc": "2026-11-24T11:03:14.127963+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 104, "utc": "2026-11-24T11:03:51.968792+00:00", "seconds": 37.83896018000087}
+{"phase": "training", "event": "started", "epoch": 105, "utc": "2026-11-24T11:03:51.983525+00:00"}
+{"phase": "training", "event": "completed", "epoch": 105, "utc": "2026-11-24T11:31:43.543718+00:00", "seconds": 1671.556225413995}
+{"phase": "validation", "event": "started", "epoch": 105, "utc": "2026-11-24T11:31:43.554137+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 105, "utc": "2026-11-24T11:32:10.029415+00:00", "seconds": 26.472922369997832}
+{"phase": "training", "event": "started", "epoch": 106, "utc": "2026-11-24T11:32:10.063022+00:00"}
+{"phase": "training", "event": "completed", "epoch": 106, "utc": "2026-11-24T11:59:16.913383+00:00", "seconds": 1626.849119927996}
+{"phase": "validation", "event": "started", "epoch": 106, "utc": "2026-11-24T11:59:16.921341+00:00"}
+{"phase": "validation", "event": "completed", "epoch": 106, "utc": "2026-11-24T11:59:54.573084+00:00", "seconds": 37.650490914995316}

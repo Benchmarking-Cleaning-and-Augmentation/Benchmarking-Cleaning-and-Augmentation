@@ -1,0 +1,6 @@
+{
+  "last_epoch": 97,
+  "best_valid_score": 0.1312,
+  "non_improving_epochs": 11,
+  "rng_saved": true
+}

@@ -1,0 +1,15 @@
+{
+  "seed": 1,
+  "status": "success",
+  "ks": [
+    10,
+    20,
+    50
+  ],
+  "all_metrics_match_existing_csv": true,
+  "comparison_tolerance": 1e-14,
+  "recommendations": 302000,
+  "users": 6040,
+  "unique_top50": true,
+  "no_edited_train_or_valid_recommendations": true
+}

@@ -1,0 +1,242 @@
+RecBole 1.2.1 shims applied -> numpy 2.3.5: restored 21 removed alias(es) | scipy 1.17.0: restored dok_matrix._update
+pandas 2.2.3: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+sequence tables: train 753,695행  valid 99,895행  test 6,040행  (max_len=50)
+command line args [--data /workspace/experiment/inputs/original/ml1m --run /workspace/experiment/runs/ml1m_hsd_sasrec_s1 --config config/sasrec.yaml --backbone SASRec --seed 1 --device cpu --topk 50] will not be used in RecBole
+/workspace/experiment/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  df[field].fillna(value="", inplace=True)
+/workspace/experiment/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  df[field].fillna(value="", inplace=True)
+/workspace/experiment/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  df[field].fillna(value="", inplace=True)
+/workspace/experiment/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:648: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=0, inplace=True)
+18 Nov 13:48    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'none', 'sample_num': 'none', 'alpha': 'none', 'dynamic': False, 'candidate_num': 0}]
+18 Nov 13:48    INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+RECOVERY: original best checkpoint has no RNG states; seed remains 1, but continuation differs from an uninterrupted run.
+RECOVERY: resuming at epoch 45; best=0.1273
+/workspace/experiment/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler(enabled=self.enable_scaler)
+18 Nov 14:11    INFO  epoch 45 training [time: 1425.27s, train loss: 2078.4811]
+18 Nov 14:12    INFO  epoch 45 evaluating [time: 30.37s, valid_score: 0.126800]
+18 Nov 14:12    INFO  valid result: 
+ndcg@20 : 0.1268
+18 Nov 14:36    INFO  epoch 46 training [time: 1428.34s, train loss: 2077.6659]
+18 Nov 14:36    INFO  epoch 46 evaluating [time: 26.31s, valid_score: 0.125800]
+18 Nov 14:36    INFO  valid result: 
+ndcg@20 : 0.1258
+18 Nov 15:00    INFO  epoch 47 training [time: 1444.41s, train loss: 2077.8028]
+18 Nov 15:01    INFO  epoch 47 evaluating [time: 26.53s, valid_score: 0.126300]
+18 Nov 15:01    INFO  valid result: 
+ndcg@20 : 0.1263
+18 Nov 15:24    INFO  epoch 48 training [time: 1397.41s, train loss: 2076.0691]
+18 Nov 15:24    INFO  epoch 48 evaluating [time: 26.32s, valid_score: 0.127200]
+18 Nov 15:24    INFO  valid result: 
+ndcg@20 : 0.1272
+18 Nov 15:49    INFO  epoch 49 training [time: 1454.25s, train loss: 2076.7864]
+18 Nov 15:49    INFO  epoch 49 evaluating [time: 28.29s, valid_score: 0.127200]
+18 Nov 15:49    INFO  valid result: 
+ndcg@20 : 0.1272
+18 Nov 16:13    INFO  epoch 50 training [time: 1413.42s, train loss: 2076.7097]
+18 Nov 16:13    INFO  epoch 50 evaluating [time: 27.28s, valid_score: 0.127400]
+18 Nov 16:13    INFO  valid result: 
+ndcg@20 : 0.1274
+18 Nov 16:13    INFO  Saving current: /workspace/experiment/runs/ml1m_hsd_sasrec_s1/recbole_ckpt/SASRec-Nov-17-2026_02-34-16.pth
+18 Nov 16:37    INFO  epoch 51 training [time: 1420.33s, train loss: 2076.6250]
+18 Nov 16:37    INFO  epoch 51 evaluating [time: 27.99s, valid_score: 0.126900]
+18 Nov 16:37    INFO  valid result: 
+ndcg@20 : 0.1269
+18 Nov 17:01    INFO  epoch 52 training [time: 1430.32s, train loss: 2075.7224]
+18 Nov 17:02    INFO  epoch 52 evaluating [time: 25.91s, valid_score: 0.127000]
+18 Nov 17:02    INFO  valid result: 
+ndcg@20 : 0.127
+18 Nov 17:25    INFO  epoch 53 training [time: 1435.75s, train loss: 2074.5462]
+18 Nov 17:26    INFO  epoch 53 evaluating [time: 27.35s, valid_score: 0.127200]
+18 Nov 17:26    INFO  valid result: 
+ndcg@20 : 0.1272
+18 Nov 17:49    INFO  epoch 54 training [time: 1373.37s, train loss: 2075.0214]
+18 Nov 17:49    INFO  epoch 54 evaluating [time: 27.03s, valid_score: 0.127600]
+18 Nov 17:49    INFO  valid result: 
+ndcg@20 : 0.1276
+18 Nov 17:49    INFO  Saving current: /workspace/experiment/runs/ml1m_hsd_sasrec_s1/recbole_ckpt/SASRec-Nov-17-2026_02-34-16.pth
+18 Nov 18:12    INFO  epoch 55 training [time: 1390.89s, train loss: 2074.2173]
+18 Nov 18:13    INFO  epoch 55 evaluating [time: 29.94s, valid_score: 0.127500]
+18 Nov 18:13    INFO  valid result: 
+ndcg@20 : 0.1275
+18 Nov 18:36    INFO  epoch 56 training [time: 1400.11s, train loss: 2074.1573]
+18 Nov 18:37    INFO  epoch 56 evaluating [time: 25.07s, valid_score: 0.127300]
+18 Nov 18:37    INFO  valid result: 
+ndcg@20 : 0.1273
+18 Nov 19:00    INFO  epoch 57 training [time: 1395.99s, train loss: 2072.6586]
+18 Nov 19:01    INFO  epoch 57 evaluating [time: 33.07s, valid_score: 0.128000]
+18 Nov 19:01    INFO  valid result: 
+ndcg@20 : 0.128
+18 Nov 19:01    INFO  Saving current: /workspace/experiment/runs/ml1m_hsd_sasrec_s1/recbole_ckpt/SASRec-Nov-17-2026_02-34-16.pth
+18 Nov 19:24    INFO  epoch 58 training [time: 1415.41s, train loss: 2072.7057]
+18 Nov 19:24    INFO  epoch 58 evaluating [time: 21.55s, valid_score: 0.128300]
+18 Nov 19:24    INFO  valid result: 
+ndcg@20 : 0.1283
+18 Nov 19:24    INFO  Saving current: /workspace/experiment/runs/ml1m_hsd_sasrec_s1/recbole_ckpt/SASRec-Nov-17-2026_02-34-16.pth
+18 Nov 19:49    INFO  epoch 59 training [time: 1470.72s, train loss: 2073.5730]
+18 Nov 19:49    INFO  epoch 59 evaluating [time: 25.39s, valid_score: 0.127800]
+18 Nov 19:49    INFO  valid result: 
+ndcg@20 : 0.1278
+18 Nov 20:13    INFO  epoch 60 training [time: 1402.59s, train loss: 2072.5172]
+18 Nov 20:13    INFO  epoch 60 evaluating [time: 25.28s, valid_score: 0.128400]
+18 Nov 20:13    INFO  valid result: 
+ndcg@20 : 0.1284
+18 Nov 20:13    INFO  Saving current: /workspace/experiment/runs/ml1m_hsd_sasrec_s1/recbole_ckpt/SASRec-Nov-17-2026_02-34-16.pth
+18 Nov 20:38    INFO  epoch 61 training [time: 1492.72s, train loss: 2072.4600]
+18 Nov 20:39    INFO  epoch 61 evaluating [time: 25.94s, valid_score: 0.128100]
+18 Nov 20:39    INFO  valid result: 
+ndcg@20 : 0.1281
+18 Nov 21:03    INFO  epoch 62 training [time: 1449.20s, train loss: 2073.0452]
+18 Nov 21:03    INFO  epoch 62 evaluating [time: 23.34s, valid_score: 0.127100]
+18 Nov 21:03    INFO  valid result: 
+ndcg@20 : 0.1271
+18 Nov 21:26    INFO  epoch 63 training [time: 1391.34s, train loss: 2071.4855]
+18 Nov 21:27    INFO  epoch 63 evaluating [time: 28.03s, valid_score: 0.129300]
+18 Nov 21:27    INFO  valid result: 
+ndcg@20 : 0.1293
+18 Nov 21:27    INFO  Saving current: /workspace/experiment/runs/ml1m_hsd_sasrec_s1/recbole_ckpt/SASRec-Nov-17-2026_02-34-16.pth
+18 Nov 21:50    INFO  epoch 64 training [time: 1390.86s, train loss: 2071.0909]
+18 Nov 21:50    INFO  epoch 64 evaluating [time: 24.65s, valid_score: 0.127400]
+18 Nov 21:50    INFO  valid result: 
+ndcg@20 : 0.1274
+18 Nov 22:13    INFO  epoch 65 training [time: 1367.23s, train loss: 2070.9870]
+18 Nov 22:14    INFO  epoch 65 evaluating [time: 25.43s, valid_score: 0.128200]
+18 Nov 22:14    INFO  valid result: 
+ndcg@20 : 0.1282
+18 Nov 22:37    INFO  epoch 66 training [time: 1415.70s, train loss: 2071.1024]
+18 Nov 22:38    INFO  epoch 66 evaluating [time: 27.25s, valid_score: 0.128000]
+18 Nov 22:38    INFO  valid result: 
+ndcg@20 : 0.128
+18 Nov 23:04    INFO  epoch 67 training [time: 1572.84s, train loss: 2070.6092]
+18 Nov 23:04    INFO  epoch 67 evaluating [time: 29.00s, valid_score: 0.127600]
+18 Nov 23:04    INFO  valid result: 
+ndcg@20 : 0.1276
+18 Nov 23:31    INFO  epoch 68 training [time: 1589.67s, train loss: 2070.6012]
+18 Nov 23:31    INFO  epoch 68 evaluating [time: 28.94s, valid_score: 0.128800]
+18 Nov 23:31    INFO  valid result: 
+ndcg@20 : 0.1288
+18 Nov 23:56    INFO  epoch 69 training [time: 1480.59s, train loss: 2069.7349]
+18 Nov 23:56    INFO  epoch 69 evaluating [time: 18.75s, valid_score: 0.129100]
+18 Nov 23:56    INFO  valid result: 
+ndcg@20 : 0.1291
+19 Nov 00:21    INFO  epoch 70 training [time: 1473.06s, train loss: 2069.3976]
+19 Nov 00:21    INFO  epoch 70 evaluating [time: 27.27s, valid_score: 0.127300]
+19 Nov 00:21    INFO  valid result: 
+ndcg@20 : 0.1273
+19 Nov 00:46    INFO  epoch 71 training [time: 1483.14s, train loss: 2069.2683]
+19 Nov 00:46    INFO  epoch 71 evaluating [time: 28.70s, valid_score: 0.128400]
+19 Nov 00:46    INFO  valid result: 
+ndcg@20 : 0.1284
+19 Nov 01:13    INFO  epoch 72 training [time: 1568.09s, train loss: 2068.8264]
+19 Nov 01:13    INFO  epoch 72 evaluating [time: 29.92s, valid_score: 0.128200]
+19 Nov 01:13    INFO  valid result: 
+ndcg@20 : 0.1282
+19 Nov 01:38    INFO  epoch 73 training [time: 1522.66s, train loss: 2069.2712]
+19 Nov 01:39    INFO  epoch 73 evaluating [time: 27.59s, valid_score: 0.129400]
+19 Nov 01:39    INFO  valid result: 
+ndcg@20 : 0.1294
+19 Nov 01:39    INFO  Saving current: /workspace/experiment/runs/ml1m_hsd_sasrec_s1/recbole_ckpt/SASRec-Nov-17-2026_02-34-16.pth
+19 Nov 02:10    INFO  epoch 74 training [time: 1872.36s, train loss: 2069.4456]
+19 Nov 02:11    INFO  epoch 74 evaluating [time: 38.10s, valid_score: 0.129600]
+19 Nov 02:11    INFO  valid result: 
+ndcg@20 : 0.1296
+19 Nov 02:11    INFO  Saving current: /workspace/experiment/runs/ml1m_hsd_sasrec_s1/recbole_ckpt/SASRec-Nov-17-2026_02-34-16.pth
+19 Nov 02:39    INFO  epoch 75 training [time: 1719.58s, train loss: 2067.8407]
+19 Nov 02:40    INFO  epoch 75 evaluating [time: 26.80s, valid_score: 0.130100]
+19 Nov 02:40    INFO  valid result: 
+ndcg@20 : 0.1301
+19 Nov 02:40    INFO  Saving current: /workspace/experiment/runs/ml1m_hsd_sasrec_s1/recbole_ckpt/SASRec-Nov-17-2026_02-34-16.pth
+19 Nov 03:05    INFO  epoch 76 training [time: 1492.39s, train loss: 2068.1967]
+19 Nov 03:05    INFO  epoch 76 evaluating [time: 30.20s, valid_score: 0.130000]
+19 Nov 03:05    INFO  valid result: 
+ndcg@20 : 0.13
+19 Nov 03:28    INFO  epoch 77 training [time: 1378.25s, train loss: 2067.8976]
+19 Nov 03:29    INFO  epoch 77 evaluating [time: 24.32s, valid_score: 0.129400]
+19 Nov 03:29    INFO  valid result: 
+ndcg@20 : 0.1294
+19 Nov 03:53    INFO  epoch 78 training [time: 1470.46s, train loss: 2067.1606]
+19 Nov 03:54    INFO  epoch 78 evaluating [time: 29.88s, valid_score: 0.129100]
+19 Nov 03:54    INFO  valid result: 
+ndcg@20 : 0.1291
+19 Nov 04:19    INFO  epoch 79 training [time: 1547.50s, train loss: 2067.5437]
+19 Nov 04:20    INFO  epoch 79 evaluating [time: 25.72s, valid_score: 0.130100]
+19 Nov 04:20    INFO  valid result: 
+ndcg@20 : 0.1301
+19 Nov 04:20    INFO  Saving current: /workspace/experiment/runs/ml1m_hsd_sasrec_s1/recbole_ckpt/SASRec-Nov-17-2026_02-34-16.pth
+19 Nov 04:45    INFO  epoch 80 training [time: 1488.40s, train loss: 2066.8756]
+19 Nov 04:45    INFO  epoch 80 evaluating [time: 26.39s, valid_score: 0.129600]
+19 Nov 04:45    INFO  valid result: 
+ndcg@20 : 0.1296
+19 Nov 05:11    INFO  epoch 81 training [time: 1542.50s, train loss: 2066.6482]
+19 Nov 05:11    INFO  epoch 81 evaluating [time: 30.11s, valid_score: 0.129600]
+19 Nov 05:11    INFO  valid result: 
+ndcg@20 : 0.1296
+19 Nov 05:37    INFO  epoch 82 training [time: 1534.35s, train loss: 2066.7772]
+19 Nov 05:37    INFO  epoch 82 evaluating [time: 28.95s, valid_score: 0.130000]
+19 Nov 05:37    INFO  valid result: 
+ndcg@20 : 0.13
+19 Nov 06:03    INFO  epoch 83 training [time: 1562.05s, train loss: 2065.2489]
+19 Nov 06:04    INFO  epoch 83 evaluating [time: 31.01s, valid_score: 0.131200]
+19 Nov 06:04    INFO  valid result: 
+ndcg@20 : 0.1312
+19 Nov 06:04    INFO  Saving current: /workspace/experiment/runs/ml1m_hsd_sasrec_s1/recbole_ckpt/SASRec-Nov-17-2026_02-34-16.pth
+19 Nov 06:30    INFO  epoch 84 training [time: 1562.32s, train loss: 2066.4262]
+19 Nov 06:30    INFO  epoch 84 evaluating [time: 28.15s, valid_score: 0.130800]
+19 Nov 06:30    INFO  valid result: 
+ndcg@20 : 0.1308
+19 Nov 07:04    INFO  epoch 85 training [time: 2038.38s, train loss: 2065.6572]
+19 Nov 07:05    INFO  epoch 85 evaluating [time: 44.60s, valid_score: 0.130000]
+19 Nov 07:05    INFO  valid result: 
+ndcg@20 : 0.13
+19 Nov 07:41    INFO  epoch 86 training [time: 2169.49s, train loss: 2065.0291]
+19 Nov 07:42    INFO  epoch 86 evaluating [time: 32.72s, valid_score: 0.131200]
+19 Nov 07:42    INFO  valid result: 
+ndcg@20 : 0.1312
+19 Nov 07:42    INFO  Saving current: /workspace/experiment/runs/ml1m_hsd_sasrec_s1/recbole_ckpt/SASRec-Nov-17-2026_02-34-16.pth
+19 Nov 08:09    INFO  epoch 87 training [time: 1645.09s, train loss: 2065.5728]
+19 Nov 08:10    INFO  epoch 87 evaluating [time: 26.12s, valid_score: 0.130800]
+19 Nov 08:10    INFO  valid result: 
+ndcg@20 : 0.1308
+19 Nov 08:35    INFO  epoch 88 training [time: 1494.17s, train loss: 2065.6542]
+19 Nov 08:35    INFO  epoch 88 evaluating [time: 22.21s, valid_score: 0.130700]
+19 Nov 08:35    INFO  valid result: 
+ndcg@20 : 0.1307
+19 Nov 09:00    INFO  epoch 89 training [time: 1478.37s, train loss: 2064.5674]
+19 Nov 09:00    INFO  epoch 89 evaluating [time: 26.35s, valid_score: 0.130700]
+19 Nov 09:00    INFO  valid result: 
+ndcg@20 : 0.1307
+19 Nov 09:26    INFO  epoch 90 training [time: 1555.92s, train loss: 2065.0633]
+19 Nov 09:26    INFO  epoch 90 evaluating [time: 26.36s, valid_score: 0.130300]
+19 Nov 09:26    INFO  valid result: 
+ndcg@20 : 0.1303
+19 Nov 09:50    INFO  epoch 91 training [time: 1422.84s, train loss: 2064.9669]
+19 Nov 09:51    INFO  epoch 91 evaluating [time: 26.84s, valid_score: 0.130500]
+19 Nov 09:51    INFO  valid result: 
+ndcg@20 : 0.1305
+19 Nov 10:15    INFO  epoch 92 training [time: 1462.04s, train loss: 2064.9198]
+19 Nov 10:15    INFO  epoch 92 evaluating [time: 25.52s, valid_score: 0.130200]
+19 Nov 10:15    INFO  valid result: 
+ndcg@20 : 0.1302

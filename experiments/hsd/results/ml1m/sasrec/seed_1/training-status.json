@@ -1,0 +1,28 @@
+{
+  "dataset": "ml1m",
+  "backbone": "SASRec",
+  "hsd_seed": 1,
+  "backbone_seed": 1,
+  "training": "success",
+  "top50_generation": "success",
+  "final_evaluation": "success",
+  "ks": [
+    10,
+    20,
+    50
+  ],
+  "checkpoint_epoch_zero_based": 86,
+  "best_validation_ndcg20": 0.1312,
+  "hsd_reuse_verified": true,
+  "release_upload": "success",
+  "remote_download_verification": "success",
+  "source_checkpoint": "/workspace/experiment/runs/ml1m_hsd_sasrec_s1/recbole_ckpt/SASRec-Nov-17-2026_02-34-16.pth",
+  "topk_sha256": "c0ad63942829f1a6fc03586341d20f401dc191d5027a0aa8cb3a4caab646c068",
+  "metrics_sha256": "6d7a335af2097e199eadbc7897cc3c99c39129a9f514ee40eadfc8f8e850bfe5",
+  "topk_generation_seconds": null,
+  "topk_timing_note": "Not independently measured; included in successful training process wall time where available.",
+  "release_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/hsd-ml1m-sasrec-s1",
+  "checkpoint_reexport_matches_original": true,
+  "reevaluated_metrics_match_original": true,
+  "cpu_threads": 4
+}

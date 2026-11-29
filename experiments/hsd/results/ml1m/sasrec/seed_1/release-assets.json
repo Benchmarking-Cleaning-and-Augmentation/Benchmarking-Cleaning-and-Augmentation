@@ -1,0 +1,34 @@
+[
+  {
+    "name": "best-sasrec.pth",
+    "bytes": 3913943,
+    "sha256": "8c23d64d20b764aba9af73f6a6586dc9ae97889b19567a30e54dab404521fdc0",
+    "local_path": "/workspace/hsd-upload-prepared/release-assets/hsd-ml1m-sasrec-s1/best-sasrec.pth",
+    "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-ml1m-sasrec-s1/best-sasrec.pth",
+    "remote_verification": "sha256_match_after_download"
+  },
+  {
+    "name": "reproduction.zip",
+    "bytes": 127292,
+    "sha256": "4bd8ef6e442cffc8553f57d595d5ad839f3685a4e8b0a6c5b92c8396d6c5cdaa",
+    "local_path": "/workspace/hsd-upload-prepared/release-assets/hsd-ml1m-sasrec-s1/reproduction.zip",
+    "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-ml1m-sasrec-s1/reproduction.zip",
+    "remote_verification": "sha256_match_after_download"
+  },
+  {
+    "name": "topk.csv.gz",
+    "bytes": 1291112,
+    "sha256": "b2ac04169e17344aa17a0d67f21106905b7c70082f58b0415d6b96976a8e1d37",
+    "local_path": "/workspace/hsd-upload-prepared/release-assets/hsd-ml1m-sasrec-s1/topk.csv.gz",
+    "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-ml1m-sasrec-s1/topk.csv.gz",
+    "remote_verification": "sha256_match_after_download"
+  },
+  {
+    "name": "train_edited.csv.gz",
+    "bytes": 3932242,
+    "sha256": "9cd59f4b210f92c6268d113fbdfa47deb117011dc1099891a9f6110cd9eb02b6",
+    "local_path": "/workspace/hsd-upload-prepared/release-assets/hsd-ml1m-sasrec-s1/train_edited.csv.gz",
+    "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-ml1m-sasrec-s1/train_edited.csv.gz",
+    "remote_verification": "sha256_match_after_download"
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "role": "recommendation_backbone",
+    "backbone": "SASRec",
+    "checkpoint": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-ml1m-sasrec-s1/best-sasrec.pth",
+    "bytes": 3913943,
+    "sha256": "8c23d64d20b764aba9af73f6a6586dc9ae97889b19567a30e54dab404521fdc0",
+    "local_path": "/workspace/experiment/runs/ml1m_hsd_sasrec_s1/recbole_ckpt/SASRec-Nov-17-2026_02-34-16.pth",
+    "release_asset": "best-sasrec.pth",
+    "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-ml1m-sasrec-s1/best-sasrec.pth",
+    "upload_status": "uploaded_and_download_verified",
+    "used_for_top50": true,
+    "epoch_zero_based": 86,
+    "checkpoint_filename": "SASRec-Nov-17-2026_02-34-16.pth",
+    "downloaded_sha256_verified": true,
+    "hsd_seed": 1,
+    "backbone_seed": 1,
+    "weight_role": "recommendation_backbone_best_validation_checkpoint_used_for_top50"
+  },
+  {
+    "role": "hsd_cleaning_model",
+    "backbone": "GRU4Rec",
+    "checkpoint": null,
+    "bytes": null,
+    "sha256": null,
+    "local_path": null,
+    "download_url": null,
+    "availability": "not_in_uploaded_prepared_archive",
+    "hsd_seed": 1,
+    "note": "Precomputed HSD deletion output reused; cleaning model was not trained in this chat."
+  }
+]

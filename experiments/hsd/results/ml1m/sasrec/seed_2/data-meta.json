@@ -1,0 +1,23 @@
+{
+  "source": "/content/drive/MyDrive/26-2 수업/추천시스템과_그래프_기계학습/recsys-bench/data/raw/ml-1m/ratings.dat",
+  "min_rating": 0.0,
+  "k_core": 5,
+  "split": "temporal",
+  "partition": "two",
+  "seed": 0,
+  "n_interactions_raw": 1000209,
+  "n_interactions_kept": 999611,
+  "n_users": 6040,
+  "n_items": 3416,
+  "density": 0.048448041549699894,
+  "n_train": 799721,
+  "n_valid": 99895,
+  "n_test": 99995,
+  "n_users_too_small_to_split": 0,
+  "n_items_head": 683,
+  "n_items_mid": 0,
+  "n_items_tail": 2733,
+  "tail_share_of_train_interactions": 0.3518051920607312,
+  "n_test_interactions_on_tail": 48689,
+  "n_users_with_tail_test_item": 5079
+}

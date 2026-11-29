@@ -1,0 +1,4 @@
+          run_name backbone method  seed  recall@10  ndcg@10   arp@10  gini@10  coverage@10  tail_recall@10  recall@20  ndcg@20   arp@20  gini@20  coverage@20  tail_recall@20  recall@50  ndcg@50   arp@50  gini@50  coverage@50  tail_recall@50
+ml1m_hsd_sasrec_s2   SASRec    hsd     1     0.1773   0.2128 659.5697   0.7126       0.7020          0.0981     0.2737   0.2374 622.6920   0.6632       0.8083          0.1705     0.4300   0.2885 576.2030   0.5926       0.9145          0.3091
+
+appended to /workspace/experiment/runs/ml1m_hsd_sasrec_s2/evaluator_raw.csv (1 rows total)

@@ -1,0 +1,9 @@
+{
+  "backbone_seed": 3,
+  "status": "success",
+  "all_302000_recommendations_equal": true,
+  "training_skipped": true,
+  "best_checkpoint": "/workspace/experiment/runs/ml1m_hsd_sasrec_s3/recbole_ckpt/SASRec-Nov-21-2026_22-39-58.pth",
+  "checkpoint_epoch": 123,
+  "source_run_untouched": true
+}

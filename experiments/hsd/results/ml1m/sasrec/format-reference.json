@@ -1,0 +1,18 @@
+{
+  "branch": "yeji",
+  "reference_commit": "6ca233f8b31407e8b2f5f66f64a817d9008b3863",
+  "examples": [
+    "experiments/amazon_cds_and_vinyl/results/session_H/seed_2",
+    "experiments/hsd/results/ml1m/bpr/seed_1"
+  ],
+  "conventions": [
+    "README.md test@20 table",
+    "metrics.csv original precision",
+    "weights.json JSON array",
+    "training-status.json",
+    "logs/",
+    "input and edited-train SHA256 records",
+    "seed releases"
+  ],
+  "note": "Existing data preserved; new ml1m/sasrec only."
+}

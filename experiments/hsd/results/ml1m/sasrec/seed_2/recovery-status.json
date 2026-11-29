@@ -1,0 +1,8 @@
+{
+  "last_epoch": 106,
+  "best_valid_score": 0.1318,
+  "non_improving_epochs": 11,
+  "rng_saved": true,
+  "backbone_seed": 2,
+  "updated_utc": "2026-11-24T11:59:54.597834+00:00"
+}
