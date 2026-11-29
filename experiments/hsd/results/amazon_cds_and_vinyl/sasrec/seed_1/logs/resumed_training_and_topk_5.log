@@ -1,0 +1,57 @@
+RecBole 1.2.1 shims applied -> numpy 2.3.5: restored 21 removed alias(es) | scipy 1.17.0: restored dok_matrix._update
+pandas 2.2.3: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+sequence tables: train 1,116,034행  valid 123,727행  test 123,876행  (max_len=50)
+command line args [--data /workspace/experiment/data/amazon_cds_and_vinyl --run /workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s1 --config config/sasrec.yaml --backbone SASRec --seed 1 --device cpu --topk 50] will not be used in RecBole
+/workspace/experiment/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  df[field].fillna(value="", inplace=True)
+/workspace/experiment/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  df[field].fillna(value="", inplace=True)
+/workspace/experiment/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  df[field].fillna(value="", inplace=True)
+/workspace/experiment/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:648: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=0, inplace=True)
+27 Nov 05:34    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'none', 'sample_num': 'none', 'alpha': 'none', 'dynamic': False, 'candidate_num': 0}]
+27 Nov 05:34    INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+RESUMED: source=/workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s1/recovery/latest.pth start_epoch=75 best_valid=0.0535 optimizer_restored=True rng_restored=True
+/workspace/experiment/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler(enabled=self.enable_scaler)
+27 Nov 06:31    INFO  epoch 75 training [time: 3461.84s, train loss: 4124.2584]
+27 Nov 06:33    INFO  epoch 75 evaluating [time: 97.33s, valid_score: 0.053300]
+27 Nov 06:33    INFO  valid result: 
+ndcg@20 : 0.0533
+27 Nov 07:27    INFO  epoch 76 training [time: 3246.65s, train loss: 4123.1004]
+27 Nov 07:29    INFO  epoch 76 evaluating [time: 96.88s, valid_score: 0.053200]
+27 Nov 07:29    INFO  valid result: 
+ndcg@20 : 0.0532
+27 Nov 08:22    INFO  epoch 77 training [time: 3214.03s, train loss: 4121.8499]
+27 Nov 08:24    INFO  epoch 77 evaluating [time: 95.45s, valid_score: 0.052900]
+27 Nov 08:24    INFO  valid result: 
+ndcg@20 : 0.0529
+27 Nov 09:12    INFO  epoch 78 training [time: 2902.86s, train loss: 4121.3429]
+27 Nov 09:14    INFO  epoch 78 evaluating [time: 84.68s, valid_score: 0.053400]
+27 Nov 09:14    INFO  valid result: 
+ndcg@20 : 0.0534
+27 Nov 09:14    INFO  Finished training, best eval result in epoch 67
+restored the best validation epoch (67) from SASRec-resumed-best.pth
+top-50 lists for 123876 users -> /workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s1/topk.csv
+best validation NDCG@20: 0.0535
