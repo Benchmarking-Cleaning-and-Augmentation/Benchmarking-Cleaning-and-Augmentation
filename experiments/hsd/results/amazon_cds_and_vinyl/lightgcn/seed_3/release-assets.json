@@ -1,0 +1,102 @@
+{
+  "release_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/hsd-amazon_cds_and_vinyl-lightgcn-s3",
+  "verified_at_utc": "2026-12-01T00:07:23.018564+00:00",
+  "assets": [
+    {
+      "name": "SHA256SUMS.json",
+      "bytes": 1437,
+      "sha256": "1c6f50347f1f0164e7c9835e34b9c083da66d49748177ac3333a50c1267d70c9",
+      "download_sha256": "1c6f50347f1f0164e7c9835e34b9c083da66d49748177ac3333a50c1267d70c9",
+      "verified": true,
+      "url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-lightgcn-s3/SHA256SUMS.json"
+    },
+    {
+      "name": "data-sha256.json",
+      "bytes": 339,
+      "sha256": "6736b03905fe45ab63a340a711527e95c561b6fab1820b830c91918b886a9bcf",
+      "download_sha256": "6736b03905fe45ab63a340a711527e95c561b6fab1820b830c91918b886a9bcf",
+      "verified": true,
+      "url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-lightgcn-s3/data-sha256.json"
+    },
+    {
+      "name": "edited-train-sha256.json",
+      "bytes": 326,
+      "sha256": "0915e5152455f919f44e48b24b3ccc842eed0dcf17ade58231e130ad133c2881",
+      "download_sha256": "0915e5152455f919f44e48b24b3ccc842eed0dcf17ade58231e130ad133c2881",
+      "verified": true,
+      "url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-lightgcn-s3/edited-train-sha256.json"
+    },
+    {
+      "name": "effective-config.json",
+      "bytes": 3116,
+      "sha256": "a93fb150a4c065243e54043ee227ea495f2345400ff88e4b2d4fe831ba870ed4",
+      "download_sha256": "a93fb150a4c065243e54043ee227ea495f2345400ff88e4b2d4fe831ba870ed4",
+      "verified": true,
+      "url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-lightgcn-s3/effective-config.json"
+    },
+    {
+      "name": "lightgcn-best.pth",
+      "bytes": 218375699,
+      "sha256": "b383c6973adff9409a25f00c2b40020fc1d226012096c9730d33e862e6f4c5ba",
+      "download_sha256": "b383c6973adff9409a25f00c2b40020fc1d226012096c9730d33e862e6f4c5ba",
+      "verified": true,
+      "url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-lightgcn-s3/lightgcn-best.pth"
+    },
+    {
+      "name": "lightgcn.yaml",
+      "bytes": 646,
+      "sha256": "112c70590207f8f7bf0cd52d0f82a975dba8c1e2bd7e7db0219f89ca5776b9e1",
+      "download_sha256": "112c70590207f8f7bf0cd52d0f82a975dba8c1e2bd7e7db0219f89ca5776b9e1",
+      "verified": true,
+      "url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-lightgcn-s3/lightgcn.yaml"
+    },
+    {
+      "name": "manifest.json",
+      "bytes": 1345,
+      "sha256": "9da35f8833449b4bcce6f8072f6b35ce2eaddb2048f405089fd2efa0e1b4e403",
+      "download_sha256": "9da35f8833449b4bcce6f8072f6b35ce2eaddb2048f405089fd2efa0e1b4e403",
+      "verified": true,
+      "url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-lightgcn-s3/manifest.json"
+    },
+    {
+      "name": "metrics.csv",
+      "bytes": 1127,
+      "sha256": "aa37f568715cda1e9b06e2b7e7720ac8a6f42a9c5cdcac78d9ac2d5f0e649ecb",
+      "download_sha256": "aa37f568715cda1e9b06e2b7e7720ac8a6f42a9c5cdcac78d9ac2d5f0e649ecb",
+      "verified": true,
+      "url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-lightgcn-s3/metrics.csv"
+    },
+    {
+      "name": "reproduction.zip",
+      "bytes": 59824,
+      "sha256": "29da1e1ae2104c42976ad2c39dd65bb5e50b730e1ed3147066a59a6ffd16540f",
+      "download_sha256": "29da1e1ae2104c42976ad2c39dd65bb5e50b730e1ed3147066a59a6ffd16540f",
+      "verified": true,
+      "url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-lightgcn-s3/reproduction.zip"
+    },
+    {
+      "name": "topk.csv.gz",
+      "bytes": 50694060,
+      "sha256": "8f6806984f60a724ce1f28e56c2a34768a28a3820713670b5d869db7146ba997",
+      "download_sha256": "8f6806984f60a724ce1f28e56c2a34768a28a3820713670b5d869db7146ba997",
+      "verified": true,
+      "url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-lightgcn-s3/topk.csv.gz"
+    },
+    {
+      "name": "train_edited.csv.gz",
+      "bytes": 17497042,
+      "sha256": "325de3468237ce077700ba074d2c81b93593ae0a8f339251462abe8ee189682b",
+      "download_sha256": "325de3468237ce077700ba074d2c81b93593ae0a8f339251462abe8ee189682b",
+      "verified": true,
+      "url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-lightgcn-s3/train_edited.csv.gz"
+    },
+    {
+      "name": "training-status.json",
+      "bytes": 411,
+      "sha256": "c798c3d05c9655f73b3b0fc6412d1a147980421f2976461793e5d702153341f9",
+      "download_sha256": "c798c3d05c9655f73b3b0fc6412d1a147980421f2976461793e5d702153341f9",
+      "verified": true,
+      "url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-lightgcn-s3/training-status.json"
+    }
+  ]
+}

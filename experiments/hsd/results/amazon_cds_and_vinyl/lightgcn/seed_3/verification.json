@@ -1,0 +1,22 @@
+{
+  "status": "verified_completed",
+  "seed": 3,
+  "intervention_seed": 1,
+  "edited_train_sha256": "c75013c5858f2c9e9bba8d0259b4d20b734352a51442ed85dd1847e09cd0eb3f",
+  "original_substrate_sha256": {
+    "train.csv": "2df6c4204f2f70349ceb8533814aaed30243b4ebca585aec6d9e5600354cf602",
+    "valid.csv": "c0809026e1f2a14d9c9adeb3377a88235bcb9e1e939ea86409c1be2aa002b8e9",
+    "test.csv": "bf067e07953a1aa9fa57b793e57e866e44a17fa16597c7ed793fdfcdf2bbece3",
+    "item_stats.csv": "ddb624d1bab6c1e276609ff6868b4d3647442f57375813facffd629c9036cd66",
+    "meta.json": "e8e8efb5831483283314c7bcc59f0593f460d29eec79e7f4dcb9f509a8abda17",
+    "temporal_signal.json": "2ee23967474553246135e9cb054e890ef5135feefd988be0967b7388aba504ac"
+  },
+  "topk_rows": 6193800,
+  "topk_users": 123876,
+  "best_epoch_index": 274,
+  "best_valid_score": 0.0418,
+  "result_csv": "/workspace/results/cds_hsd_lightgcn_s3.csv",
+  "result_sha256": "aa37f568715cda1e9b06e2b7e7720ac8a6f42a9c5cdcac78d9ac2d5f0e649ecb",
+  "n_removed": 65251,
+  "verified_at_utc": "2026-11-30T22:31:01.008052+00:00"
+}

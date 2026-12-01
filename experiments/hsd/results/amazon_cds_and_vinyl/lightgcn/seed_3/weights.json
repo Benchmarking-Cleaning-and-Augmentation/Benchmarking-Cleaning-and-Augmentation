@@ -1,0 +1,16 @@
+[
+  {
+    "backbone": "LightGCN",
+    "checkpoint": "lightgcn-best.pth",
+    "bytes": 218375699,
+    "sha256": "b383c6973adff9409a25f00c2b40020fc1d226012096c9730d33e862e6f4c5ba",
+    "local_path": "/workspace/runs/cds_hsd_lightgcn_s3/recbole_ckpt/LightGCN-Nov-25-2026_20-48-14.pth",
+    "role": "recommendation backbone; best checkpoint restored before Top-50 export",
+    "backbone_seed": 3,
+    "intervention_seed": 1,
+    "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-lightgcn-s3/lightgcn-best.pth",
+    "upload_status": "uploaded_and_download_sha256_verified",
+    "release_asset_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-lightgcn-s3/lightgcn-best.pth",
+    "topk_asset_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-lightgcn-s3/topk.csv.gz"
+  }
+]
