@@ -1,0 +1,44 @@
+[
+  {
+    "seed": 1,
+    "file": "SASRec-s1-best.pth",
+    "bytes": 69925415,
+    "sha256": "66d996e18fe62725337f41d04a40fae64152d74a3c5f564fdb1973a24492d254",
+    "provenance": "previous verification output in this chat; not proof of current artifact availability"
+  },
+  {
+    "seed": 1,
+    "file": "SASRec-s1-topk.csv.gz",
+    "bytes": 59955778,
+    "sha256": "47265ee058f9c1908446dde96456162127bc91273a7ec858b25d423f2336384a",
+    "provenance": "previous verification output in this chat; not proof of current artifact availability"
+  },
+  {
+    "seed": 2,
+    "file": "SASRec-s2-best.pth",
+    "bytes": 69924665,
+    "sha256": "83df2df7d01b494796e9eea6505ffe0b0b353de0d85c07106699163eb7d8c7ed",
+    "provenance": "previous verification output in this chat; not proof of current artifact availability"
+  },
+  {
+    "seed": 2,
+    "file": "SASRec-s2-topk.csv.gz",
+    "bytes": 60016933,
+    "sha256": "bd2e7dfb4163a7cb15c45fca9f3b6998f217c571f0792b5453253b319a93881b",
+    "provenance": "previous verification output in this chat; not proof of current artifact availability"
+  },
+  {
+    "seed": 3,
+    "file": "SASRec-s3-best.pth",
+    "bytes": 69924665,
+    "sha256": "006efc22560995faa4052928fe49344571b4d87421981541e407ed287796e1e7",
+    "provenance": "previous verification output in this chat; not proof of current artifact availability"
+  },
+  {
+    "seed": 3,
+    "file": "SASRec-s3-topk.csv.gz",
+    "bytes": 59911556,
+    "sha256": "9d844e7d8f84564722a3aae69db51998e5dbc89845eda8f017703dc26d1f7c73",
+    "provenance": "previous verification output in this chat; not proof of current artifact availability"
+  }
+]

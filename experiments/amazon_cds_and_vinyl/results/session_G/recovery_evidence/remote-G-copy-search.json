@@ -1,0 +1,60 @@
+[
+  {
+    "branch": "artifacts/coserec-a100-ckpt",
+    "status": "404"
+  },
+  {
+    "branch": "bonwoo",
+    "status": "404"
+  },
+  {
+    "branch": "claude/adoring-hawking-7tugf1",
+    "status": "404"
+  },
+  {
+    "branch": "claude/affectionate-meitner-1yjr20",
+    "status": "404"
+  },
+  {
+    "branch": "claude/amazing-mayer-1bk6yz",
+    "status": "404"
+  },
+  {
+    "branch": "claude/funny-newton-hq8kc2",
+    "status": "404"
+  },
+  {
+    "branch": "claude/modest-hawking-dls2tc",
+    "status": "404"
+  },
+  {
+    "branch": "claude/stoic-tesla-qx5fys",
+    "status": "404"
+  },
+  {
+    "branch": "esther",
+    "status": "404"
+  },
+  {
+    "branch": "main",
+    "status": "404"
+  },
+  {
+    "branch": "method/coserec",
+    "status": "404"
+  },
+  {
+    "branch": "yeji",
+    "G_entries": [
+      "seed_1"
+    ]
+  },
+  {
+    "branch": "youngmin",
+    "status": "404"
+  },
+  {
+    "branch": "yunji",
+    "status": "404"
+  }
+]
