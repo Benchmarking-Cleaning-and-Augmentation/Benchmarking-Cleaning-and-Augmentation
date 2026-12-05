@@ -4,53 +4,35 @@
   "seed": 2,
   "hsd_generation_seed": 2,
   "backbone_training_seed": 2,
-  "status": "hsd_training",
-  "training_success": false,
-  "recommendation_export_success": false,
-  "final_evaluation_success": false,
-  "checked_utc": "2026-11-29T18:20:45.877210+00:00",
-  "active_stage": {
-    "seed": 2,
-    "stage": "hsd_fit",
-    "log": "/workspace/experiment/seeds23/logs/s2_hsd_fit_1.log",
-    "pid": 1425
-  },
-  "processes": [
-    {
-      "pid": 1424,
-      "command": [
-        "/workspace/experiment/venv/bin/python",
-        "/workspace/experiment/seeds23/coordinator.py"
-      ]
-    },
-    {
-      "pid": 1425,
-      "command": [
-        "/workspace/experiment/venv/bin/python",
-        "/workspace/experiment/seeds23/hsd_entry.py",
-        "--data",
-        "/workspace/experiment/data/amazon_cds_and_vinyl",
-        "--out",
-        "/workspace/experiment/prepared_s2",
-        "--hsd_repo",
-        "/workspace/experiment/upstream/HSD-9c146a0829bdde98fcca7b3076fef40a00690580",
-        "--budget_frac",
-        "0.05",
-        "--seed",
-        "2",
-        "--device",
-        "cpu",
-        "--epochs",
-        "8",
-        "--batch_size",
-        "256",
-        "--max_len",
-        "50"
-      ]
-    }
+  "status": "completed",
+  "training_success": true,
+  "recommendation_export_success": true,
+  "final_evaluation_success": true,
+  "verification": "passed_local",
+  "verified_utc": "2026-12-05T09:17:23.290974+00:00",
+  "best_epoch_zero_based": 121,
+  "best_valid_score": 0.0554,
+  "completed_epochs": null,
+  "run_dir": "/workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s2",
+  "actual_device": "cpu",
+  "topk": 50,
+  "ks": [
+    10,
+    20,
+    50
   ],
-  "expected_budget_frac": 0.05,
-  "actual_deletions": null,
-  "final_metrics_available": false,
-  "notes": "Do not infer completion from the user-reported overall inventory. Local CSV/manifest/log evidence is required."
+  "n_users_ranked": 123876,
+  "timing": {
+    "recorded_active_seconds_lower_bound": 482953.0397849411,
+    "by_stage_seconds": {
+      "hsd_fit": 39024.347540099,
+      "hsd_reuse": 10.007030274995486,
+      "sasrec": 443888.67138415005,
+      "evaluation": 30.013830417068675
+    },
+    "limitation": "Interrupted or orphaned work may have unrecorded time. Recorded elapsed is a lower bound; setup failures are retained."
+  },
+  "release_status": "uploaded_and_redownload_verified",
+  "initial_resume_rng_limitation": null,
+  "release_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/hsd-amazon_cds_and_vinyl-sasrec-s2"
 }

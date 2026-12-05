@@ -9,7 +9,7 @@
   "recommendation_export_success": true,
   "final_evaluation_success": true,
   "verification": "passed_local",
-  "verified_utc": "2026-11-29T18:20:45.845102+00:00",
+  "verified_utc": "2026-12-05T09:17:02.869195+00:00",
   "best_epoch_zero_based": 67,
   "best_valid_score": 0.0535,
   "completed_epochs": 79,

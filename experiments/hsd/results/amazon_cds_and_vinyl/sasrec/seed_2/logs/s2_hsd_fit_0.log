@@ -1,0 +1,33 @@
+Traceback (most recent call last):
+  File "/workspace/experiment/seeds23/hsd_entry.py", line 43, in <module>
+    mod.main()
+  File "/workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/src/interventions/hsd.py", line 298, in main
+    flagged, confidence, torch_version = fit_and_score(train, args, args.hsd_repo.resolve())
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/src/interventions/hsd.py", line 193, in fit_and_score
+    torch, original_class, model_class, trainer_class = import_upstream(repo)
+                                                        ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/experiment/seeds23/hsd_entry.py", line 12, in patched_import
+    torch,original_model,model_class,trainer_class=original_import(repo)
+                                                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/src/interventions/hsd.py", line 66, in import_upstream
+    patch_recbole()
+  File "/workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/src/_compat.py", line 144, in patch_recbole
+    from recbole.data.dataset.dataset import Dataset
+  File "/workspace/experiment/venv/lib/python3.12/site-packages/recbole/data/__init__.py", line 1, in <module>
+    from recbole.data.utils import *
+  File "/workspace/experiment/venv/lib/python3.12/site-packages/recbole/data/utils.py", line 22, in <module>
+    from recbole.data.dataloader import *
+  File "/workspace/experiment/venv/lib/python3.12/site-packages/recbole/data/dataloader/__init__.py", line 1, in <module>
+    from recbole.data.dataloader.abstract_dataloader import *
+  File "/workspace/experiment/venv/lib/python3.12/site-packages/recbole/data/dataloader/abstract_dataloader.py", line 19, in <module>
+    import torch
+  File "/workspace/experiment/venv/lib/python3.12/site-packages/torch/__init__.py", line 3367, in <module>
+    from torch import (
+  File "/workspace/experiment/venv/lib/python3.12/site-packages/torch/export/__init__.py", line 11, in <module>
+    from torch.fx.passes.infra.pass_base import PassResult
+  File "/workspace/experiment/venv/lib/python3.12/site-packages/torch/fx/passes/infra/__init__.py", line 1, in <module>
+    from . import pass_manager
+  File "/workspace/experiment/venv/lib/python3.12/site-packages/torch/fx/passes/infra/pass_manager.py", line 5, in <module>
+    from queue import Queue
+ImportError: cannot import name 'Queue' from 'queue' (/workspace/experiment/seeds23/queue.py)

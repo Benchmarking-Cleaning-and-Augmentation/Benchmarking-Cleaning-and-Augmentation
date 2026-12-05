@@ -1,0 +1,35 @@
+command line args [--data /workspace/experiment/data/amazon_cds_and_vinyl --out /workspace/experiment/prepared_s2 --hsd_repo /workspace/experiment/upstream/HSD-9c146a0829bdde98fcca7b3076fef40a00690580 --budget_frac 0.05 --seed 2 --device cpu --epochs 8 --batch_size 256 --max_len 50] will not be used in RecBole
+Official HSD 9c146a0829: 1,305,012 rows, 1,181,136 train targets
+HSD_FRESH seed=2
+/workspace/experiment/upstream/HSD-9c146a0829bdde98fcca7b3076fef40a00690580/Triainer/HsdTrainer.py:158: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  total_percent += clean_seq_percent.__float__()
+HSD epoch 1/8: loss=81726.160850, kept=68.92%
+HSD epoch 2/8: loss=51009.009823, kept=59.42%
+HSD epoch 3/8: loss=48890.912813, kept=67.56%
+HSD epoch 4/8: loss=46712.228430, kept=66.43%
+HSD epoch 5/8: loss=45243.899549, kept=62.14%
+HSD epoch 6/8: loss=43751.017019, kept=66.72%
+HSD epoch 7/8: loss=42570.002226, kept=64.79%
+HSD epoch 8/8: loss=41736.865448, kept=67.06%
+{
+  "method": "hsd",
+  "direction": "remove",
+  "budget_requested": 65251,
+  "n_edits_actual": 65251,
+  "n_train_before": 1305012,
+  "n_train_after": 1239761,
+  "seed": 2,
+  "data_dir": "/workspace/experiment/data/amazon_cds_and_vinyl",
+  "hsd_variant": "official_hsd_fixed_budget_v1",
+  "hsd_upstream_commit": "9c146a0829bdde98fcca7b3076fef40a00690580",
+  "hsd_train_sha256": "2df6c4204f2f70349ceb8533814aaed30243b4ebca585aec6d9e5600354cf602",
+  "hsd_device": "cpu",
+  "hsd_epochs": 8,
+  "hsd_batch_size": 256,
+  "hsd_max_len": 50,
+  "hsd_sub_model": "GRU4Rec",
+  "hsd_torch_version": "2.15.0+cpu",
+  "hsd_n_flagged": 532573,
+  "hsd_n_flagged_removed": 65251
+}

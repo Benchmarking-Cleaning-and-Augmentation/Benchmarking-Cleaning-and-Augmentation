@@ -1,0 +1,4 @@
+         run_name backbone method  seed  recall@10  ndcg@10  arp@10  gini@10  coverage@10  tail_recall@10  recall@20  ndcg@20  arp@20  gini@20  coverage@20  tail_recall@20  recall@50  ndcg@50  arp@50  gini@50  coverage@50  tail_recall@50
+cds_hsd_sasrec_s2   SASRec    hsd     2     0.0987   0.0594 75.3864   0.7674       0.8444          0.0428     0.1316   0.0677 73.8153   0.7590       0.9197          0.0578     0.1845   0.0782 70.1036   0.7413       0.9748          0.0840
+
+appended to /workspace/outputs/cds_hsd_sasrec_s2.csv (1 rows total)

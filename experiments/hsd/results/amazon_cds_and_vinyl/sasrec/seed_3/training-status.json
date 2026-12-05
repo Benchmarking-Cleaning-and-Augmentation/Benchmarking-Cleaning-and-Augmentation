@@ -4,13 +4,51 @@
   "seed": 3,
   "hsd_generation_seed": 3,
   "backbone_training_seed": 3,
-  "status": "queued",
+  "status": "hsd_training",
   "training_success": false,
   "recommendation_export_success": false,
   "final_evaluation_success": false,
-  "checked_utc": "2026-11-29T18:20:45.879245+00:00",
-  "active_stage": null,
-  "processes": [],
+  "checked_utc": "2026-12-05T09:17:23.307842+00:00",
+  "active_stage": {
+    "seed": 3,
+    "stage": "hsd_fit",
+    "log": "/workspace/experiment/seeds23/logs/s3_hsd_fit_5.log",
+    "pid": 14517
+  },
+  "processes": [
+    {
+      "pid": 1424,
+      "command": [
+        "/workspace/experiment/venv/bin/python",
+        "/workspace/experiment/seeds23/coordinator.py"
+      ]
+    },
+    {
+      "pid": 14517,
+      "command": [
+        "/workspace/experiment/venv/bin/python",
+        "/workspace/experiment/seeds23/hsd_entry.py",
+        "--data",
+        "/workspace/experiment/data/amazon_cds_and_vinyl",
+        "--out",
+        "/workspace/experiment/prepared_s3",
+        "--hsd_repo",
+        "/workspace/experiment/upstream/HSD-9c146a0829bdde98fcca7b3076fef40a00690580",
+        "--budget_frac",
+        "0.05",
+        "--seed",
+        "3",
+        "--device",
+        "cpu",
+        "--epochs",
+        "8",
+        "--batch_size",
+        "256",
+        "--max_len",
+        "50"
+      ]
+    }
+  ],
   "expected_budget_frac": 0.05,
   "actual_deletions": null,
   "final_metrics_available": false,

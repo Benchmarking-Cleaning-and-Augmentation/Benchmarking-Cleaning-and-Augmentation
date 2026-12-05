@@ -8,7 +8,7 @@
   "csv_seed": 1,
   "metrics_sha256": "4885ccd7c762f28061c36dfdb1886b832561b14ecc6d9d97d43c217fa4a505f9",
   "topk_csv_sha256": "b7920bc77b93730abc211cfe8aa0560ff954a83a36a3878e152ea02347ff4caa",
-  "verified_utc": "2026-11-29T18:20:25.910109+00:00",
+  "verified_utc": "2026-12-05T09:17:00.484503+00:00",
   "status": "passed",
   "initial_resume_rng_limitation": "The first resume used an epoch-23 checkpoint without RNG state and reinitialized seed 1. Subsequent resumes restore RNG and data-loader generators. The run is not guaranteed bit-identical to an uninterrupted original seed-1 run."
 }

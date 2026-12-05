@@ -21,7 +21,7 @@
 - 데이터셋 amazon_cds_and_vinyl, SASRec, CPU, HSD 정제 생성 seed **1**, 백본 학습 seed **1**.
 - 삭제 요청 비율 **0.05**, 실제 **65,251건 / 1,305,012 = 0.05000030651059147**, 편집 전 train **1,305,012행**, 편집 후 **1,239,761행**. valid/test 각각 123,876행이며 원본 분할·item_stats를 유지했다.
 - `src/interventions/hsd.py --reuse_from`으로 준비된 HSD 편집 결과를 별도 run으로 복사했고 편집 CSV SHA-256은 `c75013c5858f2c9e9bba8d0259b4d20b734352a51442ed85dd1847e09cd0eb3f`이다. 이 채팅에서 이 편집 파일을 사용하는 것으로 확인된 백본 학습 seed는 [1]이다. 다른 채팅/백본의 공유 여부는 미확인이다.
-- HSD 공식 variant official_hsd_fixed_budget_v1, upstream commit `9c146a0829bdde98fcca7b3076fef40a00690580`, GRU4Rec, CPU, epochs8/batch256/max_len50. seed1 생성 설정은 첨부 manifest에서 확인했으며 이 채팅에서 정제 모델을 다시 학습한 것으로 주장하지 않는다.
+- HSD 공식 variant official_hsd_fixed_budget_v1, upstream commit `9c146a0829bdde98fcca7b3076fef40a00690580`, GRU4Rec, CPU, epochs8/batch256/max_len50. 생성 설정은 첨부 manifest에서 확인했으며 이 채팅에서 seed1 정제 모델을 다시 학습한 것으로 주장하지 않는다.
 - 실제 SASRec: config/sasrec.yaml, 최대300epochs, eval_step **1**, stopping_step **10**, train_batch2048/eval_batch4096, export_batch512, hidden/embedding64, inner256, layers2/heads2, dropout0.5, max_len50, lr0.001, CE loss, negative sampling 없음, validation NDCG@20 선택, Top-50, 최종 K10/20/50.
 - A–L의 파일 보관 형식만 참고했다. A–L의 eval_step5/stopping_step4를 이 실험에 적용하거나 실제 설정을 그 값으로 바꾸지 않았다.
 - 실행 코드는 사용자 첨부 yeji-hsd ZIP이다. 코드 ZIP에는 Git 이력이 없어 GitHub 브랜치 커밋을 학습 코드 커밋으로 주장하지 않는다. 원본 ZIP·실제 실행 파일 SHA-256 및 현재 yeji 코드와의 차이는 provenance/code-source.json에 기록했다.
