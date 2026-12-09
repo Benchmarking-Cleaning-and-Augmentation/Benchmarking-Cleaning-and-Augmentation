@@ -1,0 +1,74 @@
+{
+  "release_tag": "hsd-amazon_cds_and_vinyl-sasrec-s3",
+  "release_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/hsd-amazon_cds_and_vinyl-sasrec-s3",
+  "assets": [
+    {
+      "name": "HSD-cleaner-recovery.pth",
+      "asset_id": 853275096,
+      "bytes": 259043009,
+      "sha256": "8ffa3c77c440e2013024168e36e9ff74762f030ef131a4d817658cce840399a6",
+      "redownloaded_sha256": "8ffa3c77c440e2013024168e36e9ff74762f030ef131a4d817658cce840399a6",
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-sasrec-s3/HSD-cleaner-recovery.pth",
+      "status": "verified",
+      "existed_before_this_run": false,
+      "verified_utc": "2026-12-09T02:11:19.281774+00:00"
+    },
+    {
+      "name": "SASRec-best.pth",
+      "asset_id": 853277313,
+      "bytes": 69918135,
+      "sha256": "aeff8edc70b2731cc358987754c040e8506bcba9dff0be7c0ace52ee2db06776",
+      "redownloaded_sha256": "aeff8edc70b2731cc358987754c040e8506bcba9dff0be7c0ace52ee2db06776",
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-sasrec-s3/SASRec-best.pth",
+      "status": "verified",
+      "existed_before_this_run": false,
+      "verified_utc": "2026-12-09T02:11:34.291797+00:00"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "asset_id": 853278009,
+      "bytes": 436,
+      "sha256": "bbfd1bc739180f8a2c376f5b1d28d5b341cea9a259a77ef03f18f790556068c9",
+      "redownloaded_sha256": "bbfd1bc739180f8a2c376f5b1d28d5b341cea9a259a77ef03f18f790556068c9",
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-sasrec-s3/SHA256SUMS.txt",
+      "status": "verified",
+      "existed_before_this_run": false,
+      "verified_utc": "2026-12-09T02:11:37.473603+00:00"
+    },
+    {
+      "name": "reproduction-config-and-code.zip",
+      "asset_id": 853278134,
+      "bytes": 63800,
+      "sha256": "d13165893489d9a6bf73e8cfc46a74df4750bb4da8e440aff3528d4d4f6418aa",
+      "redownloaded_sha256": "d13165893489d9a6bf73e8cfc46a74df4750bb4da8e440aff3528d4d4f6418aa",
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-sasrec-s3/reproduction-config-and-code.zip",
+      "status": "verified",
+      "existed_before_this_run": false,
+      "verified_utc": "2026-12-09T02:11:41.005460+00:00"
+    },
+    {
+      "name": "topk.csv.gz",
+      "asset_id": 853278331,
+      "bytes": 51325827,
+      "sha256": "39b271c01bc2f5b392a9d9b4f72db0bca37c2ad7cc816b14052db32e4b0621fa",
+      "redownloaded_sha256": "39b271c01bc2f5b392a9d9b4f72db0bca37c2ad7cc816b14052db32e4b0621fa",
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-sasrec-s3/topk.csv.gz",
+      "status": "verified",
+      "existed_before_this_run": false,
+      "verified_utc": "2026-12-09T02:11:49.462357+00:00",
+      "uncompressed_sha256": "a13d39b751f3e6ce895944f3a461a5a740e941701f8c4fbbb7d353f263badd5c"
+    },
+    {
+      "name": "train_edited.csv.gz",
+      "asset_id": 853278799,
+      "bytes": 17444613,
+      "sha256": "5954fe8cff7ab505487cc185abfd57186f5323075fdcb68767fcca8c39fa6244",
+      "redownloaded_sha256": "5954fe8cff7ab505487cc185abfd57186f5323075fdcb68767fcca8c39fa6244",
+      "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-sasrec-s3/train_edited.csv.gz",
+      "status": "verified",
+      "existed_before_this_run": false,
+      "verified_utc": "2026-12-09T02:11:56.566055+00:00",
+      "uncompressed_sha256": "d27e2475f2ecd71f27400e10ec62aeb9e54618060545a5c424d09840506e0caa"
+    }
+  ]
+}

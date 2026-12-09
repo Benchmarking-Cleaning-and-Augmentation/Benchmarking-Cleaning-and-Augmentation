@@ -1,0 +1,22 @@
+{
+  "trained_code_source": "user-uploaded code ZIP; not a Git checkout",
+  "uploaded_zip_name": "Benchmarking-Cleaning-and-Augmentation-yeji-hsd (1).zip",
+  "uploaded_zip_sha256": "e06f984562f09216cbd8b8d02eb6e7b1b2d8d1309290559244bf7267ba0676df",
+  "hsd_upstream_commit": "9c146a0829bdde98fcca7b3076fef40a00690580",
+  "target_repository": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation",
+  "target_branch": "yeji",
+  "training_code_sha256": {
+    "src/run_backbone.py": "08671a641c020e0d42e75c36f4a07e5b94abd46e62234432476c521c546d4913",
+    "src/evaluate.py": "de457467ad23ad239e95208dbb2334b40c657d1d09a669a518a29833a268b407",
+    "src/interventions/hsd.py": "ae29c8b3d73782ed6c2bad7178868bef2fe3957143e2da7a0a59dd2cec6dc065",
+    "src/sequences.py": "01a3f269722254d23295a6ed49ff3775530c1eac07fc894a387fada5236354c2",
+    "src/_compat.py": "375fbab0d2f1e541be3c553e25fa35f2089a5696cd825bfc3ef47f25d1565b10",
+    "config/sasrec.yaml": "c42db96cd254cae5a80c00c5d1dd28dee2da0c4410fd1d2b8dced0363e237e10"
+  },
+  "target_branch_code_comparison": {
+    "src/run_backbone.py": "same",
+    "src/evaluate.py": "same",
+    "src/interventions/hsd.py": "different_or_missing",
+    "config/sasrec.yaml": "same"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "hsd_generation_seed": 3,
+  "backbone_training_seed": 3,
+  "reuse_from_used": true,
+  "prepared_directory": "/workspace/experiment/prepared_s3",
+  "reuse_commands": [
+    [
+      "/workspace/experiment/venv/bin/python",
+      "src/interventions/hsd.py",
+      "--data",
+      "/workspace/experiment/data/amazon_cds_and_vinyl",
+      "--out",
+      "/workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s3",
+      "--reuse_from",
+      "/workspace/experiment/prepared_s3",
+      "--budget_frac",
+      "0.05",
+      "--seed",
+      "3"
+    ]
+  ],
+  "prepared_manifest": {
+    "method": "hsd",
+    "direction": "remove",
+    "budget_requested": 65251,
+    "n_edits_actual": 65251,
+    "n_train_before": 1305012,
+    "n_train_after": 1239761,
+    "seed": 3,
+    "data_dir": "/workspace/experiment/data/amazon_cds_and_vinyl",
+    "hsd_variant": "official_hsd_fixed_budget_v1",
+    "hsd_upstream_commit": "9c146a0829bdde98fcca7b3076fef40a00690580",
+    "hsd_train_sha256": "2df6c4204f2f70349ceb8533814aaed30243b4ebca585aec6d9e5600354cf602",
+    "hsd_device": "cpu",
+    "hsd_epochs": 8,
+    "hsd_batch_size": 256,
+    "hsd_max_len": 50,
+    "hsd_sub_model": "GRU4Rec",
+    "hsd_torch_version": "2.15.0+cpu",
+    "hsd_n_flagged": 382747,
+    "hsd_n_flagged_removed": 65251
+  },
+  "hsd_fit_observed_in_this_chat": true,
+  "hsd_model_weights_available": true,
+  "cleaned_csv_reused_byte_identically": true,
+  "shared_across_backbone_seeds_observed": [
+    3
+  ]
+}

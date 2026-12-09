@@ -1,0 +1,352 @@
+RecBole 1.2.1 shims applied -> numpy 2.3.5: restored 21 removed alias(es) | scipy 1.17.0: restored dok_matrix._update
+pandas 2.2.3: replaced Dataset._remap, Dataset._concat_remaped_tokens and SequentialDataset._benchmark_presets (Series.agg is version dependent)
+sequence tables: train 1,115,885행  valid 123,876행  test 123,876행  (max_len=50)
+command line args [--data /workspace/experiment/data/amazon_cds_and_vinyl --run /workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s3 --config config/sasrec.yaml --backbone SASRec --seed 3 --device cpu --topk 50] will not be used in RecBole
+/workspace/experiment/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  df[field].fillna(value="", inplace=True)
+/workspace/experiment/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  df[field].fillna(value="", inplace=True)
+/workspace/experiment/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:501: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  df[field].fillna(value="", inplace=True)
+/workspace/experiment/venv/lib/python3.12/site-packages/recbole/data/dataset/dataset.py:648: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=0, inplace=True)
+06 Dec 16:26    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'none', 'sample_num': 'none', 'alpha': 'none', 'dynamic': False, 'candidate_num': 0}]
+06 Dec 16:26    INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'full', 'test': 'full'}}]
+SASREC_RESUMED seed=3 start_epoch=13 optimizer_restored=True rng_restored=True
+/workspace/experiment/venv/lib/python3.12/site-packages/recbole/trainer/trainer.py:235: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler(enabled=self.enable_scaler)
+06 Dec 17:20    INFO  epoch 13 training [time: 3296.40s, train loss: 4386.1998]
+06 Dec 17:23    INFO  epoch 13 evaluating [time: 161.25s, valid_score: 0.050500]
+06 Dec 17:23    INFO  valid result: 
+ndcg@20 : 0.0505
+06 Dec 17:23    INFO  Saving current: /workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s3/recbole_ckpt/SASRec-best.pth
+06 Dec 18:13    INFO  epoch 14 training [time: 2980.23s, train loss: 4369.1209]
+06 Dec 18:14    INFO  epoch 14 evaluating [time: 86.18s, valid_score: 0.050800]
+06 Dec 18:14    INFO  valid result: 
+ndcg@20 : 0.0508
+06 Dec 18:14    INFO  Saving current: /workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s3/recbole_ckpt/SASRec-best.pth
+06 Dec 19:05    INFO  epoch 15 training [time: 3021.18s, train loss: 4352.8796]
+06 Dec 19:06    INFO  epoch 15 evaluating [time: 84.75s, valid_score: 0.050800]
+06 Dec 19:06    INFO  valid result: 
+ndcg@20 : 0.0508
+06 Dec 19:06    INFO  Saving current: /workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s3/recbole_ckpt/SASRec-best.pth
+06 Dec 19:55    INFO  epoch 16 training [time: 2934.08s, train loss: 4340.7636]
+06 Dec 19:56    INFO  epoch 16 evaluating [time: 85.68s, valid_score: 0.051100]
+06 Dec 19:56    INFO  valid result: 
+ndcg@20 : 0.0511
+06 Dec 19:56    INFO  Saving current: /workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s3/recbole_ckpt/SASRec-best.pth
+06 Dec 20:45    INFO  epoch 17 training [time: 2938.21s, train loss: 4327.8665]
+06 Dec 20:47    INFO  epoch 17 evaluating [time: 89.21s, valid_score: 0.051300]
+06 Dec 20:47    INFO  valid result: 
+ndcg@20 : 0.0513
+06 Dec 20:47    INFO  Saving current: /workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s3/recbole_ckpt/SASRec-best.pth
+06 Dec 21:37    INFO  epoch 18 training [time: 2982.91s, train loss: 4316.4418]
+06 Dec 21:38    INFO  epoch 18 evaluating [time: 88.12s, valid_score: 0.051500]
+06 Dec 21:38    INFO  valid result: 
+ndcg@20 : 0.0515
+06 Dec 21:38    INFO  Saving current: /workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s3/recbole_ckpt/SASRec-best.pth
+06 Dec 22:29    INFO  epoch 19 training [time: 3064.99s, train loss: 4306.3284]
+06 Dec 22:31    INFO  epoch 19 evaluating [time: 103.91s, valid_score: 0.051800]
+06 Dec 22:31    INFO  valid result: 
+ndcg@20 : 0.0518
+06 Dec 22:31    INFO  Saving current: /workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s3/recbole_ckpt/SASRec-best.pth
+06 Dec 23:23    INFO  epoch 20 training [time: 3124.64s, train loss: 4296.8405]
+06 Dec 23:25    INFO  epoch 20 evaluating [time: 103.06s, valid_score: 0.051900]
+06 Dec 23:25    INFO  valid result: 
+ndcg@20 : 0.0519
+06 Dec 23:25    INFO  Saving current: /workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s3/recbole_ckpt/SASRec-best.pth
+07 Dec 00:15    INFO  epoch 21 training [time: 2993.05s, train loss: 4288.7674]
+07 Dec 00:16    INFO  epoch 21 evaluating [time: 95.17s, valid_score: 0.052000]
+07 Dec 00:16    INFO  valid result: 
+ndcg@20 : 0.052
+07 Dec 00:16    INFO  Saving current: /workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s3/recbole_ckpt/SASRec-best.pth
+07 Dec 01:08    INFO  epoch 22 training [time: 3085.19s, train loss: 4280.7112]
+07 Dec 01:09    INFO  epoch 22 evaluating [time: 109.20s, valid_score: 0.051900]
+07 Dec 01:09    INFO  valid result: 
+ndcg@20 : 0.0519
+07 Dec 02:03    INFO  epoch 23 training [time: 3226.58s, train loss: 4272.6527]
+07 Dec 02:05    INFO  epoch 23 evaluating [time: 85.20s, valid_score: 0.052300]
+07 Dec 02:05    INFO  valid result: 
+ndcg@20 : 0.0523
+07 Dec 02:05    INFO  Saving current: /workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s3/recbole_ckpt/SASRec-best.pth
+07 Dec 02:54    INFO  epoch 24 training [time: 2977.01s, train loss: 4265.2999]
+07 Dec 02:56    INFO  epoch 24 evaluating [time: 83.12s, valid_score: 0.052100]
+07 Dec 02:56    INFO  valid result: 
+ndcg@20 : 0.0521
+07 Dec 03:49    INFO  epoch 25 training [time: 3206.38s, train loss: 4258.9066]
+07 Dec 03:51    INFO  epoch 25 evaluating [time: 87.86s, valid_score: 0.052200]
+07 Dec 03:51    INFO  valid result: 
+ndcg@20 : 0.0522
+07 Dec 04:43    INFO  epoch 26 training [time: 3123.97s, train loss: 4252.3596]
+07 Dec 04:44    INFO  epoch 26 evaluating [time: 105.55s, valid_score: 0.052700]
+07 Dec 04:44    INFO  valid result: 
+ndcg@20 : 0.0527
+07 Dec 04:44    INFO  Saving current: /workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s3/recbole_ckpt/SASRec-best.pth
+07 Dec 05:41    INFO  epoch 27 training [time: 3385.94s, train loss: 4246.6582]
+07 Dec 05:43    INFO  epoch 27 evaluating [time: 106.46s, valid_score: 0.052500]
+07 Dec 05:43    INFO  valid result: 
+ndcg@20 : 0.0525
+07 Dec 06:36    INFO  epoch 28 training [time: 3199.63s, train loss: 4241.7766]
+07 Dec 06:38    INFO  epoch 28 evaluating [time: 98.80s, valid_score: 0.052900]
+07 Dec 06:38    INFO  valid result: 
+ndcg@20 : 0.0529
+07 Dec 06:38    INFO  Saving current: /workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s3/recbole_ckpt/SASRec-best.pth
+07 Dec 07:32    INFO  epoch 29 training [time: 3293.62s, train loss: 4235.3472]
+07 Dec 07:34    INFO  epoch 29 evaluating [time: 84.41s, valid_score: 0.052700]
+07 Dec 07:34    INFO  valid result: 
+ndcg@20 : 0.0527
+07 Dec 08:27    INFO  epoch 30 training [time: 3182.14s, train loss: 4231.3161]
+07 Dec 08:29    INFO  epoch 30 evaluating [time: 99.95s, valid_score: 0.052600]
+07 Dec 08:29    INFO  valid result: 
+ndcg@20 : 0.0526
+07 Dec 09:24    INFO  epoch 31 training [time: 3306.67s, train loss: 4226.4200]
+07 Dec 09:25    INFO  epoch 31 evaluating [time: 106.50s, valid_score: 0.052900]
+07 Dec 09:25    INFO  valid result: 
+ndcg@20 : 0.0529
+07 Dec 09:25    INFO  Saving current: /workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s3/recbole_ckpt/SASRec-best.pth
+07 Dec 10:21    INFO  epoch 32 training [time: 3305.78s, train loss: 4221.7082]
+07 Dec 10:22    INFO  epoch 32 evaluating [time: 92.18s, valid_score: 0.052700]
+07 Dec 10:22    INFO  valid result: 
+ndcg@20 : 0.0527
+07 Dec 11:15    INFO  epoch 33 training [time: 3193.73s, train loss: 4217.3720]
+07 Dec 11:17    INFO  epoch 33 evaluating [time: 120.74s, valid_score: 0.052900]
+07 Dec 11:17    INFO  valid result: 
+ndcg@20 : 0.0529
+07 Dec 11:17    INFO  Saving current: /workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s3/recbole_ckpt/SASRec-best.pth
+07 Dec 12:10    INFO  epoch 34 training [time: 3165.86s, train loss: 4212.7542]
+07 Dec 12:12    INFO  epoch 34 evaluating [time: 103.04s, valid_score: 0.053000]
+07 Dec 12:12    INFO  valid result: 
+ndcg@20 : 0.053
+07 Dec 12:12    INFO  Saving current: /workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s3/recbole_ckpt/SASRec-best.pth
+07 Dec 13:11    INFO  epoch 35 training [time: 3551.40s, train loss: 4209.6894]
+07 Dec 13:13    INFO  epoch 35 evaluating [time: 95.84s, valid_score: 0.052900]
+07 Dec 13:13    INFO  valid result: 
+ndcg@20 : 0.0529
+07 Dec 14:05    INFO  epoch 36 training [time: 3160.42s, train loss: 4205.2038]
+07 Dec 14:08    INFO  epoch 36 evaluating [time: 146.42s, valid_score: 0.053100]
+07 Dec 14:08    INFO  valid result: 
+ndcg@20 : 0.0531
+07 Dec 14:08    INFO  Saving current: /workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s3/recbole_ckpt/SASRec-best.pth
+07 Dec 15:02    INFO  epoch 37 training [time: 3273.70s, train loss: 4202.0037]
+07 Dec 15:05    INFO  epoch 37 evaluating [time: 164.83s, valid_score: 0.052900]
+07 Dec 15:05    INFO  valid result: 
+ndcg@20 : 0.0529
+07 Dec 16:05    INFO  epoch 38 training [time: 3610.81s, train loss: 4198.8841]
+07 Dec 16:08    INFO  epoch 38 evaluating [time: 194.98s, valid_score: 0.052800]
+07 Dec 16:08    INFO  valid result: 
+ndcg@20 : 0.0528
+07 Dec 17:10    INFO  epoch 39 training [time: 3697.94s, train loss: 4194.6890]
+07 Dec 17:13    INFO  epoch 39 evaluating [time: 172.74s, valid_score: 0.053300]
+07 Dec 17:13    INFO  valid result: 
+ndcg@20 : 0.0533
+07 Dec 17:13    INFO  Saving current: /workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s3/recbole_ckpt/SASRec-best.pth
+07 Dec 18:17    INFO  epoch 40 training [time: 3857.87s, train loss: 4190.6898]
+07 Dec 18:19    INFO  epoch 40 evaluating [time: 107.31s, valid_score: 0.053100]
+07 Dec 18:19    INFO  valid result: 
+ndcg@20 : 0.0531
+07 Dec 19:21    INFO  epoch 41 training [time: 3723.38s, train loss: 4189.4739]
+07 Dec 19:23    INFO  epoch 41 evaluating [time: 105.70s, valid_score: 0.053500]
+07 Dec 19:23    INFO  valid result: 
+ndcg@20 : 0.0535
+07 Dec 19:23    INFO  Saving current: /workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s3/recbole_ckpt/SASRec-best.pth
+07 Dec 20:26    INFO  epoch 42 training [time: 3769.95s, train loss: 4185.1275]
+07 Dec 20:28    INFO  epoch 42 evaluating [time: 114.50s, valid_score: 0.053100]
+07 Dec 20:28    INFO  valid result: 
+ndcg@20 : 0.0531
+07 Dec 21:28    INFO  epoch 43 training [time: 3649.01s, train loss: 4181.2794]
+07 Dec 21:30    INFO  epoch 43 evaluating [time: 89.16s, valid_score: 0.053200]
+07 Dec 21:30    INFO  valid result: 
+ndcg@20 : 0.0532
+07 Dec 22:30    INFO  epoch 44 training [time: 3607.52s, train loss: 4180.1353]
+07 Dec 22:32    INFO  epoch 44 evaluating [time: 97.93s, valid_score: 0.053100]
+07 Dec 22:32    INFO  valid result: 
+ndcg@20 : 0.0531
+07 Dec 23:31    INFO  epoch 45 training [time: 3539.00s, train loss: 4176.4500]
+07 Dec 23:33    INFO  epoch 45 evaluating [time: 120.23s, valid_score: 0.053200]
+07 Dec 23:33    INFO  valid result: 
+ndcg@20 : 0.0532
+08 Dec 00:35    INFO  epoch 46 training [time: 3730.31s, train loss: 4174.6560]
+08 Dec 00:37    INFO  epoch 46 evaluating [time: 117.75s, valid_score: 0.053100]
+08 Dec 00:37    INFO  valid result: 
+ndcg@20 : 0.0531
+08 Dec 01:38    INFO  epoch 47 training [time: 3656.10s, train loss: 4172.3113]
+08 Dec 01:39    INFO  epoch 47 evaluating [time: 101.32s, valid_score: 0.053300]
+08 Dec 01:39    INFO  valid result: 
+ndcg@20 : 0.0533
+08 Dec 02:35    INFO  epoch 48 training [time: 3339.98s, train loss: 4169.4621]
+08 Dec 02:37    INFO  epoch 48 evaluating [time: 92.49s, valid_score: 0.053600]
+08 Dec 02:37    INFO  valid result: 
+ndcg@20 : 0.0536
+08 Dec 02:37    INFO  Saving current: /workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s3/recbole_ckpt/SASRec-best.pth
+08 Dec 03:30    INFO  epoch 49 training [time: 3212.90s, train loss: 4166.4658]
+08 Dec 03:32    INFO  epoch 49 evaluating [time: 102.43s, valid_score: 0.053300]
+08 Dec 03:32    INFO  valid result: 
+ndcg@20 : 0.0533
+08 Dec 04:27    INFO  epoch 50 training [time: 3289.27s, train loss: 4163.7478]
+08 Dec 04:28    INFO  epoch 50 evaluating [time: 85.24s, valid_score: 0.053200]
+08 Dec 04:28    INFO  valid result: 
+ndcg@20 : 0.0532
+08 Dec 05:23    INFO  epoch 51 training [time: 3312.61s, train loss: 4161.6572]
+08 Dec 05:25    INFO  epoch 51 evaluating [time: 101.68s, valid_score: 0.053600]
+08 Dec 05:25    INFO  valid result: 
+ndcg@20 : 0.0536
+08 Dec 05:25    INFO  Saving current: /workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s3/recbole_ckpt/SASRec-best.pth
+08 Dec 06:20    INFO  epoch 52 training [time: 3267.46s, train loss: 4159.2651]
+08 Dec 06:21    INFO  epoch 52 evaluating [time: 93.11s, valid_score: 0.053700]
+08 Dec 06:21    INFO  valid result: 
+ndcg@20 : 0.0537
+08 Dec 06:21    INFO  Saving current: /workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s3/recbole_ckpt/SASRec-best.pth
+08 Dec 07:14    INFO  epoch 53 training [time: 3179.02s, train loss: 4159.0818]
+08 Dec 07:16    INFO  epoch 53 evaluating [time: 101.85s, valid_score: 0.053300]
+08 Dec 07:16    INFO  valid result: 
+ndcg@20 : 0.0533
+08 Dec 08:09    INFO  epoch 54 training [time: 3203.36s, train loss: 4154.6679]
+08 Dec 08:11    INFO  epoch 54 evaluating [time: 94.57s, valid_score: 0.053600]
+08 Dec 08:11    INFO  valid result: 
+ndcg@20 : 0.0536
+08 Dec 09:03    INFO  epoch 55 training [time: 3131.02s, train loss: 4152.5764]
+08 Dec 09:05    INFO  epoch 55 evaluating [time: 94.97s, valid_score: 0.053300]
+08 Dec 09:05    INFO  valid result: 
+ndcg@20 : 0.0533
+08 Dec 09:58    INFO  epoch 56 training [time: 3193.92s, train loss: 4151.8575]
+08 Dec 10:00    INFO  epoch 56 evaluating [time: 112.87s, valid_score: 0.053400]
+08 Dec 10:00    INFO  valid result: 
+ndcg@20 : 0.0534
+08 Dec 10:52    INFO  epoch 57 training [time: 3120.63s, train loss: 4149.4135]
+08 Dec 10:53    INFO  epoch 57 evaluating [time: 99.99s, valid_score: 0.053500]
+08 Dec 10:53    INFO  valid result: 
+ndcg@20 : 0.0535
+08 Dec 11:46    INFO  epoch 58 training [time: 3178.59s, train loss: 4147.3404]
+08 Dec 11:48    INFO  epoch 58 evaluating [time: 98.75s, valid_score: 0.053500]
+08 Dec 11:48    INFO  valid result: 
+ndcg@20 : 0.0535
+08 Dec 12:41    INFO  epoch 59 training [time: 3203.96s, train loss: 4146.5976]
+08 Dec 12:43    INFO  epoch 59 evaluating [time: 86.70s, valid_score: 0.053700]
+08 Dec 12:43    INFO  valid result: 
+ndcg@20 : 0.0537
+08 Dec 12:43    INFO  Saving current: /workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s3/recbole_ckpt/SASRec-best.pth
+08 Dec 13:39    INFO  epoch 60 training [time: 3371.26s, train loss: 4143.6615]
+08 Dec 13:40    INFO  epoch 60 evaluating [time: 90.10s, valid_score: 0.053800]
+08 Dec 13:40    INFO  valid result: 
+ndcg@20 : 0.0538
+08 Dec 13:40    INFO  Saving current: /workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s3/recbole_ckpt/SASRec-best.pth
+08 Dec 14:38    INFO  epoch 61 training [time: 3477.87s, train loss: 4141.5594]
+08 Dec 14:40    INFO  epoch 61 evaluating [time: 108.82s, valid_score: 0.053600]
+08 Dec 14:40    INFO  valid result: 
+ndcg@20 : 0.0536
+08 Dec 15:36    INFO  epoch 62 training [time: 3334.04s, train loss: 4140.6585]
+08 Dec 15:37    INFO  epoch 62 evaluating [time: 99.70s, valid_score: 0.053800]
+08 Dec 15:37    INFO  valid result: 
+ndcg@20 : 0.0538
+08 Dec 15:37    INFO  Saving current: /workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s3/recbole_ckpt/SASRec-best.pth
+08 Dec 16:37    INFO  epoch 63 training [time: 3544.43s, train loss: 4137.8904]
+08 Dec 16:39    INFO  epoch 63 evaluating [time: 169.14s, valid_score: 0.053800]
+08 Dec 16:39    INFO  valid result: 
+ndcg@20 : 0.0538
+08 Dec 16:39    INFO  Saving current: /workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s3/recbole_ckpt/SASRec-best.pth
+08 Dec 17:36    INFO  epoch 64 training [time: 3367.79s, train loss: 4136.6066]
+08 Dec 17:37    INFO  epoch 64 evaluating [time: 115.61s, valid_score: 0.053700]
+08 Dec 17:37    INFO  valid result: 
+ndcg@20 : 0.0537
+08 Dec 18:31    INFO  epoch 65 training [time: 3191.99s, train loss: 4135.1174]
+08 Dec 18:33    INFO  epoch 65 evaluating [time: 125.67s, valid_score: 0.053600]
+08 Dec 18:33    INFO  valid result: 
+ndcg@20 : 0.0536
+08 Dec 19:27    INFO  epoch 66 training [time: 3244.89s, train loss: 4134.1856]
+08 Dec 19:28    INFO  epoch 66 evaluating [time: 85.34s, valid_score: 0.053800]
+08 Dec 19:28    INFO  valid result: 
+ndcg@20 : 0.0538
+08 Dec 19:28    INFO  Saving current: /workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s3/recbole_ckpt/SASRec-best.pth
+08 Dec 20:21    INFO  epoch 67 training [time: 3185.88s, train loss: 4132.8017]
+08 Dec 20:23    INFO  epoch 67 evaluating [time: 89.41s, valid_score: 0.053700]
+08 Dec 20:23    INFO  valid result: 
+ndcg@20 : 0.0537
+08 Dec 21:18    INFO  epoch 68 training [time: 3327.52s, train loss: 4129.0931]
+08 Dec 21:20    INFO  epoch 68 evaluating [time: 84.99s, valid_score: 0.053600]
+08 Dec 21:20    INFO  valid result: 
+ndcg@20 : 0.0536
+08 Dec 22:12    INFO  epoch 69 training [time: 3147.57s, train loss: 4128.5549]
+08 Dec 22:14    INFO  epoch 69 evaluating [time: 97.74s, valid_score: 0.053500]
+08 Dec 22:14    INFO  valid result: 
+ndcg@20 : 0.0535
+08 Dec 23:06    INFO  epoch 70 training [time: 3140.96s, train loss: 4128.1555]
+08 Dec 23:08    INFO  epoch 70 evaluating [time: 88.69s, valid_score: 0.053700]
+08 Dec 23:08    INFO  valid result: 
+ndcg@20 : 0.0537
+08 Dec 23:59    INFO  epoch 71 training [time: 3086.59s, train loss: 4126.2722]
+09 Dec 00:01    INFO  epoch 71 evaluating [time: 89.78s, valid_score: 0.053600]
+09 Dec 00:01    INFO  valid result: 
+ndcg@20 : 0.0536
+09 Dec 00:54    INFO  epoch 72 training [time: 3216.25s, train loss: 4124.6745]
+09 Dec 00:56    INFO  epoch 72 evaluating [time: 117.80s, valid_score: 0.054000]
+09 Dec 00:56    INFO  valid result: 
+ndcg@20 : 0.054
+09 Dec 00:56    INFO  Saving current: /workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s3/recbole_ckpt/SASRec-best.pth
+09 Dec 01:52    INFO  epoch 73 training [time: 3341.20s, train loss: 4123.9584]
+09 Dec 01:54    INFO  epoch 73 evaluating [time: 105.12s, valid_score: 0.053800]
+09 Dec 01:54    INFO  valid result: 
+ndcg@20 : 0.0538
+09 Dec 02:49    INFO  epoch 74 training [time: 3347.18s, train loss: 4121.6669]
+09 Dec 02:51    INFO  epoch 74 evaluating [time: 96.04s, valid_score: 0.053800]
+09 Dec 02:51    INFO  valid result: 
+ndcg@20 : 0.0538
+09 Dec 03:46    INFO  epoch 75 training [time: 3298.07s, train loss: 4120.8696]
+09 Dec 03:48    INFO  epoch 75 evaluating [time: 98.45s, valid_score: 0.053700]
+09 Dec 03:48    INFO  valid result: 
+ndcg@20 : 0.0537
+09 Dec 04:41    INFO  epoch 76 training [time: 3185.61s, train loss: 4118.0625]
+09 Dec 04:42    INFO  epoch 76 evaluating [time: 89.11s, valid_score: 0.053600]
+09 Dec 04:42    INFO  valid result: 
+ndcg@20 : 0.0536
+09 Dec 05:35    INFO  epoch 77 training [time: 3160.97s, train loss: 4118.8266]
+09 Dec 05:37    INFO  epoch 77 evaluating [time: 106.03s, valid_score: 0.053700]
+09 Dec 05:37    INFO  valid result: 
+ndcg@20 : 0.0537
+09 Dec 06:30    INFO  epoch 78 training [time: 3203.03s, train loss: 4116.7526]
+09 Dec 06:31    INFO  epoch 78 evaluating [time: 83.58s, valid_score: 0.053700]
+09 Dec 06:31    INFO  valid result: 
+ndcg@20 : 0.0537
+09 Dec 07:26    INFO  epoch 79 training [time: 3257.60s, train loss: 4115.6581]
+09 Dec 07:27    INFO  epoch 79 evaluating [time: 95.03s, valid_score: 0.053700]
+09 Dec 07:27    INFO  valid result: 
+ndcg@20 : 0.0537
+09 Dec 08:20    INFO  epoch 80 training [time: 3166.29s, train loss: 4115.0611]
+09 Dec 08:22    INFO  epoch 80 evaluating [time: 91.01s, valid_score: 0.053800]
+09 Dec 08:22    INFO  valid result: 
+ndcg@20 : 0.0538
+09 Dec 09:12    INFO  epoch 81 training [time: 3040.77s, train loss: 4111.7087]
+09 Dec 09:14    INFO  epoch 81 evaluating [time: 86.27s, valid_score: 0.053700]
+09 Dec 09:14    INFO  valid result: 
+ndcg@20 : 0.0537
+09 Dec 10:05    INFO  epoch 82 training [time: 3101.01s, train loss: 4112.7776]
+09 Dec 10:07    INFO  epoch 82 evaluating [time: 98.98s, valid_score: 0.053900]
+09 Dec 10:07    INFO  valid result: 
+ndcg@20 : 0.0539
+09 Dec 11:00    INFO  epoch 83 training [time: 3203.07s, train loss: 4110.8307]
+09 Dec 11:02    INFO  epoch 83 evaluating [time: 91.28s, valid_score: 0.053900]
+09 Dec 11:02    INFO  valid result: 
+ndcg@20 : 0.0539
+09 Dec 11:02    INFO  Finished training, best eval result in epoch 72
+restored the best validation epoch (72) from SASRec-best.pth
+top-50 lists for 123876 users -> /workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s3/topk.csv
+best validation NDCG@20: 0.0540

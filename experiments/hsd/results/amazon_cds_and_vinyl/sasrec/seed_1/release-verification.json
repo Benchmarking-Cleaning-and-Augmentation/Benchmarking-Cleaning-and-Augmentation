@@ -2,7 +2,7 @@
   "status": "passed",
   "release_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/hsd-amazon_cds_and_vinyl-sasrec-s1",
   "release_tag": "hsd-amazon_cds_and_vinyl-sasrec-s1",
-  "verified_utc": "2026-12-05T09:17:41.553911+00:00",
+  "verified_utc": "2026-12-09T02:10:03.100204+00:00",
   "assets": [
     {
       "name": "SASRec-resumed-best.pth",
@@ -13,7 +13,7 @@
       "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-sasrec-s1/SASRec-resumed-best.pth",
       "status": "verified",
       "existed_before_this_run": true,
-      "verified_utc": "2026-12-05T09:17:33.582079+00:00"
+      "verified_utc": "2026-12-09T02:09:52.885899+00:00"
     },
     {
       "name": "SHA256SUMS.txt",
@@ -24,7 +24,7 @@
       "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-sasrec-s1/SHA256SUMS.txt",
       "status": "verified",
       "existed_before_this_run": true,
-      "verified_utc": "2026-12-05T09:17:34.460842+00:00"
+      "verified_utc": "2026-12-09T02:09:54.107418+00:00"
     },
     {
       "name": "reproduction-config-and-code.zip",
@@ -35,7 +35,7 @@
       "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-sasrec-s1/reproduction-config-and-code.zip",
       "status": "verified",
       "existed_before_this_run": true,
-      "verified_utc": "2026-12-05T09:17:29.433280+00:00"
+      "verified_utc": "2026-12-09T02:09:48.024071+00:00"
     },
     {
       "name": "topk.csv.gz",
@@ -46,7 +46,7 @@
       "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-sasrec-s1/topk.csv.gz",
       "status": "verified",
       "existed_before_this_run": true,
-      "verified_utc": "2026-12-05T09:17:37.575694+00:00",
+      "verified_utc": "2026-12-09T02:09:58.167171+00:00",
       "uncompressed_sha256": "b7920bc77b93730abc211cfe8aa0560ff954a83a36a3878e152ea02347ff4caa"
     },
     {
@@ -58,7 +58,7 @@
       "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-sasrec-s1/train_edited.csv.gz",
       "status": "verified",
       "existed_before_this_run": true,
-      "verified_utc": "2026-12-05T09:17:40.682933+00:00",
+      "verified_utc": "2026-12-09T02:10:02.179013+00:00",
       "uncompressed_sha256": "c75013c5858f2c9e9bba8d0259b4d20b734352a51442ed85dd1847e09cd0eb3f"
     }
   ]

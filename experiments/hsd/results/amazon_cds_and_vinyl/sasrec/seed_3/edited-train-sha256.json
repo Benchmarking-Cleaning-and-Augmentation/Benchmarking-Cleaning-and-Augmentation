@@ -1,0 +1,20 @@
+{
+  "seed": 3,
+  "hsd_generation_seed": 3,
+  "backbone_training_seed": 3,
+  "sha256": "d27e2475f2ecd71f27400e10ec62aeb9e54618060545a5c424d09840506e0caa",
+  "bytes": 71833968,
+  "rows": 1239761,
+  "n_edits_requested": 65251,
+  "n_edits_applied": 65251,
+  "fraction_requested": 0.05,
+  "fraction_actual": 0.05000030651059147,
+  "by_backbone": {
+    "SASRec": "d27e2475f2ecd71f27400e10ec62aeb9e54618060545a5c424d09840506e0caa"
+  },
+  "backbone_seeds_observed_using_this_edit": [
+    3
+  ],
+  "sharing_in_other_chats": "unverified",
+  "local_path": "/workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s3/train_edited.csv"
+}

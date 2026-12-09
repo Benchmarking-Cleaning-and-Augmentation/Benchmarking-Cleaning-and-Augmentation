@@ -1,0 +1,14 @@
+[
+  {
+    "backbone": "GRU4Rec",
+    "checkpoint": "HSD-cleaner-recovery.pth",
+    "bytes": 259043009,
+    "sha256": "8ffa3c77c440e2013024168e36e9ff74762f030ef131a4d817658cce840399a6",
+    "local_path": "/workspace/experiment/prepared_s3/hsd_recovery/latest.pth",
+    "download_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/download/hsd-amazon_cds_and_vinyl-sasrec-s3/HSD-cleaner-recovery.pth",
+    "role": "hsd_cleaning_model_not_recommendation_backbone",
+    "seed": 3,
+    "release_url": "https://github.com/Benchmarking-Cleaning-and-Augmentation/Benchmarking-Cleaning-and-Augmentation/releases/tag/hsd-amazon_cds_and_vinyl-sasrec-s3",
+    "remote_verification": "redownload_sha256_matched"
+  }
+]

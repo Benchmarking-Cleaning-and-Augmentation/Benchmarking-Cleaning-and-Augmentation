@@ -1,0 +1,11 @@
+{
+  "original_data_identical": true,
+  "training_config_differences": {},
+  "intentional_differences": [
+    "HSD generation seed and SASRec training seed",
+    "edited train and learned weights vary by seed"
+  ],
+  "seed1_limitations": "Initial recovery lacked RNG; HSD cleaner weights were not attached.",
+  "summary_scope": "full_pipeline_seed",
+  "n_seeds": 3
+}

@@ -1,0 +1,10 @@
+{
+  "recorded_active_seconds_lower_bound": 319853.76599057904,
+  "by_stage_seconds": {
+    "hsd_fit": 35423.151638890035,
+    "hsd_reuse": 20.009653264074586,
+    "sasrec": 284380.59196513693,
+    "evaluation": 30.01273328802199
+  },
+  "limitation": "Interrupted or orphaned work may have unrecorded time. Recorded elapsed is a lower bound; setup failures are retained."
+}

@@ -1,0 +1,14 @@
+{
+  "seed": 3,
+  "hsd_generation_seed": 3,
+  "backbone_training_seed": 3,
+  "checkpoint_seed": 3,
+  "checkpoint_epoch_zero_based": 72,
+  "manifest_best_epoch_zero_based": 72,
+  "csv_seed": 3,
+  "metrics_sha256": "17e6ab7df713edb011a8c719d98ac67d206c767f459fca67afa86eae3a393a91",
+  "topk_csv_sha256": "a13d39b751f3e6ce895944f3a461a5a740e941701f8c4fbbb7d353f263badd5c",
+  "verified_utc": "2026-12-09T02:09:25.927838+00:00",
+  "status": "passed",
+  "initial_resume_rng_limitation": null
+}

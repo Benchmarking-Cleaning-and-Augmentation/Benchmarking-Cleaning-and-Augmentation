@@ -36,7 +36,31 @@
     },
     "3": {
       "seed": 3,
-      "status": "running"
+      "status": "complete",
+      "verification": {
+        "seed": 3,
+        "verified_utc": "2026-12-09T02:04:31.495651+00:00",
+        "status": "passed",
+        "hsd_seed": 3,
+        "backbone_seed": 3,
+        "seed_scope": "full_pipeline",
+        "n_deleted": 65251,
+        "n_train_before": 1305012,
+        "n_train_after": 1239761,
+        "topk_users": 123876,
+        "topk_rows": 6193800,
+        "best_epoch_zero_based": 72,
+        "ks": [
+          10,
+          20,
+          50
+        ],
+        "result_sha256": "17e6ab7df713edb011a8c719d98ac67d206c767f459fca67afa86eae3a393a91",
+        "rng_recovery_saved_from_epoch_zero": true,
+        "original_seed1_artifacts_unchanged": true
+      },
+      "finished_utc": "2026-12-09T02:04:31.515258+00:00",
+      "result_csv": "/workspace/outputs/cds_hsd_sasrec_s3.csv"
     }
   },
   "attempts": [
@@ -216,20 +240,131 @@
         "50"
       ],
       "started_utc": "2026-12-05T08:08:20.729917+00:00",
-      "status": "running",
+      "status": "complete",
       "log": "/workspace/experiment/seeds23/logs/s3_hsd_fit_5.log",
       "pid": 14517,
-      "elapsed_seconds": 4122.833071773057,
-      "last_checked_utc": "2026-12-05T09:17:03.565976+00:00"
+      "elapsed_seconds": 35423.151638890035,
+      "last_checked_utc": "2026-12-05T17:58:33.879058+00:00",
+      "returncode": 0,
+      "finished_utc": "2026-12-05T17:58:43.884592+00:00"
+    },
+    {
+      "seed": 3,
+      "stage": "hsd_reuse",
+      "command": [
+        "/workspace/experiment/venv/bin/python",
+        "src/interventions/hsd.py",
+        "--data",
+        "/workspace/experiment/data/amazon_cds_and_vinyl",
+        "--out",
+        "/workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s3",
+        "--reuse_from",
+        "/workspace/experiment/prepared_s3",
+        "--budget_frac",
+        "0.05",
+        "--seed",
+        "3"
+      ],
+      "started_utc": "2026-12-05T17:58:44.070952+00:00",
+      "status": "complete",
+      "log": "/workspace/experiment/seeds23/logs/s3_hsd_reuse_6.log",
+      "pid": 15814,
+      "elapsed_seconds": 20.009653264074586,
+      "last_checked_utc": "2026-12-05T17:58:54.079211+00:00",
+      "returncode": 0,
+      "finished_utc": "2026-12-05T17:59:04.083695+00:00"
+    },
+    {
+      "seed": 3,
+      "stage": "sasrec",
+      "command": [
+        "/workspace/experiment/venv/bin/python",
+        "/workspace/experiment/seeds23/backbone_entry.py",
+        "--data",
+        "/workspace/experiment/data/amazon_cds_and_vinyl",
+        "--run",
+        "/workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s3",
+        "--config",
+        "config/sasrec.yaml",
+        "--backbone",
+        "SASRec",
+        "--seed",
+        "3",
+        "--device",
+        "cpu",
+        "--topk",
+        "50"
+      ],
+      "started_utc": "2026-12-05T17:59:04.240387+00:00",
+      "status": "interrupted",
+      "log": "/workspace/experiment/seeds23/logs/s3_sasrec_7.log",
+      "pid": 15818,
+      "elapsed_seconds": 44415.72119516693,
+      "last_checked_utc": "2026-12-06T06:19:19.964218+00:00",
+      "detected_utc": "2026-12-06T07:24:26.504792+00:00",
+      "cause": "worker and supervisor absent; exact cause and termination time unknown"
+    },
+    {
+      "seed": 3,
+      "stage": "sasrec",
+      "command": [
+        "/workspace/experiment/venv/bin/python",
+        "/workspace/experiment/seeds23/backbone_entry.py",
+        "--data",
+        "/workspace/experiment/data/amazon_cds_and_vinyl",
+        "--run",
+        "/workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s3",
+        "--config",
+        "config/sasrec.yaml",
+        "--backbone",
+        "SASRec",
+        "--seed",
+        "3",
+        "--device",
+        "cpu",
+        "--topk",
+        "50"
+      ],
+      "started_utc": "2026-12-06T07:24:26.642137+00:00",
+      "status": "complete",
+      "log": "/workspace/experiment/seeds23/logs/s3_sasrec_8.log",
+      "pid": 776,
+      "elapsed_seconds": 239964.87076997,
+      "last_checked_utc": "2026-12-09T02:03:41.510144+00:00",
+      "returncode": 0,
+      "finished_utc": "2026-12-09T02:03:51.514577+00:00"
+    },
+    {
+      "seed": 3,
+      "stage": "evaluation",
+      "command": [
+        "/workspace/experiment/venv/bin/python",
+        "src/evaluate.py",
+        "--data",
+        "/workspace/experiment/data/amazon_cds_and_vinyl",
+        "--run",
+        "/workspace/experiment/code/Benchmarking-Cleaning-and-Augmentation-yeji/runs/cds_hsd_sasrec_s3",
+        "--ks",
+        "10",
+        "20",
+        "50",
+        "--results",
+        "/workspace/outputs/cds_hsd_sasrec_s3.csv"
+      ],
+      "started_utc": "2026-12-09T02:03:51.696435+00:00",
+      "status": "complete",
+      "log": "/workspace/experiment/seeds23/logs/s3_evaluation_9.log",
+      "pid": 9227,
+      "elapsed_seconds": 30.01273328802199,
+      "last_checked_utc": "2026-12-09T02:04:11.706362+00:00",
+      "returncode": 0,
+      "finished_utc": "2026-12-09T02:04:21.711014+00:00"
     }
   ],
-  "status": "running",
-  "supervisor_pid": 1424,
-  "last_checked_utc": "2026-12-05T09:17:03.566005+00:00",
-  "active": {
-    "seed": 3,
-    "stage": "hsd_fit",
-    "log": "/workspace/experiment/seeds23/logs/s3_hsd_fit_5.log",
-    "pid": 14517
-  }
+  "status": "complete",
+  "supervisor_pid": 775,
+  "last_checked_utc": "2026-12-09T02:04:31.824151+00:00",
+  "active": {},
+  "finished_utc": "2026-12-09T02:04:31.824109+00:00",
+  "combined_csv": "/workspace/outputs/cds_hsd_sasrec_s1_s2_s3.csv"
 }

@@ -1,0 +1,22 @@
+{
+  "seed": 3,
+  "verified_utc": "2026-12-09T02:04:31.495651+00:00",
+  "status": "passed",
+  "hsd_seed": 3,
+  "backbone_seed": 3,
+  "seed_scope": "full_pipeline",
+  "n_deleted": 65251,
+  "n_train_before": 1305012,
+  "n_train_after": 1239761,
+  "topk_users": 123876,
+  "topk_rows": 6193800,
+  "best_epoch_zero_based": 72,
+  "ks": [
+    10,
+    20,
+    50
+  ],
+  "result_sha256": "17e6ab7df713edb011a8c719d98ac67d206c767f459fca67afa86eae3a393a91",
+  "rng_recovery_saved_from_epoch_zero": true,
+  "original_seed1_artifacts_unchanged": true
+}
