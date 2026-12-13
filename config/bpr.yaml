@@ -1,0 +1,18 @@
+# Extra RecBole settings for BPR.
+#
+# Anything set here overrides the defaults in run_backbone.py. Keep the values
+# identical across every condition: the study attributes differences to the data
+# edit, which only holds if the model side is frozen.
+#
+#   python src/run_backbone.py ... --backbone BPR --config config/bpr.yaml
+
+embedding_size: 64
+learning_rate: 0.001
+train_batch_size: 2048
+eval_batch_size: 4096
+epochs: 300
+stopping_step: 10
+
+# BPR has no further architecture hyperparameters. Weight decay is applied
+# through RecBole's reg_weight on the embedding tables.
+reg_weight: 1e-5

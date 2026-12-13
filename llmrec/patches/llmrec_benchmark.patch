@@ -1,0 +1,146 @@
+diff --git a/main.py b/main.py
+index 41e90f1..8b4b3f5 100644
+--- a/main.py
++++ b/main.py
+@@ -20,7 +20,8 @@ import random
+ 
+ import copy
+ 
+-os.environ['CUDA_VISIBLE_DEVICES'] = '0'
++# keep the GPU the scheduler assigned; only pick one when nothing is set
++os.environ.setdefault('CUDA_VISIBLE_DEVICES', '0')
+ device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+ 
+ from utility.parser import parse_args
+@@ -62,21 +63,20 @@ class Trainer(object):
+         augmented_user_init_embedding_list = []
+         for i in range(len(augmented_user_init_embedding)):
+             augmented_user_init_embedding_list.append(augmented_user_init_embedding[i])
+-        augmented_user_init_embedding_final = np.array(augmented_user_init_embedding_list)
+-        pickle.dump(augmented_user_init_embedding_final, open(args.data_path + args.dataset + '/augmented_user_init_embedding_final','wb'))
+-        self.user_init_embedding = pickle.load(open(args.data_path + args.dataset + '/augmented_user_init_embedding_final','rb'))
++        # kept in memory instead of the original pickle round trip, so parallel runs on one dataset don't share files
++        self.user_init_embedding = np.array(augmented_user_init_embedding_list)
+         # get separate embedding matrix 
+-        if args.dataset=='preprocessed_raw_MovieLens':
+-            augmented_total_embed_dict = {'title':[] , 'genre':[], 'director':[], 'country':[], 'language':[]}   
+-        elif args.dataset=='netflix_valid_item':
+-            augmented_total_embed_dict = {'year':[] , 'title':[], 'director':[], 'country':[], 'language':[]}   
+         augmented_atttribute_embedding_dict = pickle.load(open(args.data_path + args.dataset + '/augmented_atttribute_embedding_dict','rb'))
++        # attribute keys come from the embedding dict (MovieLens: title, genre, director, country, language;
++        # netflix: year, title, ...; video_games: title, genre, brand, platform, type)
++        augmented_total_embed_dict = {key: [] for key in augmented_atttribute_embedding_dict}
+         for value in augmented_atttribute_embedding_dict.keys():
+             for i in range(len(augmented_atttribute_embedding_dict[value])):
+                 augmented_total_embed_dict[value].append(augmented_atttribute_embedding_dict[value][i])   
+             augmented_total_embed_dict[value] = np.array(augmented_total_embed_dict[value])    
+-        pickle.dump(augmented_total_embed_dict, open(args.data_path + args.dataset + '/augmented_total_embed_dict','wb'))
+-        self.item_attribute_embedding = pickle.load(open(args.data_path + args.dataset + '/augmented_total_embed_dict','rb'))       
++        self.item_attribute_embedding = augmented_total_embed_dict
++        # LLM-augmented (user, pos, neg) samples, loaded once instead of every batch
++        self.augmented_sample_dict = pickle.load(open(args.data_path + args.dataset + '/augmented_sample_dict','rb'))
+ 
+         self.image_ui_index = {'x':[], 'y':[]}
+         self.text_ui_index = {'x':[], 'y':[]}
+@@ -186,6 +186,24 @@ class Trainer(object):
+         result = test_torch(ua_embeddings, ia_embeddings, users_to_test, is_val)
+         return result
+ 
++    def save_topk(self, users, val_recall, k=50):
++        """Top-k items per test user with train and val items masked, for eval_topk.py."""
++        self.model_mm.eval()
++        with torch.no_grad():
++            ua_embeddings, ia_embeddings, *rest = self.model_mm(self.ui_graph, self.iu_graph, self.image_ui_graph, self.image_iu_graph, self.text_ui_graph, self.text_iu_graph)
++            topk = []
++            for s in range(0, len(users), 4096):
++                batch = users[s:s + 4096]
++                scores = ua_embeddings[batch] @ ia_embeddings.T
++                rows = [j for j, u in enumerate(batch) for _ in data_generator.train_items.get(u, []) + data_generator.val_set.get(u, [])]
++                cols = [i for u in batch for i in data_generator.train_items.get(u, []) + data_generator.val_set.get(u, [])]
++                scores[rows, cols] = -float('inf')
++                topk.append(scores.topk(k, dim=1).indices.cpu().numpy())
++        os.makedirs('results', exist_ok=True)
++        path = 'results/%s_%s_top%d.npz' % (args.dataset, args.run_name, k)
++        np.savez(path, users=np.array(users), items=np.concatenate(topk), val_recall=val_recall)
++        self.logger.logging('saved %s' % path)
++
+     def train(self):
+ 
+         now_time = datetime.now()
+@@ -213,7 +231,7 @@ class Trainer(object):
+                 users, pos_items, neg_items = data_generator.sample()
+ 
+                 # augment samples 
+-                augmented_sample_dict = pickle.load(open(args.data_path + args.dataset + '/augmented_sample_dict','rb'))
++                augmented_sample_dict = self.augmented_sample_dict
+                 users_aug = random.sample(users, int(len(users)*args.aug_sample_rate))
+                 pos_items_aug = [augmented_sample_dict[user][0] for user in users_aug if (augmented_sample_dict[user][0]<self.n_items and augmented_sample_dict[user][1]<self.n_items)]
+                 neg_items_aug = [augmented_sample_dict[user][1] for user in users_aug if (augmented_sample_dict[user][0]<self.n_items and augmented_sample_dict[user][1]<self.n_items)]
+@@ -297,13 +315,14 @@ class Trainer(object):
+             t2 = time()
+             users_to_test = list(data_generator.test_set.keys())
+             users_to_val = list(data_generator.val_set.keys())
+-            ret = self.test(users_to_test, is_val=False)  #^-^
++            # model selection and early stopping on the validation set (the original used the test set here)
++            ret = self.test(users_to_val, is_val=True)  #^-^
+             training_time_list.append(t2 - t1)
+ 
+             t3 = time()
+ 
+             if args.verbose > 0:
+-                perf_str = 'Epoch %d [%.1fs + %.1fs]: train==[%.5f=%.5f + %.5f + %.5f], recall=[%.5f, %.5f, %.5f, %.5f], ' \
++                perf_str = 'Epoch %d [%.1fs + %.1fs]: train==[%.5f=%.5f + %.5f + %.5f], val recall=[%.5f, %.5f, %.5f, %.5f], ' \
+                            'precision=[%.5f, %.5f, %.5f, %.5f], hit=[%.5f, %.5f, %.5f, %.5f], ndcg=[%.5f, %.5f, %.5f, %.5f]' % \
+                            (epoch, t2 - t1, t3 - t2, loss, mf_loss, emb_loss, reg_loss, ret['recall'][0], ret['recall'][1], ret['recall'][2],
+                             ret['recall'][-1],
+@@ -315,6 +334,7 @@ class Trainer(object):
+                 best_recall = ret['recall'][1]
+                 test_ret = self.test(users_to_test, is_val=False)
+                 self.logger.logging("Test_Recall@%d: %.5f,  precision=[%.5f], ndcg=[%.5f]" % (eval(args.Ks)[1], test_ret['recall'][1], test_ret['precision'][1], test_ret['ndcg'][1]))
++                self.save_topk(users_to_test, best_recall)
+                 stopping_step = 0
+             elif stopping_step < args.early_stopping_patience:
+                 stopping_step += 1
+@@ -359,7 +379,7 @@ def set_seed(seed):
+     torch.cuda.manual_seed_all(seed)  
+ 
+ if __name__ == '__main__':
+-    os.environ["CUDA_VISIBLE_DEVICES"] = str(args.gpu_id)
++    os.environ.setdefault("CUDA_VISIBLE_DEVICES", str(args.gpu_id))
+     set_seed(args.seed)
+     config = dict()
+     config['n_users'] = data_generator.n_users
+diff --git a/utility/metrics.py b/utility/metrics.py
+index a26fe3a..fd0490c 100644
+--- a/utility/metrics.py
++++ b/utility/metrics.py
+@@ -47,7 +47,7 @@ def dcg_at_k(r, k, method=1):
+     Returns:
+         Discounted cumulative gain
+     """
+-    r = np.asfarray(r)[:k]
++    r = np.asarray(r, dtype=float)[:k]
+     if r.size:
+         if method == 0:
+             return r[0] + np.sum(r[1:] / np.log2(np.arange(2, r.size + 1)))
+@@ -72,7 +72,7 @@ def ndcg_at_k(r, k, method=1):
+ 
+ 
+ def recall_at_k(r, k, all_pos_num):
+-    r = np.asfarray(r)[:k]
++    r = np.asarray(r, dtype=float)[:k]
+     if all_pos_num == 0:
+         return 0
+     else:
+diff --git a/utility/parser.py b/utility/parser.py
+index c714207..cf9f6f0 100644
+--- a/utility/parser.py
++++ b/utility/parser.py
+@@ -6,6 +6,7 @@ def parse_args():
+ 
+     parser.add_argument('--data_path', nargs='?', default='./data/', help='Input data path')  
+     parser.add_argument('--seed', type=int, default=2022, help='Random seed')
++    parser.add_argument('--run_name', default='llmrec', help='Name of the saved top-k file results/{dataset}_{run_name}_top50.npz')
+     parser.add_argument('--dataset', nargs='?', default='netflix', help='Choose a dataset from {movieLens, netflix}')
+     parser.add_argument('--verbose', type=int, default=5, help='Interval of evaluation.')
+     parser.add_argument('--epoch', type=int, default=1000, help='Number of epoch.')  

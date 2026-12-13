@@ -1,0 +1,14 @@
+Step 2: Noise Identification.
+- Continue from Step 1 for user {USER_ID}.
+- Below are the items that you rated "Low" in Step 1.
+- Please identify noisy interactions in "Low" items lacking features aligned with user preferences and explain your reasoning.
+- An item that is rated "Low" but may reflect an emerging or subtle interest of the user is NOT noise; only select items that are truly inconsistent with the user's preferences.
+- Give a one-sentence reason for each noisy item.
+- Only select item ids from the list below. If none of them is noise, return an empty list.
+
+"Low" items: {LOW_ITEMS}
+
+Output requirements:
+- Single-line JSON format, no text outside JSON.
+Template:
+{"noise": [{"item_id": <item_id>, "reason": <one-sentence explanation>}, ...]}
